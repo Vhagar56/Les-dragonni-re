@@ -90,10 +90,36 @@ def main():
                                 "destruction": attack.get("destructionPercentage", 0),
                                 "defender": attack.get("defenderTag")
                             }
-                wars[key] = {"state": war["state"], "attacks": attacks}
+                wars[key] = {"state": war["state"], "attacks": {**wars.get(key, {}).get("attacks", {}), **attacks}}
             payload["warStatus"] = "available"
         except (HTTPError, URLError, TimeoutError, ValueError):
             payload["warStatus"] = "unavailable"
+        # Ligue de guerre : archive distincte, sans écraser les guerres classiques.
+        try:
+            group = api_get("/clans/" + tag + "/currentwar/leaguegroup")
+            payload["cwlSeason"] = group.get("season")
+            payload["cwlStatus"] = "available"
+            for round_data in group.get("rounds", []):
+                for war_tag in round_data.get("warTags", []):
+                    if war_tag == "#0":
+                        continue
+                    key = "cwl:" + war_tag
+                    if wars.get(key, {}).get("state") == "warEnded":
+                        continue
+                    league_war = api_get("/clanwarleagues/wars/" + quote(war_tag, safe=""))
+                    if league_war.get("state") not in ("inWar", "warEnded"):
+                        continue
+                    side = next((s for s in (league_war.get("clan", {}), league_war.get("opponent", {})) if s.get("tag") == CLAN_TAG.strip().upper()), None)
+                    if side is None:
+                        continue
+                    attacks = dict(wars.get(key, {}).get("attacks", {}))
+                    for member in side.get("members", []):
+                        for attack in member.get("attacks", []):
+                            if attack.get("order") is not None:
+                                attacks[str(attack["order"])] = {"tag": member.get("tag"), "name": member.get("name"), "stars": attack.get("stars", 0), "destruction": attack.get("destructionPercentage", 0), "defender": attack.get("defenderTag")}
+                    wars[key] = {"state": league_war["state"], "season": group.get("season"), "attacks": attacks}
+        except (HTTPError, URLError, TimeoutError, ValueError):
+            payload["cwlStatus"] = "unavailable"
         # Les étoiles brutes ne sont pas toutes des étoiles nouvelles pour le clan.
         totals = {}
         for recorded in wars.values():
@@ -106,7 +132,13 @@ def main():
                 if defender:
                     best[defender] = max(previous, stars)
 
-        for war in wars.values():
+        cwl_totals = {}
+        for key, war in wars.items():
+            if key.startswith("cwl:"):
+                for attack in war["attacks"].values():
+                    player = attack["tag"]
+                    cwl_totals[player] = cwl_totals.get(player, 0) + attack["netStars"]
+                continue
             for attack in war["attacks"].values():
                 row = totals.setdefault(attack["tag"], {"attacks": 0, "stars": 0, "triples": 0, "destruction": 0, "netStars": 0})
                 row["attacks"] += 1
@@ -115,6 +147,8 @@ def main():
                 row["triples"] += int(attack["stars"] == 3)
                 row["destruction"] += attack["destruction"]
         for member in payload["members"]:
+            if member["tag"] in cwl_totals:
+                member["cwlStars"] = cwl_totals[member["tag"]]
             row = totals.get(member["tag"])
             if row:
                 member["warStats"] = dict(row, averageStars=round(row["stars"]/row["attacks"], 2), averageDestruction=round(row["destruction"]/row["attacks"], 2))
