@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-10T18:25:52.035057+00:00",
+  "updatedAt": "2026-12-10T20:26:34.685283+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 45,
+    "members": 44,
     "clanPoints": 33500,
     "warWins": 29,
     "warLosses": 6,
@@ -31,7 +31,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 147,
-      "donationsReceived": 324
+      "donationsReceived": 372
     },
     {
       "tag": "#9RP0PQYRY",
@@ -41,7 +41,7 @@
       "trophies": 82,
       "builderBaseTrophies": 2980,
       "townHallLevel": 15,
-      "donations": 105,
+      "donations": 107,
       "donationsReceived": 0
     },
     {
@@ -70,11 +70,11 @@
       "tag": "#GLG8PUGYG",
       "name": "vhagar",
       "role": "coLeader",
-      "expLevel": 120,
+      "expLevel": 121,
       "trophies": 338,
       "builderBaseTrophies": 2687,
       "townHallLevel": 13,
-      "donations": 1593,
+      "donations": 1645,
       "donationsReceived": 316
     },
     {
@@ -162,7 +162,7 @@
       "trophies": 0,
       "builderBaseTrophies": 2340,
       "townHallLevel": 12,
-      "donations": 82,
+      "donations": 113,
       "donationsReceived": 101
     },
     {
@@ -317,18 +317,7 @@
       "builderBaseTrophies": 1462,
       "townHallLevel": 9,
       "donations": 0,
-      "donationsReceived": 62
-    },
-    {
-      "tag": "#8RQV08L9",
-      "name": "NeavySeal",
-      "role": "member",
-      "expLevel": 117,
-      "trophies": 195,
-      "builderBaseTrophies": 1616,
-      "townHallLevel": 10,
-      "donations": 21,
-      "donationsReceived": 0
+      "donationsReceived": 93
     },
     {
       "tag": "#R8QUPYQUR",
@@ -350,7 +339,7 @@
       "builderBaseTrophies": 84,
       "townHallLevel": 8,
       "donations": 35,
-      "donationsReceived": 0
+      "donationsReceived": 6
     },
     {
       "tag": "#QLQ90JURJ",
