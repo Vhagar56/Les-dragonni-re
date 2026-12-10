@@ -25,50 +25,6 @@ jobs:
           EOF
           python3 -m http.server 8000 > /tmp/site-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
-          cat > audio-diagnostic.html <<'EOF'
-          <!doctype html><meta charset="utf-8"><button id="play">Lecture</button><button id="pause">Pause</button><audio id="audio" src="assets/the-descent.mp3" preload="none"></audio><script>const a=document.querySelector('#audio');document.querySelector('#play').onclick=()=>a.play();document.querySelector('#pause').onclick=()=>a.pause();</script>
-          EOF
-          cat > audio-diagnostic.spec.cjs <<'EOF'
-          const {test,expect}=require('@playwright/test');
-          test('audio minimal sans lecture',async({page})=>{
-            await page.goto('http://127.0.0.1:8000/audio-diagnostic.html');
-            await page.locator('#pause').click();
-            await expect(page.locator('#audio')).toHaveJSProperty('paused',true);
-          });
-          test('audio minimal lecture puis pause',async({page})=>{
-            await page.goto('http://127.0.0.1:8000/audio-diagnostic.html');
-            await page.locator('#play').click();
-            await expect(page.locator('#audio')).toHaveJSProperty('paused',false);
-            await page.locator('#pause').click();
-            await expect(page.locator('#audio')).toHaveJSProperty('paused',true);
-          });
-          EOF
-          cat > audio-isolation.spec.cjs <<'EOF'
-          const {test,expect}=require('@playwright/test');
-          for(const mode of ['sans-volume','avec-volume','sans-css','sans-video','sans-cdn']){
-            test('Isolation '+mode,async({page})=>{
-              test.setTimeout(45000);
-              if(mode==='sans-css') await page.route('**/*.css',r=>r.abort());
-              if(mode==='sans-cdn') await page.route('https://cdn.jsdelivr.net/**',r=>r.abort());
-              await page.goto('http://127.0.0.1:8000/?diagnostic-audio=music-only');
-              if(mode==='sans-css') await page.evaluate(()=>document.querySelectorAll('style,link[rel=stylesheet]').forEach(e=>e.remove()));
-              if(mode==='sans-video') await page.evaluate(()=>document.querySelectorAll('video').forEach(e=>{e.pause();e.removeAttribute('src');e.querySelectorAll('source').forEach(s=>s.remove());e.load();e.remove()}));
-              const button=page.locator('#sound'),audio=page.locator('#clanMusic');
-              await button.click({timeout:8000});
-              await expect(audio).toHaveJSProperty('paused',false);
-              if(mode!=='sans-volume'){
-                const v=page.locator('#volume');
-                for(let i=0;i<5;i++) await v.press('ArrowRight',{timeout:3000});
-                await expect(v).toHaveValue('40');
-              }
-              console.log(mode,await button.evaluate(e=>({rect:e.getBoundingClientRect().toJSON(),active:document.activeElement?.id,animations:document.getAnimations().length})));
-              await button.click({timeout:8000});
-              await expect(audio).toHaveJSProperty('paused',true);
-            });
-          }
-          EOF
-          npx playwright test audio-isolation.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/audio-isolation || echo "Isolation audio: consulter les resultats"
-          npx playwright test audio-diagnostic.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/audio-minimal || echo "Diagnostic audio en echec"
           npx playwright test tests/browser.spec.cjs --browser=chromium --trace=retain-on-failure --output=test-results/chromium
           npx playwright test tests/browser.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/webkit
 
