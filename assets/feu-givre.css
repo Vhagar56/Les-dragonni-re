@@ -77,3 +77,10 @@ main section[id]{scroll-margin-top:110px}a:focus-visible,button:focus-visible{ou
 
 /* Player dossier: compact, readable and touch friendly. */
 #playerDialog{box-sizing:border-box;width:min(620px,calc(100% - 24px));max-height:85dvh;overflow:auto;border:1px solid #8daecb;border-radius:20px;padding:clamp(16px,4vw,32px);background:#f5faff;color:#173b60}#playerDialog::backdrop{background:#091c32b8;backdrop-filter:blur(4px)}#playerDialog form{display:flex;justify-content:flex-end}#playerDialog form button{min-height:44px;padding:8px 14px}#playerStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}#playerStats dt{font-size:13px;font-weight:600;color:#405d79;overflow-wrap:anywhere}#playerStats dd{margin:0;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:#173b60}#playerStats>div{background:white;border:1px solid #d5e4f2;border-radius:12px;padding:12px}#playerMeta{overflow-wrap:anywhere}@media(max-width:380px){#playerStats{gap:8px}#playerStats dd{font-size:17px}}
+
+/* Seasonal atmosphere: lightweight CSS, no particle engine. */
+.winter .hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(circle,#fff9 1px,transparent 2px),radial-gradient(circle,#c9eaff99 1px,transparent 2px);background-size:137px 149px,211px 193px;background-position:0 0,48px 80px;mask-image:linear-gradient(#000 0%,transparent 75%);animation:winter-drift 24s linear infinite}
+@keyframes winter-drift{to{background-position:137px 149px,259px 273px}}
+.portal-tile:focus-visible{outline:3px solid #258ad0;outline-offset:4px}.portal-tile:active{transform:translateY(1px)}
+#galleryItems video,#galleryItems img{display:block;width:100%;border-radius:12px}#galleryItems article{box-shadow:0 8px 24px #173b6012}#galleryItems article[hidden]{display:none!important}
+@media(max-width:650px),(prefers-reduced-motion:reduce){.winter .hero::before{animation:none;opacity:.35}.portal-tile:active{transform:none}}
