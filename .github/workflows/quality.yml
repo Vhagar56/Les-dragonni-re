@@ -16,3 +16,10 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/check-site.cjs
+      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8000 > /tmp/site-server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          npx playwright test tests/browser.spec.cjs --browser=chromium
+          npx playwright test tests/browser.spec.cjs --browser=webkit
