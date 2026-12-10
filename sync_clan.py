@@ -53,6 +53,26 @@ def main():
                 "donationsReceived": m.get("donationsReceived")
             } for m in members_data.get("items", [])]
         }
+        # Conserve une mesure quotidienne par joueur pour la progression.
+        history_path = OUT.parent / "progress.json"
+        history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else {}
+        today = datetime.now(timezone.utc).date().isoformat()
+        for member in payload["members"]:
+            if not member.get("tag") or not isinstance(member.get("trophies"), int):
+                continue
+            points = history.setdefault(member["tag"], {})
+            points[today] = member["trophies"]
+            dates = sorted(points)
+            from datetime import date, timedelta
+            cutoff = (date.fromisoformat(today) - timedelta(days=7)).isoformat()
+            baseline = [d for d in dates if d <= cutoff]
+            if baseline:
+                member["weeklyProgress"] = member["trophies"] - points[baseline[-1]]
+            history[member["tag"]] = {d: points[d] for d in dates[-90:]}
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        history_tmp = history_path.with_suffix(".tmp")
+        history_tmp.write_text(json.dumps(history, ensure_ascii=False), encoding="utf-8")
+        history_tmp.replace(history_path)
         # Archive les attaques par guerre et ordre, sans double comptage.
         archive = OUT.parent / "wars.json"
         wars = json.loads(archive.read_text(encoding="utf-8")) if archive.exists() else {}
