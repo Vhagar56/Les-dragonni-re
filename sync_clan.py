@@ -74,12 +74,24 @@ def main():
             payload["warStatus"] = "available"
         except (HTTPError, URLError, TimeoutError, ValueError):
             payload["warStatus"] = "unavailable"
+        # Les étoiles brutes ne sont pas toutes des étoiles nouvelles pour le clan.
         totals = {}
+        for recorded in wars.values():
+            best = {}
+            for order, attack in sorted(recorded["attacks"].items(), key=lambda item: int(item[0])):
+                defender = attack.get("defender")
+                stars = attack.get("stars", 0)
+                previous = best.get(defender, 0)
+                attack["netStars"] = max(0, stars - previous) if defender else 0
+                if defender:
+                    best[defender] = max(previous, stars)
+
         for war in wars.values():
             for attack in war["attacks"].values():
-                row = totals.setdefault(attack["tag"], {"attacks": 0, "stars": 0, "triples": 0, "destruction": 0})
+                row = totals.setdefault(attack["tag"], {"attacks": 0, "stars": 0, "triples": 0, "destruction": 0, "netStars": 0})
                 row["attacks"] += 1
                 row["stars"] += attack["stars"]
+                row["netStars"] += attack["netStars"]
                 row["triples"] += int(attack["stars"] == 3)
                 row["destruction"] += attack["destruction"]
         for member in payload["members"]:
