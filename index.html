@@ -118,7 +118,14 @@ setInterval(()=>{if(!document.hidden)loadClan()},300000);
 const chords=[[130.81,155.56,196],[103.83,130.81,155.56],[116.54,146.83,174.61],[98,130.81,146.83]];
 const melody=[[392,466.16,523.25],[415.3,392,311.13],[349.23,440,466.16],[392,349.23,293.66]];
 function tone(f,t,d,v,type='sine',attack=.08){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.03)}
-function phrase(){if(!active)return;const t=ctx.currentTime+.06,k=step++%8,c=chords[k%4];c.forEach((f,i)=>{tone(f,t+i*.12,5.8,.038,'sine',.9);tone(f*2,t+i*.18,5.5,.009,'triangle',1.2)});tone(c[0]/2,t,5.6,.045,'sine',.7);const notes=k<4?melody[k]:[melody[k%4][0],melody[k%4][2],melody[k%4][1]];notes.forEach((f,i)=>{tone(f,t+.6+i*1.6,2.4,.019,'triangle',.24);tone(f*2,t+.64+i*1.6,1.3,.005,'sine',.04)});for(let i=0;i<2;i++){tone(55,t+i*3,.65,.045,'sine',.025);tone(82.41,t+i*3+.04,.32,.012,'triangle',.02)}if(k%2===0){tone(c[2]*4,t+4.4,1.4,.006,'sine',.035);tone(c[2]*6,t+4.42,.8,.003,'sine',.025)}}
+function phrase(){if(!active)return;const t=ctx.currentTime+.06,k=step++%16,c=chords[k%4],rise=k>=8;
+c.forEach((f,i)=>{tone(f,t+i*.14,5.9,.029,'sine',1.2);tone(f*1.002,t+i*.14,5.8,.012,'triangle',1.5);tone(f*2,t+i*.21,5.5,.006,'sine',1.6)});
+tone(c[0]/2,t,5.7,.035,'sine',.9);
+const notes=k%8<4?melody[k%4]:[melody[k%4][0],melody[k%4][2],melody[k%4][1]];
+notes.forEach((f,i)=>{const at=t+.55+i*1.65;tone(f,at,2.5,rise?.023:.017,'triangle',.38);tone(f*2,at+.08,1.8,.004,'sine',.15);tone(f,at+.36,1.8,.004,'sine',.35)});
+for(const offset of (rise?[0,2.25,4.5]:[0,3])){tone(49,t+offset,.8,.036,'sine',.018);tone(73.42,t+offset+.025,.35,.009,'triangle',.025)}
+if(k%2===0){const f=c[2]*4;tone(f,t+4.4,1.5,.006,'sine',.02);tone(f*2.01,t+4.42,.85,.0025,'sine',.02)}
+}
 const pref=(key,fallback)=>{try{return localStorage.getItem('dragon-audio-'+key)??fallback}catch{return fallback}};const save=(key,value)=>{try{localStorage.setItem('dragon-audio-'+key,String(value))}catch{}};
 let wanted=pref('enabled','true')!=='false';volume.value=pref('volume','35');
 function render(){button.textContent=active?'Ⅱ Pause musique':'♫ Activer la musique';button.setAttribute('aria-pressed',String(active))}
