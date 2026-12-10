@@ -26,7 +26,8 @@ create policy chat_delete on public.chat_messages for delete to authenticated us
 create policy bans_read on public.chat_bans for select to authenticated using (public.is_chat_admin());
 create policy bans_add on public.chat_bans for insert to authenticated with check (public.is_chat_admin() and user_id <> auth.uid());
 create policy bans_remove on public.chat_bans for delete to authenticated using (public.is_chat_admin());
--- Le premier administrateur est désigné uniquement depuis la console SQL du propriétaire.
+-- Vhagar est le propriétaire du site. Son compte vérifié est désigné administrateur depuis la console SQL.
+-- Dragooneleven est le chef du clan dans le jeu, sans privilège administratif automatique sur le site.
 -- Ne jamais exposer une clé service_role dans le navigateur.
 
 -- Pseudos publics indépendants des adresses e-mail.
@@ -66,8 +67,8 @@ grant execute on function public.is_chat_member() to authenticated;
 alter policy chat_read on public.chat_messages using (public.is_chat_member() and (not public.is_chat_banned() or public.is_chat_admin()));
 alter policy chat_send on public.chat_messages with check (author_id=auth.uid() and public.is_chat_member() and not public.is_chat_banned());
 alter policy profile_read on public.chat_profiles using (public.is_chat_member() or user_id=auth.uid());
-alter policy profile_create on public.chat_profiles with check (user_id=auth.uid() and not public.is_chat_banned() and (lower(regexp_replace(nickname,'[^a-zA-Z0-9]','','g')) not in ('dragooneleven','admin','administrateur','chef','moderateur') or public.is_chat_admin()));
-alter policy profile_edit on public.chat_profiles with check (user_id=auth.uid() and (lower(regexp_replace(nickname,'[^a-zA-Z0-9]','','g')) not in ('dragooneleven','admin','administrateur','chef','moderateur') or public.is_chat_admin()));
+alter policy profile_create on public.chat_profiles with check (user_id=auth.uid() and not public.is_chat_banned() and (lower(regexp_replace(nickname,'[^a-zA-Z0-9]','','g')) not in ('vhagar','dragooneleven','admin','administrateur','chef','moderateur') or public.is_chat_admin()));
+alter policy profile_edit on public.chat_profiles with check (user_id=auth.uid() and (lower(regexp_replace(nickname,'[^a-zA-Z0-9]','','g')) not in ('vhagar','dragooneleven','admin','administrateur','chef','moderateur') or public.is_chat_admin()));
 create table public.chat_moderation_log (id bigint generated always as identity primary key, actor uuid, action text not null, target text not null, created_at timestamptz not null default now());
 alter table public.chat_moderation_log enable row level security;
 revoke all on public.chat_moderation_log from anon,authenticated;
