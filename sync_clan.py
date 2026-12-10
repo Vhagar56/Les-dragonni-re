@@ -133,11 +133,16 @@ def main():
                     best[defender] = max(previous, stars)
 
         cwl_totals = {}
+        cwl_seasons = {}
         for key, war in wars.items():
             if key.startswith("cwl:"):
                 for attack in war["attacks"].values():
                     player = attack["tag"]
                     cwl_totals[player] = cwl_totals.get(player, 0) + attack["netStars"]
+                    season = war.get("season")
+                    if season:
+                        seasons = cwl_seasons.setdefault(player, {})
+                        seasons[season] = seasons.get(season, 0) + attack["netStars"]
                 continue
             for attack in war["attacks"].values():
                 row = totals.setdefault(attack["tag"], {"attacks": 0, "stars": 0, "triples": 0, "destruction": 0, "netStars": 0})
@@ -149,6 +154,7 @@ def main():
         for member in payload["members"]:
             if member["tag"] in cwl_totals:
                 member["cwlStars"] = cwl_totals[member["tag"]]
+                member["cwlSeasons"] = cwl_seasons.get(member["tag"], {})
             row = totals.get(member["tag"])
             if row:
                 member["warStats"] = dict(row, averageStars=round(row["stars"]/row["attacks"], 2), averageDestruction=round(row["destruction"]/row["attacks"], 2))
