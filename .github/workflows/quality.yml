@@ -17,7 +17,7 @@ jobs:
           node-version: '22'
       - run: node tests/check-site.cjs
       - run: python3 -m unittest discover -s tests -p test_sync.py
-      - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
+      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
       - run: npx playwright install --with-deps chromium webkit
       - run: |
           cat > playwright.config.cjs <<'EOF'
