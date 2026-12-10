@@ -1,0 +1,16 @@
+/* Direction artistique Feu & Givre — interface commune */
+:root{--ink:#172b45;--ice:#eaf4ff;--steel:#b7cde3;--fire:#b92545;--blue:#1266a9}
+body{background:linear-gradient(145deg,#f4f9ff,#dceafa);color:var(--ink)}
+header{background:#142c48f5;border-bottom:1px solid #769cc0;box-shadow:0 4px 20px #142c4826}
+header .logo span,header nav a{color:#f3f8ff}header nav a:hover{color:#8edbff}
+header nav a{padding:9px 10px;border-radius:8px}header nav a:hover{background:#ffffff16}
+.hero{background:radial-gradient(ellipse at 12% 30%,#439fe080,transparent 45%),radial-gradient(ellipse at 90% 25%,#ed7d8355,transparent 40%),linear-gradient(150deg,#183c61,#315c85 55%,#18304c);color:#fff;padding:80px 20px 55px}
+.hero h1{font-family:Cinzel,Georgia,serif;letter-spacing:-.035em;text-shadow:0 3px 15px #10243d}.hero h1 span{color:#fff}
+.hero p,.hero .status,.hero .eyebrow,.winter .hero .winter-label{color:#eaf4ff}
+.hero .dragon-art{opacity:.13}.hero .stat{background:#142c48e8;border:1px solid #8aafcf;box-shadow:0 8px 22px #10243d55;border-radius:12px}
+.hero .stat strong{color:#fff}.hero .stat small{color:#d7e9fc}
+.btn{background:linear-gradient(135deg,#a91f3d,#ce4056);border:1px solid #f17b87}.secondary-cta{background:#15598e;color:#fff;border-color:#8ecfff}.secondary-cta:hover{background:#174a75}
+.card,.table-wrap,.podium article{border-color:#b7cde3;box-shadow:0 8px 26px #244c7810}.heading h2{color:#173b60}.dark{background:#dceaf7}
+.chat-page main{max-width:980px;padding:24px 16px}.chat-page .chat-banner{background:linear-gradient(120deg,#173b60,#315c85);color:white;padding:28px;border-radius:16px;border:1px solid #769cc0}.chat-banner a{color:#eaf4ff}.chat-banner h1{margin:14px 0 0;font:700 clamp(25px,5vw,40px) Georgia,serif}
+.chat-page section{border-color:#b7cde3;box-shadow:0 8px 26px #244c7810}.chat-page form{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}.chat-page form label{flex-basis:100%;font-weight:600}.chat-page form input{flex:1;min-width:0}.chat-page button{background:#17598d;border-color:#17598d}.chat-page button:disabled{opacity:.5;cursor:not-allowed}.chat-page article button{font-size:12px;margin:4px 8px 4px 0}.chat-page #messages{background:#f2f7fd;border:1px solid #c9dcee;border-radius:12px;padding:12px;margin:16px 0}.chat-page #admin{border-left:4px solid #b92545}.chat-page #approved,.chat-page #moderators,.chat-page #bans{display:flex;flex-wrap:wrap;gap:8px;overflow-wrap:anywhere}.chat-page button{overflow-wrap:anywhere}
+@media(max-width:650px){header nav{gap:4px}header nav a{padding:7px}.hero{padding:55px 16px 40px}.chat-page .chat-banner{padding:20px}.chat-page form input{flex-basis:100%}}
