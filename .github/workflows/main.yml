@@ -6,6 +6,10 @@ on:
     - cron: "0 * * * *"
   workflow_dispatch:
 
+concurrency:
+  group: clan-sync-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -22,9 +26,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Installer les dependances
-        run: pip install requests
-
       - name: Utiliser le proxy Clash of Clans
         run: |
           sed -i 's#https://api.clashofclans.com#https://cocproxy.royaleapi.dev#g' sync_clan.py
@@ -39,8 +40,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/members.json
+          git add data/members.json data/wars.json data/progress.json
           if ! git diff --cached --quiet; then
-            git commit -m "Mise a jour des membres"
+            git commit -m "Mise a jour des membres et performances"
             git push
           fi
