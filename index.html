@@ -40,7 +40,7 @@ footer{text-align:center;padding:30px;background:#08080b;border-top:1px solid #f
 <p>Un clan, une famille, une légende. Ensemble, nous combattons, progressons et bâtissons notre réputation.</p>
 <a class="btn" href="https://discord.gg/HRrpQcQvS" target="_blank" rel="noopener">Rejoindre notre Discord</a>
 <div class="stats"><div class="stat"><strong id="level">—</strong><small>Niveau du clan</small></div><div class="stat"><strong id="memberCount">—</strong><small>Membres</small></div><div class="stat"><strong id="clanPoints">—</strong><small>Trophées du clan</small></div></div>
-<p class="status" id="updated">Chargement des statistiques…</p></section>
+<p class="status" id="updated" role="status">Chargement des statistiques…</p></section>
 <section><div class="heading"><small>Notre identité</small><h2>PLUS QU'UN CLAN</h2><p>La force du clan repose sur ses guerriers.</p></div><div class="cards">
 <div class="card"><div style="font-size:30px">🐉</div><h3>Notre histoire</h3><p>Une équipe soudée qui veut avancer et laisser sa marque dans Clash of Clans.</p></div>
 <div class="card"><div style="font-size:30px">⚔️</div><h3>La guerre</h3><p>De la stratégie, de la préparation et de la solidarité à chaque combat.</p></div>
@@ -63,7 +63,7 @@ footer{text-align:center;padding:30px;background:#08080b;border-top:1px solid #f
 <script>
 let allMembers=[];
 const roleNames={leader:"Chef",coLeader:"Chef adjoint",admin:"Aîné",member:"Membre"};
-function fmt(n){return Number(n||0).toLocaleString("fr-FR")}
+function fmt(n){return n!=null&&Number.isFinite(Number(n))?Number(n).toLocaleString("fr-FR"):"—"}
 function renderMembers(list){
  const body=document.getElementById("members");
  if(!list.length){body.innerHTML='<tr><td colspan="5">Aucun membre trouvé dans les données.</td></tr>';return}
@@ -84,7 +84,7 @@ async function loadClan(){
   document.getElementById("level").textContent=data.clan?.clanLevel??"—";
   document.getElementById("updated").textContent="Données mises à jour : "+(data.updatedAt?new Date(data.updatedAt).toLocaleString("fr-FR"):"date inconnue");
   document.getElementById("memberStatus").textContent=allMembers.length+" membre(s) synchronisé(s)";
-  renderMembers(allMembers);renderRanking(allMembers);
+  const q=document.getElementById("search").value.toLowerCase();renderMembers(allMembers.filter(m=>String(m.name||"").toLowerCase().includes(q)));renderRanking(allMembers);
  }catch(e){
   document.getElementById("updated").textContent="Données momentanément indisponibles.";
   document.getElementById("memberStatus").textContent="Impossible de charger les données actuellement";
@@ -92,10 +92,11 @@ async function loadClan(){
   document.getElementById("ranking").innerHTML='<tr><td colspan="4">Classement en attente de synchronisation.</td></tr>';
  }
 }
-document.getElementById("search").addEventListener("input",e=>{const q=e.target.value.toLowerCase();renderMembers(allMembers.filter(m=>(m.name||"").toLowerCase().includes(q)))});
+document.getElementById("search").addEventListener("input",e=>{const q=e.target.value.toLowerCase();renderMembers(allMembers.filter(m=>String(m.name||"").toLowerCase().includes(q)))});
 loadClan();
+setInterval(()=>{if(!document.hidden)loadClan()},300000);
 </script><script>
 (()=>{const d=new Date();if(d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=7)){document.body.classList.add('winter');const snow=document.querySelector('.snow');for(let i=0;i<24;i++){const f=document.createElement('i');f.style.cssText='left:'+(i*37%100)+'%;width:'+(3+i%5)+'px;height:'+(3+i%5)+'px;animation-duration:'+(9+i%8)+'s;animation-delay:-'+(i%12)+'s';snow.append(f)}}})();
 </script><script>
-(()=>{let ctx,master,timer,active=false,step=0;const button=document.getElementById('sound');const chords=[[130.81,164.81,196],[110,130.81,164.81],[87.31,130.81,174.61],[98,146.83,196]];function tone(f,t,d,v,type='sine'){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}function phrase(){if(!active)return;const t=ctx.currentTime+.05;const chord=chords[step++%chords.length];chord.forEach((f,i)=>{tone(f,t+i*.32,3.8,.045);tone(f*2,t+i*.55,2.1,.018,'triangle')});tone(chord[0]/2,t,3.9,.05)}button.addEventListener('click',async()=>{if(active){active=false;clearInterval(timer);master.gain.setTargetAtTime(0,ctx.currentTime,.08);button.textContent='♫ Ambiance';button.setAttribute('aria-pressed','false');return}try{ctx ||= new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();if(!master){master=ctx.createGain();master.connect(ctx.destination)}master.gain.setTargetAtTime(Number(document.getElementById('volume').value)/100,ctx.currentTime,.08);active=true;phrase();timer=setInterval(phrase,4000);button.textContent='♫ Son activé';button.setAttribute('aria-pressed','true')}catch(e){button.textContent='Son indisponible'}});document.getElementById('volume').addEventListener('input',e=>{if(active)master.gain.setTargetAtTime(Number(e.target.value)/100,ctx.currentTime,.08)});document.addEventListener('click',e=>{if(active&&e.target.closest('a'))tone(660,ctx.currentTime,.25,.035,'triangle')});})();
+(()=>{let ctx,master,timer,active=false,step=0,pending=false;const button=document.getElementById('sound');const chords=[[130.81,164.81,196],[110,130.81,164.81],[87.31,130.81,174.61],[98,146.83,196]];function tone(f,t,d,v,type='sine'){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}function phrase(){if(!active)return;const t=ctx.currentTime+.05;const chord=chords[step++%chords.length];chord.forEach((f,i)=>{tone(f,t+i*.32,3.8,.045);tone(f*2,t+i*.55,2.1,.018,'triangle')});tone(chord[0]/2,t,3.9,.05)}button.addEventListener('click',async()=>{if(pending)return;if(active){active=false;clearInterval(timer);master.gain.setTargetAtTime(0,ctx.currentTime,.08);button.textContent='♫ Ambiance';button.setAttribute('aria-pressed','false');return}pending=true;try{ctx ||= new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();if(!master){master=ctx.createGain();master.connect(ctx.destination)}master.gain.setTargetAtTime(Number(document.getElementById('volume').value)/100,ctx.currentTime,.08);active=true;phrase();timer=setInterval(phrase,4000);button.textContent='♫ Son activé';button.setAttribute('aria-pressed','true')}catch(e){button.textContent='Son indisponible'}finally{pending=false}});document.getElementById('volume').addEventListener('input',e=>{if(active)master.gain.setTargetAtTime(Number(e.target.value)/100,ctx.currentTime,.08)});document.addEventListener('click',e=>{if(active&&e.target.closest('a'))tone(660,ctx.currentTime,.25,.035,'triangle')});})();
 </script></body></html>
