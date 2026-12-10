@@ -53,3 +53,37 @@ begin
 end $$;
 create index chat_messages_author_time on public.chat_messages(author_id,created_at);
 create trigger chat_rate before insert on public.chat_messages for each row execute function public.chat_rate_limit();
+
+-- Accès sur invitation : le propriétaire approuve les comptes.
+create table public.chat_members (user_id uuid primary key references auth.users(id) on delete cascade);
+alter table public.chat_members enable row level security;
+revoke all on public.chat_members from anon, authenticated;
+grant select,insert,delete on public.chat_members to authenticated;
+create policy members_admin on public.chat_members for all to authenticated using (public.is_chat_admin()) with check (public.is_chat_admin());
+create function public.is_chat_member() returns boolean language sql stable security definer set search_path='' as $$ select public.is_chat_admin() or exists(select 1 from public.chat_members where user_id=auth.uid()) $$;
+revoke all on function public.is_chat_member() from public;
+grant execute on function public.is_chat_member() to authenticated;
+alter policy chat_read on public.chat_messages using (public.is_chat_member() and (not public.is_chat_banned() or public.is_chat_admin()));
+alter policy chat_send on public.chat_messages with check (author_id=auth.uid() and public.is_chat_member() and not public.is_chat_banned());
+alter policy profile_read on public.chat_profiles using (public.is_chat_member() or user_id=auth.uid());
+alter policy profile_create on public.chat_profiles with check (user_id=auth.uid() and not public.is_chat_banned() and (lower(regexp_replace(nickname,'[^a-zA-Z0-9]','','g')) not in ('dragooneleven','admin','administrateur','chef','moderateur') or public.is_chat_admin()));
+alter policy profile_edit on public.chat_profiles with check (user_id=auth.uid() and (lower(regexp_replace(nickname,'[^a-zA-Z0-9]','','g')) not in ('dragooneleven','admin','administrateur','chef','moderateur') or public.is_chat_admin()));
+create table public.chat_moderation_log (id bigint generated always as identity primary key, actor uuid, action text not null, target text not null, created_at timestamptz not null default now());
+alter table public.chat_moderation_log enable row level security;
+revoke all on public.chat_moderation_log from anon,authenticated;
+grant select on public.chat_moderation_log to authenticated;
+create policy log_read on public.chat_moderation_log for select to authenticated using (public.is_chat_admin());
+create function public.log_chat_action() returns trigger language plpgsql security definer set search_path='' as $$
+begin
+ if tg_table_name='chat_messages' then
+ insert into public.chat_moderation_log(actor,action,target) values(auth.uid(),'message_delete',old.id::text);
+ elsif tg_op='INSERT' then
+ insert into public.chat_moderation_log(actor,action,target) values(auth.uid(),tg_table_name||'_add',new.user_id::text);
+ else
+ insert into public.chat_moderation_log(actor,action,target) values(auth.uid(),tg_table_name||'_remove',old.user_id::text);
+ end if;
+ return null;
+end $$;
+create trigger audit_delete after delete on public.chat_messages for each row execute function public.log_chat_action();
+create trigger audit_bans after insert or delete on public.chat_bans for each row execute function public.log_chat_action();
+create trigger audit_members after insert or delete on public.chat_members for each row execute function public.log_chat_action();
