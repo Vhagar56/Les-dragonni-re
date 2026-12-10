@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-10T16:37:22.922070+00:00",
+  "updatedAt": "2026-12-10T18:25:52.035057+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 44,
+    "members": 45,
     "clanPoints": 33500,
     "warWins": 29,
     "warLosses": 6,
@@ -31,7 +31,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 147,
-      "donationsReceived": 279
+      "donationsReceived": 324
     },
     {
       "tag": "#9RP0PQYRY",
@@ -74,7 +74,7 @@
       "trophies": 338,
       "builderBaseTrophies": 2687,
       "townHallLevel": 13,
-      "donations": 1548,
+      "donations": 1593,
       "donationsReceived": 316
     },
     {
@@ -182,7 +182,7 @@
       "role": "member",
       "expLevel": 83,
       "trophies": 209,
-      "builderBaseTrophies": 2262,
+      "builderBaseTrophies": 2304,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 67
@@ -320,6 +320,17 @@
       "donationsReceived": 62
     },
     {
+      "tag": "#8RQV08L9",
+      "name": "NeavySeal",
+      "role": "member",
+      "expLevel": 117,
+      "trophies": 195,
+      "builderBaseTrophies": 1616,
+      "townHallLevel": 10,
+      "donations": 21,
+      "donationsReceived": 0
+    },
+    {
       "tag": "#R8QUPYQUR",
       "name": "Kiillyy",
       "role": "admin",
@@ -329,17 +340,6 @@
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 78
-    },
-    {
-      "tag": "#8RQV08L9",
-      "name": "NeavySeal",
-      "role": "member",
-      "expLevel": 116,
-      "trophies": 29,
-      "builderBaseTrophies": 1616,
-      "townHallLevel": 10,
-      "donations": 21,
-      "donationsReceived": 0
     },
     {
       "tag": "#LRCUR9QRL",
@@ -414,6 +414,17 @@
       "expLevel": 56,
       "trophies": 57,
       "builderBaseTrophies": 801,
+      "townHallLevel": 7,
+      "donations": 0,
+      "donationsReceived": 0
+    },
+    {
+      "tag": "#RYLUYRY8V",
+      "name": "noam",
+      "role": "member",
+      "expLevel": 31,
+      "trophies": 287,
+      "builderBaseTrophies": 721,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 0
