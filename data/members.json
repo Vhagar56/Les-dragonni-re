@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-10T20:26:34.685283+00:00",
+  "updatedAt": "2026-12-10T22:16:02.260097+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 44,
-    "clanPoints": 33500,
+    "members": 45,
+    "clanPoints": 34900,
     "warWins": 29,
     "warLosses": 6,
     "warTies": 2
@@ -23,6 +23,17 @@
       "donationsReceived": 360
     },
     {
+      "tag": "#9RP0PQYRY",
+      "name": "ACE",
+      "role": "member",
+      "expLevel": 175,
+      "trophies": 253,
+      "builderBaseTrophies": 2965,
+      "townHallLevel": 15,
+      "donations": 261,
+      "donationsReceived": 83
+    },
+    {
       "tag": "#Q2UQ9R8L0",
       "name": "supreme23",
       "role": "admin",
@@ -30,19 +41,8 @@
       "trophies": 228,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
-      "donations": 147,
-      "donationsReceived": 372
-    },
-    {
-      "tag": "#9RP0PQYRY",
-      "name": "ACE",
-      "role": "member",
-      "expLevel": 175,
-      "trophies": 82,
-      "builderBaseTrophies": 2980,
-      "townHallLevel": 15,
-      "donations": 107,
-      "donationsReceived": 0
+      "donations": 189,
+      "donationsReceived": 418
     },
     {
       "tag": "#GCU0LJ8VR",
@@ -67,6 +67,17 @@
       "donationsReceived": 42
     },
     {
+      "tag": "#G2YPLJRR0",
+      "name": "islark",
+      "role": "member",
+      "expLevel": 146,
+      "trophies": 204,
+      "builderBaseTrophies": 1446,
+      "townHallLevel": 14,
+      "donations": 0,
+      "donationsReceived": 0
+    },
+    {
       "tag": "#GLG8PUGYG",
       "name": "vhagar",
       "role": "coLeader",
@@ -75,7 +86,7 @@
       "builderBaseTrophies": 2687,
       "townHallLevel": 13,
       "donations": 1645,
-      "donationsReceived": 316
+      "donationsReceived": 393
     },
     {
       "tag": "#RPQYPQ220",
@@ -86,7 +97,7 @@
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
       "donations": 735,
-      "donationsReceived": 662
+      "donationsReceived": 704
     },
     {
       "tag": "#LP2VRVUYC",
@@ -108,18 +119,18 @@
       "builderBaseTrophies": 1528,
       "townHallLevel": 12,
       "donations": 930,
-      "donationsReceived": 550
+      "donationsReceived": 592
     },
     {
       "tag": "#R8UGY2LR2",
       "name": "Soldier 3",
       "role": "admin",
       "expLevel": 77,
-      "trophies": 241,
+      "trophies": 259,
       "builderBaseTrophies": 1338,
       "townHallLevel": 11,
       "donations": 230,
-      "donationsReceived": 796
+      "donationsReceived": 831
     },
     {
       "tag": "#R2LRJVLUC",
@@ -182,7 +193,7 @@
       "role": "member",
       "expLevel": 83,
       "trophies": 209,
-      "builderBaseTrophies": 2304,
+      "builderBaseTrophies": 2288,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 67
@@ -217,7 +228,7 @@
       "trophies": 172,
       "builderBaseTrophies": 1197,
       "townHallLevel": 10,
-      "donations": 0,
+      "donations": 51,
       "donationsReceived": 166
     },
     {
@@ -246,11 +257,11 @@
       "tag": "#R8RPCQQLJ",
       "name": "Prkince",
       "role": "admin",
-      "expLevel": 72,
+      "expLevel": 73,
       "trophies": 205,
       "builderBaseTrophies": 1563,
       "townHallLevel": 10,
-      "donations": 119,
+      "donations": 124,
       "donationsReceived": 66
     },
     {
