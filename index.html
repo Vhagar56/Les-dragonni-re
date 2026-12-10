@@ -118,7 +118,7 @@ setInterval(()=>{if(!document.hidden)loadClan()},300000);
 const pref=(key,fallback)=>{try{return localStorage.getItem('dragon-audio-'+key)??fallback}catch{return fallback}};const save=(key,value)=>{try{localStorage.setItem('dragon-audio-'+key,String(value))}catch{}};
 let wanted=pref('enabled','false')==='true',visible=true,frame=0,blockedByVideo=false;
 volume.value=pref('volume','35');const target=()=>Number(volume.value)/100;
-function fade(to,ms,done){cancelAnimationFrame(frame);const from=audio.volume,t=performance.now();function step(now){const p=Math.min(1,(now-t)/ms);audio.volume=from+(to-from)*p;if(p<1)frame=requestAnimationFrame(step);else if(done)done()}frame=requestAnimationFrame(step)}
+function fade(to,ms,done){cancelAnimationFrame(frame);const from=audio.volume,t=performance.now();function step(now){const p=Math.max(0,Math.min(1,(now-t)/ms));audio.volume=Math.max(0,Math.min(1,from+(to-from)*p));if(p<1)frame=requestAnimationFrame(step);else if(done)done()}frame=requestAnimationFrame(step)}
 function render(){button.textContent=audio.paused?'♫ Activer la musique':'Ⅱ Pause musique';button.setAttribute('aria-pressed',String(!audio.paused))}
 async function play(){if(!wanted||!visible||blockedByVideo||!audio.paused)return;cancelAnimationFrame(frame);audio.volume=0;try{await audio.play();if(!wanted||!visible||blockedByVideo)audio.pause();else fade(target(),3000)}catch{}finally{render()}}
 button.addEventListener('click',()=>{wanted=audio.paused||!wanted;save('enabled',wanted);if(wanted){blockedByVideo=false;if(audio.paused)play();else fade(target(),1000)}else fade(0,1000,()=>audio.pause());render()});
