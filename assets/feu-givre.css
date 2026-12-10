@@ -14,3 +14,11 @@ header nav a{padding:9px 10px;border-radius:8px}header nav a:hover{background:#f
 .chat-page main{max-width:980px;padding:24px 16px}.chat-page .chat-banner{background:linear-gradient(120deg,#173b60,#315c85);color:white;padding:28px;border-radius:16px;border:1px solid #769cc0}.chat-banner a{color:#eaf4ff}.chat-banner h1{margin:14px 0 0;font:700 clamp(25px,5vw,40px) Georgia,serif}
 .chat-page section{border-color:#b7cde3;box-shadow:0 8px 26px #244c7810}.chat-page form{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}.chat-page form label{flex-basis:100%;font-weight:600}.chat-page form input{flex:1;min-width:0}.chat-page button{background:#17598d;border-color:#17598d}.chat-page button:disabled{opacity:.5;cursor:not-allowed}.chat-page article button{font-size:12px;margin:4px 8px 4px 0}.chat-page #messages{background:#f2f7fd;border:1px solid #c9dcee;border-radius:12px;padding:12px;margin:16px 0}.chat-page #admin{border-left:4px solid #b92545}.chat-page #approved,.chat-page #moderators,.chat-page #bans{display:flex;flex-wrap:wrap;gap:8px;overflow-wrap:anywhere}.chat-page button{overflow-wrap:anywhere}
 @media(max-width:650px){header nav{gap:4px}header nav a{padding:7px}.hero{padding:55px 16px 40px}.chat-page .chat-banner{padding:20px}.chat-page form input{flex-basis:100%}}
+
+/* Winter artwork: gradient remains usable if image is not installed yet. */
+.winter .hero{background-image:linear-gradient(180deg,#102b4920 0%,#102b4938 35%,#102b49b8 85%),url("./feu-givre-hiver.webp"),linear-gradient(135deg,#26577f,#18304c);background-size:cover;background-position:center top;min-height: min(680px,85vh)}
+.winter .hero .dragon-art{display:none}
+.winter .hero h1,.winter .hero p{text-shadow:0 2px 8px #081c33,0 0 18px #081c33}
+.winter .hero .stats{max-width:760px}
+.winter .hero .stat{backdrop-filter:blur(8px)}
+@media(max-width:650px){.winter .hero{background-position:center top;background-size:auto 100%,auto 55%,cover;background-repeat:no-repeat;min-height:0;padding-top:100px}}
