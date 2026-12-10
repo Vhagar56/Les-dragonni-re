@@ -1,0 +1,186 @@
+/* Direction artistique Feu & Givre — interface commune */
+:root{--ink:#172b45;--ice:#eaf4ff;--steel:#b7cde3;--fire:#b92545;--blue:#1266a9}
+body{background:linear-gradient(145deg,#f4f9ff,#dceafa);color:var(--ink)}
+header{background:#142c48f5;border-bottom:1px solid #769cc0;box-shadow:0 4px 20px #142c4826}
+header .logo span,header nav a{color:#f3f8ff}header nav a:hover{color:#8edbff}
+header nav a{padding:9px 10px;border-radius:8px}header nav a:hover{background:#ffffff16}
+.hero{background:radial-gradient(ellipse at 12% 30%,#439fe080,transparent 45%),radial-gradient(ellipse at 90% 25%,#ed7d8355,transparent 40%),linear-gradient(150deg,#183c61,#315c85 55%,#18304c);color:#fff;padding:80px 20px 55px}
+.hero h1{font-family:Cinzel,Georgia,serif;letter-spacing:-.035em;text-shadow:0 3px 15px #10243d}.hero h1 span{color:#fff}
+.hero p,.hero .status,.hero .eyebrow,.winter .hero .winter-label{color:#eaf4ff}
+.hero .dragon-art{opacity:.13}.hero .stat{background:#142c48e8;border:1px solid #8aafcf;box-shadow:0 8px 22px #10243d55;border-radius:12px}
+.hero .stat strong{color:#fff}.hero .stat small{color:#d7e9fc}
+.btn{background:linear-gradient(135deg,#a91f3d,#ce4056);border:1px solid #f17b87}.secondary-cta{background:#15598e;color:#fff;border-color:#8ecfff}.secondary-cta:hover{background:#174a75}
+.card,.table-wrap,.podium article{border-color:#b7cde3;box-shadow:0 8px 26px #244c7810}.heading h2{color:#173b60}.dark{background:#dceaf7}
+.chat-page main{max-width:980px;padding:24px 16px}.chat-page .chat-banner{background:linear-gradient(120deg,#173b60,#315c85);color:white;padding:28px;border-radius:16px;border:1px solid #769cc0}.chat-banner a{color:#eaf4ff}.chat-banner h1{margin:14px 0 0;font:700 clamp(25px,5vw,40px) Georgia,serif}
+.chat-page section{border-color:#b7cde3;box-shadow:0 8px 26px #244c7810}.chat-page form{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}.chat-page form label{flex-basis:100%;font-weight:600}.chat-page form input{flex:1;min-width:0}.chat-page button{background:#17598d;border-color:#17598d}.chat-page button:disabled{opacity:.5;cursor:not-allowed}.chat-page article button{font-size:12px;margin:4px 8px 4px 0}.chat-page #messages{background:#f2f7fd;border:1px solid #c9dcee;border-radius:12px;padding:12px;margin:16px 0}.chat-page #admin{border-left:4px solid #b92545}.chat-page #approved,.chat-page #moderators,.chat-page #bans{display:flex;flex-wrap:wrap;gap:8px;overflow-wrap:anywhere}.chat-page button{overflow-wrap:anywhere}
+@media(max-width:650px){header nav{gap:4px}header nav a{padding:7px}.hero{padding:55px 16px 40px}.chat-page .chat-banner{padding:20px}.chat-page form input{flex-basis:100%}}
+
+/* Winter artwork: gradient remains usable if image is not installed yet. */
+.winter .hero{background-image:linear-gradient(180deg,#102b4920 0%,#102b4938 35%,#102b49b8 85%),url("./feu-givre-hiver.webp"),linear-gradient(135deg,#26577f,#18304c);background-size:cover;background-position:center top;min-height: min(680px,85vh)}
+.winter .hero .dragon-art{display:none}
+.winter .hero h1,.winter .hero p{text-shadow:0 2px 8px #081c33,0 0 18px #081c33}
+.winter .hero .stats{max-width:760px}
+.winter .hero .stat{backdrop-filter:blur(8px)}
+@media(max-width:650px){.winter .hero{background-position:center top;background-size:auto 100%,auto 55%,cover;background-repeat:no-repeat;min-height:0;padding-top:100px}}
+
+/* Feu & Givre — polished interactive surfaces */
+.hero-crest{filter:drop-shadow(0 6px 12px #071a35aa) drop-shadow(0 0 18px #9bdfff55);animation:crest-arrival .9s ease-out}
+@keyframes crest-arrival{from{opacity:0;transform:translateY(-12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hero .btn{transition:transform .2s,box-shadow .2s;box-shadow:0 6px 22px #a91f3d55}
+.hero .btn:hover{transform:translateY(-3px);box-shadow:0 8px 26px #e75a7477}
+.hero .secondary-cta{box-shadow:0 6px 22px #1c8bdf55}
+.hero .secondary-cta:hover{box-shadow:0 8px 26px #65caff77}
+.hero .stat{transition:border-color .2s,transform .2s}
+.hero .stat:hover{border-color:#d4efff;transform:translateY(-2px)}
+.heading h2::after{content:"";display:block;width:64px;height:3px;margin:12px auto 0;border-radius:4px;background:linear-gradient(90deg,#258ad0,#c52e49)}
+
+
+
+
+@media(max-width:650px){.winter .hero{background-size:cover,auto 65%,cover;background-position:center,center top,center}.hero .btn{min-height:44px}.hero .stat{backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.hero-crest{animation:none}.hero .btn,.hero .stat{transition:none}.hero .btn:hover,.hero .stat:hover{transform:none}}
+
+.portal{padding:42px 20px;background:linear-gradient(140deg,#eaf5ff,#f8fbff)}.portal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1100px;margin:auto}.portal-tile{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-decoration:none;color:#f4f9ff;background:linear-gradient(145deg,#244b70,#142c48);border:1px solid #769cc0;border-radius:16px;padding:22px;box-shadow:0 8px 20px #142c4826;transition:transform .2s,border-color .2s}.portal-tile:nth-child(3){background:linear-gradient(145deg,#96334b,#542338);border-color:#d58b98}.portal-tile span{font-size:28px}.portal-tile strong{font-size:18px}.portal-tile small{color:#d9e8f7;line-height:1.5}.portal-tile:hover{transform:translateY(-3px);border-color:#d5eeff}@media(max-width:750px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-tile{padding:15px}.portal-tile strong{font-size:16px}}@media(prefers-reduced-motion:reduce){.portal-tile{transition:none}.portal-tile:hover{transform:none}}
+
+/* Consistent section finishes and readable game statistics */
+main>section:not(.hero):not(.join):not(.portal){padding-block:clamp(38px,6vw,72px)}
+.heading small{letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.card{position:relative;overflow:hidden;padding:clamp(18px,3vw,28px)}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#267fbd,#c52e49)}
+.table-wrap{overflow-x:auto;border-radius:16px}
+.table-wrap th{background:#193b5d;color:#eef7ff;font-size:12px;letter-spacing:.04em}
+.table-wrap tbody tr:nth-child(even){background:#f2f7fc}
+.table-wrap td{font-variant-numeric:tabular-nums}
+.member-badge{background:linear-gradient(145deg,#d9efff,#b8d5ef);border:1px solid #9dbedc}
+.podium article:first-child{background:linear-gradient(145deg,#fff9e9,#fff);border-top-color:#bd8b35}
+.podium article:nth-child(2){border-top:4px solid #8199b2}
+.podium article:nth-child(3){border-top:4px solid #b66b4b}
+#playerDialog{box-shadow:0 20px 70px #10243d55}
+#playerDialog h2{color:#193b5d}
+.gallery-empty{background:linear-gradient(145deg,#fff,#e4f0fc);padding:36px 20px}
+.join{background:linear-gradient(120deg,#193b5d,#294e75 65%,#632b43);color:#fff}
+.join p,.join .eyebrow{color:#eaf4ff}
+footer{background:#142c48;color:#d5e5f5;padding:30px 16px}
+.chat-page #messages article{background:#fff;border-radius:10px;padding:12px;margin:8px 0;border:1px solid #d5e3f0}
+.chat-page #messages{max-height:55vh;overflow-y:auto;overscroll-behavior:contain}
+.chat-page input:focus-visible,.chat-page button:focus-visible{outline:3px solid #2485c9;outline-offset:3px}
+@media(max-width:650px){.portal-tile{overflow-wrap:anywhere}.table-wrap th{font-size:10px}.chat-page button{min-height:44px}.chat-page #messages{max-height:48vh}.heading p{padding-inline:8px}}
+
+/* Four dragon riders: keep the complete illustration visible above the live content. */
+.winter .hero{background-image:linear-gradient(180deg,transparent 0%,transparent 42%,#102b49dd 76%,#102b49 100%),url("./feu-givre-dragonniers.webp"),linear-gradient(135deg,#26577f,#102b49);background-size:100% 100%,100% auto,cover;background-position:center top;background-repeat:no-repeat;padding-top:clamp(190px,32vw,520px);min-height:0}
+@media(max-width:650px){.winter .hero{padding-top:clamp(155px,54vw,350px);background-size:100% 100%,100% auto,cover;background-position:center top}}
+
+/* Atmospheric lighting, without blocking navigation or hiding content. */
+.hero{isolation:isolate;position:relative}.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 8% 30%,#57c9ff26,transparent 45%),radial-gradient(ellipse at 92% 30%,#ff593526,transparent 45%);animation:elemental-breath 8s ease-in-out infinite alternate}@keyframes elemental-breath{from{opacity:.35}to{opacity:.95}}
+.battle-hub .card{border-top:3px solid #347ba9}.battle-hub .card:first-child{border-top-color:#bd4051}.battle-hub .card:nth-child(2){border-top-color:#b58a43}.battle-hub .card .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-align:center;white-space:normal}.battle-hub .card{display:flex;flex-direction:column;align-items:flex-start}.battle-hub .card p{flex:1}.battle-hub .card .btn{margin-top:12px}
+main section[id]{scroll-margin-top:110px}a:focus-visible,button:focus-visible{outline:3px solid #42a9ec;outline-offset:4px}@media(max-width:650px){main section[id]{scroll-margin-top:160px}.hero::after{animation:none;opacity:.5}}@media(prefers-reduced-motion:reduce){.hero::after{animation:none}html{scroll-behavior:auto}}
+
+/* Player dossier: compact, readable and touch friendly. */
+#playerDialog{box-sizing:border-box;width:min(620px,calc(100% - 24px));max-height:85dvh;overflow:auto;border:1px solid #8daecb;border-radius:20px;padding:clamp(16px,4vw,32px);background:#f5faff;color:#173b60}#playerDialog::backdrop{background:#091c32b8;backdrop-filter:blur(4px)}#playerDialog form{display:flex;justify-content:flex-end}#playerDialog form button{min-height:44px;padding:8px 14px}#playerStats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}#playerStats dt{font-size:13px;font-weight:600;color:#405d79;overflow-wrap:anywhere}#playerStats dd{margin:0;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:#173b60}#playerStats>div{background:white;border:1px solid #d5e4f2;border-radius:12px;padding:12px}#playerMeta{overflow-wrap:anywhere}@media(max-width:380px){#playerStats{gap:8px}#playerStats dd{font-size:17px}}
+
+/* Seasonal atmosphere: lightweight CSS, no particle engine. */
+.winter .hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(circle,#fff9 1px,transparent 2px),radial-gradient(circle,#c9eaff99 1px,transparent 2px);background-size:137px 149px,211px 193px;background-position:0 0,48px 80px;mask-image:linear-gradient(#000 0%,transparent 75%);animation:winter-drift 24s linear infinite}
+@keyframes winter-drift{to{background-position:137px 149px,259px 273px}}
+.portal-tile:focus-visible{outline:3px solid #258ad0;outline-offset:4px}.portal-tile:active{transform:translateY(1px)}
+#galleryItems video,#galleryItems img{display:block;width:100%;border-radius:12px}#galleryItems article{box-shadow:0 8px 24px #173b6012}#galleryItems article[hidden]{display:none!important}
+@media(max-width:650px),(prefers-reduced-motion:reduce){.winter .hero::before{animation:none;opacity:.35}.portal-tile:active{transform:none}}
+
+
+/* Cinematic finish: preserve the four riders and the existing readable layout. */
+.winter .hero{background-image:linear-gradient(180deg,#07182c12 0%,transparent 35%,#102b4970 55%,#102b49ee 78%,#102b49 100%),url("./feu-givre-dragonniers.webp"),linear-gradient(135deg,#26577f,#102b49)}
+.hero::after{z-index:0;background:radial-gradient(ellipse at 9% 22%,#79d9ff30,transparent 42%),radial-gradient(ellipse at 91% 24%,#ff71422b,transparent 40%);mix-blend-mode:screen}
+.hero>*{z-index:1}
+.winter .hero::before{z-index:0;background-image:radial-gradient(circle,#fff9 1px,transparent 2px),radial-gradient(circle,#c9eaff99 1px,transparent 2px),radial-gradient(circle,#ffad6377 1px,transparent 2px);background-size:137px 149px,211px 193px,173px 227px;background-position:0 0,48px 80px,90px 20px;mask-image:linear-gradient(#000 0%,#0009 40%,transparent 75%);animation:cinematic-drift 32s linear infinite}
+@keyframes cinematic-drift{to{background-position:137px 149px,259px 273px,-83px -207px}}
+.hero .stat{background:linear-gradient(145deg,#193c60ed,#10243ded);border-color:#9cc8e7;box-shadow:0 10px 28px #06172d55,inset 0 1px #ffffff18}
+.hero .winter-crest{filter:drop-shadow(0 8px 18px #06172dcc) drop-shadow(0 0 22px #a5e5ff55)}
+.portal-tile{position:relative;overflow:hidden;box-shadow:0 10px 25px #142c4830,inset 0 1px #ffffff20}
+.portal-tile::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#ffffff12,transparent 45%);opacity:.7;transition:opacity .25s}
+.portal-tile:hover::after{opacity:1}
+
+@media(max-width:650px){.hero::after,.winter .hero::before{animation:none;opacity:.45}.hero .stat{box-shadow:0 4px 12px #06172d44}}
+@media(prefers-reduced-motion:reduce){.hero::after,.winter .hero::before{animation:none}.portal-tile::after{transition:none}}
+
+
+/* Final entrance choreography — no blocking splash screen. */
+.hero .hero-crest{animation:dragon-crest-reveal 1.15s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation:dragon-title-reveal .85s .12s cubic-bezier(.2,.7,.2,1) both}
+.hero .stats{animation:dragon-title-reveal .8s .25s ease-out both}
+@keyframes dragon-crest-reveal{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes dragon-title-reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+header nav a{transition:background-color .18s,color .18s}
+header nav a:focus-visible{background:#ffffff18;color:#fff}
+.hero .btn,.portal-tile{touch-action:manipulation}
+.hero .btn:active{transform:translateY(1px)}
+.heading h2::after{width:76px;background:linear-gradient(90deg,#258ad0,#9dd8fa 46%,#d94c59);box-shadow:0 2px 8px #258ad025}
+.join{border-top:1px solid #769cc0;box-shadow:inset 0 1px #ffffff18}
+footer a{color:#c6e7ff;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.hero .hero-crest,.hero h1,.hero .stats,.hero .dragon-art{animation:none!important;opacity:1;transform:none}header nav a{transition:none}}
+
+/* Finition du royaume : acier glace, braises et lisibilite. */
+body:not(.chat-page) main>.portal{background:linear-gradient(180deg,#102b49,#183957);border-bottom:1px solid #769cc0}
+.portal-tile{border-radius:12px;border-color:#789bb9;background:linear-gradient(145deg,#294b69,#10263e);box-shadow:inset 0 1px #d5efff24,0 8px 18px #07182c44}
+.portal-tile:nth-child(3){background:linear-gradient(145deg,#743346,#381d30);border-color:#b86c7b}
+.portal-tile strong{color:#fff}.portal-tile small{color:#d7e8f8}
+body:not(.chat-page) main>section:not(.hero):not(.portal):not(.join){border-bottom:1px solid #b7cde3}
+.heading h2{font-family:Cinzel,Georgia,serif;letter-spacing:-.02em}
+.card,.podium article{border-radius:12px;box-shadow:0 6px 22px #142c4812,inset 0 1px #fff}
+.join{background:radial-gradient(ellipse at 90% 30%,#a63a4944,transparent 55%),linear-gradient(125deg,#10243d,#254e70 65%,#402237)}
+@media(max-width:650px){.portal{padding:24px 12px}.portal-grid{gap:10px}.portal-tile{min-width:0;padding:14px}.portal-tile small{font-size:12px}.heading h2{overflow-wrap:anywhere}}
+
+/* Salon du clan : une salle de guilde dans le meme royaume. */
+.chat-page{min-height:100vh;background:linear-gradient(180deg,#10243d 0,#294e70 260px,#e4effa 620px);color:#172b45}
+.chat-page .chat-banner{min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background-image:linear-gradient(90deg,#10243df5 10%,#10243dbb 55%,#10243d33),url("./feu-givre-dragonniers.webp");background-size:cover;background-position:center 25%;box-shadow:0 12px 30px #07182c44}
+.chat-page .chat-banner h1{font-family:Cinzel,Georgia,serif;text-shadow:0 2px 8px #07182c}
+.chat-page main>#status{background:#f4f9ff;color:#173b60;border:1px solid #a9bfd5;border-radius:10px;padding:12px 16px;overflow-wrap:anywhere}
+.chat-page #room,.chat-page #login{padding:clamp(16px,3vw,26px)}
+.chat-page #messages{background:linear-gradient(145deg,#e1edf9,#f4f9ff);min-height:120px}
+.chat-page #messages article{border-left:3px solid #719ec5}
+.chat-page #send textarea{min-height:96px;resize:vertical;background:#f8fbff;color:#172b45}
+.chat-page #send button{margin-left:auto;background:linear-gradient(135deg,#9e2944,#c13e54);border-color:#9e2944;min-height:44px;padding-inline:24px}
+.chat-page details{padding:12px;border:1px solid #d5e3f0;border-radius:10px;margin-block:12px}.chat-page summary{cursor:pointer;font-weight:600}
+.chat-page #identity{overflow-wrap:anywhere}.chat-page #galleryAdmin{width:calc(100% - 32px);box-sizing:border-box}
+@media(max-width:650px){.chat-page .chat-banner{min-height:120px;background-position:65% center}.chat-page #send button{width:100%}.chat-page #room{padding:14px}.chat-page #messages{padding:8px}.chat-page #messages article{padding:10px}}
+
+/* Pantheon des guerriers : distinctions sans modifier les donnees. */
+#classement .podium article{position:relative;overflow:hidden;padding:clamp(16px,3vw,30px);border:1px solid #8199b2;border-top:4px solid #8199b2;background:linear-gradient(145deg,#f9fcff,#dce8f3);color:#173b60;text-align:center}
+#classement .podium article.place-1{border-color:#b78a40;background:radial-gradient(ellipse at top,#fff4c9,transparent 70%),linear-gradient(145deg,#fffdf5,#f2e3bf);box-shadow:0 8px 26px #a37c3526}
+#classement .podium article.place-3{border-color:#ae7457;background:linear-gradient(145deg,#fff9f3,#edd8c8)}
+#classement .podium article small{display:block;font-weight:800;letter-spacing:.1em;color:#3b4e63;margin-bottom:8px}
+#classement .podium article .player-link{font-family:Cinzel,Georgia,serif;font-weight:800;color:#173b60;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#classement .podium article span{display:block;font-size:clamp(20px,3vw,32px);font-weight:800;font-variant-numeric:tabular-nums;color:#173b60;margin-top:8px}
+#classement .toolbar,#membres .toolbar{padding:14px;border:1px solid #a9bfd5;border-radius:12px;background:#f6faff;gap:10px}
+#classement .toolbar select,#membres #search{max-width:100%;min-width:0;min-height:44px}
+#classement #awards .card{border-top:2px solid #b78a40}
+#playerDialog{border-top:5px solid #477fa9;background:linear-gradient(150deg,#f8fbff,#e5f0fa)}
+#playerDialog #playerTitle{font-family:Cinzel,Georgia,serif;overflow-wrap:anywhere}
+#playerStats>div{border-left:3px solid #83a9c8;box-shadow:0 3px 8px #173b6009}
+@media(max-width:650px){#classement .podium{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}#classement .podium article{min-width:0;padding:14px 8px}#classement .toolbar,#membres .toolbar{padding:10px}#classement .toolbar select{width:100%}}
+
+/* Archives du royaume : galerie et souvenirs de guerre. */
+#galerie{background:linear-gradient(160deg,#e1edf9,#f8fbff 65%,#e6edf5)}
+#galerie .gallery-categories article{position:relative;overflow:hidden;border-radius:12px;border-top:3px solid #8eb6d6;box-shadow:0 7px 20px #142c4826;background:linear-gradient(145deg,#294b69,#10263e)}
+#galerie .gallery-categories article:first-child{border-top-color:#db7783;background:linear-gradient(145deg,#673345,#291d30)}
+#galerie .gallery-categories article:nth-child(2){border-top-color:#d6b66e}
+#galerie .gallery-categories article span{display:inline-grid;place-items:center;width:56px;height:56px;border:1px solid #ffffff40;border-radius:50%;background:#ffffff0d}
+#galerie .gallery-categories article h3{font-family:Cinzel,Georgia,serif;font-size:clamp(15px,2vw,19px)}
+#galerie [aria-label="Filtrer la galerie"] button{min-height:44px;padding:8px 14px;border:1px solid #a9bfd5;border-radius:8px;background:#f8fbff;color:#173b60;font-weight:700;cursor:pointer}
+#galerie [aria-label="Filtrer la galerie"] button[aria-pressed=true]{background:#193b5d;color:#fff;outline:2px solid #769cc0;outline-offset:2px}
+#galleryItems article{min-width:0;overflow-wrap:anywhere;background:#fff;border-top:3px solid #769cc0;box-shadow:0 8px 22px #142c4815}
+#galleryItems img,#galleryItems video{max-height:420px;object-fit:contain;background:#10243d}
+#galerie .gallery-empty{border:1px dashed #91aec9;border-radius:16px;text-align:center;background:radial-gradient(ellipse at top,#fff,#e4f0fc);color:#173b60}
+#galerie .gallery-empty strong{font-family:Cinzel,Georgia,serif;font-size:clamp(18px,3vw,24px)}
+@media(max-width:650px){#galerie .gallery-categories{gap:10px}#galerie .gallery-categories article span{width:44px;height:44px;font-size:24px}#galleryItems video,#galleryItems img{max-height:300px}#galerie .gallery-empty{padding:24px 12px}}
+
+/* Portes du royaume et code des guerriers. */
+#recrutement .clan-identity{background:linear-gradient(125deg,#142c48,#315c85);color:#fff;border:1px solid #769cc0;border-radius:14px;padding:clamp(18px,4vw,32px);box-shadow:0 8px 24px #142c4826;gap:12px;overflow-wrap:anywhere}
+#recrutement .clan-identity strong{font-family:Cinzel,Georgia,serif;font-size:clamp(22px,4vw,30px);color:#fff}#recrutement .clan-identity span{color:#eaf4ff}
+#recrutement .clan-identity .btn{max-width:100%;white-space:normal;text-align:center}
+#recrutement .card h3{font-family:Cinzel,Georgia,serif}
+#reglement .rule{background:linear-gradient(135deg,#fff,#edf5fd);border:1px solid #b7cde3;border-radius:12px;box-shadow:0 4px 12px #142c480d;gap:14px}
+#reglement .rule b{flex-shrink:0;display:grid;place-items:center;min-width:42px;min-height:42px;background:#193b5d;color:#fff;border:1px solid #769cc0;border-radius:8px;font-variant-numeric:tabular-nums}
+#reglement .rule p{min-width:0;overflow-wrap:anywhere;line-height:1.6}
+#discord{background-image:linear-gradient(90deg,#10243df5,#10243dc9,#402237d9),url("./feu-givre-dragonniers.webp");background-size:cover;background-position:center 45%;padding:clamp(48px,8vw,100px) 20px;text-align:center}
+#discord h2{font-family:Cinzel,Georgia,serif;text-shadow:0 3px 12px #07182c;overflow-wrap:anywhere}
+#discord .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;white-space:normal;text-align:center;box-shadow:0 6px 22px #a91f3d55}
+@media(max-width:650px){#recrutement .clan-identity .btn{width:100%}#reglement .rule{gap:10px}#reglement .rule b{min-width:36px;min-height:36px}#discord{background-position:65% center}}
