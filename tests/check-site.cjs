@@ -10,3 +10,12 @@ scripts.forEach((m,i)=>new vm.Script(m[1],{filename:'inline-'+i+'.js'}));
 assert(html.includes('./data/members.json'),'Source des données absente');
 assert(html.includes('prefers-reduced-motion'),'Préférence de mouvement absente');
 console.log('Structure, ancres et syntaxe JavaScript : OK');
+
+const chat=fs.readFileSync('chat.html','utf8');
+for(const id of ['approve','audit','profile','send','messages','admin'])assert(chat.includes('id="'+id+'"'),'Chat : '+id);
+for(const id of ['playerDialog','period','season','awards'])assert(ids.includes(id),'Performance : '+id);
+assert(html.includes('./chat.html'),'Lien chat absent');
+const moduleCode=chat.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+new vm.Script('(async()=>{'+moduleCode.replace(/^import .*;$/m,'')+'})',{filename:'chat.js'});
+assert(chat.includes('p.textContent=m.body'),'Messages non échappés');
+console.log('Chat, administration et performances : contrôles statiques OK');
