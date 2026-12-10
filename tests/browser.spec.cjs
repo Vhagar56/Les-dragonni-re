@@ -58,3 +58,14 @@ await expect(page.locator('#status')).toHaveText('Accès retiré.');
 await expect(page.locator('#approved button')).toHaveCount(0);
 expect(errors).toEqual([]);
 });
+
+test('Menu mobile : ouverture et fermeture au clavier',async({page})=>{
+await page.setViewportSize({width:390,height:844});
+await page.addInitScript(()=>localStorage.setItem('dragon-audio-enabled','false'));
+await page.goto('http://127.0.0.1:8000/');
+const button=page.locator('#navToggle'),nav=page.locator('#siteNav');
+await expect(button).toBeVisible();await expect(nav).toBeHidden();
+await button.click();await expect(nav).toBeVisible();await expect(button).toHaveAttribute('aria-expanded','true');
+await page.keyboard.press('Escape');await expect(nav).toBeHidden();await expect(button).toBeFocused();
+await button.click();await nav.locator('a[href="#membres"]').click();await expect(nav).toBeHidden();
+});
