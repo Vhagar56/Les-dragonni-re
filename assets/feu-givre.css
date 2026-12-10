@@ -41,3 +41,27 @@ header nav a{padding:9px 10px;border-radius:8px}header nav a:hover{background:#f
 @media(prefers-reduced-motion:reduce){.hero-crest{animation:none}.hero .btn,.hero .stat{transition:none}.hero .btn:hover,.hero .stat:hover{transform:none}}
 
 .portal{padding:42px 20px;background:linear-gradient(140deg,#eaf5ff,#f8fbff)}.portal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1100px;margin:auto}.portal-tile{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-decoration:none;color:#f4f9ff;background:linear-gradient(145deg,#244b70,#142c48);border:1px solid #769cc0;border-radius:16px;padding:22px;box-shadow:0 8px 20px #142c4826;transition:transform .2s,border-color .2s}.portal-tile:nth-child(3){background:linear-gradient(145deg,#96334b,#542338);border-color:#d58b98}.portal-tile span{font-size:28px}.portal-tile strong{font-size:18px}.portal-tile small{color:#d9e8f7;line-height:1.5}.portal-tile:hover{transform:translateY(-3px);border-color:#d5eeff}@media(max-width:750px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-tile{padding:15px}.portal-tile strong{font-size:16px}}@media(prefers-reduced-motion:reduce){.portal-tile{transition:none}.portal-tile:hover{transform:none}}
+
+/* Consistent section finishes and readable game statistics */
+main>section:not(.hero):not(.join):not(.portal){padding-block:clamp(38px,6vw,72px)}
+.heading small{letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.card{position:relative;overflow:hidden;padding:clamp(18px,3vw,28px)}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#267fbd,#c52e49)}
+.table-wrap{overflow-x:auto;border-radius:16px}
+.table-wrap th{background:#193b5d;color:#eef7ff;font-size:12px;letter-spacing:.04em}
+.table-wrap tbody tr:nth-child(even){background:#f2f7fc}
+.table-wrap td{font-variant-numeric:tabular-nums}
+.member-badge{background:linear-gradient(145deg,#d9efff,#b8d5ef);border:1px solid #9dbedc}
+.podium article:first-child{background:linear-gradient(145deg,#fff9e9,#fff);border-top-color:#bd8b35}
+.podium article:nth-child(2){border-top:4px solid #8199b2}
+.podium article:nth-child(3){border-top:4px solid #b66b4b}
+#playerDialog{box-shadow:0 20px 70px #10243d55}
+#playerDialog h2{color:#193b5d}
+.gallery-empty{background:linear-gradient(145deg,#fff,#e4f0fc);padding:36px 20px}
+.join{background:linear-gradient(120deg,#193b5d,#294e75 65%,#632b43);color:#fff}
+.join p,.join .eyebrow{color:#eaf4ff}
+footer{background:#142c48;color:#d5e5f5;padding:30px 16px}
+.chat-page #messages article{background:#fff;border-radius:10px;padding:12px;margin:8px 0;border:1px solid #d5e3f0}
+.chat-page #messages{max-height:55vh;overflow-y:auto;overscroll-behavior:contain}
+.chat-page input:focus-visible,.chat-page button:focus-visible{outline:3px solid #2485c9;outline-offset:3px}
+@media(max-width:650px){.portal-tile{overflow-wrap:anywhere}.table-wrap th{font-size:10px}.chat-page button{min-height:44px}.chat-page #messages{max-height:48vh}.heading p{padding-inline:8px}}
