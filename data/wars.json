@@ -33,6 +33,22 @@
         "destruction": 100,
         "defender": "#RL8RQ0GYP",
         "netStars": 3
+      },
+      "6": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 2,
+        "destruction": 91,
+        "defender": "#QGQCLGQQJ",
+        "netStars": 2
+      },
+      "5": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2Y90UPPP",
+        "netStars": 3
       }
     }
   }
