@@ -100,3 +100,19 @@ main section[id]{scroll-margin-top:110px}a:focus-visible,button:focus-visible{ou
 #sound[aria-pressed=true]{box-shadow:0 0 12px #80d5ff44;background:#254e70}
 @media(max-width:650px){.hero::after,.winter .hero::before{animation:none;opacity:.45}.hero .stat{box-shadow:0 4px 12px #06172d44}}
 @media(prefers-reduced-motion:reduce){.hero::after,.winter .hero::before{animation:none}.portal-tile::after{transition:none}}
+
+
+/* Final entrance choreography — no blocking splash screen. */
+.hero .hero-crest{animation:dragon-crest-reveal 1.15s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation:dragon-title-reveal .85s .12s cubic-bezier(.2,.7,.2,1) both}
+.hero .stats{animation:dragon-title-reveal .8s .25s ease-out both}
+@keyframes dragon-crest-reveal{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes dragon-title-reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+header nav a{transition:background-color .18s,color .18s}
+header nav a:focus-visible{background:#ffffff18;color:#fff}
+.hero .btn,.portal-tile{touch-action:manipulation}
+.hero .btn:active{transform:translateY(1px)}
+.heading h2::after{width:76px;background:linear-gradient(90deg,#258ad0,#9dd8fa 46%,#d94c59);box-shadow:0 2px 8px #258ad025}
+.join{border-top:1px solid #769cc0;box-shadow:inset 0 1px #ffffff18}
+footer a{color:#c6e7ff;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.hero .hero-crest,.hero h1,.hero .stats,.hero .dragon-art{animation:none!important;opacity:1;transform:none}header nav a{transition:none}}
