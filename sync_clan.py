@@ -53,6 +53,43 @@ def main():
                 "donationsReceived": m.get("donationsReceived")
             } for m in members_data.get("items", [])]
         }
+        # Archive les attaques par guerre et ordre, sans double comptage.
+        archive = OUT.parent / "wars.json"
+        wars = json.loads(archive.read_text(encoding="utf-8")) if archive.exists() else {}
+        try:
+            war = api_get("/clans/" + tag + "/currentwar")
+            if war.get("state") in ("inWar", "warEnded") and war.get("startTime"):
+                key = war["startTime"]
+                attacks = {}
+                for member in war.get("clan", {}).get("members", []):
+                    for attack in member.get("attacks", []):
+                        if attack.get("order") is not None:
+                            attacks[str(attack["order"])] = {
+                                "tag": member.get("tag"), "name": member.get("name"),
+                                "stars": attack.get("stars", 0),
+                                "destruction": attack.get("destructionPercentage", 0),
+                                "defender": attack.get("defenderTag")
+                            }
+                wars[key] = {"state": war["state"], "attacks": attacks}
+            payload["warStatus"] = "available"
+        except (HTTPError, URLError, TimeoutError, ValueError):
+            payload["warStatus"] = "unavailable"
+        totals = {}
+        for war in wars.values():
+            for attack in war["attacks"].values():
+                row = totals.setdefault(attack["tag"], {"attacks": 0, "stars": 0, "triples": 0, "destruction": 0})
+                row["attacks"] += 1
+                row["stars"] += attack["stars"]
+                row["triples"] += int(attack["stars"] == 3)
+                row["destruction"] += attack["destruction"]
+        for member in payload["members"]:
+            row = totals.get(member["tag"])
+            if row:
+                member["warStats"] = dict(row, averageStars=round(row["stars"]/row["attacks"], 2), averageDestruction=round(row["destruction"]/row["attacks"], 2))
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        archive_tmp = archive.with_suffix(".tmp")
+        archive_tmp.write_text(json.dumps(wars, ensure_ascii=False, indent=2), encoding="utf-8")
+        archive_tmp.replace(archive)
         OUT.parent.mkdir(parents=True, exist_ok=True)
         tmp = OUT.with_suffix(".tmp")
         tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
