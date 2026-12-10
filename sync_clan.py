@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Synchronise le clan Dragonnière depuis l'API officielle Clash of Clans."""
+import json, os, sys
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+
+CLAN_TAG = os.environ.get("CLAN_TAG", "#2U02QL99C")  # zéro, pas la lettre O
+API_TOKEN = os.environ.get("COC_API_TOKEN")
+OUT = Path(__file__).parent / "data" / "members.json"
+
+def api_get(path):
+    url = "https://api.clashofclans.com/v1" + path
+    req = Request(url, headers={
+        "Authorization": "Bearer " + API_TOKEN,
+        "Accept": "application/json",
+        "User-Agent": "DragonniereClanWebsite/1.0"
+    })
+    with urlopen(req, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+def main():
+    if not API_TOKEN:
+        print("ERREUR: variable COC_API_TOKEN absente.", file=sys.stderr)
+        sys.exit(2)
+    tag = quote(CLAN_TAG.strip().upper(), safe="")
+    try:
+        clan = api_get("/clans/" + tag)
+        members_data = api_get("/clans/" + tag + "/members?limit=50")
+        payload = {
+            "updatedAt": datetime.now(timezone.utc).isoformat(),
+            "clan": {
+                "name": clan.get("name"),
+                "tag": clan.get("tag"),
+                "clanLevel": clan.get("clanLevel"),
+                "members": clan.get("members"),
+                "clanPoints": clan.get("clanPoints"),
+                "warWins": clan.get("warWins"),
+                "warLosses": clan.get("warLosses"),
+                "warTies": clan.get("warTies")
+            },
+            "members": [{
+                "tag": m.get("tag"),
+                "name": m.get("name"),
+                "role": m.get("role"),
+                "expLevel": m.get("expLevel"),
+                "trophies": m.get("trophies"),
+                "builderBaseTrophies": m.get("builderBaseTrophies"),
+                "townHallLevel": m.get("townHallLevel"),
+                "donations": m.get("donations"),
+                "donationsReceived": m.get("donationsReceived")
+            } for m in members_data.get("items", [])]
+        }
+        OUT.parent.mkdir(parents=True, exist_ok=True)
+        tmp = OUT.with_suffix(".tmp")
+        tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        tmp.replace(OUT)
+        print(f"OK: {len(payload['members'])} membres synchronisés à {payload['updatedAt']}")
+    except HTTPError as e:
+        detail = e.read().decode("utf-8", "replace")
+        print(f"Erreur API HTTP {e.code}: {detail}", file=sys.stderr)
+        sys.exit(1)
+    except (URLError, TimeoutError, ValueError) as e:
+        print(f"Erreur de synchronisation: {e}", file=sys.stderr)
+        sys.exit(1)
+
+if __name__ == "__main__":
+    main()

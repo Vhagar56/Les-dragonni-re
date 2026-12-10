@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Dragonnière | Clash of Clans</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;600;700;800&display=swap');
+:root{--red:#d32332;--bg:#09090c;--panel:#17171e;--muted:#aaa4ad;--white:#f5f2ee}
+*{box-sizing:border-box;scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0b0ff2;border-bottom:1px solid #ffffff18;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{font:900 19px Cinzel,serif}.logo span{color:var(--red)}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:11px;font-weight:800;letter-spacing:1px;text-decoration:none;color:#ccc;text-transform:uppercase}
+nav a:hover{color:#ff5965}.hero{text-align:center;padding:100px 20px 70px;background:radial-gradient(ellipse at 50% 70%,#74121c77,transparent 55%),linear-gradient(130deg,#100d11,#1d1014 50%,#08080b)}
+.eyebrow{color:#ff6972;font-size:11px;font-weight:800;letter-spacing:4px;text-transform:uppercase}
+h1{font:900 clamp(42px,8vw,82px)/1.08 Cinzel,serif;margin:20px 0;text-shadow:0 5px 35px #d3233260}h1 span{color:var(--red)}
+.hero p{color:#c6bec1;max-width:620px;margin:0 auto 28px;line-height:1.8}
+.btn{display:inline-block;padding:14px 22px;background:var(--red);color:white;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.btn:hover{background:#a71926}.btn.outline{background:transparent;border:1px solid #ffffff55;margin-left:8px}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:38px auto 0}.stat{background:#101015;border:1px solid #ffffff20;padding:17px 24px;min-width:135px}.stat strong{display:block;color:#ff5965;font:700 23px Cinzel,serif}.stat small{color:#aaa;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+section{padding:75px 7%;scroll-margin-top:85px}.dark{background:#101015}.heading{text-align:center;margin-bottom:35px}.heading small{color:#f34b57;font-weight:800;letter-spacing:4px;text-transform:uppercase}.heading h2{font:700 32px Cinzel,serif;margin:10px 0}.heading p{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.card{background:linear-gradient(145deg,#1b1b22,#111116);border:1px solid #ffffff13;padding:22px;border-bottom:3px solid #76202a}.card h3{font-size:16px;margin:8px 0}.card p{color:#aaa;font-size:12px;line-height:1.7}
+.member{display:flex;gap:13px;align-items:center}.avatar{width:48px;height:48px;display:grid;place-items:center;background:#42151d;border:1px solid #b72b39;font-size:23px;flex-shrink:0}.member h3{margin:0 0 5px}.member p{margin:0}.tag{color:#ff6570;font-size:10px;font-weight:800;text-transform:uppercase}
+.toolbar{max-width:950px;margin:0 auto 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;color:#aaa;font-size:12px}
+input{background:#17171e;border:1px solid #ffffff25;color:white;padding:11px 13px;border-radius:4px;min-width:210px}
+.table-wrap{max-width:1000px;margin:auto;overflow:auto;border:1px solid #ffffff18}table{width:100%;border-collapse:collapse;min-width:650px;background:#121218}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid #ffffff13;font-size:12px}th{color:#ff6872;text-transform:uppercase;font-size:10px;letter-spacing:1px}td{color:#ddd}.rank{color:#ff6872;font-weight:800}
+.rules{max-width:760px;margin:auto}.rule{display:flex;gap:18px;padding:17px 0;border-bottom:1px solid #ffffff18}.rule b{color:#f04a56;font:700 21px Cinzel,serif}.rule p{color:#c2bdc1;font-size:13px;line-height:1.7;margin:2px 0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gallery div{height:140px;background:radial-gradient(circle,#8c1d2b,#251016 65%,#121216);display:grid;place-items:center;border:1px solid #ffffff20;font-size:38px}
+.join{text-align:center;background:radial-gradient(ellipse at center,#69131e,#100c10 70%)}.join h2{font:700 34px Cinzel,serif}.join p{color:#d2c4c6;line-height:1.8;max-width:550px;margin:15px auto 25px}
+footer{text-align:center;padding:30px;background:#08080b;border-top:1px solid #ffffff15;color:#777;font-size:11px;line-height:2}
+.status{color:#aaa;font-size:11px}.error{color:#ff7b83}
+@media(max-width:650px){header{padding:15px 5%}nav{gap:12px}nav a{font-size:9px}.hero{padding:75px 18px 55px}section{padding:58px 5%}.gallery{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="logo">🐉 LES <span>DRAGONNIÈRE</span></div><nav>
+<a href="#accueil">Accueil</a><a href="#membres">Membres</a><a href="#recrutement">Recrutement</a><a href="#reglement">Règlement</a><a href="#galerie">Galerie</a><a href="#classement">Classement</a><a href="#discord">Discord</a>
+</nav></header>
+<main>
+<section class="hero" id="accueil"><div class="eyebrow">⚔ Clan Clash of Clans ⚔</div><h1>LES <span>DRAGONNIÈRE</span></h1>
+<p>Un clan, une famille, une légende. Ensemble, nous combattons, progressons et bâtissons notre réputation.</p>
+<a class="btn" href="https://discord.gg/HRrpQcQvS" target="_blank" rel="noopener">Rejoindre notre Discord</a>
+<div class="stats"><div class="stat"><strong id="level">7</strong><small>Niveau du clan</small></div><div class="stat"><strong id="memberCount">—</strong><small>Membres</small></div><div class="stat"><strong id="clanPoints">—</strong><small>Trophées du clan</small></div></div>
+<p class="status" id="updated">Chargement des statistiques…</p></section>
+<section><div class="heading"><small>Notre identité</small><h2>PLUS QU'UN CLAN</h2><p>La force du clan repose sur ses guerriers.</p></div><div class="cards">
+<div class="card"><div style="font-size:30px">🐉</div><h3>Notre histoire</h3><p>Une équipe soudée qui veut avancer et laisser sa marque dans Clash of Clans.</p></div>
+<div class="card"><div style="font-size:30px">⚔️</div><h3>La guerre</h3><p>De la stratégie, de la préparation et de la solidarité à chaque combat.</p></div>
+<div class="card"><div style="font-size:30px">🏆</div><h3>Nos ambitions</h3><p>Progresser ensemble, améliorer nos villages et viser toujours plus haut.</p></div></div></section>
+<section class="dark" id="membres"><div class="heading"><small>La famille</small><h2>NOS GUERRIERS</h2><p>Liste synchronisée automatiquement depuis Clash of Clans.</p></div>
+<div class="toolbar"><span id="memberStatus">Chargement des membres…</span><input id="search" placeholder="Rechercher un joueur…" aria-label="Rechercher un joueur"></div>
+<div class="table-wrap"><table><thead><tr><th>Joueur</th><th>Rôle</th><th>HDV</th><th>Trophées</th><th>Dons</th></tr></thead><tbody id="members"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div></section>
+<section id="recrutement"><div class="heading"><small>Rejoindre la légende</small><h2>RECRUTEMENT</h2><p>Tu veux combattre à nos côtés ? La porte est ouverte !</p></div><div class="cards">
+<div class="card"><h3>🏰 Village actif</h3><p>Des joueurs qui prennent le temps de faire progresser leur village.</p></div><div class="card"><h3>🤝 Esprit d'équipe</h3><p>Respect, entraide et bonne humeur sont essentiels.</p></div><div class="card"><h3>🔥 Motivation</h3><p>Envie de participer aux activités et de progresser ensemble.</p></div></div><p style="text-align:center;margin-top:28px"><a class="btn" href="https://discord.gg/HRrpQcQvS" target="_blank" rel="noopener">Candidater sur Discord</a></p></section>
+<section class="dark" id="reglement"><div class="heading"><small>Nos valeurs</small><h2>LE RÈGLEMENT</h2></div><div class="rules">
+<div class="rule"><b>01</b><p><strong>Respect :</strong> respecter chaque membre. Aucun comportement insultant ou toxique.</p></div>
+<div class="rule"><b>02</b><p><strong>Guerres :</strong> suivre les consignes du chef et des adjoints.</p></div>
+<div class="rule"><b>03</b><p><strong>Dons :</strong> participer à l'entraide dans la mesure de ses possibilités.</p></div>
+<div class="rule"><b>04</b><p><strong>Activité :</strong> prévenir le clan en cas d'absence prolongée.</p></div>
+<div class="rule"><b>05</b><p><strong>Solidarité :</strong> progresser ensemble et aider les joueurs moins expérimentés.</p></div></div></section>
+<section id="galerie"><div class="heading"><small>Nos souvenirs</small><h2>GALERIE & CLIPS</h2><p>Emplacements à remplacer par vos captures et vidéos.</p></div><div class="gallery"><div>🐉</div><div>⚔️</div><div>🏰</div><div>🔥</div><div>🛡️</div><div>🏆</div></div></section>
+<section class="dark" id="classement"><div class="heading"><small>Le tableau des guerriers</small><h2>CLASSEMENT</h2><p>Classement des membres selon leurs trophées.</p></div><div class="table-wrap"><table><thead><tr><th>Rang</th><th>Joueur</th><th>Trophées</th><th>HDV</th></tr></thead><tbody id="ranking"><tr><td colspan="4">Chargement…</td></tr></tbody></table></div></section>
+<section class="join" id="discord"><div class="eyebrow">L'aventure commence ici</div><h2>REJOINS LES DRAGONNIÈRE</h2><p>Tu as l'âme d'un guerrier ? Viens discuter avec nous et préparer tes prochaines batailles.</p><a class="btn" href="https://discord.gg/HRrpQcQvS" target="_blank" rel="noopener">REJOINDRE LE DISCORD ↗</a></section>
+</main><footer><strong>🐉 LES DRAGONNIÈRE</strong><br>Chef : Dragooneleven · Clan niveau 7<br>Site communautaire non officiel, non affilié à Supercell.</footer>
+<script>
+let allMembers=[];
+const roleNames={leader:"Chef",coLeader:"Chef adjoint",admin:"Aîné",member:"Membre"};
+function fmt(n){return Number(n||0).toLocaleString("fr-FR")}
+function renderMembers(list){
+ const body=document.getElementById("members");
+ if(!list.length){body.innerHTML='<tr><td colspan="5">Aucun membre trouvé dans les données.</td></tr>';return}
+ body.innerHTML=list.map(m=>`<tr><td><strong>${esc(m.name)}</strong></td><td>${roleNames[m.role]||esc(m.role||"Membre")}</td><td>${m.townHallLevel??"—"}</td><td>${fmt(m.trophies)}</td><td>${fmt(m.donations)}</td></tr>`).join("");
+}
+function renderRanking(list){
+ const sorted=[...list].sort((a,b)=>(b.trophies||0)-(a.trophies||0));
+ document.getElementById("ranking").innerHTML=sorted.length?sorted.map((m,i)=>`<tr><td class="rank">${i+1}</td><td>${esc(m.name)}</td><td>${fmt(m.trophies)}</td><td>${m.townHallLevel??"—"}</td></tr>`).join(""):'<tr><td colspan="4">Classement indisponible.</td></tr>';
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function loadClan(){
+ try{
+  const r=await fetch("./data/members.json?ts="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error("Fichier de données introuvable");
+  const data=await r.json();allMembers=data.members||[];
+  document.getElementById("memberCount").textContent=data.clan?.members??allMembers.length;
+  document.getElementById("clanPoints").textContent=fmt(data.clan?.clanPoints);
+  document.getElementById("level").textContent=data.clan?.clanLevel??7;
+  document.getElementById("updated").textContent="Données mises à jour : "+(data.updatedAt?new Date(data.updatedAt).toLocaleString("fr-FR"):"date inconnue");
+  document.getElementById("memberStatus").textContent=allMembers.length+" membre(s) synchronisé(s)";
+  renderMembers(allMembers);renderRanking(allMembers);
+ }catch(e){
+  document.getElementById("updated").textContent="Synchronisation en attente de configuration API.";
+  document.getElementById("memberStatus").textContent="Données automatiques non encore configurées";
+  document.getElementById("members").innerHTML='<tr><td colspan="5">Les membres apparaîtront après la première synchronisation API.</td></tr>';
+  document.getElementById("ranking").innerHTML='<tr><td colspan="4">Classement en attente de synchronisation.</td></tr>';
+ }
+}
+document.getElementById("search").addEventListener("input",e=>{const q=e.target.value.toLowerCase();renderMembers(allMembers.filter(m=>(m.name||"").toLowerCase().includes(q)))});
+loadClan();
+</script></body></html>

@@ -1,0 +1,3 @@
+# Synchronisation toutes les heures, à la minute 0.
+# Adapter /opt/dragonniere au dossier réel du projet.
+0 * * * * cd /opt/dragonniere && set -a && . ./.env && set +a && /usr/bin/python3 sync_clan.py >> logs/sync.log 2>&1
