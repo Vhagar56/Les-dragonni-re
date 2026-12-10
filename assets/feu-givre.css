@@ -141,3 +141,18 @@ body:not(.chat-page) main>section:not(.hero):not(.portal):not(.join){border-bott
 .chat-page details{padding:12px;border:1px solid #d5e3f0;border-radius:10px;margin-block:12px}.chat-page summary{cursor:pointer;font-weight:600}
 .chat-page #identity{overflow-wrap:anywhere}.chat-page #galleryAdmin{width:calc(100% - 32px);box-sizing:border-box}
 @media(max-width:650px){.chat-page .chat-banner{min-height:120px;background-position:65% center}.chat-page #send button{width:100%}.chat-page #room{padding:14px}.chat-page #messages{padding:8px}.chat-page #messages article{padding:10px}}
+
+/* Pantheon des guerriers : distinctions sans modifier les donnees. */
+#classement .podium article{position:relative;overflow:hidden;padding:clamp(16px,3vw,30px);border:1px solid #8199b2;border-top:4px solid #8199b2;background:linear-gradient(145deg,#f9fcff,#dce8f3);color:#173b60;text-align:center}
+#classement .podium article.place-1{border-color:#b78a40;background:radial-gradient(ellipse at top,#fff4c9,transparent 70%),linear-gradient(145deg,#fffdf5,#f2e3bf);box-shadow:0 8px 26px #a37c3526}
+#classement .podium article.place-3{border-color:#ae7457;background:linear-gradient(145deg,#fff9f3,#edd8c8)}
+#classement .podium article small{display:block;font-weight:800;letter-spacing:.1em;color:#3b4e63;margin-bottom:8px}
+#classement .podium article .player-link{font-family:Cinzel,Georgia,serif;font-weight:800;color:#173b60;max-width:100%;overflow-wrap:anywhere;white-space:normal}
+#classement .podium article span{display:block;font-size:clamp(20px,3vw,32px);font-weight:800;font-variant-numeric:tabular-nums;color:#173b60;margin-top:8px}
+#classement .toolbar,#membres .toolbar{padding:14px;border:1px solid #a9bfd5;border-radius:12px;background:#f6faff;gap:10px}
+#classement .toolbar select,#membres #search{max-width:100%;min-width:0;min-height:44px}
+#classement #awards .card{border-top:2px solid #b78a40}
+#playerDialog{border-top:5px solid #477fa9;background:linear-gradient(150deg,#f8fbff,#e5f0fa)}
+#playerDialog #playerTitle{font-family:Cinzel,Georgia,serif;overflow-wrap:anywhere}
+#playerStats>div{border-left:3px solid #83a9c8;box-shadow:0 3px 8px #173b6009}
+@media(max-width:650px){#classement .podium{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}#classement .podium article{min-width:0;padding:14px 8px}#classement .toolbar,#membres .toolbar{padding:10px}#classement .toolbar select{width:100%}}
