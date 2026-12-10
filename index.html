@@ -28,6 +28,7 @@ input{background:#17171e;border:1px solid #ffffff25;color:white;padding:11px 13p
 footer{text-align:center;padding:30px;background:#08080b;border-top:1px solid #ffffff15;color:#777;font-size:11px;line-height:2}
 .status{color:#aaa;font-size:11px}.error{color:#ff7b83}
 @media(max-width:650px){header{padding:15px 5%}nav{gap:12px}nav a{font-size:9px}.hero{padding:75px 18px 55px}section{padding:58px 5%}.gallery{grid-template-columns:repeat(2,1fr)}}
+:root{--red:#c52e49;--bg:#edf3fa;--panel:#fff;--muted:#52647a;--white:#152840}body{background:var(--bg);color:var(--white)}header{background:#f8fbfff5;border-bottom:1px solid #d5e0ed;backdrop-filter:blur(16px)}.logo,h1,.heading h2,.join h2,.stat strong,.rule b{font-family:Inter,Arial,sans-serif}nav a{color:#344961}nav a:hover{color:#b52242}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 10%,#ffffff,transparent 55%),linear-gradient(125deg,#dcecff,#b7d9f6 60%,#f4f9ff);padding:100px 20px 70px}.hero>*{position:relative;z-index:1}.hero p,.join p{color:#344961}h1{text-shadow:none;letter-spacing:-.06em}.eyebrow,.heading small{color:#a52543}.btn{border-radius:12px;background:#b92545;box-shadow:0 8px 22px #b9254525}.stat,.card,.table-wrap{background:#fff;border:1px solid #dce5ef;border-radius:18px;box-shadow:0 12px 35px #234b7810}.stat strong,.rank,th,.rule b{color:#a52543}.stat small,.status,.toolbar,.card p,.rule p{color:#52647a}.dark{background:#e2ebf5}table{background:#fff}td{color:#243a53}th,td,.rule{border-bottom:1px solid #dce5ef}input{background:#fff;color:#152840;border:1px solid #b9c9dc;border-radius:10px}.join{background:linear-gradient(120deg,#c8e3fc,#f4f9ff)}footer{background:#dce7f3;color:#52647a}.gallery div{background:linear-gradient(145deg,#d3e6fb,#f9fcff);border-radius:16px;border:1px solid #c8d9ed}.card{transition:transform .2s,box-shadow .2s}.card:hover{transform:translateY(-4px);box-shadow:0 16px 35px #234b7820}.winter-label{display:none}.winter .winter-label{display:inline-block;color:#315d87;font-size:12px;font-weight:700;letter-spacing:2px}.snow{position:absolute!important;inset:0;pointer-events:none;overflow:hidden;z-index:0!important}.snow i{position:absolute;top:-20px;background:white;border-radius:50%;animation:fall linear infinite;opacity:.8}@keyframes fall{to{transform:translate(35px,680px)}}#sound{border:1px solid #b9c9dc;border-radius:20px;padding:8px 12px;background:white;color:#243a53;cursor:pointer}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.snow{display:none}}
 </style>
 </head>
 <body>
@@ -35,7 +36,7 @@ footer{text-align:center;padding:30px;background:#08080b;border-top:1px solid #f
 <a href="#accueil">Accueil</a><a href="#membres">Membres</a><a href="#recrutement">Recrutement</a><a href="#reglement">Règlement</a><a href="#galerie">Galerie</a><a href="#classement">Classement</a><a href="#discord">Discord</a>
 </nav></header>
 <main>
-<section class="hero" id="accueil"><div class="eyebrow">⚔ Clan Clash of Clans ⚔</div><h1>LES <span>DRAGONNIÈRE</span></h1>
+<section class="hero" id="accueil"><div class="snow" aria-hidden="true"></div><div class="winter-label">❄ WINTER EDITION</div><div class="eyebrow">⚔ Clan Clash of Clans ⚔</div><h1>LES <span>DRAGONNIÈRE</span></h1>
 <p>Un clan, une famille, une légende. Ensemble, nous combattons, progressons et bâtissons notre réputation.</p>
 <a class="btn" href="https://discord.gg/HRrpQcQvS" target="_blank" rel="noopener">Rejoindre notre Discord</a>
 <div class="stats"><div class="stat"><strong id="level">7</strong><small>Niveau du clan</small></div><div class="stat"><strong id="memberCount">—</strong><small>Membres</small></div><div class="stat"><strong id="clanPoints">—</strong><small>Trophées du clan</small></div></div>
@@ -93,4 +94,6 @@ async function loadClan(){
 }
 document.getElementById("search").addEventListener("input",e=>{const q=e.target.value.toLowerCase();renderMembers(allMembers.filter(m=>(m.name||"").toLowerCase().includes(q)))});
 loadClan();
+</script><script>
+(()=>{const d=new Date();if(d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=7)){document.body.classList.add('winter');const snow=document.querySelector('.snow');for(let i=0;i<24;i++){const f=document.createElement('i');f.style.cssText='left:'+(i*37%100)+'%;width:'+(3+i%5)+'px;height:'+(3+i%5)+'px;animation-duration:'+(9+i%8)+'s;animation-delay:-'+(i%12)+'s';snow.append(f)}}})();
 </script></body></html>
