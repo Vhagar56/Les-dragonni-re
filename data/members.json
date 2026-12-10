@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T21:24:16.395337+00:00",
+  "updatedAt": "2026-12-10T22:16:02.260097+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -21,6 +21,17 @@
       "townHallLevel": 16,
       "donations": 694,
       "donationsReceived": 360
+    },
+    {
+      "tag": "#9RP0PQYRY",
+      "name": "ACE",
+      "role": "member",
+      "expLevel": 175,
+      "trophies": 253,
+      "builderBaseTrophies": 2965,
+      "townHallLevel": 15,
+      "donations": 261,
+      "donationsReceived": 83
     },
     {
       "tag": "#Q2UQ9R8L0",
@@ -431,6 +442,17 @@
       "donationsReceived": 67
     },
     {
+      "tag": "#GJ8JG2PU2",
+      "name": "Drakkaris",
+      "role": "member",
+      "expLevel": 83,
+      "trophies": 209,
+      "builderBaseTrophies": 2288,
+      "townHallLevel": 11,
+      "donations": 0,
+      "donationsReceived": 67
+    },
+    {
       "tag": "#GVUUYQ9U0",
       "name": "wilou",
       "role": "admin",
@@ -460,7 +482,7 @@
       "trophies": 172,
       "builderBaseTrophies": 1197,
       "townHallLevel": 10,
-      "donations": 0,
+      "donations": 51,
       "donationsReceived": 166
     },
     {
@@ -518,11 +540,11 @@
       "tag": "#R8RPCQQLJ",
       "name": "Prkince",
       "role": "admin",
-      "expLevel": 72,
+      "expLevel": 73,
       "trophies": 205,
       "builderBaseTrophies": 1563,
       "townHallLevel": 10,
-      "donations": 119,
+      "donations": 124,
       "donationsReceived": 66
     },
     {
@@ -798,6 +820,17 @@
           "averageDestruction": 100.0
         }
       }
+    },
+    {
+      "tag": "#R9VYRQUY9",
+      "name": "ilhomaslam",
+      "role": "member",
+      "expLevel": 25,
+      "trophies": 62,
+      "builderBaseTrophies": 717,
+      "townHallLevel": 8,
+      "donations": 0,
+      "donationsReceived": 0
     },
     {
       "tag": "#R9VYRQUY9",

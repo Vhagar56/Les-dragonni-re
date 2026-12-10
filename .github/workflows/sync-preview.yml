@@ -1,0 +1,38 @@
+name: Synchronisation de la refonte
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: clan-sync-refs/heads/refonte-v2
+  cancel-in-progress: false
+jobs:
+  sync-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refonte-v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Actualiser les données
+        run: |
+          sed -i 's#https://api.clashofclans.com#https://cocproxy.royaleapi.dev#g' sync_clan.py
+          python sync_clan.py
+        env:
+          COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+          CLAN_TAG: ${{ secrets.CLAN_TAG }}
+      - name: Enregistrer uniquement les données
+        run: |
+          git restore sync_clan.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/members.json data/wars.json data/progress.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualisation des données de la refonte"
+            git pull --rebase origin refonte-v2
+            git push origin HEAD:refonte-v2
+          fi
