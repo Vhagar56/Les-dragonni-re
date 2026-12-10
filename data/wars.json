@@ -49,6 +49,70 @@
         "destruction": 100,
         "defender": "#R2Y90UPPP",
         "netStars": 3
+      },
+      "12": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8PR9U2CV",
+        "netStars": 3
+      },
+      "15": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GR9LY00YC",
+        "netStars": 3
+      },
+      "7": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#29U8V9JPC",
+        "netStars": 3
+      },
+      "13": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G9VQVLVPG",
+        "netStars": 3
+      },
+      "10": {
+        "tag": "#GQLCCYU80",
+        "name": "✰✰SHADOW",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GGCGJRLVP",
+        "netStars": 3
+      },
+      "11": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QRYJ20L8C",
+        "netStars": 3
+      },
+      "9": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G0R0999YC",
+        "netStars": 3
+      },
+      "8": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R22LCVRQC",
+        "netStars": 3
       }
     }
   }
