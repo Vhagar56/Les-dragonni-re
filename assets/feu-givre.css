@@ -156,3 +156,18 @@ body:not(.chat-page) main>section:not(.hero):not(.portal):not(.join){border-bott
 #playerDialog #playerTitle{font-family:Cinzel,Georgia,serif;overflow-wrap:anywhere}
 #playerStats>div{border-left:3px solid #83a9c8;box-shadow:0 3px 8px #173b6009}
 @media(max-width:650px){#classement .podium{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}#classement .podium article{min-width:0;padding:14px 8px}#classement .toolbar,#membres .toolbar{padding:10px}#classement .toolbar select{width:100%}}
+
+/* Archives du royaume : galerie et souvenirs de guerre. */
+#galerie{background:linear-gradient(160deg,#e1edf9,#f8fbff 65%,#e6edf5)}
+#galerie .gallery-categories article{position:relative;overflow:hidden;border-radius:12px;border-top:3px solid #8eb6d6;box-shadow:0 7px 20px #142c4826;background:linear-gradient(145deg,#294b69,#10263e)}
+#galerie .gallery-categories article:first-child{border-top-color:#db7783;background:linear-gradient(145deg,#673345,#291d30)}
+#galerie .gallery-categories article:nth-child(2){border-top-color:#d6b66e}
+#galerie .gallery-categories article span{display:inline-grid;place-items:center;width:56px;height:56px;border:1px solid #ffffff40;border-radius:50%;background:#ffffff0d}
+#galerie .gallery-categories article h3{font-family:Cinzel,Georgia,serif;font-size:clamp(15px,2vw,19px)}
+#galerie [aria-label="Filtrer la galerie"] button{min-height:44px;padding:8px 14px;border:1px solid #a9bfd5;border-radius:8px;background:#f8fbff;color:#173b60;font-weight:700;cursor:pointer}
+#galerie [aria-label="Filtrer la galerie"] button[aria-pressed=true]{background:#193b5d;color:#fff;outline:2px solid #769cc0;outline-offset:2px}
+#galleryItems article{min-width:0;overflow-wrap:anywhere;background:#fff;border-top:3px solid #769cc0;box-shadow:0 8px 22px #142c4815}
+#galleryItems img,#galleryItems video{max-height:420px;object-fit:contain;background:#10243d}
+#galerie .gallery-empty{border:1px dashed #91aec9;border-radius:16px;text-align:center;background:radial-gradient(ellipse at top,#fff,#e4f0fc);color:#173b60}
+#galerie .gallery-empty strong{font-family:Cinzel,Georgia,serif;font-size:clamp(18px,3vw,24px)}
+@media(max-width:650px){#galerie .gallery-categories{gap:10px}#galerie .gallery-categories article span{width:44px;height:44px;font-size:24px}#galleryItems video,#galleryItems img{max-height:300px}#galerie .gallery-empty{padding:24px 12px}}
