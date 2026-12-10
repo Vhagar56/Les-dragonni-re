@@ -20,7 +20,19 @@ jobs:
       - run: npm install --no-save --package-lock=false @playwright/test@1.51.1
       - run: npx playwright install --with-deps chromium webkit
       - run: |
+          cat > playwright.config.cjs <<'EOF'
+          module.exports = { use: { screenshot: 'only-on-failure', video: 'retain-on-failure' } };
+          EOF
           python3 -m http.server 8000 > /tmp/site-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
-          npx playwright test tests/browser.spec.cjs --browser=chromium
-          npx playwright test tests/browser.spec.cjs --browser=webkit
+          npx playwright test tests/browser.spec.cjs --browser=chromium --trace=retain-on-failure --output=test-results/chromium
+          npx playwright test tests/browser.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/webkit
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostics-navigateurs
+          path: |
+            test-results/
+            /tmp/site-server.log
+          retention-days: 7
