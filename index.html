@@ -34,7 +34,7 @@ footer{text-align:center;padding:30px;background:#08080b;border-top:1px solid #f
 <body>
 <header><div class="logo">🐉 LES <span>DRAGONNIÈRE</span></div><nav>
 <a href="#accueil">Accueil</a><a href="#membres">Membres</a><a href="#recrutement">Recrutement</a><a href="#reglement">Règlement</a><a href="#galerie">Galerie</a><a href="#classement">Classement</a><a href="#discord">Discord</a>
-</nav></header>
+</nav><button id="sound" type="button" aria-pressed="false">♫ Ambiance</button></header>
 <main>
 <section class="hero" id="accueil"><div class="snow" aria-hidden="true"></div><div class="winter-label">❄ WINTER EDITION</div><div class="eyebrow">⚔ Clan Clash of Clans ⚔</div><h1>LES <span>DRAGONNIÈRE</span></h1>
 <p>Un clan, une famille, une légende. Ensemble, nous combattons, progressons et bâtissons notre réputation.</p>
@@ -96,4 +96,6 @@ document.getElementById("search").addEventListener("input",e=>{const q=e.target.
 loadClan();
 </script><script>
 (()=>{const d=new Date();if(d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=7)){document.body.classList.add('winter');const snow=document.querySelector('.snow');for(let i=0;i<24;i++){const f=document.createElement('i');f.style.cssText='left:'+(i*37%100)+'%;width:'+(3+i%5)+'px;height:'+(3+i%5)+'px;animation-duration:'+(9+i%8)+'s;animation-delay:-'+(i%12)+'s';snow.append(f)}}})();
+</script><script>
+(()=>{let ctx,master,timer,active=false,step=0;const button=document.getElementById('sound');const chords=[[130.81,164.81,196],[110,130.81,164.81],[87.31,130.81,174.61],[98,146.83,196]];function tone(f,t,d,v,type='sine'){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.02)}function phrase(){if(!active)return;const t=ctx.currentTime+.05;const chord=chords[step++%chords.length];chord.forEach((f,i)=>{tone(f,t+i*.32,3.8,.045);tone(f*2,t+i*.55,2.1,.018,'triangle')});tone(chord[0]/2,t,3.9,.05)}button.addEventListener('click',async()=>{if(active){active=false;clearInterval(timer);master.gain.setTargetAtTime(0,ctx.currentTime,.08);button.textContent='♫ Ambiance';button.setAttribute('aria-pressed','false');return}try{ctx ||= new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();if(!master){master=ctx.createGain();master.connect(ctx.destination)}master.gain.setTargetAtTime(.35,ctx.currentTime,.08);active=true;phrase();timer=setInterval(phrase,4000);button.textContent='♫ Son activé';button.setAttribute('aria-pressed','true')}catch(e){button.textContent='Son indisponible'}});document.addEventListener('click',e=>{if(active&&e.target.closest('a'))tone(660,ctx.currentTime,.25,.035,'triangle')});})();
 </script></body></html>
