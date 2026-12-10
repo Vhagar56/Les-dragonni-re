@@ -113,6 +113,22 @@
         "destruction": 100,
         "defender": "#R22LCVRQC",
         "netStars": 3
+      },
+      "16": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 2,
+        "destruction": 86,
+        "defender": "#QLVRPQ290",
+        "netStars": 2
+      },
+      "18": {
+        "tag": "#R8RPCQQLJ",
+        "name": "Prkince",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GJJJ88JJ2",
+        "netStars": 3
       }
     }
   }
