@@ -65,3 +65,7 @@ footer{background:#142c48;color:#d5e5f5;padding:30px 16px}
 .chat-page #messages{max-height:55vh;overflow-y:auto;overscroll-behavior:contain}
 .chat-page input:focus-visible,.chat-page button:focus-visible{outline:3px solid #2485c9;outline-offset:3px}
 @media(max-width:650px){.portal-tile{overflow-wrap:anywhere}.table-wrap th{font-size:10px}.chat-page button{min-height:44px}.chat-page #messages{max-height:48vh}.heading p{padding-inline:8px}}
+
+/* Four dragon riders: keep the complete illustration visible above the live content. */
+.winter .hero{background-image:linear-gradient(180deg,transparent 0%,transparent 42%,#102b49dd 76%,#102b49 100%),url("./feu-givre-dragonniers.webp"),linear-gradient(135deg,#26577f,#102b49);background-size:100% 100%,100% auto,cover;background-position:center top;background-repeat:no-repeat;padding-top:clamp(190px,32vw,520px);min-height:0}
+@media(max-width:650px){.winter .hero{padding-top:clamp(155px,54vw,350px);background-size:100% 100%,100% auto,cover;background-position:center top}}
