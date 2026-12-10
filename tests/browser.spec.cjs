@@ -5,28 +5,14 @@ test.use({viewport:mobile?{width:390,height:844}:{width:1440,height:900}});
 test('navigation, données et commandes',async({page})=>{
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 await page.route('**/data/members.json*',route=>route.fulfill({json:{clan:{members:1,clanLevel:7,clanPoints:1000},members:[{name:'Test Dragon',role:'leader',townHallLevel:15,trophies:1000,donations:10}],updatedAt:'2026-12-10T12:00:00Z'}}));
-await page.addInitScript(()=>{if(localStorage.getItem('dragon-audio-enabled')===null)localStorage.setItem('dragon-audio-enabled','false')});
-await page.goto('http://127.0.0.1:8000/?diagnostic-audio=music-only');
+await page.goto('http://127.0.0.1:8000/');
 await expect(page.locator('#members')).toContainText('Test Dragon');
 await expect(page.locator('#ranking')).toContainText('Test Dragon');
 await page.locator('#search').fill('introuvable');
 await expect(page.locator('#members')).not.toContainText('Test Dragon');
 await page.locator('#search').fill('');
 await expect(page.locator('#members')).toContainText('Test Dragon');
-await expect(page.locator('#sound')).toHaveAttribute('aria-pressed','false');
-await page.locator('#sound').click();
-await expect(page.locator('#sound')).toHaveAttribute('aria-pressed','true');
-const volume=page.locator('#volume');
-await expect(volume).toBeVisible();
-await expect(volume).toBeEnabled();
-await expect(volume).toHaveValue('35');
-for(let i=0;i<5;i++) await volume.press('ArrowRight');
-await expect(volume).toHaveValue('40');
-await page.locator('#sound').click();
-await expect(page.locator('#sound')).toHaveAttribute('aria-pressed','false');
-await page.reload();
-await expect(page.locator('#volume')).toHaveValue('40');
-await expect(page.locator('#sound')).toHaveAttribute('aria-pressed','false');
+await expect(page.locator('#sound, #volume, audio')).toHaveCount(0);
 expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 expect(errors).toEqual([]);
 });
@@ -66,7 +52,6 @@ expect(errors).toEqual([]);
 
 test('Menu mobile : ouverture et fermeture au clavier',async({page})=>{
 await page.setViewportSize({width:390,height:844});
-await page.addInitScript(()=>localStorage.setItem('dragon-audio-enabled','false'));
 await page.goto('http://127.0.0.1:8000/');
 const button=page.locator('#navToggle'),nav=page.locator('#siteNav');
 await expect(button).toBeVisible();await expect(nav).toBeHidden();
