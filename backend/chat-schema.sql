@@ -28,3 +28,28 @@ create policy bans_add on public.chat_bans for insert to authenticated with chec
 create policy bans_remove on public.chat_bans for delete to authenticated using (public.is_chat_admin());
 -- Le premier administrateur est désigné uniquement depuis la console SQL du propriétaire.
 -- Ne jamais exposer une clé service_role dans le navigateur.
+
+-- Pseudos publics indépendants des adresses e-mail.
+create table public.chat_profiles (
+ user_id uuid primary key default auth.uid() references auth.users(id) on delete cascade,
+ nickname text not null check (char_length(btrim(nickname)) between 2 and 24)
+);
+create unique index chat_nickname_unique on public.chat_profiles (lower(btrim(nickname)));
+alter table public.chat_profiles enable row level security;
+revoke all on public.chat_profiles from anon, authenticated;
+grant select on public.chat_profiles to authenticated;
+grant insert(nickname), update(nickname) on public.chat_profiles to authenticated;
+create policy profile_read on public.chat_profiles for select to authenticated using (true);
+create policy profile_create on public.chat_profiles for insert to authenticated with check (user_id=auth.uid() and not public.is_chat_banned());
+create policy profile_edit on public.chat_profiles for update to authenticated using (user_id=auth.uid() and not public.is_chat_banned()) with check (user_id=auth.uid());
+-- Limitation des envois par compte, sérialisée pour empêcher les courses.
+create function public.chat_rate_limit() returns trigger language plpgsql security definer set search_path = '' as $$
+begin
+ perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(new.author_id::text,0));
+ if (select count(*) from public.chat_messages where author_id=new.author_id and created_at > now()-interval '10 seconds') >= 3 then
+   raise exception 'Limite de messages atteinte';
+ end if;
+ return new;
+end $$;
+create index chat_messages_author_time on public.chat_messages(author_id,created_at);
+create trigger chat_rate before insert on public.chat_messages for each row execute function public.chat_rate_limit();
