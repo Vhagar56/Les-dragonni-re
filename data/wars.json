@@ -1,0 +1,39 @@
+{
+  "20261210T183133.000Z": {
+    "state": "inWar",
+    "attacks": {
+      "1": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GG2J0LJ8P",
+        "netStars": 3
+      },
+      "3": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QJ2UVCPUV",
+        "netStars": 3
+      },
+      "4": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QJCYC0VYV",
+        "netStars": 3
+      },
+      "2": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RL8RQ0GYP",
+        "netStars": 3
+      }
+    }
+  }
+}
