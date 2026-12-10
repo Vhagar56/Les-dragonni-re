@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-10T12:31:59.819186+00:00",
+  "updatedAt": "2026-12-10T14:54:55.777782+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 42,
-    "clanPoints": 33000,
+    "members": 44,
+    "clanPoints": 33500,
     "warWins": 29,
     "warLosses": 6,
     "warTies": 2
@@ -20,7 +20,7 @@
       "builderBaseTrophies": 3080,
       "townHallLevel": 16,
       "donations": 694,
-      "donationsReceived": 307
+      "donationsReceived": 360
     },
     {
       "tag": "#Q2UQ9R8L0",
@@ -31,7 +31,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 147,
-      "donationsReceived": 234
+      "donationsReceived": 279
     },
     {
       "tag": "#9RP0PQYRY",
@@ -41,7 +41,7 @@
       "trophies": 82,
       "builderBaseTrophies": 2954,
       "townHallLevel": 15,
-      "donations": 38,
+      "donations": 105,
       "donationsReceived": 0
     },
     {
@@ -74,7 +74,7 @@
       "trophies": 338,
       "builderBaseTrophies": 2687,
       "townHallLevel": 13,
-      "donations": 1450,
+      "donations": 1548,
       "donationsReceived": 316
     },
     {
@@ -175,6 +175,17 @@
       "townHallLevel": 12,
       "donations": 26,
       "donationsReceived": 132
+    },
+    {
+      "tag": "#GJ8JG2PU2",
+      "name": "Drakkaris",
+      "role": "member",
+      "expLevel": 83,
+      "trophies": 209,
+      "builderBaseTrophies": 2262,
+      "townHallLevel": 11,
+      "donations": 0,
+      "donationsReceived": 67
     },
     {
       "tag": "#GVUUYQ9U0",
@@ -320,25 +331,25 @@
       "donationsReceived": 78
     },
     {
-      "tag": "#LRCUR9QRL",
-      "name": "Archeum",
-      "role": "admin",
-      "expLevel": 42,
-      "trophies": 3,
-      "builderBaseTrophies": 84,
-      "townHallLevel": 8,
-      "donations": 35,
-      "donationsReceived": 0
-    },
-    {
       "tag": "#8RQV08L9",
       "name": "NeavySeal",
       "role": "member",
       "expLevel": 116,
-      "trophies": 0,
+      "trophies": 29,
       "builderBaseTrophies": 1616,
       "townHallLevel": 10,
       "donations": 21,
+      "donationsReceived": 0
+    },
+    {
+      "tag": "#LRCUR9QRL",
+      "name": "Archeum",
+      "role": "admin",
+      "expLevel": 43,
+      "trophies": 3,
+      "builderBaseTrophies": 84,
+      "townHallLevel": 8,
+      "donations": 35,
       "donationsReceived": 0
     },
     {
@@ -422,10 +433,21 @@
       "tag": "#R89QJQ8PJ",
       "name": "Luffy",
       "role": "member",
-      "expLevel": 32,
+      "expLevel": 33,
       "trophies": 218,
       "builderBaseTrophies": 40,
       "townHallLevel": 7,
+      "donations": 0,
+      "donationsReceived": 0
+    },
+    {
+      "tag": "#R9VYRQUY9",
+      "name": "ilhomaslam",
+      "role": "member",
+      "expLevel": 25,
+      "trophies": 62,
+      "builderBaseTrophies": 717,
+      "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 0
     },
