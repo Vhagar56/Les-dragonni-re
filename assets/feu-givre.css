@@ -116,3 +116,14 @@ header nav a:focus-visible{background:#ffffff18;color:#fff}
 .join{border-top:1px solid #769cc0;box-shadow:inset 0 1px #ffffff18}
 footer a{color:#c6e7ff;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.hero .hero-crest,.hero h1,.hero .stats,.hero .dragon-art{animation:none!important;opacity:1;transform:none}header nav a{transition:none}}
+
+/* Finition du royaume : acier glace, braises et lisibilite. */
+body:not(.chat-page) main>.portal{background:linear-gradient(180deg,#102b49,#183957);border-bottom:1px solid #769cc0}
+.portal-tile{border-radius:12px;border-color:#789bb9;background:linear-gradient(145deg,#294b69,#10263e);box-shadow:inset 0 1px #d5efff24,0 8px 18px #07182c44}
+.portal-tile:nth-child(3){background:linear-gradient(145deg,#743346,#381d30);border-color:#b86c7b}
+.portal-tile strong{color:#fff}.portal-tile small{color:#d7e8f8}
+body:not(.chat-page) main>section:not(.hero):not(.portal):not(.join){border-bottom:1px solid #b7cde3}
+.heading h2{font-family:Cinzel,Georgia,serif;letter-spacing:-.02em}
+.card,.podium article{border-radius:12px;box-shadow:0 6px 22px #142c4812,inset 0 1px #fff}
+.join{background:radial-gradient(ellipse at 90% 30%,#a63a4944,transparent 55%),linear-gradient(125deg,#10243d,#254e70 65%,#402237)}
+@media(max-width:650px){.portal{padding:24px 12px}.portal-grid{gap:10px}.portal-tile{min-width:0;padding:14px}.portal-tile small{font-size:12px}.heading h2{overflow-wrap:anywhere}}
