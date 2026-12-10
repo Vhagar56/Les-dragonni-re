@@ -1,0 +1,46 @@
+
+name: Mise a jour du clan
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-clan:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le site
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dependances
+        run: pip install requests
+
+      - name: Utiliser le proxy Clash of Clans
+        run: |
+          sed -i 's#https://api.clashofclans.com#https://cocproxy.royaleapi.dev#g' sync_clan.py
+
+      - name: Actualiser les membres
+        run: python sync_clan.py
+        env:
+          COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+          CLAN_TAG: ${{ secrets.CLAN_TAG }}
+
+      - name: Enregistrer les changements
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/members.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Mise a jour des membres"
+            git push
+          fi
