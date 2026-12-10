@@ -22,3 +22,20 @@ expect(errors).toEqual([]);
 });
 });
 }
+
+for(const role of ['member','moderator','owner']){
+test('Chat : interface '+role,async({page})=>{
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+const uid='11111111-1111-4111-8111-111111111111';
+await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://example.invalid',publishableKey:'test'}}));
+await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`export function createClient(){const uid='${uid}';const role='${role}';return {auth:{getUser:async()=>({data:{user:{id:uid}}})},rpc:async n=>({data:n==='is_chat_member'||(n==='is_chat_admin'&&role==='owner')||(n==='is_chat_moderator'&&role==='moderator')}),from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null}),then:(resolve)=>resolve({data:[]})};return q}}}`}));
+await page.goto('http://127.0.0.1:8000/chat.html');
+await expect(page.locator('#room')).toBeVisible();
+await expect(page.locator('#send')).toBeVisible();
+if(role==='member')await expect(page.locator('#admin')).toBeHidden();
+else await expect(page.locator('#admin')).toBeVisible();
+if(role==='owner')await expect(page.locator('#ownerControls')).toBeVisible();
+else await expect(page.locator('#ownerControls')).toBeHidden();
+expect(errors).toEqual([]);
+});
+}
