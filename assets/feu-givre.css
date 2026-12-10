@@ -84,3 +84,19 @@ main section[id]{scroll-margin-top:110px}a:focus-visible,button:focus-visible{ou
 .portal-tile:focus-visible{outline:3px solid #258ad0;outline-offset:4px}.portal-tile:active{transform:translateY(1px)}
 #galleryItems video,#galleryItems img{display:block;width:100%;border-radius:12px}#galleryItems article{box-shadow:0 8px 24px #173b6012}#galleryItems article[hidden]{display:none!important}
 @media(max-width:650px),(prefers-reduced-motion:reduce){.winter .hero::before{animation:none;opacity:.35}.portal-tile:active{transform:none}}
+
+
+/* Cinematic finish: preserve the four riders and the existing readable layout. */
+.winter .hero{background-image:linear-gradient(180deg,#07182c12 0%,transparent 35%,#102b4970 55%,#102b49ee 78%,#102b49 100%),url("./feu-givre-dragonniers.webp"),linear-gradient(135deg,#26577f,#102b49)}
+.hero::after{z-index:0;background:radial-gradient(ellipse at 9% 22%,#79d9ff30,transparent 42%),radial-gradient(ellipse at 91% 24%,#ff71422b,transparent 40%);mix-blend-mode:screen}
+.hero>*{z-index:1}
+.winter .hero::before{z-index:0;background-image:radial-gradient(circle,#fff9 1px,transparent 2px),radial-gradient(circle,#c9eaff99 1px,transparent 2px),radial-gradient(circle,#ffad6377 1px,transparent 2px);background-size:137px 149px,211px 193px,173px 227px;background-position:0 0,48px 80px,90px 20px;mask-image:linear-gradient(#000 0%,#0009 40%,transparent 75%);animation:cinematic-drift 32s linear infinite}
+@keyframes cinematic-drift{to{background-position:137px 149px,259px 273px,-83px -207px}}
+.hero .stat{background:linear-gradient(145deg,#193c60ed,#10243ded);border-color:#9cc8e7;box-shadow:0 10px 28px #06172d55,inset 0 1px #ffffff18}
+.hero .winter-crest{filter:drop-shadow(0 8px 18px #06172dcc) drop-shadow(0 0 22px #a5e5ff55)}
+.portal-tile{position:relative;overflow:hidden;box-shadow:0 10px 25px #142c4830,inset 0 1px #ffffff20}
+.portal-tile::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#ffffff12,transparent 45%);opacity:.7;transition:opacity .25s}
+.portal-tile:hover::after{opacity:1}
+#sound[aria-pressed=true]{box-shadow:0 0 12px #80d5ff44;background:#254e70}
+@media(max-width:650px){.hero::after,.winter .hero::before{animation:none;opacity:.45}.hero .stat{box-shadow:0 4px 12px #06172d44}}
+@media(prefers-reduced-motion:reduce){.hero::after,.winter .hero::before{animation:none}.portal-tile::after{transition:none}}
