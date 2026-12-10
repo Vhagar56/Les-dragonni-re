@@ -1,0 +1,12 @@
+const fs=require('node:fs');const vm=require('node:vm');const assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(new Set(ids).size,ids.length,'Identifiants dupliqués');
+for(const m of html.matchAll(/href="#([^"]+)"/g))assert(ids.includes(m[1]),'Ancre absente : '+m[1]);
+for(const id of ['members','ranking','search','sound','volume','updated'])assert(ids.includes(id),'Élément absent : '+id);
+const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+assert(scripts.length>0);
+scripts.forEach((m,i)=>new vm.Script(m[1],{filename:'inline-'+i+'.js'}));
+assert(html.includes('./data/members.json'),'Source des données absente');
+assert(html.includes('prefers-reduced-motion'),'Préférence de mouvement absente');
+console.log('Structure, ancres et syntaxe JavaScript : OK');
