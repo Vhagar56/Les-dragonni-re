@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Synchronise le clan Dragonnière depuis l'API officielle Clash of Clans."""
 import json, os, sys
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -117,7 +117,7 @@ def main():
                         for attack in member.get("attacks", []):
                             if attack.get("order") is not None:
                                 attacks[str(attack["order"])] = {"tag": member.get("tag"), "name": member.get("name"), "stars": attack.get("stars", 0), "destruction": attack.get("destructionPercentage", 0), "defender": attack.get("defenderTag")}
-                    wars[key] = {"state": league_war["state"], "season": group.get("season"), "attacks": attacks}
+                    wars[key] = {"state": league_war["state"], "season": group.get("season"), "startTime": league_war.get("startTime"), "attacks": attacks}
         except (HTTPError, URLError, TimeoutError, ValueError):
             payload["cwlStatus"] = "unavailable"
         # Les étoiles brutes ne sont pas toutes des étoiles nouvelles pour le clan.
@@ -152,6 +152,30 @@ def main():
             row = totals.get(member["tag"])
             if row:
                 member["warStats"] = dict(row, averageStars=round(row["stars"]/row["attacks"], 2), averageDestruction=round(row["destruction"]/row["attacks"], 2))
+        # Périodes calculées à partir de la date de début des guerres.
+        now = datetime.now(timezone.utc)
+        for period, days in (("week", 7), ("month", 30)):
+            grouped = {}
+            for key, war in wars.items():
+                if key.startswith("cwl:"):
+                    continue
+                try:
+                    started = datetime.strptime(key, "%Y%m%dT%H%M%S.%fZ").replace(tzinfo=timezone.utc)
+                except ValueError:
+                    continue
+                if not now - timedelta(days=days) <= started <= now:
+                    continue
+                for attack in war["attacks"].values():
+                    row = grouped.setdefault(attack["tag"], {"attacks":0,"stars":0,"netStars":0,"triples":0,"destruction":0})
+                    row["attacks"] += 1
+                    row["stars"] += attack["stars"]
+                    row["netStars"] += attack["netStars"]
+                    row["triples"] += int(attack["stars"] == 3)
+                    row["destruction"] += attack["destruction"]
+            for member in payload["members"]:
+                row = grouped.get(member["tag"])
+                if row:
+                    member.setdefault("warPeriods", {})[period] = dict(row, averageStars=round(row["stars"]/row["attacks"],2), averageDestruction=round(row["destruction"]/row["attacks"],2))
         OUT.parent.mkdir(parents=True, exist_ok=True)
         archive_tmp = archive.with_suffix(".tmp")
         archive_tmp.write_text(json.dumps(wars, ensure_ascii=False, indent=2), encoding="utf-8")
