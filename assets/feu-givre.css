@@ -22,3 +22,20 @@ header nav a{padding:9px 10px;border-radius:8px}header nav a:hover{background:#f
 .winter .hero .stats{max-width:760px}
 .winter .hero .stat{backdrop-filter:blur(8px)}
 @media(max-width:650px){.winter .hero{background-position:center top;background-size:auto 100%,auto 55%,cover;background-repeat:no-repeat;min-height:0;padding-top:100px}}
+
+/* Feu & Givre — polished interactive surfaces */
+.hero-crest{filter:drop-shadow(0 6px 12px #071a35aa) drop-shadow(0 0 18px #9bdfff55);animation:crest-arrival .9s ease-out}
+@keyframes crest-arrival{from{opacity:0;transform:translateY(-12px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hero .btn{transition:transform .2s,box-shadow .2s;box-shadow:0 6px 22px #a91f3d55}
+.hero .btn:hover{transform:translateY(-3px);box-shadow:0 8px 26px #e75a7477}
+.hero .secondary-cta{box-shadow:0 6px 22px #1c8bdf55}
+.hero .secondary-cta:hover{box-shadow:0 8px 26px #65caff77}
+.hero .stat{transition:border-color .2s,transform .2s}
+.hero .stat:hover{border-color:#d4efff;transform:translateY(-2px)}
+.heading h2::after{content:"";display:block;width:64px;height:3px;margin:12px auto 0;border-radius:4px;background:linear-gradient(90deg,#258ad0,#c52e49)}
+.audio-controls{background:#ffffff0c;border:1px solid #ffffff25;border-radius:12px;padding:5px 8px}
+#sound{background:#203f60;color:#f2f8ff;border-color:#759abd;font-size:12px;min-height:36px}
+#sound[aria-pressed=true]{border-color:#9cddff}
+.audio-volume{accent-color:#8ad3ff}
+@media(max-width:650px){.audio-controls{max-width:100%;margin:4px 0}.audio-volume{width:75px}.winter .hero{background-size:cover,auto 65%,cover;background-position:center,center top,center}.hero .btn{min-height:44px}.hero .stat{backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.hero-crest{animation:none}.hero .btn,.hero .stat{transition:none}.hero .btn:hover,.hero .stat:hover{transform:none}}
