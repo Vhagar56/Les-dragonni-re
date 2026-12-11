@@ -9,7 +9,17 @@ permissions:
   contents: read
 jobs:
   checks:
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            browser: chromium
+          - os: ubuntu-24.04
+            browser: firefox
+          - os: macos-15
+            browser: webkit
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,7 +28,7 @@ jobs:
       - run: node tests/check-site.cjs
       - run: python3 -m unittest discover -s tests -p test_sync.py
       - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
-      - run: npx playwright install --with-deps chromium webkit firefox
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm install --no-save --package-lock=false @playwright/test@1.56.1 http-server@14.1.1
       - run: |
           cat > playwright.config.cjs <<'EOF'
@@ -29,16 +39,12 @@ jobs:
           curl -fsS -D /tmp/audio-headers -H 'Range: bytes=0-1023' http://127.0.0.1:8000/assets/the-descent.mp3 -o /tmp/audio-range
           grep -E '^HTTP/1\.[01] 206' /tmp/audio-headers
           test "$(wc -c < /tmp/audio-range)" -eq 1024
-          result=0
-          for browser in chromium webkit firefox; do
-            npx playwright test tests/browser.spec.cjs --browser=$browser --trace=retain-on-failure --output=test-results/$browser || result=1
-          done
-          exit $result
+          npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }}
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: diagnostics-navigateurs
+          name: diagnostics-${{ matrix.browser }}
           path: |
             test-results/
             /tmp/site-server.log
