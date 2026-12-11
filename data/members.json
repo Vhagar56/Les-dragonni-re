@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-11T18:22:06.339861+00:00",
+  "updatedAt": "2026-12-11T20:26:56.902529+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 43,
-    "clanPoints": 34200,
-    "warWins": 29,
+    "members": 45,
+    "clanPoints": 34400,
+    "warWins": 30,
     "warLosses": 6,
     "warTies": 2
   },
@@ -17,7 +17,7 @@
       "role": "admin",
       "expLevel": 208,
       "trophies": 445,
-      "builderBaseTrophies": 3080,
+      "builderBaseTrophies": 3074,
       "townHallLevel": 16,
       "donations": 736,
       "donationsReceived": 463,
@@ -54,7 +54,7 @@
     {
       "tag": "#9RP0PQYRY",
       "name": "ACE",
-      "role": "member",
+      "role": "admin",
       "expLevel": 175,
       "trophies": 523,
       "builderBaseTrophies": 2955,
@@ -134,7 +134,7 @@
     {
       "tag": "#GCU0LJ8VR",
       "name": "LIEUTNANT IAP",
-      "role": "member",
+      "role": "admin",
       "expLevel": 92,
       "trophies": 0,
       "builderBaseTrophies": 1067,
@@ -340,8 +340,8 @@
       "name": "kyfran89",
       "role": "admin",
       "expLevel": 95,
-      "trophies": 147,
-      "builderBaseTrophies": 2289,
+      "trophies": 214,
+      "builderBaseTrophies": 2261,
       "townHallLevel": 11,
       "donations": 681,
       "donationsReceived": 770
@@ -360,7 +360,7 @@
     {
       "tag": "#GCUG9V2RY",
       "name": "karpachov",
-      "role": "member",
+      "role": "admin",
       "expLevel": 98,
       "trophies": 0,
       "builderBaseTrophies": 2270,
@@ -589,6 +589,17 @@
           "averageDestruction": 42.0
         }
       }
+    },
+    {
+      "tag": "#G8QRQR20P",
+      "name": "sabo",
+      "role": "member",
+      "expLevel": 71,
+      "trophies": 248,
+      "builderBaseTrophies": 1740,
+      "townHallLevel": 10,
+      "donations": 0,
+      "donationsReceived": 0
     },
     {
       "tag": "#R8RPCQQLJ",
@@ -888,7 +899,7 @@
     {
       "tag": "#YUCCV0009",
       "name": "BRUNO4.0",
-      "role": "member",
+      "role": "admin",
       "expLevel": 63,
       "trophies": 0,
       "builderBaseTrophies": 713,
@@ -1010,12 +1021,52 @@
       }
     },
     {
+      "tag": "#R89QJQ8PJ",
+      "name": "Luffy",
+      "role": "member",
+      "expLevel": 33,
+      "trophies": 218,
+      "builderBaseTrophies": 40,
+      "townHallLevel": 7,
+      "donations": 0,
+      "donationsReceived": 0,
+      "warStats": {
+        "attacks": 2,
+        "stars": 6,
+        "triples": 2,
+        "destruction": 200,
+        "netStars": 6,
+        "averageStars": 3.0,
+        "averageDestruction": 100.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 2,
+          "stars": 6,
+          "netStars": 6,
+          "triples": 2,
+          "destruction": 200,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 2,
+          "stars": 6,
+          "netStars": 6,
+          "triples": 2,
+          "destruction": 200,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        }
+      }
+    },
+    {
       "tag": "#R9VYRQUY9",
       "name": "ilhomaslam",
       "role": "member",
       "expLevel": 26,
       "trophies": 62,
-      "builderBaseTrophies": 717,
+      "builderBaseTrophies": 747,
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 0
