@@ -71,3 +71,40 @@ await button.click();await expect(nav).toBeVisible();await expect(button).toHave
 await page.keyboard.press('Escape');await expect(nav).toBeHidden();await expect(button).toBeFocused();
 await button.click();await nav.locator('a[href="#membres"]').click();await expect(nav).toBeHidden();
 });
+
+for(const mobile of [false,true]){
+test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page})=>{
+ await page.setViewportSize(mobile?{width:390,height:844}:{width:1440,height:900});
+ let loads=0;
+ await page.route('**/chat.html?widget=1',r=>{loads++;return r.fulfill({contentType:'text/html',body:'<!doctype html><button id="inside">Salon test</button><script>document.addEventListener("keydown",e=>{if(e.key==="Escape")parent.postMessage("dragon-chat-close",location.origin)})</script>'})});
+ await page.goto('http://127.0.0.1:8000/');
+ const toggle=page.locator('#dragon-chat-toggle'),panel=page.locator('#dragon-chat-panel'),frame=page.locator('#dragon-chat-frame'),close=page.locator('#dragon-chat-close');
+ await expect(panel).toBeHidden();
+ expect(await frame.getAttribute('src')).toBeNull();
+ expect(loads).toBe(0);
+ await toggle.focus();
+ await page.keyboard.press('Enter');
+ await expect(panel).toBeVisible();
+ await expect(toggle).toHaveAttribute('aria-expanded','true');
+ await expect(close).toBeFocused();
+ await expect(page.frameLocator('#dragon-chat-frame').locator('#inside')).toBeVisible();
+ expect(loads).toBe(1);
+ const bounds=await panel.boundingBox(),viewport=page.viewportSize();
+ expect(bounds.x).toBeGreaterThanOrEqual(0);
+ expect(bounds.y).toBeGreaterThanOrEqual(0);
+ expect(bounds.x+bounds.width).toBeLessThanOrEqual(viewport.width+1);
+ expect(bounds.y+bounds.height).toBeLessThanOrEqual(viewport.height+1);
+ await page.frameLocator('#dragon-chat-frame').locator('#inside').focus();
+ await page.keyboard.press('Escape');
+ await expect(panel).toBeHidden();
+ await expect(toggle).toBeFocused();
+ expect(await frame.getAttribute('src')).toBeNull();
+ await toggle.click();
+ await expect(page.frameLocator('#dragon-chat-frame').locator('#inside')).toBeVisible();
+ expect(loads).toBe(2);
+ await close.click();
+ await expect(panel).toBeHidden();
+ expect(await frame.getAttribute('src')).toBeNull();
+ await expect(toggle).toHaveAttribute('aria-expanded','false');
+});
+}
