@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-11T17:38:19.639952+00:00",
+  "updatedAt": "2026-12-11T19:29:17.289826+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
     "members": 43,
     "clanPoints": 34200,
-    "warWins": 29,
+    "warWins": 30,
     "warLosses": 6,
     "warTies": 2
   },
@@ -54,7 +54,7 @@
     {
       "tag": "#9RP0PQYRY",
       "name": "ACE",
-      "role": "member",
+      "role": "admin",
       "expLevel": 175,
       "trophies": 523,
       "builderBaseTrophies": 2955,
@@ -134,7 +134,7 @@
     {
       "tag": "#GCU0LJ8VR",
       "name": "LIEUTNANT IAP",
-      "role": "member",
+      "role": "admin",
       "expLevel": 92,
       "trophies": 0,
       "builderBaseTrophies": 1067,
@@ -340,7 +340,7 @@
       "name": "kyfran89",
       "role": "admin",
       "expLevel": 95,
-      "trophies": 118,
+      "trophies": 147,
       "builderBaseTrophies": 2289,
       "townHallLevel": 11,
       "donations": 681,
@@ -360,7 +360,7 @@
     {
       "tag": "#GCUG9V2RY",
       "name": "karpachov",
-      "role": "member",
+      "role": "admin",
       "expLevel": 98,
       "trophies": 0,
       "builderBaseTrophies": 2270,
@@ -443,7 +443,7 @@
       "role": "member",
       "expLevel": 84,
       "trophies": 209,
-      "builderBaseTrophies": 2288,
+      "builderBaseTrophies": 2263,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 67
@@ -964,7 +964,7 @@
       "role": "member",
       "expLevel": 32,
       "trophies": 287,
-      "builderBaseTrophies": 721,
+      "builderBaseTrophies": 704,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 0
@@ -1015,7 +1015,7 @@
       "role": "member",
       "expLevel": 26,
       "trophies": 62,
-      "builderBaseTrophies": 717,
+      "builderBaseTrophies": 747,
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 0
