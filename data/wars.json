@@ -225,6 +225,46 @@
         "destruction": 100,
         "defender": "#QGQCLGQQJ",
         "netStars": 1
+      },
+      "59": {
+        "tag": "#R8RPCQQLJ",
+        "name": "Prkince",
+        "stars": 0,
+        "destruction": 9,
+        "defender": "#GR9QQQQ0L",
+        "netStars": 0
+      },
+      "57": {
+        "tag": "#QGRGUQP8Q",
+        "name": "DragoonEleven",
+        "stars": 1,
+        "destruction": 42,
+        "defender": "#GR9QQQQ0L",
+        "netStars": 0
+      },
+      "58": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 1,
+        "destruction": 48,
+        "defender": "#GR9QQQQ0L",
+        "netStars": 0
+      },
+      "56": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 0,
+        "destruction": 27,
+        "defender": "#GR9QQQQ0L",
+        "netStars": 0
+      },
+      "55": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 1,
+        "destruction": 57,
+        "defender": "#GJJJ88JJ2",
+        "netStars": 0
       }
     }
   }
