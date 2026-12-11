@@ -18,6 +18,8 @@ jobs:
             browser: chromium
           - os: ubuntu-24.04
             browser: firefox
+          - os: ubuntu-24.04
+            browser: webkit
           - os: macos-15
             browser: webkit
     runs-on: ${{ matrix.os }}
@@ -45,7 +47,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: diagnostics-${{ matrix.browser }}
+          name: diagnostics-${{ matrix.os }}-${{ matrix.browser }}
           path: |
             test-results/
             /tmp/site-server.log
