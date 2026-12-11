@@ -1,7 +1,8 @@
 name: Qualite du site
 on:
   push:
-    branches: [refonte-v2]
+    branches: [refonte-v2, main]
+    paths: ['index.html', 'chat.html', 'assets/**', 'tests/**', '.github/workflows/quality.yml']
   pull_request:
     branches: [main]
   workflow_dispatch:
