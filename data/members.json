@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T05:47:18.710229+00:00",
+  "updatedAt": "2026-12-11T07:53:39.008530+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -154,35 +154,35 @@
       "trophies": 338,
       "builderBaseTrophies": 2687,
       "townHallLevel": 13,
-      "donations": 1645,
+      "donations": 1747,
       "donationsReceived": 393,
       "warStats": {
-        "attacks": 1,
-        "stars": 3,
+        "attacks": 2,
+        "stars": 5,
         "triples": 1,
-        "destruction": 100,
+        "destruction": 175,
         "netStars": 3,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
+        "averageStars": 2.5,
+        "averageDestruction": 87.5
       },
       "warPeriods": {
         "week": {
-          "attacks": 1,
-          "stars": 3,
+          "attacks": 2,
+          "stars": 5,
           "netStars": 3,
           "triples": 1,
-          "destruction": 100,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "destruction": 175,
+          "averageStars": 2.5,
+          "averageDestruction": 87.5
         },
         "month": {
-          "attacks": 1,
-          "stars": 3,
+          "attacks": 2,
+          "stars": 5,
           "netStars": 3,
           "triples": 1,
-          "destruction": 100,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "destruction": 175,
+          "averageStars": 2.5,
+          "averageDestruction": 87.5
         }
       }
     },
@@ -195,7 +195,7 @@
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
       "donations": 735,
-      "donationsReceived": 704,
+      "donationsReceived": 744,
       "warStats": {
         "attacks": 1,
         "stars": 3,
@@ -348,7 +348,36 @@
       "builderBaseTrophies": 2340,
       "townHallLevel": 12,
       "donations": 113,
-      "donationsReceived": 101
+      "donationsReceived": 173,
+      "warStats": {
+        "attacks": 1,
+        "stars": 3,
+        "triples": 1,
+        "destruction": 100,
+        "netStars": 3,
+        "averageStars": 3.0,
+        "averageDestruction": 100.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 1,
+          "stars": 3,
+          "netStars": 3,
+          "triples": 1,
+          "destruction": 100,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 1,
+          "stars": 3,
+          "netStars": 3,
+          "triples": 1,
+          "destruction": 100,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        }
+      }
     },
     {
       "tag": "#QLYQ2J9YU",
@@ -432,7 +461,36 @@
       "builderBaseTrophies": 1197,
       "townHallLevel": 10,
       "donations": 52,
-      "donationsReceived": 166
+      "donationsReceived": 166,
+      "warStats": {
+        "attacks": 1,
+        "stars": 3,
+        "triples": 1,
+        "destruction": 100,
+        "netStars": 3,
+        "averageStars": 3.0,
+        "averageDestruction": 100.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 1,
+          "stars": 3,
+          "netStars": 3,
+          "triples": 1,
+          "destruction": 100,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 1,
+          "stars": 3,
+          "netStars": 3,
+          "triples": 1,
+          "destruction": 100,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        }
+      }
     },
     {
       "tag": "#R8RGQJVPP",
@@ -493,7 +551,7 @@
       "trophies": 205,
       "builderBaseTrophies": 1563,
       "townHallLevel": 10,
-      "donations": 124,
+      "donations": 134,
       "donationsReceived": 66,
       "warStats": {
         "attacks": 1,
