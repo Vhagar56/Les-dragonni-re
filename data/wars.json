@@ -209,6 +209,22 @@
         "destruction": 100,
         "defender": "#GRQ0QQVLL",
         "netStars": 3
+      },
+      "53": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 1,
+        "destruction": 76,
+        "defender": "#GR9QQQQ0L",
+        "netStars": 1
+      },
+      "54": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QGQCLGQQJ",
+        "netStars": 1
       }
     }
   }

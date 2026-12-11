@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-11T08:56:16.900216+00:00",
+  "updatedAt": "2026-12-11T10:42:48.634281+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
     "members": 45,
-    "clanPoints": 35800,
+    "clanPoints": 35500,
     "warWins": 29,
     "warLosses": 6,
     "warTies": 2
@@ -20,7 +20,36 @@
       "builderBaseTrophies": 3080,
       "townHallLevel": 16,
       "donations": 694,
-      "donationsReceived": 360
+      "donationsReceived": 463,
+      "warStats": {
+        "attacks": 2,
+        "stars": 4,
+        "triples": 1,
+        "destruction": 176,
+        "netStars": 2,
+        "averageStars": 2.0,
+        "averageDestruction": 88.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 2,
+          "stars": 4,
+          "netStars": 2,
+          "triples": 1,
+          "destruction": 176,
+          "averageStars": 2.0,
+          "averageDestruction": 88.0
+        },
+        "month": {
+          "attacks": 2,
+          "stars": 4,
+          "netStars": 2,
+          "triples": 1,
+          "destruction": 176,
+          "averageStars": 2.0,
+          "averageDestruction": 88.0
+        }
+      }
     },
     {
       "tag": "#9RP0PQYRY",
@@ -30,7 +59,7 @@
       "trophies": 431,
       "builderBaseTrophies": 2965,
       "townHallLevel": 15,
-      "donations": 261,
+      "donations": 314,
       "donationsReceived": 414,
       "warStats": {
         "attacks": 2,
@@ -114,17 +143,6 @@
       "donationsReceived": 0
     },
     {
-      "tag": "#PGGPR0298",
-      "name": "♣️shanks♣️",
-      "role": "member",
-      "expLevel": 171,
-      "trophies": 481,
-      "builderBaseTrophies": 2616,
-      "townHallLevel": 15,
-      "donations": 330,
-      "donationsReceived": 0
-    },
-    {
       "tag": "#R8PCYGJVV",
       "name": "Selfoss",
       "role": "admin",
@@ -152,7 +170,7 @@
       "role": "coLeader",
       "expLevel": 121,
       "trophies": 338,
-      "builderBaseTrophies": 2687,
+      "builderBaseTrophies": 2691,
       "townHallLevel": 13,
       "donations": 1747,
       "donationsReceived": 393,
@@ -185,6 +203,17 @@
           "averageDestruction": 87.5
         }
       }
+    },
+    {
+      "tag": "#PGLV0P2Y",
+      "name": "SkyroZz",
+      "role": "member",
+      "expLevel": 202,
+      "trophies": 0,
+      "builderBaseTrophies": 1863,
+      "townHallLevel": 15,
+      "donations": 50,
+      "donationsReceived": 0
     },
     {
       "tag": "#RPQYPQ220",
@@ -321,9 +350,9 @@
       "tag": "#R2LRJVLUC",
       "name": "kyfran89",
       "role": "admin",
-      "expLevel": 94,
-      "trophies": 98,
-      "builderBaseTrophies": 2302,
+      "expLevel": 95,
+      "trophies": 107,
+      "builderBaseTrophies": 2289,
       "townHallLevel": 11,
       "donations": 639,
       "donationsReceived": 770
@@ -792,7 +821,7 @@
       "name": "DragoonEight",
       "role": "admin",
       "expLevel": 74,
-      "trophies": 0,
+      "trophies": 10,
       "builderBaseTrophies": 1243,
       "townHallLevel": 8,
       "donations": 0,
