@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T16:32:03.548967+00:00",
+  "updatedAt": "2026-12-11T18:22:06.339861+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -161,7 +161,7 @@
       "trophies": 214,
       "builderBaseTrophies": 1446,
       "townHallLevel": 14,
-      "donations": 0,
+      "donations": 20,
       "donationsReceived": 0
     },
     {
@@ -172,7 +172,7 @@
       "trophies": 338,
       "builderBaseTrophies": 2707,
       "townHallLevel": 13,
-      "donations": 1900,
+      "donations": 1966,
       "donationsReceived": 393,
       "warStats": {
         "attacks": 2,
@@ -264,7 +264,7 @@
       "builderBaseTrophies": 1528,
       "townHallLevel": 12,
       "donations": 930,
-      "donationsReceived": 674,
+      "donationsReceived": 716,
       "warStats": {
         "attacks": 2,
         "stars": 5,
@@ -306,32 +306,32 @@
       "donations": 230,
       "donationsReceived": 831,
       "warStats": {
-        "attacks": 1,
+        "attacks": 2,
         "stars": 3,
         "triples": 1,
-        "destruction": 100,
+        "destruction": 147,
         "netStars": 3,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
+        "averageStars": 1.5,
+        "averageDestruction": 73.5
       },
       "warPeriods": {
         "week": {
-          "attacks": 1,
+          "attacks": 2,
           "stars": 3,
           "netStars": 3,
           "triples": 1,
-          "destruction": 100,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "destruction": 147,
+          "averageStars": 1.5,
+          "averageDestruction": 73.5
         },
         "month": {
-          "attacks": 1,
+          "attacks": 2,
           "stars": 3,
           "netStars": 3,
           "triples": 1,
-          "destruction": 100,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "destruction": 147,
+          "averageStars": 1.5,
+          "averageDestruction": 73.5
         }
       }
     },
@@ -340,10 +340,10 @@
       "name": "kyfran89",
       "role": "admin",
       "expLevel": 95,
-      "trophies": 118,
+      "trophies": 147,
       "builderBaseTrophies": 2289,
       "townHallLevel": 11,
-      "donations": 639,
+      "donations": 681,
       "donationsReceived": 770
     },
     {
@@ -443,7 +443,7 @@
       "role": "member",
       "expLevel": 84,
       "trophies": 209,
-      "builderBaseTrophies": 2288,
+      "builderBaseTrophies": 2263,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 67
@@ -469,6 +469,46 @@
       "townHallLevel": 12,
       "donations": 0,
       "donationsReceived": 0
+    },
+    {
+      "tag": "#R8RGQJVPP",
+      "name": "Soldier 4",
+      "role": "admin",
+      "expLevel": 55,
+      "trophies": 236,
+      "builderBaseTrophies": 466,
+      "townHallLevel": 10,
+      "donations": 12,
+      "donationsReceived": 501,
+      "warStats": {
+        "attacks": 2,
+        "stars": 6,
+        "triples": 2,
+        "destruction": 200,
+        "netStars": 3,
+        "averageStars": 3.0,
+        "averageDestruction": 100.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 2,
+          "stars": 6,
+          "netStars": 3,
+          "triples": 2,
+          "destruction": 200,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 2,
+          "stars": 6,
+          "netStars": 3,
+          "triples": 2,
+          "destruction": 200,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        }
+      }
     },
     {
       "tag": "#GLQRU0JPV",
@@ -507,46 +547,6 @@
           "destruction": 127,
           "averageStars": 1.5,
           "averageDestruction": 63.5
-        }
-      }
-    },
-    {
-      "tag": "#R8RGQJVPP",
-      "name": "Soldier 4",
-      "role": "admin",
-      "expLevel": 54,
-      "trophies": 11,
-      "builderBaseTrophies": 466,
-      "townHallLevel": 10,
-      "donations": 12,
-      "donationsReceived": 435,
-      "warStats": {
-        "attacks": 1,
-        "stars": 3,
-        "triples": 1,
-        "destruction": 100,
-        "netStars": 3,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 1,
-          "stars": 3,
-          "netStars": 3,
-          "triples": 1,
-          "destruction": 100,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 1,
-          "stars": 3,
-          "netStars": 3,
-          "triples": 1,
-          "destruction": 100,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
         }
       }
     },
@@ -964,7 +964,7 @@
       "role": "member",
       "expLevel": 32,
       "trophies": 287,
-      "builderBaseTrophies": 721,
+      "builderBaseTrophies": 704,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 0
@@ -973,12 +973,41 @@
       "tag": "#RP2RUCVR8",
       "name": "Soldier 5",
       "role": "member",
-      "expLevel": 20,
+      "expLevel": 22,
       "trophies": 250,
       "builderBaseTrophies": 155,
       "townHallLevel": 7,
       "donations": 0,
-      "donationsReceived": 130
+      "donationsReceived": 150,
+      "warStats": {
+        "attacks": 2,
+        "stars": 3,
+        "triples": 0,
+        "destruction": 129,
+        "netStars": 0,
+        "averageStars": 1.5,
+        "averageDestruction": 64.5
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 2,
+          "stars": 3,
+          "netStars": 0,
+          "triples": 0,
+          "destruction": 129,
+          "averageStars": 1.5,
+          "averageDestruction": 64.5
+        },
+        "month": {
+          "attacks": 2,
+          "stars": 3,
+          "netStars": 0,
+          "triples": 0,
+          "destruction": 129,
+          "averageStars": 1.5,
+          "averageDestruction": 64.5
+        }
+      }
     },
     {
       "tag": "#R9VYRQUY9",
@@ -1000,7 +1029,36 @@
       "builderBaseTrophies": 155,
       "townHallLevel": 7,
       "donations": 0,
-      "donationsReceived": 0
+      "donationsReceived": 0,
+      "warStats": {
+        "attacks": 1,
+        "stars": 0,
+        "triples": 0,
+        "destruction": 5,
+        "netStars": 0,
+        "averageStars": 0.0,
+        "averageDestruction": 5.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 1,
+          "stars": 0,
+          "netStars": 0,
+          "triples": 0,
+          "destruction": 5,
+          "averageStars": 0.0,
+          "averageDestruction": 5.0
+        },
+        "month": {
+          "attacks": 1,
+          "stars": 0,
+          "netStars": 0,
+          "triples": 0,
+          "destruction": 5,
+          "averageStars": 0.0,
+          "averageDestruction": 5.0
+        }
+      }
     },
     {
       "tag": "#GJ8LJ9Q8L",

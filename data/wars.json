@@ -281,6 +281,46 @@
         "destruction": 60,
         "defender": "#GR9QQQQ0L",
         "netStars": 1
+      },
+      "64": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2C0QG0CR",
+        "netStars": 0
+      },
+      "63": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 0,
+        "destruction": 47,
+        "defender": "#QLVRPQ290",
+        "netStars": 0
+      },
+      "66": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 1,
+        "destruction": 64,
+        "defender": "#RL8RQ0GYP",
+        "netStars": 0
+      },
+      "67": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 2,
+        "destruction": 65,
+        "defender": "#R8J8LLVPQ",
+        "netStars": 0
+      },
+      "65": {
+        "tag": "#R0JGYVRY2",
+        "name": "The King",
+        "stars": 0,
+        "destruction": 5,
+        "defender": "#QLVRPQ290",
+        "netStars": 0
       }
     }
   }
