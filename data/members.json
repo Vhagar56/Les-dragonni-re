@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-11T09:55:02.328547+00:00",
+  "updatedAt": "2026-12-11T11:40:40.450881+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 45,
+    "members": 44,
     "clanPoints": 35500,
     "warWins": 29,
     "warLosses": 6,
@@ -20,7 +20,36 @@
       "builderBaseTrophies": 3080,
       "townHallLevel": 16,
       "donations": 694,
-      "donationsReceived": 360
+      "donationsReceived": 463,
+      "warStats": {
+        "attacks": 2,
+        "stars": 4,
+        "triples": 1,
+        "destruction": 176,
+        "netStars": 2,
+        "averageStars": 2.0,
+        "averageDestruction": 88.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 2,
+          "stars": 4,
+          "netStars": 2,
+          "triples": 1,
+          "destruction": 176,
+          "averageStars": 2.0,
+          "averageDestruction": 88.0
+        },
+        "month": {
+          "attacks": 2,
+          "stars": 4,
+          "netStars": 2,
+          "triples": 1,
+          "destruction": 176,
+          "averageStars": 2.0,
+          "averageDestruction": 88.0
+        }
+      }
     },
     {
       "tag": "#9RP0PQYRY",
@@ -28,10 +57,10 @@
       "role": "member",
       "expLevel": 175,
       "trophies": 431,
-      "builderBaseTrophies": 2965,
+      "builderBaseTrophies": 2955,
       "townHallLevel": 15,
-      "donations": 261,
-      "donationsReceived": 414,
+      "donations": 0,
+      "donationsReceived": 0,
       "warStats": {
         "attacks": 2,
         "stars": 6,
@@ -141,7 +170,7 @@
       "role": "coLeader",
       "expLevel": 121,
       "trophies": 338,
-      "builderBaseTrophies": 2691,
+      "builderBaseTrophies": 2707,
       "townHallLevel": 13,
       "donations": 1747,
       "donationsReceived": 393,
@@ -183,7 +212,7 @@
       "trophies": 0,
       "builderBaseTrophies": 1863,
       "townHallLevel": 15,
-      "donations": 0,
+      "donations": 50,
       "donationsReceived": 0
     },
     {
@@ -321,9 +350,9 @@
       "tag": "#R2LRJVLUC",
       "name": "kyfran89",
       "role": "admin",
-      "expLevel": 94,
-      "trophies": 98,
-      "builderBaseTrophies": 2302,
+      "expLevel": 95,
+      "trophies": 118,
+      "builderBaseTrophies": 2289,
       "townHallLevel": 11,
       "donations": 639,
       "donationsReceived": 770
@@ -345,7 +374,7 @@
       "role": "member",
       "expLevel": 97,
       "trophies": 0,
-      "builderBaseTrophies": 2340,
+      "builderBaseTrophies": 2350,
       "townHallLevel": 12,
       "donations": 113,
       "donationsReceived": 173,
@@ -932,46 +961,6 @@
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 130
-    },
-    {
-      "tag": "#R89QJQ8PJ",
-      "name": "Luffy",
-      "role": "member",
-      "expLevel": 33,
-      "trophies": 218,
-      "builderBaseTrophies": 40,
-      "townHallLevel": 7,
-      "donations": 0,
-      "donationsReceived": 0,
-      "warStats": {
-        "attacks": 2,
-        "stars": 6,
-        "triples": 2,
-        "destruction": 200,
-        "netStars": 6,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        }
-      }
     },
     {
       "tag": "#R9VYRQUY9",
