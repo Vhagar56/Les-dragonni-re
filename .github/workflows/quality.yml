@@ -18,15 +18,18 @@ jobs:
       - run: node tests/check-site.cjs
       - run: python3 -m unittest discover -s tests -p test_sync.py
       - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
-      - run: npx playwright install --with-deps chromium webkit
+      - run: npx playwright install --with-deps chromium webkit firefox
       - run: |
           cat > playwright.config.cjs <<'EOF'
           module.exports = { use: { screenshot: 'only-on-failure', video: 'retain-on-failure' } };
           EOF
           python3 -m http.server 8000 > /tmp/site-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
-          npx playwright test tests/browser.spec.cjs --browser=chromium --trace=retain-on-failure --output=test-results/chromium
-          npx playwright test tests/browser.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/webkit
+          result=0
+          for browser in chromium webkit firefox; do
+            npx playwright test tests/browser.spec.cjs --browser=$browser --trace=retain-on-failure --output=test-results/$browser || result=1
+          done
+          exit $result
 
       - uses: actions/upload-artifact@v4
         if: always()
