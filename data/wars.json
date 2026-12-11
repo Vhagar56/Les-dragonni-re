@@ -265,6 +265,22 @@
         "destruction": 57,
         "defender": "#GJJJ88JJ2",
         "netStars": 0
+      },
+      "61": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 2,
+        "destruction": 66,
+        "defender": "#QLVRPQ290",
+        "netStars": 0
+      },
+      "60": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 2,
+        "destruction": 60,
+        "defender": "#GR9QQQQ0L",
+        "netStars": 1
       }
     }
   }
