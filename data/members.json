@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-11T07:53:39.008530+00:00",
+  "updatedAt": "2026-12-11T09:55:02.328547+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
     "members": 45,
-    "clanPoints": 35800,
+    "clanPoints": 35500,
     "warWins": 29,
     "warLosses": 6,
     "warTies": 2
@@ -71,7 +71,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 189,
-      "donationsReceived": 418,
+      "donationsReceived": 420,
       "warStats": {
         "attacks": 2,
         "stars": 4,
@@ -114,17 +114,6 @@
       "donationsReceived": 0
     },
     {
-      "tag": "#PGGPR0298",
-      "name": "♣️shanks♣️",
-      "role": "member",
-      "expLevel": 171,
-      "trophies": 481,
-      "builderBaseTrophies": 2616,
-      "townHallLevel": 15,
-      "donations": 330,
-      "donationsReceived": 0
-    },
-    {
       "tag": "#R8PCYGJVV",
       "name": "Selfoss",
       "role": "admin",
@@ -152,7 +141,7 @@
       "role": "coLeader",
       "expLevel": 121,
       "trophies": 338,
-      "builderBaseTrophies": 2687,
+      "builderBaseTrophies": 2691,
       "townHallLevel": 13,
       "donations": 1747,
       "donationsReceived": 393,
@@ -185,6 +174,17 @@
           "averageDestruction": 87.5
         }
       }
+    },
+    {
+      "tag": "#PGLV0P2Y",
+      "name": "SkyroZz",
+      "role": "member",
+      "expLevel": 202,
+      "trophies": 0,
+      "builderBaseTrophies": 1863,
+      "townHallLevel": 15,
+      "donations": 0,
+      "donationsReceived": 0
     },
     {
       "tag": "#RPQYPQ220",
@@ -423,7 +423,7 @@
       "tag": "#GJ8JG2PU2",
       "name": "Drakkaris",
       "role": "member",
-      "expLevel": 83,
+      "expLevel": 84,
       "trophies": 209,
       "builderBaseTrophies": 2288,
       "townHallLevel": 11,
@@ -792,7 +792,7 @@
       "name": "DragoonEight",
       "role": "admin",
       "expLevel": 74,
-      "trophies": 0,
+      "trophies": 10,
       "builderBaseTrophies": 1243,
       "townHallLevel": 8,
       "donations": 0,
