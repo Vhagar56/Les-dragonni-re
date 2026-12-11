@@ -185,6 +185,30 @@
         "destruction": 100,
         "defender": "#GJRG9JRR0",
         "netStars": 3
+      },
+      "49": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 2,
+        "destruction": 75,
+        "defender": "#QGQCLGQQJ",
+        "netStars": 0
+      },
+      "47": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2C0QG0CR",
+        "netStars": 3
+      },
+      "48": {
+        "tag": "#GCUG9V2RY",
+        "name": "karpachov",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GRQ0QQVLL",
+        "netStars": 3
       }
     }
   }
