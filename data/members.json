@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-11T20:26:56.902529+00:00",
+  "updatedAt": "2026-12-11T22:02:59.461836+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 45,
-    "clanPoints": 34400,
+    "members": 44,
+    "clanPoints": 33000,
     "warWins": 30,
     "warLosses": 6,
     "warTies": 2
@@ -59,8 +59,8 @@
       "trophies": 523,
       "builderBaseTrophies": 2955,
       "townHallLevel": 15,
-      "donations": 82,
-      "donationsReceived": 166,
+      "donations": 0,
+      "donationsReceived": 0,
       "warStats": {
         "attacks": 2,
         "stars": 6,
@@ -154,17 +154,6 @@
       "donationsReceived": 42
     },
     {
-      "tag": "#G2YPLJRR0",
-      "name": "islark",
-      "role": "member",
-      "expLevel": 146,
-      "trophies": 214,
-      "builderBaseTrophies": 1446,
-      "townHallLevel": 14,
-      "donations": 20,
-      "donationsReceived": 0
-    },
-    {
       "tag": "#GLG8PUGYG",
       "name": "vhagar",
       "role": "coLeader",
@@ -248,7 +237,7 @@
       "tag": "#LP2VRVUYC",
       "name": "Rama",
       "role": "coLeader",
-      "expLevel": 118,
+      "expLevel": 119,
       "trophies": 0,
       "builderBaseTrophies": 2203,
       "townHallLevel": 14,
@@ -263,7 +252,7 @@
       "trophies": 324,
       "builderBaseTrophies": 1528,
       "townHallLevel": 12,
-      "donations": 930,
+      "donations": 997,
       "donationsReceived": 716,
       "warStats": {
         "attacks": 2,
@@ -304,7 +293,7 @@
       "builderBaseTrophies": 1338,
       "townHallLevel": 11,
       "donations": 230,
-      "donationsReceived": 831,
+      "donationsReceived": 898,
       "warStats": {
         "attacks": 2,
         "stars": 3,
@@ -593,7 +582,7 @@
     {
       "tag": "#G8QRQR20P",
       "name": "sabo",
-      "role": "member",
+      "role": "admin",
       "expLevel": 71,
       "trophies": 248,
       "builderBaseTrophies": 1740,
@@ -810,7 +799,7 @@
       "name": "Archeum",
       "role": "admin",
       "expLevel": 43,
-      "trophies": 17,
+      "trophies": 88,
       "builderBaseTrophies": 84,
       "townHallLevel": 8,
       "donations": 35,
@@ -983,13 +972,13 @@
     {
       "tag": "#RP2RUCVR8",
       "name": "Soldier 5",
-      "role": "member",
+      "role": "admin",
       "expLevel": 22,
       "trophies": 250,
       "builderBaseTrophies": 155,
       "townHallLevel": 7,
       "donations": 0,
-      "donationsReceived": 150,
+      "donationsReceived": 0,
       "warStats": {
         "attacks": 2,
         "stars": 3,
@@ -1023,7 +1012,7 @@
     {
       "tag": "#R89QJQ8PJ",
       "name": "Luffy",
-      "role": "member",
+      "role": "admin",
       "expLevel": 33,
       "trophies": 218,
       "builderBaseTrophies": 40,
