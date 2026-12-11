@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-11T10:42:48.634281+00:00",
+  "updatedAt": "2026-12-11T12:23:13.867721+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 45,
+    "members": 44,
     "clanPoints": 35500,
     "warWins": 29,
     "warLosses": 6,
@@ -56,11 +56,11 @@
       "name": "ACE",
       "role": "member",
       "expLevel": 175,
-      "trophies": 431,
-      "builderBaseTrophies": 2965,
+      "trophies": 443,
+      "builderBaseTrophies": 2955,
       "townHallLevel": 15,
-      "donations": 314,
-      "donationsReceived": 414,
+      "donations": 0,
+      "donationsReceived": 0,
       "warStats": {
         "attacks": 2,
         "stars": 6,
@@ -170,7 +170,7 @@
       "role": "coLeader",
       "expLevel": 121,
       "trophies": 338,
-      "builderBaseTrophies": 2691,
+      "builderBaseTrophies": 2707,
       "townHallLevel": 13,
       "donations": 1747,
       "donationsReceived": 393,
@@ -351,7 +351,7 @@
       "name": "kyfran89",
       "role": "admin",
       "expLevel": 95,
-      "trophies": 107,
+      "trophies": 118,
       "builderBaseTrophies": 2289,
       "townHallLevel": 11,
       "donations": 639,
@@ -374,7 +374,7 @@
       "role": "member",
       "expLevel": 97,
       "trophies": 0,
-      "builderBaseTrophies": 2340,
+      "builderBaseTrophies": 2281,
       "townHallLevel": 12,
       "donations": 113,
       "donationsReceived": 173,
@@ -577,7 +577,7 @@
       "name": "Prkince",
       "role": "admin",
       "expLevel": 73,
-      "trophies": 205,
+      "trophies": 235,
       "builderBaseTrophies": 1563,
       "townHallLevel": 10,
       "donations": 134,
@@ -961,46 +961,6 @@
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 130
-    },
-    {
-      "tag": "#R89QJQ8PJ",
-      "name": "Luffy",
-      "role": "member",
-      "expLevel": 33,
-      "trophies": 218,
-      "builderBaseTrophies": 40,
-      "townHallLevel": 7,
-      "donations": 0,
-      "donationsReceived": 0,
-      "warStats": {
-        "attacks": 2,
-        "stars": 6,
-        "triples": 2,
-        "destruction": 200,
-        "netStars": 6,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        }
-      }
     },
     {
       "tag": "#R9VYRQUY9",
