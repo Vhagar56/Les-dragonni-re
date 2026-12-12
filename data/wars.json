@@ -323,5 +323,106 @@
         "netStars": 0
       }
     }
+  },
+  "20261212T194324.000Z": {
+    "state": "inWar",
+    "attacks": {
+      "6": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 2,
+        "destruction": 91,
+        "defender": "#L2UVP8PUL",
+        "netStars": 2
+      },
+      "1": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QYGGY2QLL",
+        "netStars": 3
+      },
+      "5": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9J0PLRVQ",
+        "netStars": 3
+      },
+      "2": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QCQLLRQYL",
+        "netStars": 3
+      },
+      "11": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LL0RVRUV2",
+        "netStars": 3
+      },
+      "7": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#9Y890JQ82",
+        "netStars": 3
+      },
+      "12": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#2JVV9PRVP",
+        "netStars": 3
+      },
+      "9": {
+        "tag": "#GJ8JG2PU2",
+        "name": "Drakkaris",
+        "stars": 2,
+        "destruction": 90,
+        "defender": "#LGCPJ2GR9",
+        "netStars": 2
+      },
+      "10": {
+        "tag": "#R8RPCQQLJ",
+        "name": "Prkince",
+        "stars": 2,
+        "destruction": 89,
+        "defender": "#RYVGYL8LU",
+        "netStars": 2
+      },
+      "8": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QURYUJJ2G",
+        "netStars": 3
+      },
+      "3": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 2,
+        "destruction": 79,
+        "defender": "#G8PU0YLQR",
+        "netStars": 2
+      },
+      "4": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GPRYGVVJU",
+        "netStars": 3
+      }
+    }
   }
 }
