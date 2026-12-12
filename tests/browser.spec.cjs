@@ -125,10 +125,10 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  from:table=>{let inserted=null,filters=[];
  const q={
  select:()=>q,eq:(k,v)=>{filters.push([k,v]);return q},order:()=>q,limit:()=>q,
- insert:value=>{inserted=value;return q},
+ insert:value=>{inserted=value;if(table==='chat_messages'){messages.push({id:messages.length+1,author_id:uid,body:value.body,created_at:new Date().toISOString()})}return q},
  maybeSingle:async()=>({data:table==='chat_profiles'?{nickname:'Test Dragon'}:null,error:null}),
  then(resolve){let data=[];
- if(table==='chat_messages'){if(inserted){messages.push({id:messages.length+1,author_id:uid,body:inserted.body,created_at:new Date().toISOString()});data=[messages[messages.length-1]]}else data=messages.slice()}
+ if(table==='chat_messages'){data=messages.slice()}
  if(table==='chat_profiles')data=[{user_id:uid,nickname:'Test Dragon'}];
  if(table==='chat_verified_names')data=[];
  return resolve({data,error:null})}
