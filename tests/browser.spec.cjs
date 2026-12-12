@@ -115,8 +115,7 @@ test('Tchat flottant : aucun chargement du salon avant ouverture',async({page})=
  expect(await page.locator('#dragon-chat-frame').getAttribute('src')).toBeNull();
 });
 
-test('Chat : envoi et réception dans le salon intégré (service simulé)',async({page})=>{
- const messages=[];
+test('Chat : envoi et réception dans la bulle intégrée (service simulé)',async({page})=>{
  await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://preview-chat.invalid',publishableKey:'test'}}));
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
  const uid='11111111-1111-4111-8111-111111111111';let messages=[];
@@ -136,11 +135,13 @@ test('Chat : envoi et réception dans le salon intégré (service simulé)',asyn
  };return q}
  }}
  `}));
- await page.goto('http://127.0.0.1:8000/chat.html?widget=1');
- await expect(page.locator('#room')).toBeVisible();
- await expect(page.locator('#send')).toBeVisible();
- await page.locator('#body').fill('Message de test reçu');
- await page.locator('#send button').click();
- await expect(page.locator('#messages')).toContainText('Message de test reçu');
- await expect(page.locator('#body')).toHaveValue('');
+ await page.goto('http://127.0.0.1:8000/');
+ await page.locator('#dragon-chat-toggle').click();
+ const chat=page.frameLocator('#dragon-chat-frame');
+ await expect(chat.locator('#room')).toBeVisible();
+ await expect(chat.locator('#send')).toBeVisible();
+ await chat.locator('#body').fill('Message de test reçu');
+ await chat.locator('#send button').click();
+ await expect(chat.locator('#messages')).toContainText('Message de test reçu');
+ await expect(chat.locator('#body')).toHaveValue('');
 });
