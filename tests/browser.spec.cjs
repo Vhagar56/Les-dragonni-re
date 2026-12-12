@@ -168,7 +168,7 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  await expect(chat.locator('#messages')).toContainText('Message de test reçu');
  await expect(chat.locator('#body')).toHaveValue('');
  await chat.locator('body').evaluate(()=>window.__chatMock.setSubscriptionState('CHANNEL_ERROR'));
- await expect(chat.locator('#status')).toContainText('actualisation automatique toutes les 10 secondes');
+ await expect(chat.locator('#realtimeStatus')).toContainText('actualisation automatique toutes les 10 secondes');
 });
 
 
