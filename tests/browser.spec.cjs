@@ -115,7 +115,7 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
 });
 }
 
-test('Tchat flottant : aucun chargement du service avant ouverture',async({page})=>{
+test('Tchat flottant : aucun chargement du salon avant ouverture',async({page})=>{
  const requests=[];
  page.on('request',r=>{if(/chat-config\.json|supabase-js|chat\.html\?widget=1/.test(r.url()))requests.push(r.url())});
  await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon test</p>'}));
