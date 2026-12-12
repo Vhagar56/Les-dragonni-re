@@ -119,11 +119,11 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  const jsErrors=[];page.on('pageerror',e=>jsErrors.push(e.message));
  await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://preview-chat.invalid',publishableKey:'test'}}));
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
- const uid='11111111-1111-4111-8111-111111111111';let messages=[],listener=null;window.__chatMock={inserts:0,reads:0,subscriptions:0,removed:0,emit:body=>{const message={id:messages.length+1,author_id:'22222222-2222-4222-8222-222222222222',body,created_at:new Date().toISOString()};messages.push(message);listener?.({new:message})}};
+ const uid='11111111-1111-4111-8111-111111111111';let messages=[],listener=null,subscriptionState=null;window.__chatMock={inserts:0,reads:0,subscriptions:0,removed:0,emit:body=>{const message={id:messages.length+1,author_id:'22222222-2222-4222-8222-222222222222',body,created_at:new Date().toISOString()};messages.push(message);listener?.({new:message})},setSubscriptionState:state=>subscriptionState?.(state,new Error('test'))};
  export function createClient(){return {
  auth:{getUser:async()=>({data:{user:{id:uid}}})},
  rpc:async name=>({data:name==='is_chat_member',error:null}),
- channel:()=>{const ch={on:(event,filter,callback)=>{listener=callback;return ch},subscribe:callback=>{window.__chatMock.subscriptions++;callback('SUBSCRIBED');return ch}};return ch},
+ channel:()=>{const ch={on:(event,filter,callback)=>{listener=callback;return ch},subscribe:callback=>{window.__chatMock.subscriptions++;subscriptionState=callback;callback('SUBSCRIBED');return ch}};return ch},
  removeChannel:async()=>{window.__chatMock.removed++},
  from:table=>{let inserted=null,filters=[];
  const q={
@@ -167,6 +167,8 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  await expect(chat.locator('#messages')).toContainText('Message temps réel');
  await expect(chat.locator('#messages')).toContainText('Message de test reçu');
  await expect(chat.locator('#body')).toHaveValue('');
+ await chat.locator('body').evaluate(()=>window.__chatMock.setSubscriptionState('CHANNEL_ERROR'));
+ await expect(chat.locator('#status')).toContainText('actualisation automatique toutes les 10 secondes');
 });
 
 
