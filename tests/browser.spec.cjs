@@ -143,8 +143,10 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  await expect(chat.locator('#send')).toBeVisible();
  await expect(chat.locator('#send button')).toBeEnabled();
  const formState=await chat.locator('#send').evaluate(form=>{window.__formEvents={clicks:0,submits:0};form.addEventListener('click',()=>window.__formEvents.clicks++,true);form.addEventListener('submit',()=>window.__formEvents.submits++,true);const button=form.querySelector('button');return {valid:form.checkValidity(),buttonType:button.type,buttonDisabled:button.disabled,handler:typeof form.onsubmit}});
- await chat.locator('#body').fill('Message de test reçu');
- const validAfterFill=await chat.locator('#send').evaluate(form=>form.checkValidity());
+ const message=chat.locator('#send textarea#body');
+ await message.pressSequentially('Message de test reçu');
+ await expect(message).toHaveValue('Message de test reçu');
+ const validAfterFill=await chat.locator('#send').evaluate(form=>({valid:form.checkValidity(),invalid:[...form.elements].filter(el=>el.validity&&!el.validity.valid).map(el=>({id:el.id,message:el.validationMessage,value:el.value}))}));
  await chat.locator('#send button').click();
  const eventState=await chat.locator('body').evaluate(()=>window.__formEvents);
  const submitObserved=eventState.submits>0;
@@ -152,7 +154,7 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  expect(formState.handler,'gestionnaire submit installé avant le clic').toBe('function');
  expect(formState.buttonType).toBe('submit');
  expect(formState.buttonDisabled).toBe(false);
- expect(validAfterFill,'formulaire valide avant clic').toBe(true);
+ expect(validAfterFill,'formulaire valide avant clic').toEqual({valid:true,invalid:[]});
  expect(eventState.clicks,'clic reçu par le formulaire').toBeGreaterThan(0);
  expect(submitObserved,'le formulaire doit émettre submit après le clic').toBe(true);
  expect(jsErrors,'aucune erreur JavaScript après le clic').toEqual([]);
