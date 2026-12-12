@@ -117,4 +117,23 @@ setInterval(()=>{if(!document.hidden)loadClan()},300000);
 <script>
 (()=>{const a=document.getElementById('clan-track'),b=document.getElementById('clan-audio-toggle'),s=document.getElementById('clan-audio-status');let pending=false,armed=true;try{a.volume=0.12;a.muted=false}catch{}function sync(){b.setAttribute('aria-pressed',String(!a.paused));b.textContent='♫';b.title=a.paused?'Activer la musique':'Mettre la musique en pause';b.setAttribute('aria-label',b.title)}function play(manual=false){if(pending||!a.paused)return;pending=true;try{Promise.resolve(a.play()).then(()=>{armed=false;s.textContent='';sync()}).catch(e=>{if(manual||e.name!=='NotAllowedError')s.textContent='Lecture indisponible. Réessaie.'}).finally(()=>{pending=false})}catch{pending=false;if(manual)s.textContent='Lecture indisponible. Réessaie.'}}b.addEventListener('click',()=>{armed=false;if(!a.paused){a.pause();sync();return}play(true)});function firstInteraction(e){if(!armed||b.contains(e.target))return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;play()}document.addEventListener('click',firstInteraction);document.addEventListener('keydown',firstInteraction);a.addEventListener('play',sync);a.addEventListener('pause',sync);a.addEventListener('error',()=>{s.textContent='Musique indisponible';sync()});sync();play()})();
 </script>
+<style>
+#dragon-chat{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-family:Inter,Arial,sans-serif}
+#dragon-chat [hidden]{display:none!important}
+#dragon-chat button{cursor:pointer;color:#fff;background:linear-gradient(145deg,#244b70,#142c48);border:1px solid #a9d8ff;font:700 14px Inter,Arial,sans-serif}
+#dragon-chat-toggle{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:32px;min-height:54px;box-shadow:0 6px 24px #10233a66,inset 0 -3px #b92545}
+#dragon-chat-toggle img{width:36px;height:36px;object-fit:contain}
+#dragon-chat-panel{width:min(420px,calc(100vw - 32px));height:min(620px,calc(100dvh - 100px));min-height:min(360px,calc(100dvh - 100px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #769cc0;border-radius:20px;background:#142c48;box-shadow:0 16px 48px #10233a66;color:white}
+#dragon-chat-bar{display:flex;align-items:center;gap:10px;padding:12px;background:linear-gradient(110deg,#244b70,#142c48);border-bottom:2px solid #b92545}
+#dragon-chat-bar strong{flex:1}#dragon-chat-bar a{color:#dcecff;font-size:12px}#dragon-chat-close{width:44px;height:44px;border-radius:12px}
+#dragon-chat-frame{display:block;width:100%;height:0;flex:1 1 auto;min-height:0;box-sizing:border-box;border:0;background:#edf5ff}
+@media(prefers-reduced-motion:no-preference){#dragon-chat-panel:not([hidden]){animation:dragon-chat-in .18s ease-out}@keyframes dragon-chat-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+</style>
+<aside id="dragon-chat" aria-label="Tchat du clan">
+<div id="dragon-chat-panel" hidden role="region" aria-labelledby="dragon-chat-title"><div id="dragon-chat-bar"><strong id="dragon-chat-title">Tchat des Dragonnière</strong><a href="./chat.html">Plein écran</a><button type="button" id="dragon-chat-close" aria-label="Fermer le tchat">×</button></div><iframe id="dragon-chat-frame" title="Conversation sécurisée du clan"></iframe></div>
+<button type="button" id="dragon-chat-toggle" aria-expanded="false" aria-controls="dragon-chat-panel"><img src="./assets/dragon-crest.svg" alt=""><span>Tchat du clan</span></button>
+</aside>
+<script>
+(()=>{const toggle=document.getElementById('dragon-chat-toggle'),panel=document.getElementById('dragon-chat-panel'),frame=document.getElementById('dragon-chat-frame'),close=document.getElementById('dragon-chat-close');function setOpen(open){if(open&&!frame.hasAttribute('src'))frame.src='./chat.html?widget=1';if(!open)frame.removeAttribute('src');panel.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open)close.focus();else toggle.focus()}toggle.addEventListener('click',()=>setOpen(panel.hidden));close.addEventListener('click',()=>setOpen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setOpen(false)});window.addEventListener('message',e=>{if(e.origin===location.origin&&e.source===frame.contentWindow&&e.data==='dragon-chat-close'&&!panel.hidden)setOpen(false)})})();
+</script>
 </body></html>

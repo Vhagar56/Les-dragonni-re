@@ -18,6 +18,8 @@ jobs:
             browser: chromium
           - os: ubuntu-24.04
             browser: firefox
+          - os: ubuntu-24.04
+            browser: webkit
           - os: macos-15
             browser: webkit
     runs-on: ${{ matrix.os }}
@@ -31,6 +33,16 @@ jobs:
       - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm install --no-save --package-lock=false @playwright/test@1.56.1 http-server@14.1.1
+      - name: Configure virtual audio for Linux WebKit
+        if: matrix.os == 'ubuntu-24.04' && matrix.browser == 'webkit'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl info
+          pactl load-module module-null-sink sink_name=dragon_ci rate=48000
+          pactl set-default-sink dragon_ci
+          pactl list short sinks
       - run: |
           cat > playwright.config.cjs <<'EOF'
           module.exports = { use: { screenshot: 'only-on-failure', video: 'retain-on-failure' } };
@@ -41,11 +53,14 @@ jobs:
           grep -E '^HTTP/1\.[01] 206' /tmp/audio-headers
           test "$(wc -c < /tmp/audio-range)" -eq 1024
           npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }}
+      - name: Tests musicaux isolés (WebKit macOS)
+        if: matrix.os == 'macos-15' && matrix.browser == 'webkit'
+        run: npx playwright test tests/music.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/music-webkit
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: diagnostics-${{ matrix.browser }}
+          name: diagnostics-${{ matrix.os }}-${{ matrix.browser }}
           path: |
             test-results/
             /tmp/site-server.log

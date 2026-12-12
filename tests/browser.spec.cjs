@@ -12,22 +12,10 @@ await page.locator('#search').fill('introuvable');
 await expect(page.locator('#members')).not.toContainText('Test Dragon');
 await page.locator('#search').fill('');
 await expect(page.locator('#members')).toContainText('Test Dragon');
-await expect(page.locator('#clan-track')).toHaveCount(1);
-await expect(page.locator('#clan-track')).toBeHidden();
-await expect(page.locator('#clan-track')).toHaveAttribute('loop','');
-const toggle=page.locator('#clan-audio-toggle');
-await expect(toggle).toBeVisible();
-if(await toggle.getAttribute('aria-pressed')==='false') await page.locator('#search').click();
-await expect(toggle).toHaveAttribute('aria-pressed','true');
-await expect.poll(()=>page.locator('#clan-track').evaluate(a=>a.currentTime),{timeout:15000}).toBeGreaterThan(0);
-await toggle.click();
-await expect(toggle).toHaveAttribute('aria-pressed','false');
-expect(await page.locator('#clan-track').evaluate(a=>a.paused)).toBeTruthy();
-await page.reload();
-await expect(toggle).toBeVisible();
 expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
 expect(errors).toEqual([]);
 });
+
 });
 }
 
@@ -70,4 +58,108 @@ await expect(button).toBeVisible();await expect(nav).toBeHidden();
 await button.click();await expect(nav).toBeVisible();await expect(button).toHaveAttribute('aria-expanded','true');
 await page.keyboard.press('Escape');await expect(nav).toBeHidden();await expect(button).toBeFocused();
 await button.click();await nav.locator('a[href="#membres"]').click();await expect(nav).toBeHidden();
+});
+
+for(const mobile of [false,true]){
+test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page})=>{
+ await page.setViewportSize(mobile?{width:390,height:844}:{width:1440,height:900});
+ let loads=0;
+ await page.route('**/chat.html?widget=1',r=>{loads++;return r.fulfill({contentType:'text/html',body:'<!doctype html><button id="inside">Salon test</button><script>document.addEventListener("keydown",e=>{if(e.key==="Escape")parent.postMessage("dragon-chat-close",location.origin)})</script>'})});
+ await page.goto('http://127.0.0.1:8000/');
+ const toggle=page.locator('#dragon-chat-toggle'),panel=page.locator('#dragon-chat-panel'),frame=page.locator('#dragon-chat-frame'),close=page.locator('#dragon-chat-close');
+ await expect(panel).toBeHidden();
+ expect(await frame.getAttribute('src')).toBeNull();
+ expect(loads).toBe(0);
+ await toggle.focus();
+ await page.keyboard.press('Enter');
+ await expect(panel).toBeVisible();
+ await expect(toggle).toHaveAttribute('aria-expanded','true');
+ await expect(close).toBeFocused();
+ await expect(page.frameLocator('#dragon-chat-frame').locator('#inside')).toBeVisible();
+ const frameBox=await frame.boundingBox();
+ expect(frameBox.width).toBeGreaterThan(300);
+ expect(frameBox.height).toBeGreaterThan(250);
+ expect(loads).toBe(1);
+ const bounds=await panel.boundingBox(),viewport=page.viewportSize();
+ expect(bounds.x).toBeGreaterThanOrEqual(0);
+ expect(bounds.y).toBeGreaterThanOrEqual(0);
+ expect(bounds.x+bounds.width).toBeLessThanOrEqual(viewport.width+1);
+ expect(bounds.y+bounds.height).toBeLessThanOrEqual(viewport.height+1);
+ await page.frameLocator('#dragon-chat-frame').locator('#inside').focus();
+ await page.keyboard.press('Escape');
+ await expect(panel).toBeHidden();
+ await expect(toggle).toBeFocused();
+ expect(await frame.getAttribute('src')).toBeNull();
+ await toggle.click();
+ await expect(page.frameLocator('#dragon-chat-frame').locator('#inside')).toBeVisible();
+ expect(loads).toBe(2);
+ await close.click();
+ await expect(panel).toBeHidden();
+ expect(await frame.getAttribute('src')).toBeNull();
+ await expect(toggle).toHaveAttribute('aria-expanded','false');
+});
+}
+
+test('Tchat flottant : aucun chargement du salon avant ouverture',async({page})=>{
+ const requests=[];
+ page.on('request',r=>{if((new URL(r.url()).pathname.endsWith('/chat.html') && new URL(r.url()).searchParams.get('widget')==='1'))requests.push(r.url())});
+ await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon test</p>'}));
+ await page.goto('http://127.0.0.1:8000/');
+ await page.waitForLoadState('load');
+ expect(requests).toEqual([]);
+ await page.locator('#dragon-chat-toggle').click();
+ await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon test');
+ expect(requests.filter(u=>u.includes('chat.html?widget=1'))).toHaveLength(1);
+ await page.locator('#dragon-chat-close').click();
+ await expect(page.locator('#dragon-chat-panel')).toBeHidden();
+ expect(await page.locator('#dragon-chat-frame').getAttribute('src')).toBeNull();
+});
+
+test('Chat : envoi et réception dans la bulle intégrée (service simulé)',async({page})=>{
+ const jsErrors=[];page.on('pageerror',e=>jsErrors.push(e.message));
+ await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://preview-chat.invalid',publishableKey:'test'}}));
+ await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
+ const uid='11111111-1111-4111-8111-111111111111';let messages=[];window.__chatMock={inserts:0,reads:0};
+ export function createClient(){return {
+ auth:{getUser:async()=>({data:{user:{id:uid}}})},
+ rpc:async name=>({data:name==='is_chat_member',error:null}),
+ from:table=>{let inserted=null,filters=[];
+ const q={
+ select:()=>q,eq:(k,v)=>{filters.push([k,v]);return q},order:()=>q,limit:()=>q,
+ insert:value=>{inserted=value;if(table==='chat_messages'){window.__chatMock.inserts++;messages.push({id:messages.length+1,author_id:uid,body:value.body,created_at:new Date().toISOString()})}return q},
+ maybeSingle:async()=>({data:table==='chat_profiles'?{nickname:'Test Dragon'}:null,error:null}),
+ then(resolve){let data=[];
+ if(table==='chat_messages'){window.__chatMock.reads++;data=messages.slice()}
+ if(table==='chat_profiles')data=[{user_id:uid,nickname:'Test Dragon'}];
+ if(table==='chat_verified_names')data=[];
+ return resolve({data,error:null})}
+ };return q}
+ }}
+ `}));
+ await page.goto('http://127.0.0.1:8000/');
+ await page.locator('#dragon-chat-toggle').click();
+ const chat=page.frameLocator('#dragon-chat-frame');
+ await expect(chat.locator('#room')).toBeVisible();
+ await expect(chat.locator('#send')).toBeVisible();
+ await expect(chat.locator('#send button')).toBeEnabled();
+ const formState=await chat.locator('#send').evaluate(form=>{window.__formEvents={clicks:0,submits:0};form.addEventListener('click',()=>window.__formEvents.clicks++,true);form.addEventListener('submit',()=>window.__formEvents.submits++,true);const button=form.querySelector('button');return {valid:form.checkValidity(),buttonType:button.type,buttonDisabled:button.disabled,handler:typeof form.onsubmit}});
+ const message=chat.locator('#send textarea#body');
+ await message.pressSequentially('Message de test reçu');
+ await expect(message).toHaveValue('Message de test reçu');
+ const validAfterFill=await chat.locator('#send').evaluate(form=>({valid:form.checkValidity(),invalid:[...form.elements].filter(el=>el.validity&&!el.validity.valid).map(el=>({id:el.id,message:el.validationMessage,value:el.value}))}));
+ await chat.locator('#send button').click();
+ const eventState=await chat.locator('body').evaluate(()=>window.__formEvents);
+ const submitObserved=eventState.submits>0;
+ const sendDiagnostics=await chat.locator('body').evaluate(()=>window.__chatMock);
+ expect(formState.handler,'gestionnaire submit installé avant le clic').toBe('function');
+ expect(formState.buttonType).toBe('submit');
+ expect(formState.buttonDisabled).toBe(false);
+ expect(validAfterFill,'formulaire valide avant clic').toEqual({valid:true,invalid:[]});
+ expect(eventState.clicks,'clic reçu par le formulaire').toBeGreaterThan(0);
+ expect(submitObserved,'le formulaire doit émettre submit après le clic').toBe(true);
+ expect(jsErrors,'aucune erreur JavaScript après le clic').toEqual([]);
+ expect(sendDiagnostics.inserts).toBe(1);
+ expect(sendDiagnostics.reads).toBeGreaterThan(1);
+ await expect(chat.locator('#messages')).toContainText('Message de test reçu');
+ await expect(chat.locator('#body')).toHaveValue('');
 });
