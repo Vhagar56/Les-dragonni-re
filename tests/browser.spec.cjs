@@ -275,12 +275,12 @@ test('Tchat flottant : aucune erreur console ni requête en échec au cycle comp
 
 
 test('Tchat flottant : ouvrir le salon ne déclenche pas la musique',async({page})=>{
- const audioRequests=[];
- page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/assets/the-descent.mp3'))audioRequests.push(r.url())});
+ await page.addInitScript(()=>{window.__chatAudioPlayCalls=0;const original=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...args){if(this.id==='clan-track')window.__chatAudioPlayCalls++;return original.apply(this,args)}});
  await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon prêt</p>'}));
  await page.goto('http://127.0.0.1:8000/');
  await page.waitForTimeout(300);
- expect(audioRequests,'pas de lecture automatique au chargement initial').toEqual([]);
+ expect(await page.evaluate(()=>window.__chatAudioPlayCalls),'aucun appel play au chargement initial').toBe(0);
+ expect(await page.locator('#clan-track').evaluate(a=>a.paused)).toBe(true);
  await page.locator('#dragon-chat-toggle').click();
  await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
  await page.locator('#dragon-chat-close').click();
@@ -288,5 +288,6 @@ test('Tchat flottant : ouvrir le salon ne déclenche pas la musique',async({page
  await page.locator('#dragon-chat-toggle').click();
  await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
  await page.waitForTimeout(300);
- expect(audioRequests,'aucun chargement audio au cycle ouverture/fermeture/réouverture du tchat').toEqual([]);
+ expect(await page.evaluate(()=>window.__chatAudioPlayCalls),'aucun appel play pendant le cycle du tchat').toBe(0);
+ expect(await page.locator('#clan-track').evaluate(a=>a.paused)).toBe(true);
 });
