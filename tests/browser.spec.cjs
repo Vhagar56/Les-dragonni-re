@@ -168,3 +168,32 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  await expect(chat.locator('#messages')).toContainText('Message de test reçu');
  await expect(chat.locator('#body')).toHaveValue('');
 });
+
+
+test('Chat : synchronise les changements de session et ferme Realtime à la déconnexion',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://session-chat.invalid',publishableKey:'test'}}));
+ await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
+ let currentUser={id:'11111111-1111-4111-8111-111111111111'},authListener=null;
+ window.__authMock={removed:0,subscriptions:0};
+ export function createClient(){return {
+  auth:{
+   getUser:async()=>({data:{user:currentUser}}),
+   onAuthStateChange:callback=>{authListener=callback;return {data:{subscription:{unsubscribe(){}}}}},
+   signOut:async()=>{currentUser=null;authListener?.('SIGNED_OUT',null);return {error:null}}
+  },
+  rpc:async name=>({data:name==='is_chat_member',error:null}),
+  channel:()=>{const channel={on:()=>channel,subscribe:callback=>{window.__authMock.subscriptions++;callback('SUBSCRIBED');return channel}};return channel},
+  removeChannel:async()=>{window.__authMock.removed++},
+  from:table=>{const query={select:()=>query,eq:()=>query,order:()=>query,limit:()=>query,maybeSingle:async()=>({data:null,error:null}),then:resolve=>resolve({data:[],error:null})};return query}
+ }}
+ `}));
+ await page.goto('http://127.0.0.1:8000/chat.html');
+ await expect(page.locator('#room')).toBeVisible();
+ await expect.poll(()=>page.evaluate(()=>window.__authMock.subscriptions)).toBe(1);
+ await page.locator('#logout').click();
+ await expect(page.locator('#login')).toBeVisible();
+ await expect(page.locator('#room')).toBeHidden();
+ await expect.poll(()=>page.evaluate(()=>window.__authMock.removed)).toBe(1);
+ expect(errors).toEqual([]);
+});
