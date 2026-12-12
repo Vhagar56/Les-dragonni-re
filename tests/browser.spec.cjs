@@ -12,6 +12,12 @@ await page.locator('#search').fill('introuvable');
 await expect(page.locator('#members')).not.toContainText('Test Dragon');
 await page.locator('#search').fill('');
 await expect(page.locator('#members')).toContainText('Test Dragon');
+expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+expect(errors).toEqual([]);
+});
+test('Musique : lecture et pause',async({page})=>{
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto('http://127.0.0.1:8000/');
 await expect(page.locator('#clan-track')).toHaveCount(1);
 await expect(page.locator('#clan-track')).toBeHidden();
 await expect(page.locator('#clan-track')).toHaveAttribute('loop','');
