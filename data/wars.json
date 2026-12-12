@@ -454,6 +454,30 @@
         "destruction": 43,
         "defender": "#Q2UYPQ02P",
         "netStars": 0
+      },
+      "17": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#8CJVCVGV9",
+        "netStars": 3
+      },
+      "18": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#L2UVP8PUL",
+        "netStars": 1
+      },
+      "19": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LGCPJ2GR9",
+        "netStars": 1
       }
     }
   }
