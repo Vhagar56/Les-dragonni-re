@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T08:45:46.289985+00:00",
+  "updatedAt": "2026-12-12T10:17:48.639128+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -201,7 +201,7 @@
       "trophies": 328,
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
-      "donations": 780,
+      "donations": 846,
       "donationsReceived": 796,
       "warStats": {
         "attacks": 2,
@@ -354,7 +354,7 @@
       "trophies": 0,
       "builderBaseTrophies": 2270,
       "townHallLevel": 12,
-      "donations": 126,
+      "donations": 157,
       "donationsReceived": 243,
       "warStats": {
         "attacks": 1,
@@ -432,7 +432,7 @@
       "role": "member",
       "expLevel": 84,
       "trophies": 209,
-      "builderBaseTrophies": 2263,
+      "builderBaseTrophies": 2245,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 67
@@ -468,7 +468,7 @@
       "builderBaseTrophies": 466,
       "townHallLevel": 10,
       "donations": 12,
-      "donationsReceived": 501,
+      "donationsReceived": 567,
       "warStats": {
         "attacks": 2,
         "stars": 6,
@@ -752,7 +752,7 @@
       "builderBaseTrophies": 1462,
       "townHallLevel": 9,
       "donations": 85,
-      "donationsReceived": 93,
+      "donationsReceived": 124,
       "warStats": {
         "attacks": 1,
         "stars": 3,
@@ -1053,7 +1053,7 @@
       "tag": "#R9VYRQUY9",
       "name": "ilhomaslam",
       "role": "member",
-      "expLevel": 26,
+      "expLevel": 27,
       "trophies": 62,
       "builderBaseTrophies": 854,
       "townHallLevel": 8,
