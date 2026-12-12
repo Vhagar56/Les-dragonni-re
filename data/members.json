@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T13:30:25.401753+00:00",
+  "updatedAt": "2026-12-12T14:06:35.176203+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -96,11 +96,11 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 144,
-      "trophies": 228,
+      "trophies": 268,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 189,
-      "donationsReceived": 558,
+      "donationsReceived": 604,
       "warStats": {
         "attacks": 2,
         "stars": 4,
@@ -139,7 +139,7 @@
       "trophies": 389,
       "builderBaseTrophies": 1067,
       "townHallLevel": 14,
-      "donations": 30,
+      "donations": 76,
       "donationsReceived": 0
     },
     {
@@ -584,7 +584,7 @@
       "name": "sabo",
       "role": "admin",
       "expLevel": 71,
-      "trophies": 248,
+      "trophies": 260,
       "builderBaseTrophies": 1740,
       "townHallLevel": 10,
       "donations": 0,
