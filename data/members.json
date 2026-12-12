@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-12T19:00:25.819437+00:00",
+  "updatedAt": "2026-12-12T19:30:27.309686+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 44,
-    "clanPoints": 33000,
+    "members": 43,
+    "clanPoints": 31300,
     "warWins": 30,
     "warLosses": 6,
     "warTies": 2
@@ -57,7 +57,7 @@
       "role": "admin",
       "expLevel": 176,
       "trophies": 537,
-      "builderBaseTrophies": 2999,
+      "builderBaseTrophies": 2967,
       "townHallLevel": 15,
       "donations": 96,
       "donationsReceived": 0,
@@ -132,17 +132,6 @@
       }
     },
     {
-      "tag": "#GCU0LJ8VR",
-      "name": "LIEUTNANT IAP",
-      "role": "admin",
-      "expLevel": 92,
-      "trophies": 389,
-      "builderBaseTrophies": 1067,
-      "townHallLevel": 14,
-      "donations": 76,
-      "donationsReceived": 30
-    },
-    {
       "tag": "#R8PCYGJVV",
       "name": "Selfoss",
       "role": "admin",
@@ -202,7 +191,7 @@
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
       "donations": 846,
-      "donationsReceived": 796,
+      "donationsReceived": 836,
       "warStats": {
         "attacks": 2,
         "stars": 5,
@@ -288,7 +277,7 @@
       "tag": "#R8UGY2LR2",
       "name": "Soldier 3",
       "role": "admin",
-      "expLevel": 77,
+      "expLevel": 78,
       "trophies": 259,
       "builderBaseTrophies": 1338,
       "townHallLevel": 11,
@@ -332,7 +321,7 @@
       "trophies": 214,
       "builderBaseTrophies": 2279,
       "townHallLevel": 11,
-      "donations": 681,
+      "donations": 741,
       "donationsReceived": 770
     },
     {
@@ -978,7 +967,7 @@
       "builderBaseTrophies": 155,
       "townHallLevel": 7,
       "donations": 0,
-      "donationsReceived": 0,
+      "donationsReceived": 20,
       "warStats": {
         "attacks": 2,
         "stars": 3,
