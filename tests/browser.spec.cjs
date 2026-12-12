@@ -140,6 +140,7 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  const chat=page.frameLocator('#dragon-chat-frame');
  await expect(chat.locator('#room')).toBeVisible();
  await expect(chat.locator('#send')).toBeVisible();
+ await expect(chat.locator('#send button')).toBeEnabled();
  await chat.locator('#body').fill('Message de test reçu');
  await chat.locator('#send button').click();
  await expect(chat.locator('#messages')).toContainText('Message de test reçu');
