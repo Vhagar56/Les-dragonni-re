@@ -269,3 +269,15 @@ test('Tchat flottant : aucune erreur console ni requête en échec au cycle comp
  expect(pageErrors,'aucune exception JavaScript sur la page hôte').toEqual([]);
  expect(failedChatRequests,'aucune navigation du widget échouée').toEqual([]);
 });
+
+
+test('Tchat flottant : ouvrir le salon ne déclenche pas la musique',async({page})=>{
+ const audioRequests=[];
+ page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/assets/the-descent.mp3'))audioRequests.push(r.url())});
+ await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon prêt</p>'}));
+ await page.goto('http://127.0.0.1:8000/');
+ await page.locator('#dragon-chat-toggle').click();
+ await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
+ await page.waitForTimeout(500);
+ expect(audioRequests,'aucun chargement audio provoqué par le bouton du tchat').toEqual([]);
+});
