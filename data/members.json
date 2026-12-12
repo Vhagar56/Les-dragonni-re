@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T12:02:55.625727+00:00",
+  "updatedAt": "2026-12-12T14:25:34.878471+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -15,11 +15,11 @@
       "tag": "#2U2CUC2L",
       "name": "zoran",
       "role": "admin",
-      "expLevel": 208,
+      "expLevel": 209,
       "trophies": 445,
       "builderBaseTrophies": 3074,
       "townHallLevel": 16,
-      "donations": 736,
+      "donations": 845,
       "donationsReceived": 463,
       "warStats": {
         "attacks": 2,
@@ -59,7 +59,7 @@
       "trophies": 523,
       "builderBaseTrophies": 2999,
       "townHallLevel": 15,
-      "donations": 0,
+      "donations": 48,
       "donationsReceived": 0,
       "warStats": {
         "attacks": 2,
@@ -96,11 +96,11 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 144,
-      "trophies": 228,
+      "trophies": 268,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 189,
-      "donationsReceived": 510,
+      "donationsReceived": 606,
       "warStats": {
         "attacks": 2,
         "stars": 4,
@@ -139,8 +139,8 @@
       "trophies": 389,
       "builderBaseTrophies": 1067,
       "townHallLevel": 14,
-      "donations": 30,
-      "donationsReceived": 0
+      "donations": 76,
+      "donationsReceived": 30
     },
     {
       "tag": "#R8PCYGJVV",
@@ -162,7 +162,7 @@
       "builderBaseTrophies": 2707,
       "townHallLevel": 13,
       "donations": 1966,
-      "donationsReceived": 393,
+      "donationsReceived": 470,
       "warStats": {
         "attacks": 2,
         "stars": 5,
@@ -464,7 +464,7 @@
       "name": "Soldier 4",
       "role": "admin",
       "expLevel": 55,
-      "trophies": 236,
+      "trophies": 250,
       "builderBaseTrophies": 466,
       "townHallLevel": 10,
       "donations": 12,
@@ -584,7 +584,7 @@
       "name": "sabo",
       "role": "admin",
       "expLevel": 71,
-      "trophies": 248,
+      "trophies": 260,
       "builderBaseTrophies": 1740,
       "townHallLevel": 10,
       "donations": 0,
@@ -964,7 +964,7 @@
       "role": "member",
       "expLevel": 33,
       "trophies": 287,
-      "builderBaseTrophies": 704,
+      "builderBaseTrophies": 687,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 0
