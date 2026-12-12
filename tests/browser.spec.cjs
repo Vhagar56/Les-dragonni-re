@@ -197,3 +197,33 @@ test('Chat : synchronise les changements de session et ferme Realtime à la déc
  await expect.poll(()=>page.evaluate(()=>window.__authMock.removed)).toBe(1);
  expect(errors).toEqual([]);
 });
+
+
+test('Chat : retire puis rétablit Realtime après changement de droits',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://access-chat.invalid',publishableKey:'test'}}));
+ await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
+ let banned=false;
+ const uid='11111111-1111-4111-8111-111111111111';
+ window.__accessMock={subscriptions:0,removed:0,setBanned:value=>{banned=value}};
+ export function createClient(){return {
+  auth:{getUser:async()=>({data:{user:{id:uid}}})},
+  rpc:async name=>({data:name==='is_chat_member'?true:name==='is_chat_banned'?banned:false,error:null}),
+  channel:()=>{const channel={on:()=>channel,subscribe:callback=>{window.__accessMock.subscriptions++;callback('SUBSCRIBED');return channel}};return channel},
+  removeChannel:async()=>{window.__accessMock.removed++},
+  from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null,error:null}),then:resolve=>resolve({data:[],error:null})};return q}
+ }}
+ `}));
+ await page.goto('http://127.0.0.1:8000/chat.html');
+ await expect.poll(()=>page.evaluate(()=>window.__accessMock.subscriptions)).toBe(1);
+ await page.evaluate(()=>window.__accessMock.setBanned(true));
+ await page.locator('#refresh').click();
+ await expect(page.locator('#status')).toHaveText('Compte suspendu.');
+ await expect.poll(()=>page.evaluate(()=>window.__accessMock.removed)).toBe(1);
+ await expect(page.locator('#send')).toBeHidden();
+ await page.evaluate(()=>window.__accessMock.setBanned(false));
+ await page.locator('#refresh').click();
+ await expect.poll(()=>page.evaluate(()=>window.__accessMock.subscriptions)).toBe(2);
+ await expect(page.locator('#send')).toBeVisible();
+ expect(errors).toEqual([]);
+});
