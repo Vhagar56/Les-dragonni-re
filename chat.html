@@ -13,6 +13,7 @@ const $=id=>document.getElementById(id);
 const status=t=>{$('status').textContent=t};
 let db, user, admin=false, moderator=false, timer, loading=false, realtimeChannel=null, canReadChat=false;
 function realtimeStatus(message){const el=$('realtimeStatus');if(!el)return;el.textContent=message;el.hidden=!message}\nfunction stopRealtime(){
+ realtimeStatus('');
  if(!realtimeChannel||!db)return;
  const channel=realtimeChannel;realtimeChannel=null;
  db.removeChannel(channel).catch(()=>{});
