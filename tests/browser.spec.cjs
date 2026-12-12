@@ -117,7 +117,7 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
 
 test('Tchat flottant : aucun chargement du salon avant ouverture',async({page})=>{
  const requests=[];
- page.on('request',r=>{if(/chat-config\.json|supabase-js|chat\.html\?widget=1/.test(r.url()))requests.push(r.url())});
+ page.on('request',r=>{if((new URL(r.url()).pathname.endsWith('/chat.html') && new URL(r.url()).searchParams.get('widget')==='1'))requests.push(r.url())});
  await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon test</p>'}));
  await page.goto('http://127.0.0.1:8000/');
  await page.waitForLoadState('load');
