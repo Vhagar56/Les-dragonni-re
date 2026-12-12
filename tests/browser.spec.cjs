@@ -94,6 +94,9 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
  await expect(toggle).toHaveAttribute('aria-expanded','true');
  await expect(close).toBeFocused();
  await expect(page.frameLocator('#dragon-chat-frame').locator('#inside')).toBeVisible();
+ const frameBox=await frame.boundingBox();
+ expect(frameBox.width).toBeGreaterThan(300);
+ expect(frameBox.height).toBeGreaterThan(250);
  expect(loads).toBe(1);
  const bounds=await panel.boundingBox(),viewport=page.viewportSize();
  expect(bounds.x).toBeGreaterThanOrEqual(0);
