@@ -422,6 +422,38 @@
         "destruction": 100,
         "defender": "#GPRYGVVJU",
         "netStars": 3
+      },
+      "15": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9QYL9R88",
+        "netStars": 3
+      },
+      "14": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 2,
+        "destruction": 71,
+        "defender": "#GVV02PUGG",
+        "netStars": 2
+      },
+      "16": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 0,
+        "destruction": 43,
+        "defender": "#Q2UYPQ02P",
+        "netStars": 0
+      },
+      "13": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9GYP2RR8",
+        "netStars": 3
       }
     }
   }
