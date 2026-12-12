@@ -227,3 +227,26 @@ test('Chat : retire puis rétablit Realtime après changement de droits',async({
  await expect(page.locator('#send')).toBeVisible();
  expect(errors).toEqual([]);
 });
+
+
+test('Tchat flottant : aucune erreur console ni requête en échec au cycle complet',async({page})=>{
+ const consoleErrors=[],pageErrors=[],failedRequests=[];
+ page.on('console',message=>{if(message.type()==='error')consoleErrors.push(message.text())});
+ page.on('pageerror',error=>pageErrors.push(error.message));
+ page.on('requestfailed',request=>{if(new URL(request.url()).pathname.endsWith('/chat.html'))failedRequests.push({url:request.url(),error:request.failure()?.errorText})});
+ await page.route('**/chat.html?widget=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Chat test</title><p>Salon prêt</p>'}));
+ await page.goto('http://127.0.0.1:8000/');
+ const toggle=page.locator('#dragon-chat-toggle'),panel=page.locator('#dragon-chat-panel'),close=page.locator('#dragon-chat-close');
+ await toggle.click();
+ await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
+ await close.click();
+ await expect(panel).toBeHidden();
+ await expect(toggle).toHaveAttribute('aria-expanded','false');
+ await toggle.click();
+ await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
+ await close.click();
+ await expect(panel).toBeHidden();
+ expect(consoleErrors,'aucune erreur console').toEqual([]);
+ expect(pageErrors,'aucune exception JavaScript').toEqual([]);
+ expect(failedRequests,'aucune navigation chat échouée').toEqual([]);
+});
