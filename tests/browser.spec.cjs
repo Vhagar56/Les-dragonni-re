@@ -116,6 +116,7 @@ test('Tchat flottant : aucun chargement du salon avant ouverture',async({page})=
 });
 
 test('Chat : envoi et réception dans la bulle intégrée (service simulé)',async({page})=>{
+ const jsErrors=[];page.on('pageerror',e=>jsErrors.push(e.message));
  await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://preview-chat.invalid',publishableKey:'test'}}));
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
  const uid='11111111-1111-4111-8111-111111111111';let messages=[];window.__chatMock={inserts:0,reads:0};
@@ -141,9 +142,13 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  await expect(chat.locator('#room')).toBeVisible();
  await expect(chat.locator('#send')).toBeVisible();
  await expect(chat.locator('#send button')).toBeEnabled();
+ await chat.locator('#send').evaluate(form=>{window.__submitObserved=false;form.addEventListener('submit',()=>{window.__submitObserved=true},true)});
  await chat.locator('#body').fill('Message de test reçu');
  await chat.locator('#send button').click();
+ const submitObserved=await chat.locator('body').evaluate(()=>window.__submitObserved);
  const sendDiagnostics=await chat.locator('body').evaluate(()=>window.__chatMock);
+ expect(submitObserved,'le formulaire doit émettre submit après le clic').toBe(true);
+ expect(jsErrors,'aucune erreur JavaScript après le clic').toEqual([]);
  expect(sendDiagnostics.inserts).toBe(1);
  expect(sendDiagnostics.reads).toBeGreaterThan(1);
  await expect(chat.locator('#messages')).toContainText('Message de test reçu');
