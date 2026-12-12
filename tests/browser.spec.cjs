@@ -114,3 +114,18 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
  await expect(toggle).toHaveAttribute('aria-expanded','false');
 });
 }
+
+test('Tchat flottant : aucun chargement du service avant ouverture',async({page})=>{
+ const requests=[];
+ page.on('request',r=>{if(/chat-config\.json|supabase-js|chat\.html\?widget=1/.test(r.url()))requests.push(r.url())});
+ await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon test</p>'}));
+ await page.goto('http://127.0.0.1:8000/');
+ await page.waitForLoadState('load');
+ expect(requests).toEqual([]);
+ await page.locator('#dragon-chat-toggle').click();
+ await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon test');
+ expect(requests.filter(u=>u.includes('chat.html?widget=1'))).toHaveLength(1);
+ await page.locator('#dragon-chat-close').click();
+ await expect(page.locator('#dragon-chat-panel')).toBeHidden();
+ expect(await page.locator('#dragon-chat-frame').getAttribute('src')).toBeNull();
+});
