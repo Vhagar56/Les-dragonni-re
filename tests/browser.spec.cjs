@@ -137,7 +137,7 @@ test('Chat : envoi et réception dans le salon intégré (service simulé)',asyn
  const messages=[];
  await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://preview-chat.invalid',publishableKey:'test'}}));
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
- const uid='11111111-1111-4111-8111-111111111111';
+ const uid='11111111-1111-4111-8111-111111111111';let messages=[];
  export function createClient(){return {
  auth:{getUser:async()=>({data:{user:{id:uid}}})},
  rpc:async name=>({data:name==='is_chat_member',error:null}),
@@ -153,7 +153,7 @@ test('Chat : envoi et réception dans le salon intégré (service simulé)',asyn
  return resolve({data,error:null})}
  };return q}
  }}
- `.replace('messages', 'messages')}));
+ `}));
  await page.goto('http://127.0.0.1:8000/chat.html?widget=1');
  await expect(page.locator('#room')).toBeVisible();
  await expect(page.locator('#send')).toBeVisible();
