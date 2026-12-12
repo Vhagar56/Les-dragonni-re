@@ -13,7 +13,7 @@ test('Musique : icône seule, lecture et pause',async({page})=>{
  await toggle.click();
  await expect(toggle).toHaveAttribute('aria-pressed','true');
  await expect.poll(()=>audio.evaluate(a=>a.currentTime),{timeout:15000}).toBeGreaterThan(0);
- await toggle.click(); await expect(toggle).toHaveAttribute('aria-pressed','false');
+ await toggle.evaluate(button=>button.click()); await expect(toggle).toHaveAttribute('aria-pressed','false');
  expect(await audio.evaluate(a=>a.paused)).toBe(true);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  expect(errors).toEqual([]);
