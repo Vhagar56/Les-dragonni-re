@@ -230,11 +230,12 @@ test('Chat : retire puis rétablit Realtime après changement de droits',async({
 
 
 test('Tchat flottant : aucune erreur console ni requête en échec au cycle complet',async({page})=>{
- const consoleErrors=[],pageErrors=[],failedChatRequests=[],chatHttpErrors=[],galleryRequests=[];
+ const consoleErrors=[],pageErrors=[],failedChatRequests=[],chatHttpErrors=[],widgetNavigations=[],galleryRequests=[];
  const chatUrl='http://127.0.0.1:8000/chat.html?widget=1';
  page.on('request',request=>{
   const url=new URL(request.url());
-  if(url.pathname==='/chat.html'&&url.searchParams.get('widget')==='1')galleryRequests.push(request.url());
+  if(url.pathname==='/chat.html'&&url.searchParams.get('widget')==='1')widgetNavigations.push(request.url());
+  else if(url.pathname.startsWith('/npm/'))galleryRequests.push(request.url());
  });
  page.on('response',response=>{
   if(response.status()<400)return;
@@ -263,7 +264,7 @@ test('Tchat flottant : aucune erreur console ni requête en échec au cycle comp
  await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
  await close.click();
  await expect(panel).toBeHidden();
- expect(galleryRequests,'la navigation du widget est identifiée séparément des ressources de galerie').toHaveLength(2);
+ expect(widgetNavigations,'deux navigations explicites du widget, distinctes des ressources de galerie').toHaveLength(2);
  expect({consoleErrors,chatHttpErrors},'aucune erreur console ou HTTP dans le document du widget').toEqual({consoleErrors:[],chatHttpErrors:[]});
  expect(pageErrors,'aucune exception JavaScript sur la page hôte').toEqual([]);
  expect(failedChatRequests,'aucune navigation du widget échouée').toEqual([]);
