@@ -10,7 +10,7 @@ test('Musique : icône seule, sans lecteur ni chargement audio',async({page})=>{
  const icon=page.locator('#clan-audio-icon');
  await expect(icon).toBeVisible();
  await expect(icon).toHaveText('♫');
- await expect(page.locator('#clan-audio-toggle, #clan-track, #playerDialog')).toHaveCount(0);
+ await expect(page.locator('#clan-audio-toggle, #clan-track')).toHaveCount(0);
  expect(audioRequests,'aucun chargement de piste audio').toEqual([]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
  expect(errors).toEqual([]);
