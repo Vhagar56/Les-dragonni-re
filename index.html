@@ -123,10 +123,10 @@ setInterval(()=>{if(!document.hidden)loadClan()},300000);
 #dragon-chat button{cursor:pointer;color:#fff;background:linear-gradient(145deg,#244b70,#142c48);border:1px solid #a9d8ff;font:700 14px Inter,Arial,sans-serif}
 #dragon-chat-toggle{display:flex;align-items:center;gap:8px;padding:8px 16px 8px 8px;border-radius:32px;min-height:54px;box-shadow:0 6px 24px #10233a66,inset 0 -3px #b92545}
 #dragon-chat-toggle img{width:36px;height:36px;object-fit:contain}
-#dragon-chat-panel{width:min(420px,calc(100vw - 32px));height:min(620px,calc(100dvh - 100px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #769cc0;border-radius:20px;background:#142c48;box-shadow:0 16px 48px #10233a66;color:white}
+#dragon-chat-panel{width:min(420px,calc(100vw - 32px));height:min(620px,calc(100dvh - 100px));min-height:min(360px,calc(100dvh - 100px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #769cc0;border-radius:20px;background:#142c48;box-shadow:0 16px 48px #10233a66;color:white}
 #dragon-chat-bar{display:flex;align-items:center;gap:10px;padding:12px;background:linear-gradient(110deg,#244b70,#142c48);border-bottom:2px solid #b92545}
 #dragon-chat-bar strong{flex:1}#dragon-chat-bar a{color:#dcecff;font-size:12px}#dragon-chat-close{width:44px;height:44px;border-radius:12px}
-#dragon-chat-frame{width:100%;flex:1;min-height:0;border:0;background:#edf5ff}
+#dragon-chat-frame{display:block;width:100%;height:0;flex:1 1 auto;min-height:0;box-sizing:border-box;border:0;background:#edf5ff}
 @media(prefers-reduced-motion:no-preference){#dragon-chat-panel:not([hidden]){animation:dragon-chat-in .18s ease-out}@keyframes dragon-chat-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
 </style>
 <aside id="dragon-chat" aria-label="Tchat du clan">
