@@ -276,8 +276,14 @@ test('Tchat flottant : ouvrir le salon ne déclenche pas la musique',async({page
  page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/assets/the-descent.mp3'))audioRequests.push(r.url())});
  await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon prêt</p>'}));
  await page.goto('http://127.0.0.1:8000/');
+ await page.waitForTimeout(300);
+ expect(audioRequests,'pas de lecture automatique au chargement initial').toEqual([]);
  await page.locator('#dragon-chat-toggle').click();
  await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
- await page.waitForTimeout(500);
- expect(audioRequests,'aucun chargement audio provoqué par le bouton du tchat').toEqual([]);
+ await page.locator('#dragon-chat-close').click();
+ await expect(page.locator('#dragon-chat-panel')).toBeHidden();
+ await page.locator('#dragon-chat-toggle').click();
+ await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
+ await page.waitForTimeout(300);
+ expect(audioRequests,'aucun chargement audio au cycle ouverture/fermeture/réouverture du tchat').toEqual([]);
 });
