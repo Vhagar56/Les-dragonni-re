@@ -50,7 +50,7 @@ async function metrics(page, cdp, requests, errors, baselineMetrics) {
     try {
       return await frame.evaluate(() => ({
         bench: window.__bench || {lcp:null,cls:0,maxEventDuration:null},
-        resources: performance.getEntriesByType('resource').map(e => ({bytes:e.transferSize || 0, encoded:e.encodedBodySize || 0}))
+        resources: performance.getEntriesByType('resource').map(e => ({url:(()=>{try{const u=new URL(e.name);return u.origin+u.pathname}catch{return e.name}})(),bytes:e.transferSize || 0, encoded:e.encodedBodySize || 0}))
       }));
     } catch { return null; }
   }));
@@ -74,6 +74,7 @@ async function metrics(page, cdp, requests, errors, baselineMetrics) {
     transferredBytes: resources.reduce((n,x)=>n+x.bytes,0),
     encodedResourceBytes: resources.reduce((n,x)=>n+x.encoded,0),
     resourceEntries: resources.length,
+    largestResources: resources.filter(x=>x.bytes>0).sort((a,b)=>b.bytes-a.bytes).slice(0,10),
     rendererTaskTimeMs: metricDelta('TaskDuration') == null ? null : metricDelta('TaskDuration')*1000,
     rendererScriptTimeMs: metricDelta('ScriptDuration') == null ? null : metricDelta('ScriptDuration')*1000,
     jsHeapUsedBytes: cdpMetrics.JSHeapUsedSize ?? null,
