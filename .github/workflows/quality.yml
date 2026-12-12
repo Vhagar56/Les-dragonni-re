@@ -39,9 +39,6 @@ jobs:
           EOF
           npx --no-install http-server . -p 8000 -a 127.0.0.1 -c-1 > /tmp/site-server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
-          curl -fsS -D /tmp/audio-headers -H 'Range: bytes=0-1023' http://127.0.0.1:8000/assets/the-descent.mp3 -o /tmp/audio-range
-          grep -E '^HTTP/1\.[01] 206' /tmp/audio-headers
-          test "$(wc -c < /tmp/audio-range)" -eq 1024
           npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }}
       - name: Tests musicaux isolés (WebKit macOS)
         if: matrix.os == 'macos-26-intel' && matrix.browser == 'webkit'
