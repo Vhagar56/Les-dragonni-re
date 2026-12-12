@@ -45,7 +45,7 @@ const observer = () => {
     new PerformanceObserver(list => { for (const e of list.getEntries()) window.__bench.maxEventDuration = Math.max(window.__bench.maxEventDuration || 0, e.duration); }).observe({type:'event', buffered:true, durationThreshold:16});
   } catch {}
 };
-async function metrics(page, cdp, requests, errors) {
+async function metrics(page, cdp, requests, errors, baselineMetrics) {
   const frameData = await Promise.all(page.frames().map(async frame => {
     try {
       return await frame.evaluate(() => ({
@@ -62,6 +62,7 @@ async function metrics(page, cdp, requests, errors) {
     const response = await cdp.send('Performance.getMetrics');
     cdpMetrics = Object.fromEntries(response.metrics.map(x => [x.name, x.value]));
   } catch {}
+  const metricDelta = name => cdpMetrics[name] == null ? null : Math.max(0, cdpMetrics[name] - (baselineMetrics?.[name] ?? 0));
   let dom = {};
   try { dom = await cdp.send('Memory.getDOMCounters'); } catch {}
   return {
@@ -73,8 +74,8 @@ async function metrics(page, cdp, requests, errors) {
     transferredBytes: resources.reduce((n,x)=>n+x.bytes,0),
     encodedResourceBytes: resources.reduce((n,x)=>n+x.encoded,0),
     resourceEntries: resources.length,
-    taskDurationMs: cdpMetrics.TaskDuration == null ? null : cdpMetrics.TaskDuration*1000,
-    scriptDurationMs: cdpMetrics.ScriptDuration == null ? null : cdpMetrics.ScriptDuration*1000,
+    rendererTaskTimeMs: metricDelta('TaskDuration') == null ? null : metricDelta('TaskDuration')*1000,
+    rendererScriptTimeMs: metricDelta('ScriptDuration') == null ? null : metricDelta('ScriptDuration')*1000,
     jsHeapUsedBytes: cdpMetrics.JSHeapUsedSize ?? null,
     domNodes: dom.nodes ?? null,
     jsEventTimingNote: 'max Event Timing duration observed; proxy only, not a standards-complete INP value'
@@ -93,6 +94,8 @@ async function runCase(browser, label, root, port, viewport, chatState) {
     page.on('request', () => requests.count++);
     page.on('requestfailed', r => errors.push({url:r.url(),error:r.failure()?.errorText}));
     page.on('response', r => { if (r.status() >= 400) errors.push({url:r.url(),status:r.status()}); });
+    const initialMetrics = await cdp.send('Performance.getMetrics').catch(() => ({metrics:[]}));
+    const baselineMetrics = Object.fromEntries(initialMetrics.metrics.map(x => [x.name, x.value]));
     await page.goto('http://127.0.0.1:'+port+'/', {waitUntil:'domcontentloaded'});
     await page.waitForTimeout(3000);
     let chatAvailable = false;
@@ -105,7 +108,7 @@ async function runCase(browser, label, root, port, viewport, chatState) {
         await page.waitForTimeout(2500);
       }
     }
-    const m = await metrics(page, cdp, requests, errors);
+    const m = await metrics(page, cdp, requests, errors, baselineMetrics);
     results.push({repeat, chatAvailable: chatState==='closed' ? true : chatAvailable, ...m});
     await context.close();
   }
@@ -126,7 +129,7 @@ async function runCase(browser, label, root, port, viewport, chatState) {
     }
     const report = {generatedAt:new Date().toISOString(),repetitions,viewportProfiles:viewports,notes:[
       'Main has no floating chat widget: chatState=open is reported as unavailable, not fabricated.',
-      'CPU values are Chromium renderer task/script duration deltas only when comparable; heap is JS heap, not whole-process memory.',
+      'CPU timings are Chromium renderer TaskDuration/ScriptDuration deltas from just before navigation; they are elapsed renderer task times, not CPU percentage or whole-process CPU. Heap and DOM counters are end-of-sample CDP snapshots, not whole-device memory.',
       'Transferred bytes use Resource Timing transferSize; cross-origin resources may expose zero without Timing-Allow-Origin.',
       'INP is not claimed: max Event Timing duration is reported as a responsiveness proxy.'
     ],cases};
