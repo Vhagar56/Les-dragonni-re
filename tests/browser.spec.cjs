@@ -118,17 +118,17 @@ test('Tchat flottant : aucun chargement du salon avant ouverture',async({page})=
 test('Chat : envoi et réception dans la bulle intégrée (service simulé)',async({page})=>{
  await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://preview-chat.invalid',publishableKey:'test'}}));
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
- const uid='11111111-1111-4111-8111-111111111111';let messages=[];
+ const uid='11111111-1111-4111-8111-111111111111';let messages=[];window.__chatMock={inserts:0,reads:0};
  export function createClient(){return {
  auth:{getUser:async()=>({data:{user:{id:uid}}})},
  rpc:async name=>({data:name==='is_chat_member',error:null}),
  from:table=>{let inserted=null,filters=[];
  const q={
  select:()=>q,eq:(k,v)=>{filters.push([k,v]);return q},order:()=>q,limit:()=>q,
- insert:value=>{inserted=value;if(table==='chat_messages'){messages.push({id:messages.length+1,author_id:uid,body:value.body,created_at:new Date().toISOString()})}return q},
+ insert:value=>{inserted=value;if(table==='chat_messages'){window.__chatMock.inserts++;messages.push({id:messages.length+1,author_id:uid,body:value.body,created_at:new Date().toISOString()})}return q},
  maybeSingle:async()=>({data:table==='chat_profiles'?{nickname:'Test Dragon'}:null,error:null}),
  then(resolve){let data=[];
- if(table==='chat_messages'){data=messages.slice()}
+ if(table==='chat_messages'){window.__chatMock.reads++;data=messages.slice()}
  if(table==='chat_profiles')data=[{user_id:uid,nickname:'Test Dragon'}];
  if(table==='chat_verified_names')data=[];
  return resolve({data,error:null})}
@@ -143,6 +143,9 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  await expect(chat.locator('#send button')).toBeEnabled();
  await chat.locator('#body').fill('Message de test reçu');
  await chat.locator('#send button').click();
+ const sendDiagnostics=await chat.locator('body').evaluate(()=>window.__chatMock);
+ expect(sendDiagnostics.inserts).toBe(1);
+ expect(sendDiagnostics.reads).toBeGreaterThan(1);
  await expect(chat.locator('#messages')).toContainText('Message de test reçu');
  await expect(chat.locator('#body')).toHaveValue('');
 });
