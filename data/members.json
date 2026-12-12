@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T06:26:51.263864+00:00",
+  "updatedAt": "2026-12-12T08:45:46.289985+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -100,7 +100,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 189,
-      "donationsReceived": 465,
+      "donationsReceived": 510,
       "warStats": {
         "attacks": 2,
         "stars": 4,
@@ -136,10 +136,10 @@
       "name": "LIEUTNANT IAP",
       "role": "admin",
       "expLevel": 92,
-      "trophies": 269,
+      "trophies": 389,
       "builderBaseTrophies": 1067,
       "townHallLevel": 14,
-      "donations": 0,
+      "donations": 30,
       "donationsReceived": 0
     },
     {
@@ -201,7 +201,7 @@
       "trophies": 328,
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
-      "donations": 735,
+      "donations": 780,
       "donationsReceived": 796,
       "warStats": {
         "attacks": 2,
@@ -248,7 +248,7 @@
       "tag": "#GRL0U8GUJ",
       "name": "Soldier 2",
       "role": "admin",
-      "expLevel": 85,
+      "expLevel": 86,
       "trophies": 324,
       "builderBaseTrophies": 1528,
       "townHallLevel": 12,
@@ -355,7 +355,7 @@
       "builderBaseTrophies": 2270,
       "townHallLevel": 12,
       "donations": 126,
-      "donationsReceived": 173,
+      "donationsReceived": 243,
       "warStats": {
         "attacks": 1,
         "stars": 3,
@@ -751,7 +751,7 @@
       "trophies": 288,
       "builderBaseTrophies": 1462,
       "townHallLevel": 9,
-      "donations": 45,
+      "donations": 85,
       "donationsReceived": 93,
       "warStats": {
         "attacks": 1,
@@ -962,7 +962,7 @@
       "tag": "#RYLUYRY8V",
       "name": "noam",
       "role": "member",
-      "expLevel": 32,
+      "expLevel": 33,
       "trophies": 287,
       "builderBaseTrophies": 704,
       "townHallLevel": 7,
