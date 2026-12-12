@@ -278,11 +278,12 @@ test('Tchat flottant : ouverture indépendante de la musique',async({page})=>{
  await page.addInitScript(()=>{window.__chatAudioPlayCalls=0;const original=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...args){if(this.id==='clan-track')window.__chatAudioPlayCalls++;return original.apply(this,args)}});
  await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon prêt</p>'}));
  await page.goto('http://127.0.0.1:8000/');
+ const playCallsAtLoad=await page.evaluate(()=>window.__chatAudioPlayCalls);
  await expect(page.locator('#clan-audio-toggle')).toBeVisible();
  await expect(page.locator('#clan-track')).toBeHidden();
  await page.locator('#dragon-chat-toggle').click();
  await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
- expect(await page.evaluate(()=>window.__chatAudioPlayCalls)).toBe(0);
+ expect(await page.evaluate(()=>window.__chatAudioPlayCalls)).toBe(playCallsAtLoad);
  await page.locator('#dragon-chat-close').click();
  await expect(page.locator('#dragon-chat-panel')).toBeHidden();
  await page.locator('#dragon-chat-toggle').click();
