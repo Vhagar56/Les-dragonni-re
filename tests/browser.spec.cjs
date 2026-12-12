@@ -274,20 +274,15 @@ test('Tchat flottant : aucune erreur console ni requête en échec au cycle comp
 });
 
 
-test('Tchat flottant : ouvrir le salon ne déclenche pas la musique',async({page})=>{
- await page.addInitScript(()=>{window.__chatAudioPlayCalls=0;const original=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...args){if(this.id==='clan-track')window.__chatAudioPlayCalls++;return original.apply(this,args)}});
+test('Tchat flottant : ouverture indépendante de l’icône musicale',async({page})=>{
  await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon prêt</p>'}));
  await page.goto('http://127.0.0.1:8000/');
- await page.waitForTimeout(300);
- expect(await page.evaluate(()=>window.__chatAudioPlayCalls),'aucun appel play au chargement initial').toBe(0);
- expect(await page.locator('#clan-track').evaluate(a=>a.paused)).toBe(true);
+ await expect(page.locator('#clan-audio-icon')).toBeVisible();
+ await expect(page.locator('#clan-audio-toggle, #clan-track')).toHaveCount(0);
  await page.locator('#dragon-chat-toggle').click();
  await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
  await page.locator('#dragon-chat-close').click();
  await expect(page.locator('#dragon-chat-panel')).toBeHidden();
  await page.locator('#dragon-chat-toggle').click();
  await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
- await page.waitForTimeout(300);
- expect(await page.evaluate(()=>window.__chatAudioPlayCalls),'aucun appel play pendant le cycle du tchat').toBe(0);
- expect(await page.locator('#clan-track').evaluate(a=>a.paused)).toBe(true);
 });
