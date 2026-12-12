@@ -197,6 +197,7 @@ test('Chat : synchronise les changements de session et ferme Realtime à la déc
  await expect(page.locator('#login')).toBeVisible();
  await expect(page.locator('#room')).toBeHidden();
  await expect.poll(()=>page.evaluate(()=>window.__authMock.removed)).toBe(1);
+ await expect(page.locator('#realtimeStatus')).toBeHidden();
  expect(errors).toEqual([]);
 });
 
