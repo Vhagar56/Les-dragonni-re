@@ -132,3 +132,33 @@ test('Tchat flottant : aucun chargement du salon avant ouverture',async({page})=
  await expect(page.locator('#dragon-chat-panel')).toBeHidden();
  expect(await page.locator('#dragon-chat-frame').getAttribute('src')).toBeNull();
 });
+
+test('Chat : envoi et réception dans le salon intégré (service simulé)',async({page})=>{
+ const messages=[];
+ await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://preview-chat.invalid',publishableKey:'test'}}));
+ await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
+ const uid='11111111-1111-4111-8111-111111111111';
+ export function createClient(){return {
+ auth:{getUser:async()=>({data:{user:{id:uid}}})},
+ rpc:async name=>({data:name==='is_chat_member',error:null}),
+ from:table=>{let inserted=null,filters=[];
+ const q={
+ select:()=>q,eq:(k,v)=>{filters.push([k,v]);return q},order:()=>q,limit:()=>q,
+ insert:value=>{inserted=value;return q},
+ maybeSingle:async()=>({data:table==='chat_profiles'?{nickname:'Test Dragon'}:null,error:null}),
+ then(resolve){let data=[];
+ if(table==='chat_messages'){if(inserted){messages.push({id:messages.length+1,author_id:uid,body:inserted.body,created_at:new Date().toISOString()});data=[messages[messages.length-1]]}else data=messages.slice()}
+ if(table==='chat_profiles')data=[{user_id:uid,nickname:'Test Dragon'}];
+ if(table==='chat_verified_names')data=[];
+ return resolve({data,error:null})}
+ };return q}
+ }}
+ `.replace('messages', 'messages')}));
+ await page.goto('http://127.0.0.1:8000/chat.html?widget=1');
+ await expect(page.locator('#room')).toBeVisible();
+ await expect(page.locator('#send')).toBeVisible();
+ await page.locator('#body').fill('Message de test reçu');
+ await page.locator('#send button').click();
+ await expect(page.locator('#messages')).toContainText('Message de test reçu');
+ await expect(page.locator('#body')).toHaveValue('');
+});
