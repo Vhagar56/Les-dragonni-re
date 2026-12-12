@@ -9,7 +9,7 @@ test('Musique : icône seule, lecture et pause',async({page})=>{
  await expect(audio).toHaveCount(1); await expect(audio).toBeHidden();
  await expect(audio).toHaveAttribute('loop',''); await expect(audio).toHaveAttribute('preload','none');
  await expect(toggle).toBeVisible(); await expect(toggle).toHaveText('♫');
- await toggle.click(); await expect(toggle).toHaveAttribute('aria-pressed','true');
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
  await expect.poll(()=>audio.evaluate(a=>a.currentTime),{timeout:15000}).toBeGreaterThan(0);
  await toggle.click(); await expect(toggle).toHaveAttribute('aria-pressed','false');
  expect(await audio.evaluate(a=>a.paused)).toBe(true);
