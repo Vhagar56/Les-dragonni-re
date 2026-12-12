@@ -65,3 +65,35 @@ jobs:
             test-results/
             /tmp/site-server.log
           retention-days: 7
+
+  performance-compare:
+    name: Comparaison performances main vs tchat
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Préparer la référence main
+        run: |
+          git fetch origin main
+          git worktree add --detach /tmp/dragonniere-main origin/main
+      - name: Installer Chromium et Playwright
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Mesurer main et feature (desktop/mobile, chat fermé/ouvert)
+        run: |
+          node tests/performance-compare.cjs \
+            --baseline /tmp/dragonniere-main \
+            --candidate "$GITHUB_WORKSPACE" \
+            --repetitions 5 \
+            --output /tmp/performance-comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-main-vs-chat-flottant
+          path: /tmp/performance-comparison.json
+          retention-days: 14
