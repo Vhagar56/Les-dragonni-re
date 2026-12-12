@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-11T21:15:53.030848+00:00",
+  "updatedAt": "2026-12-12T00:15:15.207136+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 43,
+    "members": 44,
     "clanPoints": 33000,
     "warWins": 30,
     "warLosses": 6,
@@ -54,7 +54,7 @@
     {
       "tag": "#9RP0PQYRY",
       "name": "ACE",
-      "role": "member",
+      "role": "admin",
       "expLevel": 175,
       "trophies": 523,
       "builderBaseTrophies": 2955,
@@ -237,7 +237,7 @@
       "tag": "#LP2VRVUYC",
       "name": "Rama",
       "role": "coLeader",
-      "expLevel": 118,
+      "expLevel": 119,
       "trophies": 0,
       "builderBaseTrophies": 2203,
       "townHallLevel": 14,
@@ -799,7 +799,7 @@
       "name": "Archeum",
       "role": "admin",
       "expLevel": 43,
-      "trophies": 17,
+      "trophies": 88,
       "builderBaseTrophies": 84,
       "townHallLevel": 8,
       "donations": 35,
@@ -970,10 +970,50 @@
       "donationsReceived": 0
     },
     {
+      "tag": "#RP2RUCVR8",
+      "name": "Soldier 5",
+      "role": "admin",
+      "expLevel": 22,
+      "trophies": 250,
+      "builderBaseTrophies": 155,
+      "townHallLevel": 7,
+      "donations": 0,
+      "donationsReceived": 0,
+      "warStats": {
+        "attacks": 2,
+        "stars": 3,
+        "triples": 0,
+        "destruction": 129,
+        "netStars": 0,
+        "averageStars": 1.5,
+        "averageDestruction": 64.5
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 2,
+          "stars": 3,
+          "netStars": 0,
+          "triples": 0,
+          "destruction": 129,
+          "averageStars": 1.5,
+          "averageDestruction": 64.5
+        },
+        "month": {
+          "attacks": 2,
+          "stars": 3,
+          "netStars": 0,
+          "triples": 0,
+          "destruction": 129,
+          "averageStars": 1.5,
+          "averageDestruction": 64.5
+        }
+      }
+    },
+    {
       "tag": "#R89QJQ8PJ",
       "name": "Luffy",
       "role": "admin",
-      "expLevel": 33,
+      "expLevel": 34,
       "trophies": 218,
       "builderBaseTrophies": 40,
       "townHallLevel": 7,
