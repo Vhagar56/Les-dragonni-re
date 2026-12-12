@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T12:00:25.521370+00:00",
+  "updatedAt": "2026-12-12T12:20:59.938306+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -15,11 +15,11 @@
       "tag": "#2U2CUC2L",
       "name": "zoran",
       "role": "admin",
-      "expLevel": 208,
+      "expLevel": 209,
       "trophies": 445,
       "builderBaseTrophies": 3074,
       "townHallLevel": 16,
-      "donations": 736,
+      "donations": 813,
       "donationsReceived": 463,
       "warStats": {
         "attacks": 2,
@@ -162,7 +162,7 @@
       "builderBaseTrophies": 2707,
       "townHallLevel": 13,
       "donations": 1966,
-      "donationsReceived": 393,
+      "donationsReceived": 470,
       "warStats": {
         "attacks": 2,
         "stars": 5,
@@ -964,7 +964,7 @@
       "role": "member",
       "expLevel": 33,
       "trophies": 287,
-      "builderBaseTrophies": 704,
+      "builderBaseTrophies": 687,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 0
