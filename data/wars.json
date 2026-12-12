@@ -422,6 +422,22 @@
         "destruction": 100,
         "defender": "#GPRYGVVJU",
         "netStars": 3
+      },
+      "14": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 2,
+        "destruction": 71,
+        "defender": "#GVV02PUGG",
+        "netStars": 2
+      },
+      "13": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9GYP2RR8",
+        "netStars": 3
       }
     }
   }

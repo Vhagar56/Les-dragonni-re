@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T20:46:34.724650+00:00",
+  "updatedAt": "2026-12-12T22:00:27.423354+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -528,32 +528,32 @@
       "donations": 52,
       "donationsReceived": 166,
       "warStats": {
-        "attacks": 2,
-        "stars": 3,
-        "triples": 1,
-        "destruction": 127,
-        "netStars": 3,
-        "averageStars": 1.5,
-        "averageDestruction": 63.5
+        "attacks": 3,
+        "stars": 6,
+        "triples": 2,
+        "destruction": 227,
+        "netStars": 6,
+        "averageStars": 2.0,
+        "averageDestruction": 75.67
       },
       "warPeriods": {
         "week": {
-          "attacks": 2,
-          "stars": 3,
-          "netStars": 3,
-          "triples": 1,
-          "destruction": 127,
-          "averageStars": 1.5,
-          "averageDestruction": 63.5
+          "attacks": 3,
+          "stars": 6,
+          "netStars": 6,
+          "triples": 2,
+          "destruction": 227,
+          "averageStars": 2.0,
+          "averageDestruction": 75.67
         },
         "month": {
-          "attacks": 2,
-          "stars": 3,
-          "netStars": 3,
-          "triples": 1,
-          "destruction": 127,
-          "averageStars": 1.5,
-          "averageDestruction": 63.5
+          "attacks": 3,
+          "stars": 6,
+          "netStars": 6,
+          "triples": 2,
+          "destruction": 227,
+          "averageStars": 2.0,
+          "averageDestruction": 75.67
         }
       }
     },
@@ -1076,7 +1076,36 @@
       "builderBaseTrophies": 851,
       "townHallLevel": 8,
       "donations": 0,
-      "donationsReceived": 0
+      "donationsReceived": 0,
+      "warStats": {
+        "attacks": 1,
+        "stars": 2,
+        "triples": 0,
+        "destruction": 71,
+        "netStars": 2,
+        "averageStars": 2.0,
+        "averageDestruction": 71.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 1,
+          "stars": 2,
+          "netStars": 2,
+          "triples": 0,
+          "destruction": 71,
+          "averageStars": 2.0,
+          "averageDestruction": 71.0
+        },
+        "month": {
+          "attacks": 1,
+          "stars": 2,
+          "netStars": 2,
+          "triples": 0,
+          "destruction": 71,
+          "averageStars": 2.0,
+          "averageDestruction": 71.0
+        }
+      }
     },
     {
       "tag": "#R0JGYVRY2",
