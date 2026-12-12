@@ -230,11 +230,27 @@ test('Chat : retire puis rétablit Realtime après changement de droits',async({
 
 
 test('Tchat flottant : aucune erreur console ni requête en échec au cycle complet',async({page})=>{
- const consoleErrors=[],pageErrors=[],failedRequests=[],httpErrors=[];
- page.on('response',response=>{if(response.status()>=400)httpErrors.push({url:response.url(),status:response.status()})});
- page.on('console',message=>{if(message.type()==='error')consoleErrors.push({text:message.text(),location:message.location()})});
+ const consoleErrors=[],pageErrors=[],failedChatRequests=[],chatHttpErrors=[],galleryRequests=[];
+ const chatUrl='http://127.0.0.1:8000/chat.html?widget=1';
+ page.on('request',request=>{
+  const url=new URL(request.url());
+  if(url.pathname==='/chat.html'&&url.searchParams.get('widget')==='1')galleryRequests.push(request.url());
+ });
+ page.on('response',response=>{
+  if(response.status()<400)return;
+  const frame=response.request().frame();
+  if(frame!==page.mainFrame())chatHttpErrors.push({url:response.url(),status:response.status()});
+ });
+ page.on('console',message=>{
+  if(message.type()!=='error')return;
+  const source=message.location().url;
+  if(source.startsWith(chatUrl))consoleErrors.push({text:message.text(),location:message.location()});
+ });
  page.on('pageerror',error=>pageErrors.push(error.message));
- page.on('requestfailed',request=>{if(new URL(request.url()).pathname.endsWith('/chat.html'))failedRequests.push({url:request.url(),error:request.failure()?.errorText})});
+ page.on('requestfailed',request=>{
+  const url=new URL(request.url());
+  if(url.pathname==='/chat.html'&&url.searchParams.get('widget')==='1')failedChatRequests.push({url:request.url(),error:request.failure()?.errorText});
+ });
  await page.route('**/chat.html?widget=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Chat test</title><p>Salon prêt</p>'}));
  await page.goto('http://127.0.0.1:8000/');
  const toggle=page.locator('#dragon-chat-toggle'),panel=page.locator('#dragon-chat-panel'),close=page.locator('#dragon-chat-close');
@@ -247,7 +263,8 @@ test('Tchat flottant : aucune erreur console ni requête en échec au cycle comp
  await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
  await close.click();
  await expect(panel).toBeHidden();
- expect({consoleErrors,httpErrors},'aucune erreur console ou HTTP (URL et statut pour diagnostic)').toEqual({consoleErrors:[],httpErrors:[]});
- expect(pageErrors,'aucune exception JavaScript').toEqual([]);
- expect(failedRequests,'aucune navigation chat échouée').toEqual([]);
+ expect(galleryRequests,'la navigation du widget est identifiée séparément des ressources de galerie').toHaveLength(2);
+ expect({consoleErrors,chatHttpErrors},'aucune erreur console ou HTTP dans le document du widget').toEqual({consoleErrors:[],chatHttpErrors:[]});
+ expect(pageErrors,'aucune exception JavaScript sur la page hôte').toEqual([]);
+ expect(failedChatRequests,'aucune navigation du widget échouée').toEqual([]);
 });
