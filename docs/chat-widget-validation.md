@@ -88,6 +88,16 @@ Médianes des cinq répétitions, Chromium, desktop 1440×900 et mobile 390×844
 
 Les jobs affichent des avertissements de dépréciation Node.js 20 des actions GitHub, ainsi que des avertissements Node sur `punycode` et `url.parse()`. Ils n'ont pas fait échouer les tests et ne démontrent pas un défaut fonctionnel du site. Une mise à jour des dépendances/actions devra être planifiée séparément, sans la mélanger au correctif du tchat.
 
+## Audit de sécurité Supabase — 2026-12-13
+
+Le conseiller de sécurité Supabase a également retourné les constats suivants. Ils sont consignés sans modification de schéma, de fonction, de rôle ou de politique :
+
+- Information : `public.chat_admins` a RLS activé et aucune policy directe. Cela bloque l'accès direct par défaut; l'accès indirect utilisé par les fonctions SECURITY DEFINER doit rester intentionnel et contrôlé.
+- Avertissement : `public.is_chat_admin()`, `public.is_chat_banned()` et `public.is_chat_member()` sont des fonctions SECURITY DEFINER exécutables par les utilisateurs authentifiés via RPC. Leurs définitions inspectées utilisent `auth.uid()`, sont `STABLE` et fixent `search_path` à vide. Le conseiller recommande de vérifier que leur exposition RPC est volontaire; aucune révocation n'a été faite car le client du tchat dépend de ces appels.
+- Avertissement : la protection Supabase Auth contre les mots de passe compromis est désactivée. C'est un réglage Auth à examiner dans le tableau de bord; il n'a pas été changé durant cette passe.
+
+Ces constats ne prouvent pas une exploitation ou une fuite, mais empêchent de déclarer l'audit de sécurité entièrement vierge. À examiner avant la publication.
+
 ## Blocages et validations encore nécessaires
 
 1. Réaliser un échange réel entre deux comptes autorisés distincts (authentification, INSERT, réception Realtime par l'autre session) : non validé par les tests simulés ni par les logs disponibles.
