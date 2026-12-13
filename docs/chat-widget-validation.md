@@ -55,6 +55,39 @@ Projet connecté : `inspbckspdpgcjgatqls`.
 - La requête de logs Realtime n'a retourné aucun avertissement/erreur sur la période interrogée.
 - Les logs Auth ont montré des tentatives avec identifiants invalides (HTTP 400) et un ancien refresh token invalide. Ces entrées ne prouvent pas une panne générale, mais ne permettent pas non plus de certifier une connexion utilisateur réussie.
 
+## Campagne 233 — commit `38cd4b49`
+
+Workflow GitHub Actions : `49091621252`, terminé le 2026-12-13 avec conclusion `success`. Les cinq jobs sont verts :
+
+- Chromium Ubuntu : 15/15 tests navigateur.
+- Firefox Ubuntu : 15/15 tests navigateur.
+- WebKit Ubuntu : 15/15 tests navigateur et 2/2 tests musicaux isolés.
+- WebKit macOS natif : 15/15 tests navigateur et 2/2 tests musicaux isolés.
+- Comparaison de performances : 40 échantillons, 5 répétitions par scénario (desktop/mobile, fermé/ouvert, main/feature).
+
+Les quatre scénarios « ouvert » confirment que le bouton du widget est trouvé, cliqué et que le panneau est visible. Aucun échec de requête dans les 40 échantillons.
+
+### Performances — workflow 233
+
+Médianes des cinq répétitions, Chromium, desktop 1440×900 et mobile 390×844 :
+
+| Appareil / état | Branche | LCP ms | CLS | Max Event Duration ms* | Requêtes | Transféré octets | Renderer Task ms** |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Desktop fermé | main | 196 | 0 | 112 | 19 | 740443 | 262.30 |
+| Desktop fermé | feature | 196 | 0 | 112 | 19 | 738835 | 267.18 |
+| Desktop ouvert | main | 220 | 0.0667 | 136 | 29 | 782212 | 322.07 |
+| Desktop ouvert | feature | 192 | 0 | 120 | 30 | 785828 | 299.95 |
+| Mobile fermé | main | 136 | 0 | 64 | 20 | 741908 | 157.78 |
+| Mobile fermé | feature | 136 | 0 | 64 | 19 | 738835 | 162.92 |
+| Mobile ouvert | main | 148 | 0 | 72 | 30 | 783677 | 212.58 |
+| Mobile ouvert | feature | 132 | 0 | 64 | 29 | 784363 | 206.52 |
+
+`maxEventDurationMs` reste un proxy de réactivité, pas une mesure INP officielle. Les durées renderer sont des durées cumulées Chromium, pas un pourcentage CPU. Les mesures de transfert utilisent Resource Timing.
+
+### Avertissements de l'environnement CI
+
+Les jobs affichent des avertissements de dépréciation Node.js 20 des actions GitHub, ainsi que des avertissements Node sur `punycode` et `url.parse()`. Ils n'ont pas fait échouer les tests et ne démontrent pas un défaut fonctionnel du site. Une mise à jour des dépendances/actions devra être planifiée séparément, sans la mélanger au correctif du tchat.
+
 ## Blocages et validations encore nécessaires
 
 1. Réaliser un échange réel entre deux comptes autorisés distincts (authentification, INSERT, réception Realtime par l'autre session) : non validé par les tests simulés ni par les logs disponibles.
