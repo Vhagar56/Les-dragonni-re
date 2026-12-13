@@ -111,6 +111,17 @@ Contrôles SQL exécutés sur le projet Supabase réel `inspbckspdpgcjgatqls`, d
 
 Ces tests sont des validations RLS réelles au niveau SQL, mais ne remplacent pas un test de bout en bout avec deux sessions Auth réelles ni un contrôle du flux Realtime sur deux navigateurs. Aucune policy, donnée persistante ou migration n'a été modifiée.
 
+## Contrôle RLS supplémentaire : bannissement — 2026-12-13
+
+Un test supplémentaire a été exécuté dans une transaction SQL avec le rôle `authenticated`, en utilisant l'UUID du membre existant :
+
+- insertion temporaire de son UUID dans `chat_bans`;
+- `is_chat_banned()` retourne `true`;
+- lecture de `chat_messages` retourne 0 ligne;
+- `ROLLBACK` exécuté à la fin : le bannissement de test n'est pas conservé.
+
+Cela valide réellement la condition RLS de bannissement au niveau Postgres, sans modifier durablement les données. Cela ne teste pas encore la révocation d'un canal Realtime côté client ni une session navigateur Auth réelle.
+
 ## Blocages et validations encore nécessaires
 
 1. Réaliser un échange réel entre deux comptes autorisés distincts (authentification, INSERT, réception Realtime par l'autre session) : non validé par les tests simulés ni par les logs disponibles.
