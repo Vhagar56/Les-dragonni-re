@@ -35,3 +35,6 @@ assert.match(workflow, /SUPABASE_SERVICE_ROLE_KEY/, "Le contrôle planifié doit
 assert.match(workflow, /17 \* \* \* \*/, "Le contrôle doit être planifié chaque heure.");
 
 console.log("Contrôles inscription Dragonnière : OK");
+
+assert.match(edge, /function getJwtRole\(token: string\)/, "Le rôle du JWT validé par la passerelle doit être identifié.");
+assert.match(edge, /getJwtRole\(token\) === "service_role"/, "Le contrôle planifié doit reconnaître le rôle service_role sans le traiter comme un utilisateur Auth.");
