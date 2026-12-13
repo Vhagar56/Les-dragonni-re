@@ -22,6 +22,8 @@ assert.doesNotThrow(() => new vm.Script(`(async () => {\n${browserCode}\n})()`),
 assert.match(edge, /email_confirmed_at/, "L'e-mail doit être confirmé avant activation.");
 assert.match(edge, /existing\?\.manual_override/, "Une décision manuelle ne doit pas être contournée.");
 assert.match(edge, /status: "manual_review"/, "Une demande tranchée manuellement reste sous contrôle admin.");
+assert.match(edge, /status: "tag_refused"/, "Un refus bloque aussi le même tag depuis un autre compte.");
+assert.match(edge, /eq\("status", "refused"\)/, "L'historique des refus est contrôlé avant l'acceptation automatique.");
 assert.match(chat, /manual_override:true/, "Toute décision admin, acceptation ou refus, reste prioritaire.");
 assert.match(edge, /ROSTER_URL/, "La validation doit utiliser la liste synchronisée du clan.");
 assert.match(edge, /GRACE_DAYS = 7/, "Le délai de grâce doit être de sept jours.");
