@@ -19,6 +19,49 @@ expect(errors).toEqual([]);
 });
 }
 
+test('Inscription : création de compte et confirmation e-mail',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://signup-chat.invalid',publishableKey:'test'}}));
+ await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
+ export function createClient(){return {auth:{
+  getUser:async()=>({data:{user:null}}),
+  signUp:async()=>({data:{session:null},error:null})
+ }}}
+ `}));
+ await page.goto('http://127.0.0.1:8000/chat.html#inscription');
+ await expect(page.locator('#login')).toBeVisible();
+ await expect(page.locator('#signupForm')).toBeVisible();
+ await page.locator('#signupEmail').fill('dragon@example.test');
+ await page.locator('#signupPassword').fill('MotDePasseTest123!');
+ await page.locator('#signupForm button').click();
+ await expect(page.locator('#signupStatus')).toContainText('Consulte ta boîte e-mail');
+ expect(errors).toEqual([]);
+});
+
+test('Inscription : un tag reconnu ouvre l’accès membre',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://signup-verify.invalid',publishableKey:'test'}}));
+ await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
+ let member=false;const user={id:'11111111-1111-4111-8111-111111111111',email_confirmed_at:new Date().toISOString()};
+ export function createClient(){return {
+  auth:{getUser:async()=>({data:{user}})},
+  rpc:async name=>({data:name==='is_chat_member'?member:false,error:null}),
+  functions:{invoke:async(name,args)=>{if(name!=='clan-membership'||args.body.action!=='register')throw Error('appel incorrect');member=true;return {data:{status:'accepted',message:'Tag reconnu ! Ton accès membre est activé.'},error:null}}},
+  from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null,error:null}),then:resolve=>resolve({data:[],error:null})};return q}
+ }}
+ `}));
+ await page.goto('http://127.0.0.1:8000/chat.html');
+ await expect(page.locator('#joinRequest')).toBeVisible();
+ await expect(page.locator('#send')).toBeHidden();
+ await page.locator('#joinNickname').fill('Dragon Test');
+ await page.locator('#playerTag').fill('#2U02QL99C');
+ await page.locator('#joinRequestForm button').click();
+ await expect(page.locator('#joinRequestStatus')).toContainText('Tag reconnu');
+ await expect(page.locator('#joinRequest')).toBeHidden();
+ await expect(page.locator('#send')).toBeVisible();
+ expect(errors).toEqual([]);
+});
+
 for(const role of ['member','moderator','owner']){
 test('Chat : interface '+role,async({page})=>{
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -39,7 +82,7 @@ expect(errors).toEqual([]);
 test('Chat : reactivation et retrait avec confirmation serveur',async({page})=>{
 const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());
 await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://example.invalid',publishableKey:'test'}}));
-await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`export function createClient(){const uid='11111111-1111-4111-8111-111111111111',target='22222222-2222-4222-8222-222222222222';let banned=true,member=true;return {auth:{getUser:async()=>({data:{user:{id:uid}}})},rpc:async n=>({data:n==='is_chat_member'||n==='is_chat_admin'}),from:table=>{let deleting=false;const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,delete:()=>{deleting=true;return q},maybeSingle:async()=>({data:null}),then:resolve=>{let data=[];if(table==='chat_bans'&&banned){data=[{user_id:target}];if(deleting)banned=false}if(table==='chat_members'&&member){data=[{user_id:target}];if(deleting)member=false}return resolve({data})}};return q}}}`}));
+await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`export function createClient(){const uid='11111111-1111-4111-8111-111111111111',target='22222222-2222-4222-8222-222222222222';let banned=true,member=true;return {auth:{getUser:async()=>({data:{user:{id:uid}}})},rpc:async n=>({data:n==='is_chat_member'||n==='is_chat_admin'}),from:table=>{let deleting=false;const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,delete:()=>{deleting=true;return q},update:()=>q,upsert:()=>q,insert:()=>q,maybeSingle:async()=>({data:null}),then:resolve=>{let data=[];if(table==='chat_bans'&&banned){data=[{user_id:target}];if(deleting)banned=false}if(table==='chat_members'&&member){data=[{user_id:target}];if(deleting)member=false}return resolve({data})}};return q}}}`}));
 await page.goto('http://127.0.0.1:8000/chat.html');
 await page.getByRole('button',{name:'Réactiver 22222222'}).click();
 await expect(page.locator('#status')).toHaveText('Utilisateur réactivé.');

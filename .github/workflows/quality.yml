@@ -1,14 +1,24 @@
 name: Qualite du site
 on:
   push:
-    branches: [refonte-v2, main, feature/chat-flottant]
-    paths: ['index.html', 'chat.html', 'assets/**', 'tests/**', '.github/workflows/quality.yml']
+    branches: [refonte-v2, main, feature/chat-flottant, feature/inscription-automatique-clan]
+    paths: ['index.html', 'chat.html', 'assets/**', 'tests/**', 'supabase/**', '.github/workflows/quality.yml']
   pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
+  edge-function-check:
+    name: Vérification TypeScript de l'Edge Function
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno check supabase/functions/clan-membership/index.ts
+
   checks:
     strategy:
       fail-fast: false
@@ -30,6 +40,7 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - run: node tests/check-site.cjs
+      - run: node tests/check-clan-membership.cjs
       - run: python3 -m unittest discover -s tests -p test_sync.py
       - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
       - run: npx playwright install --with-deps ${{ matrix.browser }}
@@ -67,10 +78,10 @@ jobs:
     name: Comparaison performances main vs tchat
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Préparer la référence main
@@ -88,9 +99,9 @@ jobs:
             --candidate "$GITHUB_WORKSPACE" \
             --repetitions 5 \
             --output /tmp/performance-comparison.json
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: performance-main-vs-chat-flottant
+          name: performance-main-vs-inscription
           path: /tmp/performance-comparison.json
           retention-days: 14

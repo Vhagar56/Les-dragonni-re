@@ -28,3 +28,31 @@ Le tag transmis dans la conversation était `#2UO2QL99C`. Les tags Clash of Clan
 
 ## Données affichées
 Le site affiche automatiquement pseudo, rôle, niveau HDV, trophées et dons. Le classement est trié par trophées. Les statistiques du clan sont reprises de l'API. Le niveau 7 saisi manuellement sert de valeur de secours avant la première synchronisation.
+
+
+## Inscription automatique à l'espace membre
+
+La fonctionnalité est préparée dans la branche `feature/inscription-automatique-clan`.
+Elle s'appuie sur la liste `data/members.json`, déjà synchronisée depuis l'API Clash of Clans par le workflow horaire existant.
+
+### Déploiement Supabase (à faire après revue)
+
+1. Appliquer la migration `supabase/migrations/20261213200000_clan_auto_membership.sql`.
+2. Déployer l'Edge Function `supabase/functions/clan-membership/index.ts` sous le nom `clan-membership`, avec la vérification JWT activée.
+3. Vérifier que les variables Supabase `SUPABASE_URL` et `SUPABASE_SERVICE_ROLE_KEY` sont disponibles dans l'environnement de la fonction (la clé service_role ne doit jamais être publiée dans le navigateur ou dans Git).
+4. Dans les secrets GitHub du dépôt, ajouter `SUPABASE_SERVICE_ROLE_KEY` avec la clé service_role du projet Supabase. Elle sert uniquement au workflow planifié de réconciliation.
+5. Activer le workflow `.github/workflows/reconcile-clan-access.yml` après fusion sur la branche principale.
+
+### Règles
+
+- Le visiteur peut créer un compte, mais doit confirmer son e-mail.
+- Le tag est comparé côté serveur à la liste officielle synchronisée du clan.
+- Un tag reconnu active automatiquement l'accès membre.
+- Un tag absent reste en attente ; l'administrateur peut accepter manuellement une demande exceptionnelle ou la refuser.
+- Un tag ne peut pas être utilisé par deux comptes actifs. Un tag refusé manuellement reste bloqué même si la personne recrée un compte ; seul un administrateur peut le libérer après réexamen.
+- Le contrôle horaire démarre un délai de grâce de 7 jours après le départ du clan ; un retour avant la fin du délai réactive l'accès.
+- Si la synchronisation du roster a plus de 4 heures, la fonction refuse de prendre une décision automatique pour éviter une révocation due à une panne de synchronisation.
+
+### Limite d'identité
+
+Un tag Clash of Clans et le nom du joueur sont des informations visibles publiquement. Leur correspondance avec le clan prouve l'appartenance du tag au clan, mais pas à elle seule que la personne qui crée le compte contrôle ce compte de jeu. Pour une authentification forte du propriétaire du compte, il faudrait ajouter une preuve de contrôle distincte.
