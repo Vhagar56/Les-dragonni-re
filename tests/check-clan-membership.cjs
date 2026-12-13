@@ -20,6 +20,9 @@ const browserCode = moduleScript[1].replace(/^import\s+\{[^}]+\}\s+from\s+[^;]+;
 assert.doesNotThrow(() => new vm.Script(`(async () => {\n${browserCode}\n})()`), "Le JavaScript de l'espace membre doit être syntaxiquement valide.");
 
 assert.match(edge, /email_confirmed_at/, "L'e-mail doit être confirmé avant activation.");
+assert.match(edge, /existing\?\.manual_override/, "Une décision manuelle ne doit pas être contournée.");
+assert.match(edge, /status: "manual_review"/, "Une demande tranchée manuellement reste sous contrôle admin.");
+assert.match(chat, /manual_override:true/, "Toute décision admin, acceptation ou refus, reste prioritaire.");
 assert.match(edge, /ROSTER_URL/, "La validation doit utiliser la liste synchronisée du clan.");
 assert.match(edge, /GRACE_DAYS = 7/, "Le délai de grâce doit être de sept jours.");
 assert.match(edge, /status: clanMember \? "accepted" : "pending"/, "Seul un tag présent dans le clan est accepté automatiquement.");
