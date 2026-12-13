@@ -83,6 +83,21 @@ async function register(userId: string, emailConfirmed: boolean, body: Record<st
     }, 409);
   }
 
+  // Un refus manuel bloque aussi le même tag présenté depuis un autre compte.
+  const { data: refusedTag, error: refusedError } = await admin
+    .from("chat_access_requests")
+    .select("user_id")
+    .eq("player_tag", playerTag)
+    .eq("status", "refused")
+    .maybeSingle();
+  if (refusedError) return json({ status: "database_error", message: "Impossible de vérifier l'historique de ce tag." }, 500);
+  if (refusedTag) {
+    return json({
+      status: "tag_refused",
+      message: "Ce tag a déjà fait l'objet d'un refus manuel. Contacte un administrateur du clan pour demander un réexamen.",
+    }, 409);
+  }
+
   const { data: conflict, error: conflictError } = await admin
     .from("chat_access_requests")
     .select("user_id")
