@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T05:57:59.886747+00:00",
+  "updatedAt": "2026-12-13T07:57:20.602100+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -96,11 +96,11 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 144,
-      "trophies": 282,
+      "trophies": 334,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 230,
-      "donationsReceived": 702,
+      "donationsReceived": 748,
       "warStats": {
         "attacks": 3,
         "stars": 7,
@@ -186,7 +186,7 @@
       "tag": "#RPQYPQ220",
       "name": "soldier",
       "role": "coLeader",
-      "expLevel": 98,
+      "expLevel": 99,
       "trophies": 328,
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
@@ -281,7 +281,7 @@
       "trophies": 259,
       "builderBaseTrophies": 1338,
       "townHallLevel": 11,
-      "donations": 230,
+      "donations": 276,
       "donationsReceived": 898,
       "warStats": {
         "attacks": 3,
@@ -344,7 +344,7 @@
       "builderBaseTrophies": 2315,
       "townHallLevel": 12,
       "donations": 157,
-      "donationsReceived": 313,
+      "donationsReceived": 353,
       "warStats": {
         "attacks": 1,
         "stars": 3,
@@ -769,7 +769,7 @@
       "trophies": 288,
       "builderBaseTrophies": 1462,
       "townHallLevel": 9,
-      "donations": 125,
+      "donations": 165,
       "donationsReceived": 124,
       "warStats": {
         "attacks": 1,
