@@ -542,6 +542,30 @@
         "destruction": 28,
         "defender": "#RY9JU2L9J",
         "netStars": 0
+      },
+      "44": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GVRPJQYQL",
+        "netStars": 0
+      },
+      "45": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#Q0UY2RGYL",
+        "netStars": 3
+      },
+      "46": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QGJ9LYLYJ",
+        "netStars": 3
       }
     }
   }
