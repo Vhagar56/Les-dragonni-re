@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T23:58:40.510223+00:00",
+  "updatedAt": "2026-12-13T01:44:09.449526+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -241,7 +241,7 @@
       "trophies": 324,
       "builderBaseTrophies": 1528,
       "townHallLevel": 12,
-      "donations": 1063,
+      "donations": 1083,
       "donationsReceived": 798,
       "warStats": {
         "attacks": 3,
@@ -852,32 +852,32 @@
       "donations": 35,
       "donationsReceived": 6,
       "warStats": {
-        "attacks": 2,
-        "stars": 4,
-        "triples": 1,
-        "destruction": 157,
-        "netStars": 3,
-        "averageStars": 2.0,
-        "averageDestruction": 78.5
+        "attacks": 3,
+        "stars": 7,
+        "triples": 2,
+        "destruction": 257,
+        "netStars": 6,
+        "averageStars": 2.33,
+        "averageDestruction": 85.67
       },
       "warPeriods": {
         "week": {
-          "attacks": 2,
-          "stars": 4,
-          "netStars": 3,
-          "triples": 1,
-          "destruction": 157,
-          "averageStars": 2.0,
-          "averageDestruction": 78.5
+          "attacks": 3,
+          "stars": 7,
+          "netStars": 6,
+          "triples": 2,
+          "destruction": 257,
+          "averageStars": 2.33,
+          "averageDestruction": 85.67
         },
         "month": {
-          "attacks": 2,
-          "stars": 4,
-          "netStars": 3,
-          "triples": 1,
-          "destruction": 157,
-          "averageStars": 2.0,
-          "averageDestruction": 78.5
+          "attacks": 3,
+          "stars": 7,
+          "netStars": 6,
+          "triples": 2,
+          "destruction": 257,
+          "averageStars": 2.33,
+          "averageDestruction": 85.67
         }
       }
     },
@@ -1025,7 +1025,7 @@
       "builderBaseTrophies": 155,
       "townHallLevel": 7,
       "donations": 0,
-      "donationsReceived": 20,
+      "donationsReceived": 40,
       "warStats": {
         "attacks": 3,
         "stars": 5,
