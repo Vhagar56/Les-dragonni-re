@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-13T10:30:26.722074+00:00",
+  "updatedAt": "2026-12-13T10:59:11.647972+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 43,
-    "clanPoints": 31300,
+    "members": 44,
+    "clanPoints": 33000,
     "warWins": 30,
     "warLosses": 6,
     "warTies": 2
@@ -57,7 +57,7 @@
       "role": "admin",
       "expLevel": 176,
       "trophies": 537,
-      "builderBaseTrophies": 2967,
+      "builderBaseTrophies": 3017,
       "townHallLevel": 15,
       "donations": 171,
       "donationsReceived": 83,
@@ -130,6 +130,17 @@
           "averageDestruction": 92.33
         }
       }
+    },
+    {
+      "tag": "#GCU0LJ8VR",
+      "name": "LIEUTNANT IAP",
+      "role": "admin",
+      "expLevel": 92,
+      "trophies": 389,
+      "builderBaseTrophies": 1067,
+      "townHallLevel": 14,
+      "donations": 0,
+      "donationsReceived": 0
     },
     {
       "tag": "#R8PCYGJVV",
