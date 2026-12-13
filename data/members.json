@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T09:26:50.206937+00:00",
+  "updatedAt": "2026-12-13T10:30:26.722074+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -19,7 +19,7 @@
       "trophies": 445,
       "builderBaseTrophies": 3112,
       "townHallLevel": 16,
-      "donations": 987,
+      "donations": 1017,
       "donationsReceived": 622,
       "warStats": {
         "attacks": 4,
@@ -150,7 +150,7 @@
       "trophies": 338,
       "builderBaseTrophies": 2707,
       "townHallLevel": 13,
-      "donations": 2251,
+      "donations": 2382,
       "donationsReceived": 545,
       "warStats": {
         "attacks": 3,
@@ -187,11 +187,11 @@
       "name": "soldier",
       "role": "coLeader",
       "expLevel": 99,
-      "trophies": 328,
+      "trophies": 357,
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
       "donations": 1051,
-      "donationsReceived": 877,
+      "donationsReceived": 919,
       "warStats": {
         "attacks": 3,
         "stars": 8,
@@ -343,7 +343,7 @@
       "trophies": 0,
       "builderBaseTrophies": 2341,
       "townHallLevel": 12,
-      "donations": 177,
+      "donations": 179,
       "donationsReceived": 383,
       "warStats": {
         "attacks": 1,
@@ -384,7 +384,7 @@
       "builderBaseTrophies": 1488,
       "townHallLevel": 12,
       "donations": 26,
-      "donationsReceived": 132,
+      "donationsReceived": 199,
       "warStats": {
         "attacks": 4,
         "stars": 10,
@@ -521,39 +521,39 @@
       "tag": "#GLQRU0JPV",
       "name": "Caraxès",
       "role": "admin",
-      "expLevel": 68,
+      "expLevel": 69,
       "trophies": 172,
       "builderBaseTrophies": 1197,
       "townHallLevel": 10,
-      "donations": 52,
+      "donations": 64,
       "donationsReceived": 166,
       "warStats": {
-        "attacks": 3,
-        "stars": 6,
-        "triples": 2,
-        "destruction": 227,
-        "netStars": 6,
-        "averageStars": 2.0,
-        "averageDestruction": 75.67
+        "attacks": 4,
+        "stars": 9,
+        "triples": 3,
+        "destruction": 327,
+        "netStars": 9,
+        "averageStars": 2.25,
+        "averageDestruction": 81.75
       },
       "warPeriods": {
         "week": {
-          "attacks": 3,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 227,
-          "averageStars": 2.0,
-          "averageDestruction": 75.67
+          "attacks": 4,
+          "stars": 9,
+          "netStars": 9,
+          "triples": 3,
+          "destruction": 327,
+          "averageStars": 2.25,
+          "averageDestruction": 81.75
         },
         "month": {
-          "attacks": 3,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 227,
-          "averageStars": 2.0,
-          "averageDestruction": 75.67
+          "attacks": 4,
+          "stars": 9,
+          "netStars": 9,
+          "triples": 3,
+          "destruction": 327,
+          "averageStars": 2.25,
+          "averageDestruction": 81.75
         }
       }
     },
@@ -617,34 +617,34 @@
       "builderBaseTrophies": 1654,
       "townHallLevel": 10,
       "donations": 134,
-      "donationsReceived": 132,
+      "donationsReceived": 198,
       "warStats": {
-        "attacks": 3,
-        "stars": 5,
-        "triples": 1,
-        "destruction": 198,
-        "netStars": 5,
-        "averageStars": 1.67,
-        "averageDestruction": 66.0
+        "attacks": 4,
+        "stars": 8,
+        "triples": 2,
+        "destruction": 298,
+        "netStars": 8,
+        "averageStars": 2.0,
+        "averageDestruction": 74.5
       },
       "warPeriods": {
         "week": {
-          "attacks": 3,
-          "stars": 5,
-          "netStars": 5,
-          "triples": 1,
-          "destruction": 198,
-          "averageStars": 1.67,
-          "averageDestruction": 66.0
+          "attacks": 4,
+          "stars": 8,
+          "netStars": 8,
+          "triples": 2,
+          "destruction": 298,
+          "averageStars": 2.0,
+          "averageDestruction": 74.5
         },
         "month": {
-          "attacks": 3,
-          "stars": 5,
-          "netStars": 5,
-          "triples": 1,
-          "destruction": 198,
-          "averageStars": 1.67,
-          "averageDestruction": 66.0
+          "attacks": 4,
+          "stars": 8,
+          "netStars": 8,
+          "triples": 2,
+          "destruction": 298,
+          "averageStars": 2.0,
+          "averageDestruction": 74.5
         }
       }
     },
@@ -845,7 +845,7 @@
       "tag": "#LRCUR9QRL",
       "name": "Archeum",
       "role": "admin",
-      "expLevel": 43,
+      "expLevel": 44,
       "trophies": 88,
       "builderBaseTrophies": 84,
       "townHallLevel": 8,

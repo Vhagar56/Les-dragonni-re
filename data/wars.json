@@ -510,6 +510,22 @@
         "destruction": 100,
         "defender": "#GVRPJQYQL",
         "netStars": 3
+      },
+      "41": {
+        "tag": "#R8RPCQQLJ",
+        "name": "Prkince",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9C9C29GR",
+        "netStars": 3
+      },
+      "40": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2VJR9J9G",
+        "netStars": 3
       }
     }
   }
