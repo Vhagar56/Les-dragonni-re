@@ -225,6 +225,21 @@ async function reconcile() {
   return json({ status: "ok", activated, graceStarted, restored, suspended });
 }
 
+// La passerelle Supabase vérifie la signature du JWT avant d'appeler cette fonction
+// (verify_jwt=true). On lit ensuite son rôle pour distinguer l'appel serveur planifié
+// des sessions utilisateur : une clé service_role n'est pas un utilisateur Auth.
+function getJwtRole(token: string): string | null {
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  try {
+    const encoded = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const payload = JSON.parse(atob(encoded.padEnd(Math.ceil(encoded.length / 4) * 4, "=")));
+    return typeof payload.role === "string" ? payload.role : null;
+  } catch {
+    return null;
+  }
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Méthode non autorisée." }, 405);
@@ -233,8 +248,9 @@ Deno.serve(async (req: Request) => {
   const token = authorization.replace(/^Bearer\s+/i, "");
   if (!token) return json({ error: "Authentification requise." }, 401);
 
-  // L'appel planifié utilise la clé service_role conservée dans les secrets GitHub.
-  if (token === SERVICE_ROLE_KEY) {
+  // Le JWT service_role est validé par la passerelle (verify_jwt=true).
+  // Ne pas appeler auth.getUser avec ce jeton : il ne représente pas un utilisateur.
+  if (getJwtRole(token) === "service_role") {
     let body: Record<string, unknown> = {};
     try { body = await req.json(); } catch { /* corps facultatif */ }
     if (body.action !== "reconcile") return json({ error: "Action serveur inconnue." }, 400);
