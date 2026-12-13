@@ -162,7 +162,11 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  expect(jsErrors,'aucune erreur JavaScript après le clic').toEqual([]);
  expect(sendDiagnostics.inserts).toBe(1);
  expect(sendDiagnostics.reads).toBeGreaterThan(1);
- expect(sendDiagnostics.subscriptions).toBe(1);\n expect(sendDiagnostics.rpcCalls).not.toContain('is_chat_admin');\n expect(sendDiagnostics.rpcCalls).not.toContain('is_chat_moderator');\n expect(sendDiagnostics.rpcCalls).toContain('is_chat_member');\n expect(sendDiagnostics.rpcCalls).toContain('is_chat_banned');
+ expect(sendDiagnostics.subscriptions).toBe(1);
+ expect(sendDiagnostics.rpcCalls).not.toContain('is_chat_admin');
+ expect(sendDiagnostics.rpcCalls).not.toContain('is_chat_moderator');
+ expect(sendDiagnostics.rpcCalls).toContain('is_chat_member');
+ expect(sendDiagnostics.rpcCalls).toContain('is_chat_banned');
  await chat.locator('body').evaluate(()=>window.__chatMock.emit('Message temps réel'));
  await expect(chat.locator('#messages')).toContainText('Message temps réel');
  await expect(chat.locator('#messages')).toContainText('Message de test reçu');
