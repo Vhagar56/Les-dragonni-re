@@ -104,9 +104,8 @@ async function register(userId: string, emailConfirmed: boolean, body: Record<st
       .upsert({ user_id: userId }, { onConflict: "user_id" });
     if (memberError) return json({ status: "database_error", message: "Le tag est reconnu, mais l'activation du compte a échoué. Réessaie dans quelques instants." }, 500);
     if (clanMember.name?.trim()) {
-      await admin.from("chat_profiles").upsert(
+      await admin.from("chat_profiles").insert(
         { user_id: userId, nickname: clanMember.name.trim().slice(0, 24) },
-        { onConflict: "user_id" },
       );
     }
     return json({
@@ -163,9 +162,8 @@ async function reconcile() {
         .upsert({ user_id: request.user_id }, { onConflict: "user_id" });
       const officialName = tags.get(tag!)?.name?.trim();
       if (!memberError && officialName) {
-        await admin.from("chat_profiles").upsert(
+        await admin.from("chat_profiles").insert(
           { user_id: request.user_id, nickname: officialName.slice(0, 24) },
-          { onConflict: "user_id" },
         );
       }
       if (!memberError) {
