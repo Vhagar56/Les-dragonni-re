@@ -199,3 +199,43 @@ Les tests musicaux isolés sont réussis sur WebKit Linux et WebKit macOS (2/2 c
 ### État après campagne
 
 Tous les contrôles CI de la PR #5 sont verts. Les tests de conversation navigateur restent simulés pour Supabase; les échanges bidirectionnels réels 5/5 + 5/5 et le contrôle iPhone demeurent les validations manuelles rapportées dans la section précédente. Aucune nouvelle session Supabase réelle n'a été ouverte pendant cette campagne. La PR reste en brouillon et ne doit pas être fusionnée ou déployée sans accord explicite.
+
+
+## Vérification de reprise — campagne #5 commit `7a5a37e` (workflow 235)
+
+Le 2026-12-13, le workflow `49097664412` s'est terminé avec succès. Les cinq jobs sont terminés et verts :
+
+- Chromium Ubuntu : 15/15.
+- Firefox Ubuntu : 15/15.
+- WebKit Ubuntu : 15/15, puis tests audio isolés : 2/2.
+- WebKit macOS Intel natif : 15/15, puis tests audio isolés : 2/2.
+- Comparaison de performances : succès, artefact `performance-main-vs-chat-flottant` (ID `16669830426`, 3 843 octets).
+
+Les journaux contiennent un premier `curl` de disponibilité du serveur local en échec immédiat sur le port 8000, suivi du lancement effectif des suites Playwright qui réussissent. Ce message est donc un contrôle de disponibilité initial, pas un échec des tests navigateur. Avertissements de dépréciation Node/punycode relevés; aucun échec de test associé.
+
+### Mesures recalculées depuis l'artefact du workflow 235
+
+40 échantillons, cinq répétitions pour chaque combinaison, médianes calculées directement depuis `performance-comparison.json`. Chromium, desktop 1440×900, mobile 390×844 :
+
+| Appareil / état | Branche | LCP ms | CLS | Max Event Duration ms* | Requêtes | Transféré octets | Renderer Task ms** | Renderer Script ms** | Heap JS octets | Nœuds DOM |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Desktop fermé | main | 308 | 0.0667 | 208 | 19 | 740441 | 312.527 | 7.105 | 1537188 | 1969 |
+| Desktop fermé | feature | 260 | 0.0668 | 160 | 19 | 740441 | 279.245 | 6.440 | 1537188 | 1967 |
+| Desktop ouvert | main | 252 | 0.0667 | 152 | 29 | 782210 | 357.317 | 10.023 | 3444640 | 2163 |
+| Desktop ouvert | feature | 260 | 0.0668 | 160 | 29 | 785969 | 365.385 | 10.583 | 3441472 | 2170 |
+| Mobile fermé | main | 156 | 0 | 64 | 20 | 741906 | 188.954 | 5.370 | 1565692 | 2155 |
+| Mobile fermé | feature | 168 | 0 | 64 | 19 | 740441 | 172.156 | 5.304 | 1542192 | 2135 |
+| Mobile ouvert | main | 160 | 0 | 64 | 29 | 782210 | 219.401 | 8.514 | 3444120 | 2331 |
+| Mobile ouvert | feature | 156 | 0 | 64 | 29 | 785969 | 218.610 | 8.368 | 3445932 | 2338 |
+
+Aucune requête échouée dans les 40 échantillons; le bouton est disponible dans les 40 échantillons et le panneau s'ouvre dans les 20 scénarios ouverts.
+
+Interprétation : desktop fermé, feature améliore la médiane LCP de 48 ms et les tâches renderer de 33.282 ms. Desktop ouvert, LCP feature est 8 ms plus élevé et tâches renderer 8.068 ms plus élevées; transfert +3 759 octets. Mobile fermé, LCP feature +12 ms, mais tâches renderer -16.798 ms et une requête de moins. Mobile ouvert, LCP feature -4 ms et tâches renderer -0.791 ms; transfert +3 759 octets. Ces résultats sont mixtes, sans seuil de régression prédéfini. Aucun INP standard n'est revendiqué : Max Event Duration est un proxy. Les durées renderer ne sont pas un pourcentage CPU; heap/DOM sont des instantanés CDP. Resource Timing peut sous-estimer des ressources cross-origin sans Timing-Allow-Origin.
+
+### Synchronisation de la base
+
+Au moment du contrôle, la branche de revue est à 10 commits au-dessus et 1 commit derrière `main`. Le seul commit présent sur `main` depuis la base de revue touche `data/members.json` et `data/progress.json`; aucun de ces fichiers ne figure dans les cinq fichiers modifiés de la PR. Le diff PR reste limité à `chat.html`, `index.html`, `tests/browser.spec.cjs`, `tests/performance-compare.cjs` et ce rapport. Ne pas importer automatiquement les fichiers de données dans cette PR.
+
+Les tests de conversation CI restent simulés côté Supabase. Les échanges réels deux comptes (5/5 dans chaque sens), reconnexion et contrôle iPhone sont des confirmations manuelles rapportées précédemment par l'utilisateur, pas des résultats de cette exécution CI.
+
+La PR #5 reste ouverte en brouillon. Aucune fusion, aucun déploiement, aucune publication.
