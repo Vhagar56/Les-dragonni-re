@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-13T09:46:51.446657+00:00",
+  "updatedAt": "2026-12-13T11:15:43.151117+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 43,
-    "clanPoints": 31300,
+    "members": 44,
+    "clanPoints": 33000,
     "warWins": 30,
     "warLosses": 6,
     "warTies": 2
@@ -19,7 +19,7 @@
       "trophies": 445,
       "builderBaseTrophies": 3112,
       "townHallLevel": 16,
-      "donations": 987,
+      "donations": 1017,
       "donationsReceived": 622,
       "warStats": {
         "attacks": 4,
@@ -57,9 +57,9 @@
       "role": "admin",
       "expLevel": 176,
       "trophies": 537,
-      "builderBaseTrophies": 2967,
+      "builderBaseTrophies": 2966,
       "townHallLevel": 15,
-      "donations": 171,
+      "donations": 247,
       "donationsReceived": 83,
       "warStats": {
         "attacks": 4,
@@ -132,6 +132,17 @@
       }
     },
     {
+      "tag": "#GCU0LJ8VR",
+      "name": "LIEUTNANT IAP",
+      "role": "admin",
+      "expLevel": 92,
+      "trophies": 389,
+      "builderBaseTrophies": 1067,
+      "townHallLevel": 14,
+      "donations": 0,
+      "donationsReceived": 0
+    },
+    {
       "tag": "#R8PCYGJVV",
       "name": "Selfoss",
       "role": "admin",
@@ -150,8 +161,8 @@
       "trophies": 338,
       "builderBaseTrophies": 2707,
       "townHallLevel": 13,
-      "donations": 2317,
-      "donationsReceived": 545,
+      "donations": 2382,
+      "donationsReceived": 621,
       "warStats": {
         "attacks": 3,
         "stars": 8,
@@ -187,11 +198,11 @@
       "name": "soldier",
       "role": "coLeader",
       "expLevel": 99,
-      "trophies": 328,
+      "trophies": 357,
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
       "donations": 1051,
-      "donationsReceived": 889,
+      "donationsReceived": 919,
       "warStats": {
         "attacks": 3,
         "stars": 8,
@@ -343,7 +354,7 @@
       "trophies": 0,
       "builderBaseTrophies": 2341,
       "townHallLevel": 12,
-      "donations": 177,
+      "donations": 179,
       "donationsReceived": 383,
       "warStats": {
         "attacks": 1,
@@ -384,7 +395,7 @@
       "builderBaseTrophies": 1488,
       "townHallLevel": 12,
       "donations": 26,
-      "donationsReceived": 132,
+      "donationsReceived": 199,
       "warStats": {
         "attacks": 4,
         "stars": 10,
