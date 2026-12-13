@@ -9,7 +9,9 @@ const migration = fs.readFileSync("supabase/migrations/20261213200000_clan_auto_
 const workflow = fs.readFileSync(".github/workflows/reconcile-clan-access.yml", "utf8");
 
 assert.match(chat, /id="signupForm"/, "Le formulaire de création de compte doit exister.");
-assert.match(chat, /id="joinRequestForm"/, "Le formulaire de demande d'accès doit exister.");
+assert.match(chat, /id="joinRequest"/, "La zone de suivi de vérification doit exister.");
+assert.match(chat, /id="retryTagCheck"/, "Un bouton de nouvelle tentative doit exister.");
+assert.doesNotMatch(chat, /id="joinRequestForm"/, "Aucun second formulaire ne doit redemander le tag.");
 assert.match(chat, /functions\.invoke\('clan-membership'/, "Le navigateur doit appeler l'Edge Function.");
 assert.match(index, /chat\.html#inscription/, "L'accueil doit proposer l'inscription.");
 assert.doesNotMatch(chat + index, /SUPABASE_SERVICE_ROLE_KEY/, "La clé service_role ne doit jamais être exposée au navigateur.");
