@@ -129,7 +129,7 @@ async function runCase(browser, label, root, port, viewport, chatState) {
       cases.push(await runCase(browser,'feature',candidate,8002,{width:vp.width,height:vp.height},'open'));
     }
     const report = {generatedAt:new Date().toISOString(),repetitions,viewportProfiles:viewports,notes:[
-      'Main has no floating chat widget: chatState=open is reported as unavailable, not fabricated.',
+      'Both main and feature contain the floating chat widget (main from the previously merged PR #4); open cases click the real toggle and wait for the panel before collecting metrics.',
       'CPU timings are Chromium renderer TaskDuration/ScriptDuration deltas from just before navigation; they are elapsed renderer task times, not CPU percentage or whole-process CPU. Heap and DOM counters are end-of-sample CDP snapshots, not whole-device memory.',
       'Transferred bytes use Resource Timing transferSize; cross-origin resources may expose zero without Timing-Allow-Origin.',
       'INP is not claimed: max Event Timing duration is reported as a responsiveness proxy.'
