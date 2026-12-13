@@ -19,6 +19,25 @@ expect(errors).toEqual([]);
 });
 }
 
+test('Inscription : création de compte et confirmation e-mail',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://signup-chat.invalid',publishableKey:'test'}}));
+ await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
+ export function createClient(){return {auth:{
+  getUser:async()=>({data:{user:null}}),
+  signUp:async()=>({data:{session:null},error:null})
+ }}}
+ `}));
+ await page.goto('http://127.0.0.1:8000/chat.html#inscription');
+ await expect(page.locator('#login')).toBeVisible();
+ await expect(page.locator('#signupForm')).toBeVisible();
+ await page.locator('#signupEmail').fill('dragon@example.test');
+ await page.locator('#signupPassword').fill('MotDePasseTest123!');
+ await page.locator('#signupForm button').click();
+ await expect(page.locator('#signupStatus')).toContainText('Consulte ta boîte e-mail');
+ expect(errors).toEqual([]);
+});
+
 for(const role of ['member','moderator','owner']){
 test('Chat : interface '+role,async({page})=>{
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
