@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T14:08:27.786373+00:00",
+  "updatedAt": "2026-12-13T15:15:26.149270+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -96,38 +96,38 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 144,
-      "trophies": 334,
+      "trophies": 356,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 230,
       "donationsReceived": 750,
       "warStats": {
-        "attacks": 3,
-        "stars": 7,
-        "triples": 1,
-        "destruction": 277,
-        "netStars": 7,
-        "averageStars": 2.33,
-        "averageDestruction": 92.33
+        "attacks": 4,
+        "stars": 10,
+        "triples": 2,
+        "destruction": 377,
+        "netStars": 10,
+        "averageStars": 2.5,
+        "averageDestruction": 94.25
       },
       "warPeriods": {
         "week": {
-          "attacks": 3,
-          "stars": 7,
-          "netStars": 7,
-          "triples": 1,
-          "destruction": 277,
-          "averageStars": 2.33,
-          "averageDestruction": 92.33
+          "attacks": 4,
+          "stars": 10,
+          "netStars": 10,
+          "triples": 2,
+          "destruction": 377,
+          "averageStars": 2.5,
+          "averageDestruction": 94.25
         },
         "month": {
-          "attacks": 3,
-          "stars": 7,
-          "netStars": 7,
-          "triples": 1,
-          "destruction": 277,
-          "averageStars": 2.33,
-          "averageDestruction": 92.33
+          "attacks": 4,
+          "stars": 10,
+          "netStars": 10,
+          "triples": 2,
+          "destruction": 377,
+          "averageStars": 2.5,
+          "averageDestruction": 94.25
         }
       }
     },
@@ -1049,9 +1049,9 @@
       "tag": "#RYLUYRY8V",
       "name": "noam",
       "role": "member",
-      "expLevel": 33,
+      "expLevel": 34,
       "trophies": 287,
-      "builderBaseTrophies": 926,
+      "builderBaseTrophies": 986,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 0,
@@ -1260,7 +1260,7 @@
       "tag": "#QVL808CR0",
       "name": "clyteauturbo",
       "role": "admin",
-      "expLevel": 54,
+      "expLevel": 55,
       "trophies": 0,
       "builderBaseTrophies": 1137,
       "townHallLevel": 9,
