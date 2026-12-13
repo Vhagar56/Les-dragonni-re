@@ -33,8 +33,10 @@ test('Inscription : création de compte et confirmation e-mail',async({page})=>{
  await expect(page.locator('#signupForm')).toBeVisible();
  await page.locator('#signupEmail').fill('dragon@example.test');
  await page.locator('#signupPassword').fill('MotDePasseTest123!');
+ await page.locator('#signupNickname').fill('Dragon Test');
+ await page.locator('#signupPlayerTag').fill('#2U02QL99C');
  await page.locator('#signupForm button').click();
- await expect(page.locator('#signupStatus')).toContainText('Consulte ta boîte e-mail');
+ await expect(page.locator('#signupStatus')).toContainText('Confirme ton adresse e-mail');
  expect(errors).toEqual([]);
 });
 
@@ -344,7 +346,7 @@ test('Tchat flottant : ouverture indépendante de la musique',async({page})=>{
 
 
 test('Inscription : le formulaire unique conserve le pseudo et le tag après confirmation', async ({ page }) => {
-  await page.goto('/chat.html#inscription');
+  await page.goto('http://127.0.0.1:8000/chat.html#inscription');
   await expect(page.locator('#signupNickname')).toBeVisible();
   await expect(page.locator('#signupPlayerTag')).toBeVisible();
   await expect(page.locator('#signupForm button')).toContainText('envoyer ma demande');
