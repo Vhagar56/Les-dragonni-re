@@ -70,6 +70,19 @@ async function register(userId: string, emailConfirmed: boolean, body: Record<st
     return json({ status: "roster_unavailable", message: error instanceof Error ? error.message : "Vérification indisponible." }, 503);
   }
 
+  const { data: existing, error: existingError } = await admin
+    .from("chat_access_requests")
+    .select("status, manual_override")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (existingError) return json({ status: "database_error", message: "Impossible de vérifier ta demande actuelle." }, 500);
+  if (existing?.manual_override) {
+    return json({
+      status: "manual_review",
+      message: "Une décision manuelle a déjà été prise pour ce compte. Contacte un administrateur du clan si tu souhaites la faire réexaminer.",
+    }, 409);
+  }
+
   const { data: conflict, error: conflictError } = await admin
     .from("chat_access_requests")
     .select("user_id")
