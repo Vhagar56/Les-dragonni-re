@@ -122,11 +122,30 @@ Un test supplémentaire a été exécuté dans une transaction SQL avec le rôle
 
 Cela valide réellement la condition RLS de bannissement au niveau Postgres, sans modifier durablement les données. Cela ne teste pas encore la révocation d'un canal Realtime côté client ni une session navigateur Auth réelle.
 
-## Blocages et validations encore nécessaires
+## Validation manuelle réelle sur aperçu Cloudflare — 2026-12-13
 
-1. Réaliser un échange réel entre deux comptes autorisés distincts (authentification, INSERT, réception Realtime par l'autre session) : non validé par les tests simulés ni par les logs disponibles.
-2. Effectuer un contrôle visuel sur un iPhone physique : non réalisé par les runners CI.
-3. Rejouer le workflow 231 après les derniers ajouts de tests de dimensions et la correction de la note de comparaison.
+Ces validations ont été réalisées par l'utilisateur sur le déploiement temporaire de la branche `feature/chat-flottant`, après correction de l'en-tête `X-Frame-Options` :
+
+- Le premier aperçu (`d99fc63f...`) a montré un panneau intégré bloqué; le diagnostic a identifié `X-Frame-Options: DENY`.
+- Le fichier `_headers` a été corrigé sur la branche feature uniquement : `X-Frame-Options: SAMEORIGIN`. Commit : `1287d3d483c3af260564c2d1417c15b2fc96a7c3`.
+- Le nouvel aperçu (`f0a9fab3...`) a permis d'afficher le widget, la session connectée, l'historique et le champ de saisie.
+- L'utilisateur a confirmé 5/5 messages reçus instantanément de Vhagar vers le second compte, puis 5/5 dans le sens inverse, sans actualisation manuelle.
+- L'utilisateur a confirmé que la déconnexion/reconnexion du second compte n'a pas perturbé l'autre session et que l'accès a fonctionné à nouveau après reconnexion.
+- L'utilisateur a confirmé le contrôle sur iPhone comme réussi. Aucun relevé instrumenté du clavier ou des dimensions physiques n'a été collecté; il s'agit d'une validation visuelle/manuelle rapportée par l'utilisateur, pas d'une mesure automatisée.
+
+Ces tests confirment un échange réel bidirectionnel entre deux sessions utilisateur sur l'aperçu, distinct des tests navigateur à client simulé.
+
+## Nettoyage de l'aperçu Cloudflare — 2026-12-13
+
+- Déploiement `d99fc63f-6c0a-4be4-81dd-bce1af18c693` : l'API Cloudflare retourne 404 après suppression.
+- Déploiement `f0a9fab3-77e7-413c-8260-8c811bad8a33` : l'API Cloudflare retourne 404 après suppression.
+- Le projet Pages conserve `main` comme branche de production et `preview_deployment_setting = none`.
+- Aucun déploiement de production n'a été déclenché. Les deux URL d'aperçu temporaires ne sont plus disponibles.
+
+## État de la validation
+
+Les échanges réels, la reconnexion et le contrôle iPhone sont maintenant confirmés par l'utilisateur. Les workflows automatisés restent ceux listés plus haut; le workflow 233 a réussi sur le commit `38cd4b49`. Le commit `1287d3d` ajoute ensuite la correction d'intégration iframe; aucun workflow CI n'a été déclenché automatiquement pour ce commit après la désactivation temporaire des aperçus.
+
 
 ## Modifications ciblées présentes dans la branche
 
