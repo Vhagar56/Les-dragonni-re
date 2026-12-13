@@ -1,0 +1,4 @@
+project_id = "inspbckspdpgcjgatqls"
+
+[functions.clan-membership]
+verify_jwt = true
