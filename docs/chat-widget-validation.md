@@ -239,3 +239,44 @@ Au moment du contrôle, la branche de revue est à 10 commits au-dessus et 1 com
 Les tests de conversation CI restent simulés côté Supabase. Les échanges réels deux comptes (5/5 dans chaque sens), reconnexion et contrôle iPhone sont des confirmations manuelles rapportées précédemment par l'utilisateur, pas des résultats de cette exécution CI.
 
 La PR #5 reste ouverte en brouillon. Aucune fusion, aucun déploiement, aucune publication.
+
+
+## Campagne après mise à niveau Node.js 24 et actions v7 — 2026-12-13
+
+Commit testé : `a1affd9e5724cd6d951287fd815c3e6e00bba3e6`. Workflow : `49114194970`, conclusion `success`; les cinq jobs sont terminés verts :
+
+- Chromium Ubuntu : succès.
+- Firefox Ubuntu : succès.
+- WebKit Linux : succès; configuration audio virtuelle et tests musicaux isolés exécutés avec succès.
+- WebKit macOS Intel natif : succès; tests musicaux isolés exécutés avec succès.
+- Comparaison de performances : succès, artefact `performance-main-vs-chat-flottant` ID `16676127133`, téléchargé et analysé.
+
+Les quatre suites Playwright ont chacune 15 tests, soit 60 tests navigateur réussis. Les tests musicaux isolés WebKit Linux et WebKit macOS sont 2/2 chacun, soit 4/4. Les étapes audio/music sont volontairement ignorées sur Chromium et Firefox. La mise à niveau `actions/checkout@v7`, `actions/setup-node@v7`, `actions/upload-artifact@v7` et Node.js 24 passe les workflows sans échec.
+
+### Médianes recalculées depuis l'artefact 16676127133
+
+40 échantillons, cinq répétitions par scénario, Chromium, desktop 1440×900 et mobile 390×844 :
+
+| Appareil / état | Branche | LCP ms | CLS | Max Event Duration ms* | Requêtes | Échecs | Transféré octets | Renderer Task ms** | Renderer Script ms** | Heap JS octets | Nœuds DOM |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Desktop fermé | main | 336 | 0.0667 | 168 | 19 | 0 | 742063 | 327.867 | 7.819 | 1537876 | 1993 |
+| Desktop fermé | feature | 284 | 0.0668 | 152 | 19 | 0 | 742063 | 271.284 | 6.077 | 1537876 | 1991 |
+| Desktop ouvert | main | 272 | 0.0667 | 144 | 29 | 0 | 783832 | 315.646 | 11.381 | 3441900 | 2187 |
+| Desktop ouvert | feature | 276 | 0.0668 | 152 | 30 | 0 | 789056 | 330.911 | 10.229 | 3445588 | 2194 |
+| Mobile fermé | main | 188 | 0 | 64 | 20 | 0 | 743528 | 201.440 | 5.746 | 1602184 | 2183 |
+| Mobile fermé | feature | 184 | 0 | 64 | 19 | 0 | 742063 | 189.540 | 5.708 | 1597356 | 2163 |
+| Mobile ouvert | main | 192 | 0 | 72 | 30 | 0 | 785297 | 256.428 | 9.170 | 3470636 | 2377 |
+| Mobile ouvert | feature | 188 | 0 | 64 | 30 | 0 | 789056 | 248.537 | 9.037 | 3498108 | 2384 |
+
+Aucune requête échouée dans les 40 échantillons. Le bouton du widget était disponible dans les 40 cas et le panneau s'est ouvert dans les 20 cas ouverts.
+
+Interprétation : desktop fermé, feature améliore la médiane LCP de 52 ms et renderer TaskDuration de 56.583 ms. Desktop ouvert, feature est légèrement moins favorable : LCP +4 ms, Event Timing proxy +8 ms, une requête supplémentaire, +5 224 octets et Renderer TaskDuration +15.265 ms; le temps ScriptDuration est toutefois inférieur de 1.152 ms. Mobile fermé, feature LCP -4 ms, une requête de moins et tâches renderer -11.9 ms. Mobile ouvert, LCP -4 ms, proxy Event Timing -8 ms, tâches renderer -7.891 ms, mais transfert +3 759 octets et heap/DOM un peu plus élevés. Résultats globalement proches et mixtes, sans seuil de régression prédéfini.
+
+*Max Event Duration est un proxy de réactivité, pas une mesure INP standard. **Renderer Task/Script sont des durées cumulées du renderer Chromium, pas un pourcentage CPU. Heap et DOM sont des instantanés CDP. Resource Timing peut sous-estimer les ressources cross-origin sans Timing-Allow-Origin.
+
+### État de la revue après cette campagne
+
+- PR #5 toujours ouverte en brouillon, non fusionnée.
+- Diff limité à six fichiers : `.github/workflows/quality.yml`, `chat.html`, `docs/chat-widget-validation.md`, `index.html`, `tests/browser.spec.cjs`, `tests/performance-compare.cjs`.
+- Les tests Supabase de CI restent simulés. Les échanges réels deux comptes (5/5 dans chaque sens), reconnexion et contrôle iPhone restent les confirmations manuelles rapportées précédemment par l'utilisateur.
+- Aucun déploiement, aucune publication, aucune modification des politiques RLS.
