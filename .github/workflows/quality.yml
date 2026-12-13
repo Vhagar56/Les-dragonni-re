@@ -49,8 +49,20 @@ jobs:
           cat > playwright.config.cjs <<'EOF'
           module.exports = { use: { screenshot: 'only-on-failure', video: 'retain-on-failure' } };
           EOF
-          npx --no-install http-server . -p 8000 -a 127.0.0.1 -c-1 > /tmp/site-server.log 2>&1 &
-          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/site-server.log 2>&1 &
+          SERVER_PID=$!
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/ >/dev/null; then
+              echo "Serveur local prêt (PID $SERVER_PID)"
+              break
+            fi
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then
+              cat /tmp/site-server.log
+              exit 1
+            fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/ >/dev/null || { cat /tmp/site-server.log; exit 1; }
           npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }}
       - name: Configure audio virtuel (WebKit Linux)
         if: matrix.os == 'ubuntu-24.04' && matrix.browser == 'webkit'
