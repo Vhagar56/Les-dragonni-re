@@ -89,7 +89,7 @@ test('Inscription : un tag reconnu est vérifié automatiquement après confirma
  await page.goto('http://127.0.0.1:8000/chat.html');
  await expect(page.locator('#joinRequest')).toBeHidden();
  await expect(page.locator('#send')).toBeVisible();
- await expect(page.locator('#signupForm')).toBeVisible();
+ await expect(page.locator('#signupForm')).toBeHidden();
  await expect(page.locator('#playerTag')).toHaveCount(0);
  await expect(page.locator('#joinRequestForm')).toHaveCount(0);
  expect(errors).toEqual([]);
@@ -120,7 +120,7 @@ await page.goto('http://127.0.0.1:8000/chat.html');
 await page.getByRole('button',{name:'Réactiver 22222222'}).click();
 await expect(page.locator('#status')).toHaveText('Utilisateur réactivé.');
 await expect(page.getByRole('button',{name:'Réactiver 22222222'})).toHaveCount(0);
-await page.getByRole('button',{name:'Retirer 22222222-2222-4222-8222-222222222222'}).click();
+await page.getByRole('button',{name:'Retirer Membre · 22222222'}).click();
 await expect(page.locator('#status')).toHaveText('Accès retiré.');
 await expect(page.locator('#approved button')).toHaveCount(0);
 expect(errors).toEqual([]);
