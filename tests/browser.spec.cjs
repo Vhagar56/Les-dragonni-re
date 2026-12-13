@@ -82,7 +82,8 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
  expect(loads).toBe(1);
  const bounds=await panel.boundingBox(),viewport=page.viewportSize();
   expect(bounds.width).toBeLessThanOrEqual(360);
-  expect(bounds.height).toBeLessThanOrEqual(480);
+  // Tolérance de 0,5 px pour les arrondis fractionnaires du moteur de rendu.
+  expect(bounds.height).toBeLessThanOrEqual(480.5);
   await expect(page.locator('#dragon-chat-bar a')).toHaveCount(0);
  expect(bounds.x).toBeGreaterThanOrEqual(0);
  expect(bounds.y).toBeGreaterThanOrEqual(0);
