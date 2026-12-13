@@ -9,6 +9,16 @@ on:
 permissions:
   contents: read
 jobs:
+  edge-function-check:
+    name: Vérification TypeScript de l'Edge Function
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno check supabase/functions/clan-membership/index.ts
+
   checks:
     strategy:
       fail-fast: false
