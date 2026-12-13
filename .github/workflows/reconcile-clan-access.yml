@@ -1,6 +1,8 @@
 name: Contrôle des accès du clan
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
