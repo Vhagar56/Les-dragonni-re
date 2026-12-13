@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T10:59:11.647972+00:00",
+  "updatedAt": "2026-12-13T12:00:26.176967+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -57,9 +57,9 @@
       "role": "admin",
       "expLevel": 176,
       "trophies": 537,
-      "builderBaseTrophies": 3017,
+      "builderBaseTrophies": 2966,
       "townHallLevel": 15,
-      "donations": 171,
+      "donations": 247,
       "donationsReceived": 83,
       "warStats": {
         "attacks": 4,
@@ -162,7 +162,7 @@
       "builderBaseTrophies": 2707,
       "townHallLevel": 13,
       "donations": 2382,
-      "donationsReceived": 545,
+      "donationsReceived": 621,
       "warStats": {
         "attacks": 3,
         "stars": 8,
@@ -330,7 +330,7 @@
       "role": "admin",
       "expLevel": 95,
       "trophies": 214,
-      "builderBaseTrophies": 2360,
+      "builderBaseTrophies": 2422,
       "townHallLevel": 11,
       "donations": 741,
       "donationsReceived": 770
@@ -863,32 +863,32 @@
       "donations": 35,
       "donationsReceived": 6,
       "warStats": {
-        "attacks": 3,
-        "stars": 7,
-        "triples": 2,
-        "destruction": 257,
-        "netStars": 6,
-        "averageStars": 2.33,
-        "averageDestruction": 85.67
+        "attacks": 4,
+        "stars": 10,
+        "triples": 3,
+        "destruction": 357,
+        "netStars": 7,
+        "averageStars": 2.5,
+        "averageDestruction": 89.25
       },
       "warPeriods": {
         "week": {
-          "attacks": 3,
-          "stars": 7,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 257,
-          "averageStars": 2.33,
-          "averageDestruction": 85.67
+          "attacks": 4,
+          "stars": 10,
+          "netStars": 7,
+          "triples": 3,
+          "destruction": 357,
+          "averageStars": 2.5,
+          "averageDestruction": 89.25
         },
         "month": {
-          "attacks": 3,
-          "stars": 7,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 257,
-          "averageStars": 2.33,
-          "averageDestruction": 85.67
+          "attacks": 4,
+          "stars": 10,
+          "netStars": 7,
+          "triples": 3,
+          "destruction": 357,
+          "averageStars": 2.5,
+          "averageDestruction": 89.25
         }
       }
     },
