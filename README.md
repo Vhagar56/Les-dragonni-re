@@ -49,7 +49,7 @@ Elle s'appuie sur la liste `data/members.json`, déjà synchronisée depuis l'AP
 - Le tag est comparé côté serveur à la liste officielle synchronisée du clan.
 - Un tag reconnu active automatiquement l'accès membre.
 - Un tag absent reste en attente ; l'administrateur peut accepter manuellement une demande exceptionnelle ou la refuser.
-- Un tag ne peut pas être utilisé par deux comptes actifs.
+- Un tag ne peut pas être utilisé par deux comptes actifs. Un tag refusé manuellement reste bloqué même si la personne recrée un compte ; seul un administrateur peut le libérer après réexamen.
 - Le contrôle horaire démarre un délai de grâce de 7 jours après le départ du clan ; un retour avant la fin du délai réactive l'accès.
 - Si la synchronisation du roster a plus de 4 heures, la fonction refuse de prendre une décision automatique pour éviter une révocation due à une panne de synchronisation.
 
