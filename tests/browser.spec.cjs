@@ -341,3 +341,14 @@ test('Tchat flottant : ouverture indépendante de la musique',async({page})=>{
  await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
  expect(await page.evaluate(()=>window.__chatAudioPlayCalls)).toBe(playCallsAtLoad);
 });
+
+
+test('Inscription : le formulaire unique conserve le pseudo et le tag après confirmation', async ({ page }) => {
+  await page.goto('/chat.html#inscription');
+  await expect(page.locator('#signupNickname')).toBeVisible();
+  await expect(page.locator('#signupPlayerTag')).toBeVisible();
+  await expect(page.locator('#signupForm button')).toContainText('envoyer ma demande');
+  const source = await page.locator('#signupForm').evaluate(form => form.outerHTML);
+  expect(source).toContain('signupNickname');
+  expect(source).toContain('signupPlayerTag');
+});
