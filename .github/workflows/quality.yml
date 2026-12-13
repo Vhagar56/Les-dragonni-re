@@ -24,10 +24,11 @@ jobs:
             browser: webkit
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
+          package-manager-cache: false
       - run: node tests/check-site.cjs
       - run: python3 -m unittest discover -s tests -p test_sync.py
       - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
@@ -53,7 +54,7 @@ jobs:
         if: matrix.browser == 'webkit' && (matrix.os == 'ubuntu-24.04' || matrix.os == 'macos-26-intel')
         run: npx playwright test tests/music.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/music-webkit
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: diagnostics-${{ matrix.os }}-${{ matrix.browser }}
@@ -66,10 +67,10 @@ jobs:
     name: Comparaison performances main vs tchat
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Préparer la référence main
@@ -87,7 +88,7 @@ jobs:
             --candidate "$GITHUB_WORKSPACE" \
             --repetitions 5 \
             --output /tmp/performance-comparison.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: performance-main-vs-chat-flottant
