@@ -98,6 +98,19 @@ Le conseiller de sécurité Supabase a également retourné les constats suivant
 
 Ces constats ne prouvent pas une exploitation ou une fuite, mais empêchent de déclarer l'audit de sécurité entièrement vierge. À examiner avant la publication.
 
+## Contrôles RLS en base réelle — 2026-12-13
+
+Contrôles SQL exécutés sur le projet Supabase réel `inspbckspdpgcjgatqls`, dans des transactions explicitement annulées (`ROLLBACK`) :
+
+- Rôle `anon` : SELECT sur `chat_messages` refusé par les privilèges SQL (attendu).
+- Rôle `authenticated` avec UUID non membre : 0 message visible et `is_chat_member() = false).
+- Rôle `authenticated` avec UUID d'un membre autorisé : 4 messages visibles.
+- Tentative d'INSERT en tant que membre autorisé : INSERT accepté (id de test retourné), puis annulé par ROLLBACK; aucune ligne de test conservée.
+- Appel `is_chat_banned()` pour l'UUID utilisé dans le contrôle de bannissement : false. La table `chat_bans` ne contenait aucun enregistrement au moment de l'inspection, donc le comportement d'un utilisateur réellement banni n'a pas été démontré.
+- Les policies lues confirment que la lecture et l'envoi sont conditionnés par l'appartenance, l'état de bannissement et `auth.uid()`; l'admin/modération disposent de règles séparées.
+
+Ces tests sont des validations RLS réelles au niveau SQL, mais ne remplacent pas un test de bout en bout avec deux sessions Auth réelles ni un contrôle du flux Realtime sur deux navigateurs. Aucune policy, donnée persistante ou migration n'a été modifiée.
+
 ## Blocages et validations encore nécessaires
 
 1. Réaliser un échange réel entre deux comptes autorisés distincts (authentification, INSERT, réception Realtime par l'autre session) : non validé par les tests simulés ni par les logs disponibles.
