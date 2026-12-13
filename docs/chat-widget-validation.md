@@ -155,3 +155,47 @@ Les échanges réels, la reconnexion et le contrôle iPhone sont maintenant conf
 - Les derniers commits ajoutent une note de comparaison exacte (main possède déjà le widget) et verrouillent par test les dimensions 360×480 px ainsi que l'absence du lien « Plein écran ».
 
 La branche reste en validation. Ne pas fusionner, déployer ou publier sans accord explicite.
+
+
+## Campagne de revue isolée — PR #5, commit `583188e6`
+
+Workflow GitHub Actions : `49097228323`, terminé le 2026-12-13 avec conclusion `success`. Les cinq jobs sont verts :
+
+- Chromium Ubuntu : 15/15 tests navigateur.
+- Firefox Ubuntu : 15/15 tests navigateur.
+- WebKit Ubuntu : 15/15 tests navigateur et 2/2 tests musicaux isolés.
+- WebKit macOS natif : 15/15 tests navigateur et 2/2 tests musicaux isolés.
+- Comparaison de performances : 40 échantillons, 5 répétitions par scénario (desktop/mobile, fermé/ouvert, main/feature).
+
+Les quatre scénarios « ouvert » confirment que le bouton est disponible et que le panneau devient visible. Aucun échec de requête dans les 40 échantillons.
+
+### Performances — workflow 49097228323
+
+Source : artefact `performance-main-vs-chat-flottant`, généré le 2026-12-13 à 10:19:43 UTC. Médianes des cinq répétitions, Chromium, desktop 1440×900 et mobile 390×844 :
+
+| Appareil / état | Branche | LCP ms | CLS | Max Event Duration ms* | Requêtes | Transféré octets | Renderer Task ms** | Renderer Script ms** | Heap JS octets | Nœuds DOM |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Desktop fermé | main | 212 | 0.0667 | 120 | 19 | 740441 | 228.849 | 6.106 | 1537188 | 1969 |
+| Desktop fermé | feature | 220 | 0.0667 | 128 | 19 | 740441 | 216.718 | 5.065 | 1537436 | 1967 |
+| Desktop ouvert | main | 220 | 0.0667 | 128 | 29 | 782210 | 265.603 | 9.845 | 3441212 | 2163 |
+| Desktop ouvert | feature | 212 | 0.0667 | 120 | 29 | 785969 | 293.365 | 8.418 | 3441472 | 2170 |
+| Mobile fermé | main | 152 | 0 | 64 | 20 | 741906 | 157.099 | 4.726 | 1542516 | 2155 |
+| Mobile fermé | feature | 152 | 0 | 64 | 20 | 741906 | 151.881 | 4.414 | 1542192 | 2153 |
+| Mobile ouvert | main | 160 | 0 | 64 | 29 | 782210 | 191.103 | 7.443 | 3444120 | 2331 |
+| Mobile ouvert | feature | 148 | 0 | 56 | 30 | 787434 | 193.693 | 8.055 | 3447116 | 2356 |
+
+- Les 40 échantillons ont été recueillis; le bouton et le panneau ont été trouvés dans les 20 échantillons où l'ouverture était demandée.
+- Aucune requête échouée dans les échantillons.
+- La comparaison n'est pas uniformément meilleure : en desktop ouvert, le temps cumulé de tâches du renderer médian est de 293.365 ms sur feature contre 265.603 ms sur main (+27.762 ms, environ +10.5 %), et le transfert augmente de 3 759 octets. En mobile ouvert, le renderer est à 193.693 ms contre 191.103 ms (+2.590 ms) et le transfert augmente de 5 224 octets. Ces écarts sont observés sur ce banc Chromium, sans seuil de performance prédéfini; ils ne suffisent pas à eux seuls à conclure à une régression perceptible.
+- Le LCP médian desktop fermé est 8 ms plus élevé sur feature (220 contre 212 ms); desktop ouvert est 8 ms plus bas (212 contre 220 ms). Mobile fermé est égal (152 ms) et mobile ouvert est 12 ms plus bas (148 contre 160 ms).
+- Aucun INP n'est revendiqué : `maxEventDurationMs` est uniquement un proxy d'événement.
+- `rendererTaskTimeMs` et `rendererScriptTimeMs` sont des durées cumulées du renderer Chromium sur l'échantillon, pas un pourcentage CPU. Heap et DOM sont des instantanés CDP.
+- Les octets Resource Timing peuvent sous-estimer certaines ressources cross-origin lorsque Timing-Allow-Origin n'est pas exposé.
+
+### Préservation du lecteur musical
+
+Les tests musicaux isolés sont réussis sur WebKit Linux et WebKit macOS (2/2 chacun). Le contenu de `tests/music.spec.cjs` et les blocs de lecteur/contrôle audio comparés à la base `main` sont inchangés. Aucun réglage, position, icône ni comportement musical n'a été modifié dans cette passe.
+
+### État après campagne
+
+Tous les contrôles CI de la PR #5 sont verts. Les tests de conversation navigateur restent simulés pour Supabase; les échanges bidirectionnels réels 5/5 + 5/5 et le contrôle iPhone demeurent les validations manuelles rapportées dans la section précédente. Aucune nouvelle session Supabase réelle n'a été ouverte pendant cette campagne. La PR reste en brouillon et ne doit pas être fusionnée ou déployée sans accord explicite.
