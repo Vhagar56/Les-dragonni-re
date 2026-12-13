@@ -248,9 +248,10 @@ Deno.serve(async (req: Request) => {
   const token = authorization.replace(/^Bearer\s+/i, "");
   if (!token) return json({ error: "Authentification requise." }, 401);
 
-  // Le JWT service_role est validé par la passerelle (verify_jwt=true).
-  // Ne pas appeler auth.getUser avec ce jeton : il ne représente pas un utilisateur.
-  if (getJwtRole(token) === "service_role") {
+  // Autoriser le contrôle serveur uniquement si le jeton correspond exactement
+  // au secret service_role stocké côté serveur. Les jetons utilisateurs sont validés
+  // séparément par admin.auth.getUser(token) ci-dessous.
+  if (token === SERVICE_ROLE_KEY) {
     let body: Record<string, unknown> = {};
     try { body = await req.json(); } catch { /* corps facultatif */ }
     if (body.action !== "reconcile") return json({ error: "Action serveur inconnue." }, 400);
