@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T12:00:26.176967+00:00",
+  "updatedAt": "2026-12-13T12:17:24.524317+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -17,7 +17,7 @@
       "role": "admin",
       "expLevel": 209,
       "trophies": 445,
-      "builderBaseTrophies": 3112,
+      "builderBaseTrophies": 3094,
       "townHallLevel": 16,
       "donations": 1017,
       "donationsReceived": 622,
@@ -1022,10 +1022,39 @@
       "role": "member",
       "expLevel": 33,
       "trophies": 287,
-      "builderBaseTrophies": 844,
+      "builderBaseTrophies": 862,
       "townHallLevel": 7,
       "donations": 0,
-      "donationsReceived": 0
+      "donationsReceived": 0,
+      "warStats": {
+        "attacks": 1,
+        "stars": 0,
+        "triples": 0,
+        "destruction": 28,
+        "netStars": 0,
+        "averageStars": 0.0,
+        "averageDestruction": 28.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 1,
+          "stars": 0,
+          "netStars": 0,
+          "triples": 0,
+          "destruction": 28,
+          "averageStars": 0.0,
+          "averageDestruction": 28.0
+        },
+        "month": {
+          "attacks": 1,
+          "stars": 0,
+          "netStars": 0,
+          "triples": 0,
+          "destruction": 28,
+          "averageStars": 0.0,
+          "averageDestruction": 28.0
+        }
+      }
     },
     {
       "tag": "#RP2RUCVR8",
