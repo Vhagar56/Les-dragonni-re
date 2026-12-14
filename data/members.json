@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T18:16:02.510420+00:00",
+  "updatedAt": "2026-12-14T20:17:16.567357+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -56,7 +56,7 @@
       "name": "ACE",
       "role": "admin",
       "expLevel": 176,
-      "trophies": 0,
+      "trophies": 12,
       "builderBaseTrophies": 2966,
       "townHallLevel": 15,
       "donations": 283,
@@ -638,6 +638,17 @@
       }
     },
     {
+      "tag": "#G8QRQR20P",
+      "name": "sabo",
+      "role": "admin",
+      "expLevel": 72,
+      "trophies": 251,
+      "builderBaseTrophies": 1775,
+      "townHallLevel": 10,
+      "donations": 0,
+      "donationsReceived": 0
+    },
+    {
       "tag": "#R8RPCQQLJ",
       "name": "Prkince",
       "role": "admin",
@@ -676,17 +687,6 @@
           "averageDestruction": 74.5
         }
       }
-    },
-    {
-      "tag": "#G8QRQR20P",
-      "name": "sabo",
-      "role": "admin",
-      "expLevel": 72,
-      "trophies": 0,
-      "builderBaseTrophies": 1775,
-      "townHallLevel": 10,
-      "donations": 0,
-      "donationsReceived": 0
     },
     {
       "tag": "#GUU9R9GJP",
@@ -1046,6 +1046,46 @@
       }
     },
     {
+      "tag": "#R89QJQ8PJ",
+      "name": "Luffy",
+      "role": "admin",
+      "expLevel": 35,
+      "trophies": 40,
+      "builderBaseTrophies": 40,
+      "townHallLevel": 8,
+      "donations": 0,
+      "donationsReceived": 0,
+      "warStats": {
+        "attacks": 2,
+        "stars": 6,
+        "triples": 2,
+        "destruction": 200,
+        "netStars": 6,
+        "averageStars": 3.0,
+        "averageDestruction": 100.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 2,
+          "stars": 6,
+          "netStars": 6,
+          "triples": 2,
+          "destruction": 200,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 2,
+          "stars": 6,
+          "netStars": 6,
+          "triples": 2,
+          "destruction": 200,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        }
+      }
+    },
+    {
       "tag": "#RP2RUCVR8",
       "name": "Soldier 5",
       "role": "admin",
@@ -1162,46 +1202,6 @@
           "destruction": 128,
           "averageStars": 1.5,
           "averageDestruction": 64.0
-        }
-      }
-    },
-    {
-      "tag": "#R89QJQ8PJ",
-      "name": "Luffy",
-      "role": "admin",
-      "expLevel": 35,
-      "trophies": 0,
-      "builderBaseTrophies": 40,
-      "townHallLevel": 8,
-      "donations": 0,
-      "donationsReceived": 0,
-      "warStats": {
-        "attacks": 2,
-        "stars": 6,
-        "triples": 2,
-        "destruction": 200,
-        "netStars": 6,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
         }
       }
     },
