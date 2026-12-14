@@ -47,9 +47,9 @@ try {
     const frame = document.createElement('iframe');
     frame.id = id;
     frame.style.cssText = 'width:360px;height:680px;border:0';
+    document.body.append(frame);
     window.__chatFrameIds.set(frame.contentWindow, id);
     frame.src = '/chat.html?widget=1';
-    document.body.append(frame);
   }, id);
 
   // Visitor, no session: ready must be announced exactly once.
