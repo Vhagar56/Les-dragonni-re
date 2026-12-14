@@ -388,6 +388,7 @@ test('Inscription : le formulaire unique conserve le pseudo et le tag après con
 
 test('Tchat V8 : stabilité à froid après actualisation',async({page})=>{
  await page.setViewportSize({width:390,height:844});
+ await page.route('**/assets/feu-givre.css',async r=>{if(r.request().frame().parentFrame())await new Promise(resolve=>setTimeout(resolve,900));await r.continue()});
  await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://cold-chat.invalid',publishableKey:'test'}}));
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
  const uid='11111111-1111-4111-8111-111111111111';
@@ -400,7 +401,7 @@ test('Tchat V8 : stabilité à froid après actualisation',async({page})=>{
  }}
  `}));
  await page.addInitScript(()=>{
- if(window===window.top)return;
+ if(window===window.top){window.__panelFrames=[];function samplePanel(){const p=document.querySelector('#dragon-chat-panel');if(p&&!p.hidden){const r=p.getBoundingClientRect();window.__panelFrames.push({x:r.x,y:r.y,w:r.width,h:r.height,scroll:window.scrollY});}requestAnimationFrame(samplePanel)}requestAnimationFrame(samplePanel);return;}
  window.__coldFrames=[];
  function sample(){const room=document.querySelector('#room'),feed=document.querySelector('#messages'),send=document.querySelector('#send');if(room&&feed&&send&&getComputedStyle(room).visibility==='visible'&&!room.hidden){const r=send.getBoundingClientRect();window.__coldFrames.push({y:r.y,height:r.height,scroll:feed.scrollTop,max:feed.scrollHeight-feed.clientHeight,ready:document.documentElement.classList.contains('chat-ready')});}requestAnimationFrame(sample)}
  requestAnimationFrame(sample);
@@ -417,5 +418,8 @@ test('Tchat V8 : stabilité à froid après actualisation',async({page})=>{
  expect(frames.every(f=>f.ready)).toBe(true);
  expect(Math.max(...frames.map(f=>f.y))-Math.min(...frames.map(f=>f.y))).toBeLessThanOrEqual(2);
  expect(frames.every(f=>Math.abs(f.max-f.scroll)<=2)).toBe(true);
+ const panelFrames=await page.evaluate(()=>window.__panelFrames);
+ expect(panelFrames.length).toBeGreaterThan(5);
+ for(const k of ['x','y','w','h','scroll'])expect(Math.max(...panelFrames.map(f=>f[k]))-Math.min(...panelFrames.map(f=>f[k])),k).toBeLessThanOrEqual(2);
  }
 });
