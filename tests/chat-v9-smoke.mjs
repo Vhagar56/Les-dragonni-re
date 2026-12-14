@@ -91,7 +91,6 @@ try {
   await page.waitForTimeout(300);
   if (readyByFrame.get('chat-error') !== 1) throw new Error(`Error-path ready count: ${readyByFrame.get('chat-error') || 0}`);
   console.log(`${engine}: visitor ready once; init-error ready once; post-ready geometry stable; movement=${JSON.stringify(geometry.movement)}; layoutShifts=${geometry.layoutShifts.length}`);
-  fs.mkdirSync('artifacts', { recursive: true });
 } finally {
   await browser.close();
 }
