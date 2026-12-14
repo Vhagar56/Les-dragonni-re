@@ -228,3 +228,31 @@ body:not(.chat-page) #discord .eyebrow{color:#c8e9ff}
  body:not(.chat-page) #galerie .gallery-categories article{min-height:160px;padding:16px}
 }
 @media(prefers-reduced-motion:reduce){body:not(.chat-page) .hero .btn,body:not(.chat-page) #galerie .gallery-categories article{transition:none}}
+
+/* Neige légère de l'accueil — couche au-dessus du décor, sous le contenu. */
+@media (prefers-reduced-motion: no-preference) {
+ body:not(.chat-page).winter .hero .snow{
+  display:block!important;position:absolute!important;inset:0!important;
+  z-index:1!important;overflow:hidden!important;pointer-events:none!important;
+  opacity:.72
+ }
+ body:not(.chat-page).winter .hero .snow i{
+  display:block;position:absolute;top:-12px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0%,#f4faff 55%,#c9e6ff 100%);
+  box-shadow:0 0 5px #d9efff66;pointer-events:none;
+  animation-name:dragon-snowfall!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+  will-change:transform,opacity
+ }
+ @keyframes dragon-snowfall{
+  0%{transform:translate3d(0,-12px,0);opacity:0}
+  12%{opacity:.72}
+  88%{opacity:.72}
+  100%{transform:translate3d(22px,var(--snow-distance,900px),0);opacity:0}
+ }
+}
+@media (prefers-reduced-motion: reduce){
+ body:not(.chat-page).winter .hero .snow{display:none!important}
+ body:not(.chat-page).winter .hero .snow i{animation:none!important}
+}
