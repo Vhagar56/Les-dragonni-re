@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T22:27:49.839596+00:00",
+  "updatedAt": "2026-12-14T23:30:24.697985+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -57,7 +57,7 @@
       "role": "admin",
       "expLevel": 176,
       "trophies": 417,
-      "builderBaseTrophies": 3021,
+      "builderBaseTrophies": 2971,
       "townHallLevel": 15,
       "donations": 283,
       "donationsReceived": 83,
@@ -420,38 +420,38 @@
       "name": "Drakkaris",
       "role": "member",
       "expLevel": 85,
-      "trophies": 21,
+      "trophies": 50,
       "builderBaseTrophies": 2245,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 67,
       "warStats": {
-        "attacks": 1,
-        "stars": 2,
+        "attacks": 2,
+        "stars": 4,
         "triples": 0,
-        "destruction": 90,
-        "netStars": 2,
+        "destruction": 186,
+        "netStars": 4,
         "averageStars": 2.0,
-        "averageDestruction": 90.0
+        "averageDestruction": 93.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 1,
-          "stars": 2,
-          "netStars": 2,
+          "attacks": 2,
+          "stars": 4,
+          "netStars": 4,
           "triples": 0,
-          "destruction": 90,
+          "destruction": 186,
           "averageStars": 2.0,
-          "averageDestruction": 90.0
+          "averageDestruction": 93.0
         },
         "month": {
-          "attacks": 1,
-          "stars": 2,
-          "netStars": 2,
+          "attacks": 2,
+          "stars": 4,
+          "netStars": 4,
           "triples": 0,
-          "destruction": 90,
+          "destruction": 186,
           "averageStars": 2.0,
-          "averageDestruction": 90.0
+          "averageDestruction": 93.0
         }
       }
     },
@@ -1078,7 +1078,7 @@
       "tag": "#R89QJQ8PJ",
       "name": "Luffy",
       "role": "admin",
-      "expLevel": 35,
+      "expLevel": 36,
       "trophies": 40,
       "builderBaseTrophies": 40,
       "townHallLevel": 8,
