@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T10:07:37.156962+00:00",
+  "updatedAt": "2026-12-14T11:15:27.291825+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -370,7 +370,7 @@
       "role": "admin",
       "expLevel": 96,
       "trophies": 0,
-      "builderBaseTrophies": 2410,
+      "builderBaseTrophies": 2394,
       "townHallLevel": 11,
       "donations": 794,
       "donationsReceived": 770
@@ -1169,10 +1169,10 @@
       "tag": "#R89QJQ8PJ",
       "name": "Luffy",
       "role": "admin",
-      "expLevel": 34,
+      "expLevel": 35,
       "trophies": 0,
       "builderBaseTrophies": 40,
-      "townHallLevel": 7,
+      "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 0,
       "warStats": {
