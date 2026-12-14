@@ -234,7 +234,7 @@ body:not(.chat-page) #discord .eyebrow{color:#c8e9ff}
  body:not(.chat-page).winter .hero .snow{
   display:block!important;position:absolute!important;inset:0!important;
   z-index:1!important;overflow:hidden!important;pointer-events:none!important;
-  opacity:.72
+  opacity:.72;contain:layout paint
  }
  body:not(.chat-page).winter .hero .snow i{
   display:block;position:absolute;top:-12px;border-radius:50%;
@@ -243,7 +243,6 @@ body:not(.chat-page) #discord .eyebrow{color:#c8e9ff}
   animation-name:dragon-snowfall!important;
   animation-timing-function:linear!important;
   animation-iteration-count:infinite!important;
-  will-change:transform,opacity
  }
  @keyframes dragon-snowfall{
   0%{transform:translate3d(0,-12px,0);opacity:0}
