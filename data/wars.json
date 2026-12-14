@@ -600,5 +600,34 @@
         "netStars": 0
       }
     }
+  },
+  "20261214T201407.000Z": {
+    "state": "inWar",
+    "attacks": {
+      "1": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GCQY0P2VU",
+        "netStars": 3
+      },
+      "4": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GQQVPU9G0",
+        "netStars": 3
+      },
+      "2": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RP0YUQLGU",
+        "netStars": 3
+      }
+    }
   }
 }
