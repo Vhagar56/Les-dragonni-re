@@ -627,6 +627,30 @@
         "destruction": 100,
         "defender": "#RP0YUQLGU",
         "netStars": 3
+      },
+      "8": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9L2GUVYL",
+        "netStars": 3
+      },
+      "11": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8GP0RG08",
+        "netStars": 3
+      },
+      "7": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GJGR02RRC",
+        "netStars": 3
       }
     }
   }
