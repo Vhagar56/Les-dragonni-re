@@ -603,6 +603,63 @@
   },
   "20261214T201407.000Z": {
     "state": "inWar",
-    "attacks": {}
+    "attacks": {
+      "8": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9L2GUVYL",
+        "netStars": 3
+      },
+      "11": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8GP0RG08",
+        "netStars": 3
+      },
+      "12": {
+        "tag": "#R8RPCQQLJ",
+        "name": "Prkince",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RL0PPY299",
+        "netStars": 3
+      },
+      "7": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GJGR02RRC",
+        "netStars": 3
+      },
+      "1": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GCQY0P2VU",
+        "netStars": 3
+      },
+      "4": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GQQVPU9G0",
+        "netStars": 3
+      },
+      "2": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RP0YUQLGU",
+        "netStars": 3
+      }
+    }
   }
 }
