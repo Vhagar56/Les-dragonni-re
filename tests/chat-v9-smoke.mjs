@@ -36,17 +36,19 @@ try {
   }));
 
   await page.goto('http://127.0.0.1:4173/');
+  await page.evaluate(() => {
+    window.__chatFrameIds = new Map();
+    window.addEventListener('message', event => {
+      const id = window.__chatFrameIds.get(event.source);
+      if (id && event.data === 'dragon-chat-ready') window.recordChatReady(id);
+    });
+  });
   const addFrame = async id => page.evaluate(id => {
     const frame = document.createElement('iframe');
     frame.id = id;
-    frame.src = '/chat.html?widget=1';
     frame.style.cssText = 'width:360px;height:680px;border:0';
-    frame.addEventListener('load', () => {
-      const child = frame.contentWindow;
-      window.addEventListener('message', event => {
-        if (event.source === child && event.data === 'dragon-chat-ready') window.recordChatReady(id);
-      });
-    }, { once: true });
+    window.__chatFrameIds.set(frame.contentWindow, id);
+    frame.src = '/chat.html?widget=1';
     document.body.append(frame);
   }, id);
 
