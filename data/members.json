@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T19:00:27.018855+00:00",
+  "updatedAt": "2026-12-14T19:41:26.122432+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -638,6 +638,17 @@
       }
     },
     {
+      "tag": "#G8QRQR20P",
+      "name": "sabo",
+      "role": "admin",
+      "expLevel": 72,
+      "trophies": 131,
+      "builderBaseTrophies": 1775,
+      "townHallLevel": 10,
+      "donations": 0,
+      "donationsReceived": 0
+    },
+    {
       "tag": "#R8RPCQQLJ",
       "name": "Prkince",
       "role": "admin",
@@ -676,17 +687,6 @@
           "averageDestruction": 74.5
         }
       }
-    },
-    {
-      "tag": "#G8QRQR20P",
-      "name": "sabo",
-      "role": "admin",
-      "expLevel": 72,
-      "trophies": 0,
-      "builderBaseTrophies": 1775,
-      "townHallLevel": 10,
-      "donations": 0,
-      "donationsReceived": 0
     },
     {
       "tag": "#GUU9R9GJP",
