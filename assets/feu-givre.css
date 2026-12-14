@@ -186,32 +186,32 @@ body:not(.chat-page) main>section:not(.hero):not(.portal):not(.join){border-bott
 @media(max-width:650px){#recrutement .clan-identity .btn{width:100%}#reglement .rule{gap:10px}#reglement .rule b{min-width:36px;min-height:36px}#discord{background-position:65% center}}
 
 
-/* PREVIEW — Accueil signature Dragonnière, sans toucher aux fonctions du site. */
+/* PREVIEW — Accueil signature Dragonnière, variante allégée après mesure. */
 body:not(.chat-page) .hero{
-  position:relative;isolation:isolate;min-height:min(820px,calc(100svh - 72px));
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  overflow:hidden;padding:clamp(64px,8vw,112px) 20px 58px;
-  background:linear-gradient(180deg,rgba(8,24,43,.22) 0%,rgba(9,28,49,.38) 34%,#102b49 100%),url("./feu-givre-dragonniers.webp") center 28%/cover no-repeat,linear-gradient(135deg,#26577f,#102b49);
-  color:#fff;
+ position:relative;isolation:isolate;min-height:min(820px,calc(100svh - 72px));
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ overflow:hidden;padding:clamp(64px,8vw,112px) 20px 58px;
+ background:linear-gradient(180deg,rgba(8,24,43,.18),rgba(9,28,49,.52) 58%,#102b49 100%),url("./feu-givre-dragonniers.webp") center 28%/cover no-repeat,#102b49;
+ color:#fff
 }
-body:not(.chat-page) .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 18%,rgba(131,204,255,.25),transparent 42%),radial-gradient(ellipse at 8% 65%,rgba(28,113,177,.2),transparent 38%),linear-gradient(90deg,rgba(8,24,43,.34),transparent 50%,rgba(8,24,43,.28));pointer-events:none}
+body:not(.chat-page) .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,24,43,.28),transparent 50%,rgba(8,24,43,.22));pointer-events:none}
 body:not(.chat-page) .hero>*{position:relative;z-index:1}
-body:not(.chat-page) .hero .dragon-art{opacity:.18;filter:drop-shadow(0 10px 24px #07182c88)}
+body:not(.chat-page) .hero .dragon-art{opacity:.16}
 body:not(.chat-page) .hero .winter-label{color:#e7f5ff;border:1px solid #c2e5ff66;border-radius:999px;padding:8px 14px;background:#102b4977;letter-spacing:.16em}
-body:not(.chat-page) .hero .eyebrow{color:#c8e9ff;letter-spacing:.22em;text-shadow:0 2px 12px #07182c}
-body:not(.chat-page) .hero h1{max-width:1000px;margin:16px 0 12px;color:#fff;font-family:Cinzel,Georgia,serif;font-size:clamp(42px,8.2vw,88px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 4px 24px #061a30,0 1px 2px #061a30}
-body:not(.chat-page) .hero h1 span{color:#fff;background:linear-gradient(100deg,#fff 8%,#bde6ff 48%,#ffd6dc 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-body:not(.chat-page) .hero>p{color:#f0f7ff;font-size:clamp(15px,2vw,19px);text-shadow:0 2px 12px #07182c}
-body:not(.chat-page) .hero .hero-crest{width:clamp(150px,19vw,230px);height:auto;max-width:65vw;filter:drop-shadow(0 10px 22px #061a30aa)}
-body:not(.chat-page) .hero .btn{min-height:48px;margin:5px 6px;padding:14px 22px;border-radius:999px;box-shadow:0 8px 24px #07182c66;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
-body:not(.chat-page) .hero .btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px #07182c88;filter:brightness(1.08)}
+body:not(.chat-page) .hero .eyebrow{color:#c8e9ff;letter-spacing:.22em;text-shadow:0 2px 8px #07182c}
+body:not(.chat-page) .hero h1{max-width:1000px;margin:16px 0 12px;color:#fff;font-family:Cinzel,Georgia,serif;font-size:clamp(42px,8.2vw,88px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 3px 14px #061a30}
+body:not(.chat-page) .hero h1 span{color:#cceaff}
+body:not(.chat-page) .hero>p{color:#f0f7ff;font-size:clamp(15px,2vw,19px);text-shadow:0 2px 8px #07182c}
+body:not(.chat-page) .hero .hero-crest{width:clamp(150px,19vw,230px);height:auto;max-width:65vw}
+body:not(.chat-page) .hero .btn{min-height:48px;margin:5px 6px;padding:14px 22px;border-radius:999px;box-shadow:0 4px 12px #07182c44;transition:transform .18s ease}
+body:not(.chat-page) .hero .btn:hover{transform:translateY(-2px)}
 body:not(.chat-page) .hero .stats{width:min(100%,760px);gap:12px}
-body:not(.chat-page) .hero .stat{flex:1 1 150px;background:rgba(12,35,59,.82);border:1px solid #b8ddf566;box-shadow:0 8px 26px #061a3055,inset 0 1px #ffffff20;backdrop-filter:blur(8px)}
+body:not(.chat-page) .hero .stat{flex:1 1 150px;background:rgba(12,35,59,.92);border:1px solid #b8ddf566;box-shadow:0 4px 12px #061a3044}
 body:not(.chat-page) .hero .stat strong{color:#fff;font-family:Cinzel,Georgia,serif}
 body:not(.chat-page) .hero .stat small{color:#d9edff}
-body:not(.chat-page) .hero .status{color:#e0efff;text-shadow:0 1px 8px #061a30}
-body:not(.chat-page) #galerie .gallery-categories article{min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;transition:transform .2s ease,box-shadow .2s ease}
-body:not(.chat-page) #galerie .gallery-categories article:hover{transform:translateY(-4px);box-shadow:0 14px 30px #142c4830}
+body:not(.chat-page) .hero .status{color:#e0efff;text-shadow:0 1px 6px #061a30}
+body:not(.chat-page) #galerie .gallery-categories article{min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;transition:transform .18s ease}
+body:not(.chat-page) #galerie .gallery-categories article:hover{transform:translateY(-3px)}
 body:not(.chat-page) #galerie .gallery-categories article p{color:#d9e8f7}
 body:not(.chat-page) #galerie .gallery-empty{margin-top:22px;padding:clamp(26px,5vw,48px)}
 body:not(.chat-page) #galerie .gallery-empty p{max-width:520px;margin:12px auto 22px;line-height:1.7;color:#52647a}
