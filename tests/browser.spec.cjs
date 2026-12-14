@@ -423,3 +423,27 @@ test('Tchat V8 : stabilité à froid après actualisation',async({page})=>{
  for(const k of ['x','y','w','h','scroll'])expect(Math.max(...panelFrames.map(f=>f[k]))-Math.min(...panelFrames.map(f=>f[k])),k).toBeLessThanOrEqual(2);
  }
 });
+
+for(const scenario of ['guest','config-error','session-error','messages-error']){
+test('V8 : affichage initial '+scenario,async({page})=>{
+ await page.route('**/chat-config.json',r=>scenario==='config-error'?r.fulfill({status:503,body:'Unavailable'}):r.fulfill({json:{url:'https://ready-chat.invalid',publishableKey:'test'}}));
+ await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
+ export function createClient(){return {
+ auth:{getUser:async()=>{if('${scenario}'==='session-error')throw Error('session');return {data:{user:'${scenario}'==='guest'?null:{id:'11111111-1111-4111-8111-111111111111'}}}}},
+ rpc:async name=>({data:name==='is_chat_member',error:null}),
+ channel:()=>{const c={on:()=>c,subscribe:cb=>{cb('SUBSCRIBED');return c}};return c},
+ removeChannel:async()=>{},
+ from:()=>{const q={select:()=>q,order:()=>q,limit:()=>q,then:resolve=>resolve({data:null,error:{message:'unavailable'}})};return q}
+ }}
+ `}));
+ await page.goto('http://127.0.0.1:8000/');
+ await page.locator('#dragon-chat-toggle').click();
+ const frame=page.locator('#dragon-chat-frame'),chat=page.frameLocator('#dragon-chat-frame');
+ await expect(frame).toHaveClass(/chat-ready/);
+ await expect(frame).toBeVisible();
+ if(scenario==='guest')await expect(chat.locator('#widgetLogin')).toBeVisible();
+ else await expect(chat.locator('#status')).toBeVisible();
+ await page.locator('#dragon-chat-close').click();
+ await expect(frame).not.toHaveClass(/chat-ready/);
+});
+}
