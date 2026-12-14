@@ -651,6 +651,14 @@
         "destruction": 100,
         "defender": "#GJGR02RRC",
         "netStars": 3
+      },
+      "12": {
+        "tag": "#R8RPCQQLJ",
+        "name": "Prkince",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RL0PPY299",
+        "netStars": 3
       }
     }
   }

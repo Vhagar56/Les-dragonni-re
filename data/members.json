@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T20:59:28.781832+00:00",
+  "updatedAt": "2026-12-14T22:00:24.796034+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -56,7 +56,7 @@
       "name": "ACE",
       "role": "admin",
       "expLevel": 176,
-      "trophies": 142,
+      "trophies": 417,
       "builderBaseTrophies": 2966,
       "townHallLevel": 15,
       "donations": 283,
@@ -227,7 +227,7 @@
       "name": "soldier",
       "role": "coLeader",
       "expLevel": 99,
-      "trophies": 0,
+      "trophies": 13,
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
       "donations": 1091,
@@ -420,7 +420,7 @@
       "name": "Drakkaris",
       "role": "member",
       "expLevel": 85,
-      "trophies": 0,
+      "trophies": 21,
       "builderBaseTrophies": 2245,
       "townHallLevel": 11,
       "donations": 0,
@@ -460,7 +460,7 @@
       "name": "Princessedel56",
       "role": "coLeader",
       "expLevel": 88,
-      "trophies": 0,
+      "trophies": 14,
       "builderBaseTrophies": 1488,
       "townHallLevel": 12,
       "donations": 26,
@@ -688,32 +688,32 @@
       "donations": 134,
       "donationsReceived": 198,
       "warStats": {
-        "attacks": 4,
-        "stars": 8,
-        "triples": 2,
-        "destruction": 298,
-        "netStars": 8,
-        "averageStars": 2.0,
-        "averageDestruction": 74.5
+        "attacks": 5,
+        "stars": 11,
+        "triples": 3,
+        "destruction": 398,
+        "netStars": 11,
+        "averageStars": 2.2,
+        "averageDestruction": 79.6
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 8,
-          "netStars": 8,
-          "triples": 2,
-          "destruction": 298,
-          "averageStars": 2.0,
-          "averageDestruction": 74.5
+          "attacks": 5,
+          "stars": 11,
+          "netStars": 11,
+          "triples": 3,
+          "destruction": 398,
+          "averageStars": 2.2,
+          "averageDestruction": 79.6
         },
         "month": {
-          "attacks": 4,
-          "stars": 8,
-          "netStars": 8,
-          "triples": 2,
-          "destruction": 298,
-          "averageStars": 2.0,
-          "averageDestruction": 74.5
+          "attacks": 5,
+          "stars": 11,
+          "netStars": 11,
+          "triples": 3,
+          "destruction": 398,
+          "averageStars": 2.2,
+          "averageDestruction": 79.6
         }
       }
     },
@@ -871,6 +871,46 @@
       }
     },
     {
+      "tag": "#LRCUR9QRL",
+      "name": "Archeum",
+      "role": "admin",
+      "expLevel": 44,
+      "trophies": 179,
+      "builderBaseTrophies": 84,
+      "townHallLevel": 8,
+      "donations": 35,
+      "donationsReceived": 6,
+      "warStats": {
+        "attacks": 5,
+        "stars": 13,
+        "triples": 4,
+        "destruction": 457,
+        "netStars": 10,
+        "averageStars": 2.6,
+        "averageDestruction": 91.4
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 5,
+          "stars": 13,
+          "netStars": 10,
+          "triples": 4,
+          "destruction": 457,
+          "averageStars": 2.6,
+          "averageDestruction": 91.4
+        },
+        "month": {
+          "attacks": 5,
+          "stars": 13,
+          "netStars": 10,
+          "triples": 4,
+          "destruction": 457,
+          "averageStars": 2.6,
+          "averageDestruction": 91.4
+        }
+      }
+    },
+    {
       "tag": "#R8QUPYQUR",
       "name": "Kiillyy",
       "role": "admin",
@@ -907,46 +947,6 @@
           "destruction": 200,
           "averageStars": 3.0,
           "averageDestruction": 100.0
-        }
-      }
-    },
-    {
-      "tag": "#LRCUR9QRL",
-      "name": "Archeum",
-      "role": "admin",
-      "expLevel": 44,
-      "trophies": 0,
-      "builderBaseTrophies": 84,
-      "townHallLevel": 8,
-      "donations": 35,
-      "donationsReceived": 6,
-      "warStats": {
-        "attacks": 5,
-        "stars": 13,
-        "triples": 4,
-        "destruction": 457,
-        "netStars": 10,
-        "averageStars": 2.6,
-        "averageDestruction": 91.4
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 5,
-          "stars": 13,
-          "netStars": 10,
-          "triples": 4,
-          "destruction": 457,
-          "averageStars": 2.6,
-          "averageDestruction": 91.4
-        },
-        "month": {
-          "attacks": 5,
-          "stars": 13,
-          "netStars": 10,
-          "triples": 4,
-          "destruction": 457,
-          "averageStars": 2.6,
-          "averageDestruction": 91.4
         }
       }
     },
