@@ -57,7 +57,7 @@ try {
   await page.waitForTimeout(300);
   if (readyByFrame.get('chat-visitor') !== 1) throw new Error(`Visitor ready count: ${readyByFrame.get('chat-visitor') || 0}`);
   if (!(await visitor.locator('#login').isVisible())) throw new Error('Visitor login panel is not visible');
-  if (!(await visitor.locator('#messages').getAttribute('aria-live')) === 'polite') throw new Error('Message feed is missing polite live announcements');
+  if ((await visitor.locator('#messages').getAttribute('aria-live')) !== 'polite') throw new Error('Message feed is missing polite live announcements');
 
   // Record frame-by-frame geometry after the ready signal; no post-ready movement expected.
   const geometry = await page.frameLocator('#chat-visitor').locator('body').evaluate(async () => {
@@ -79,7 +79,7 @@ try {
     return { movement, layoutShifts: window.__chatLayoutShifts || [] };
   });
   if (Object.values(geometry.movement).some(value => value > 1)) throw new Error(`Post-ready geometry moved: ${JSON.stringify(geometry.movement)}`);
-  await page.screenshot({ path: `artifacts/chat-v9-${engine}-visitor.png`, fullPage: true });
+  fs.mkdirSync('artifacts', { recursive: true });\n  await page.screenshot({ path: `artifacts/chat-v9-${engine}-visitor.png`, fullPage: true });
 
   // Initialization/config failure must still reveal a visible error and emit ready once.
   failConfig = true;
