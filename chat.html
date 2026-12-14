@@ -5,6 +5,8 @@ html.widget-mode body{background:radial-gradient(ellipse at top,#244b70 0%,#142c
 html.widget-mode body main{height:100dvh;min-height:0;box-sizing:border-box;padding:9px!important;max-width:100%!important;display:flex;flex-direction:column;gap:6px;overflow:hidden}
 html.widget-mode body .chat-banner{display:none!important}
 html.widget-mode body #status,html.widget-mode body #realtimeStatus{display:none!important}
+html.widget-mode body #room{visibility:hidden}
+html.widget-mode.chat-ready body #room{visibility:visible}
 html.widget-mode body #messages{visibility:hidden}
 html.widget-mode.chat-ready body #messages{visibility:visible}
 html.widget-mode body #room:not([hidden]){display:flex;flex:1 1 auto;min-height:0;flex-direction:column;gap:6px;margin:0!important;padding:0!important;border:0!important;background:transparent!important;overflow:hidden}
