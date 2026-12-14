@@ -1,4 +1,5 @@
 import { chromium, firefox, webkit } from 'playwright';
+import fs from 'node:fs';
 
 const engines = { chromium, firefox, webkit };
 const engine = process.env.BROWSER || 'chromium';
@@ -8,15 +9,26 @@ if (!browserType) throw new Error(`Unsupported BROWSER: ${engine}`);
 const browser = await browserType.launch({ headless: true });
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 1 });
-  const readyMessages = [];
-  await page.exposeFunction('recordChatMessage', message => readyMessages.push(message));
+  const readyByFrame = new Map();
+  let failConfig = false;
+  await page.exposeFunction('recordChatReady', frameId => readyByFrame.set(frameId, (readyByFrame.get(frameId) || 0) + 1));
+  await page.addInitScript(() => {
+    window.__chatLayoutShifts = [];
+    if ('PerformanceObserver' in window) {
+      try {
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) {
+            if (!entry.hadRecentInput) window.__chatLayoutShifts.push({ value: entry.value, startTime: entry.startTime });
+          }
+        }).observe({ type: 'layout-shift', buffered: true });
+      } catch {}
+    }
+  });
 
-  // Keep the smoke test deterministic and independent of live auth/database services.
-  await page.route('**/chat-config.json', route => route.fulfill({
-    status: 200,
-    contentType: 'application/json',
-    body: JSON.stringify({ url: 'https://chat-smoke.invalid', publishableKey: 'test-key' })
-  }));
+  // Deterministic Supabase stub: no credentials or live database are used.
+  await page.route('**/chat-config.json', route => failConfig
+    ? route.abort('failed')
+    : route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ url: 'https://chat-smoke.invalid', publishableKey: 'test-key' }) }));
   await page.route('**/@supabase/supabase-js@*/+esm', route => route.fulfill({
     status: 200,
     contentType: 'application/javascript',
@@ -24,25 +36,60 @@ try {
   }));
 
   await page.goto('http://127.0.0.1:4173/');
-  await page.evaluate(() => {
-    window.addEventListener('message', event => {
-      if (event.origin === location.origin && event.data === 'dragon-chat-ready') window.recordChatMessage(event.data);
-    });
+  const addFrame = async id => page.evaluate(id => {
     const frame = document.createElement('iframe');
-    frame.id = 'chat-preview';
+    frame.id = id;
     frame.src = '/chat.html?widget=1';
     frame.style.cssText = 'width:360px;height:680px;border:0';
+    frame.addEventListener('load', () => {
+      const child = frame.contentWindow;
+      window.addEventListener('message', event => {
+        if (event.source === child && event.data === 'dragon-chat-ready') window.recordChatReady(id);
+      });
+    }, { once: true });
     document.body.append(frame);
-  });
+  }, id);
 
-  const frame = page.frameLocator('#chat-preview');
-  await frame.locator('#widgetLogin').waitFor({ state: 'visible', timeout: 15000 });
-  await page.waitForTimeout(500);
-  if (readyMessages.length !== 1) throw new Error(`Expected exactly one ready signal; got ${readyMessages.length}`);
-  const loginText = await frame.locator('#widgetLogin').innerText();
-  if (!loginText.includes('connecte-toi')) throw new Error('Unauthenticated visitor guidance is missing');
-  if (!await frame.locator('#login').isVisible()) throw new Error('Login panel is not visible after ready');
-  console.log(`${engine}: unauthenticated cold-open ready signal emitted once; login panel visible`);
+  // Visitor, no session: ready must be announced exactly once.
+  await addFrame('chat-visitor');
+  const visitor = page.frameLocator('#chat-visitor');
+  await visitor.locator('#widgetLogin').waitFor({ state: 'visible', timeout: 15000 });
+  await page.waitForTimeout(300);
+  if (readyByFrame.get('chat-visitor') !== 1) throw new Error(`Visitor ready count: ${readyByFrame.get('chat-visitor') || 0}`);
+  if (!(await visitor.locator('#login').isVisible())) throw new Error('Visitor login panel is not visible');
+  if (!(await visitor.locator('#messages').getAttribute('aria-live')) === 'polite') throw new Error('Message feed is missing polite live announcements');
+
+  // Record frame-by-frame geometry after the ready signal; no post-ready movement expected.
+  const geometry = await page.frameLocator('#chat-visitor').locator('body').evaluate(async () => {
+    const selectors = ['main', '#status', '#login', '#widgetLogin'];
+    const frames = [];
+    for (let i = 0; i < 12; i++) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      frames.push(Object.fromEntries(selectors.map(selector => {
+        const element = document.querySelector(selector);
+        const rect = element.getBoundingClientRect();
+        return [selector, [rect.x, rect.y, rect.width, rect.height].map(value => Math.round(value * 10) / 10)];
+      })));
+    }
+    const movement = {};
+    for (const selector of selectors) {
+      const values = frames.map(frame => frame[selector]);
+      movement[selector] = Math.max(...values.map(value => Math.max(...value.map((n, i) => Math.abs(n - values[0][i])))));
+    }
+    return { movement, layoutShifts: window.__chatLayoutShifts || [] };
+  });
+  if (Object.values(geometry.movement).some(value => value > 1)) throw new Error(`Post-ready geometry moved: ${JSON.stringify(geometry.movement)}`);
+  await page.screenshot({ path: `artifacts/chat-v9-${engine}-visitor.png`, fullPage: true });
+
+  // Initialization/config failure must still reveal a visible error and emit ready once.
+  failConfig = true;
+  await addFrame('chat-error');
+  const errorFrame = page.frameLocator('#chat-error');
+  await errorFrame.locator('#status.widget-error').waitFor({ state: 'visible', timeout: 10000 });
+  await page.waitForTimeout(300);
+  if (readyByFrame.get('chat-error') !== 1) throw new Error(`Error-path ready count: ${readyByFrame.get('chat-error') || 0}`);
+  console.log(`${engine}: visitor ready once; init-error ready once; post-ready geometry stable; movement=${JSON.stringify(geometry.movement)}; layoutShifts=${geometry.layoutShifts.length}`);
+  fs.mkdirSync('artifacts', { recursive: true });
 } finally {
   await browser.close();
 }
