@@ -11,6 +11,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 1 });
   const readyByFrame = new Map();
   let failConfig = false;
+  let memberMode = false;
   await page.exposeFunction('recordChatReady', frameId => readyByFrame.set(frameId, (readyByFrame.get(frameId) || 0) + 1));
   await page.addInitScript(() => {
     window.__chatLayoutShifts = [];
@@ -32,7 +33,7 @@ try {
   await page.route('**/@supabase/supabase-js@*/+esm', route => route.fulfill({
     status: 200,
     contentType: 'application/javascript',
-    body: `export function createClient(){return {auth:{getUser:async()=>({data:{user:null},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})}}}`
+    body: memberMode ? `export function createClient(){let rows=[{id:1,author_id:'other',body:'Bonjour clan',created_at:'2026-12-15T00:00:00Z'}];let receive;return {auth:{getUser:async()=>({data:{user:{id:'member'}},error:null}),onAuthStateChange:()=>({})},rpc:async name=>({data:name==='is_chat_member',error:null}),channel:()=>({on:(event,filter,cb)=>{receive=cb;return {subscribe:cb=>{cb('SUBSCRIBED');return {}}}}}),removeChannel:async()=>{},from:table=>({select:()=>table==='chat_messages'?{order:()=>({limit:async()=>({data:[...rows].reverse(),error:null})})}:Promise.resolve({data:[],error:null}),insert:async ({body})=>{rows.push({id:rows.length+1,author_id:'member',body,created_at:new Date().toISOString()});return {error:null}}})}}` : `export function createClient(){return {auth:{getUser:async()=>({data:{user:null},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})}}}`
   }));
 
   await page.goto('http://127.0.0.1:4173/');
@@ -138,6 +139,19 @@ try {
       if (event.origin === location.origin && id && event.data === 'dragon-chat-ready') window.recordChatReady(id);
     });
   });
+
+  // Authenticated member: exercise the actual submit handler with a local service double.
+  memberMode = true;
+  await addFrame('chat-member');
+  const member = page.frameLocator('#chat-member');
+  await member.locator('#messages').getByText('Bonjour clan').waitFor({state:'visible'});
+  await member.locator('#body').fill('Message V9 test');
+  await member.locator('#send button').click();
+  await member.locator('#messages').getByText('Message V9 test', {exact:true}).waitFor({state:'visible'});
+  if (await member.locator('#body').inputValue() !== '') throw new Error('Successful send did not clear input');
+  await page.locator('#chat-member').screenshot({path: `artifacts/chat-v9-${engine}-member.png`});
+  memberMode = false;
+  console.log(engine + ': simulated member submit and readback passed');
 
   // Initialization/config failure must still reveal a visible error and emit ready once.
   failConfig = true;
