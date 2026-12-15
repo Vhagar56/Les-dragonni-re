@@ -177,6 +177,22 @@ try {
   await member.locator('#messages').getByText('Message V9 test', {exact:true}).waitFor({state:'visible'});
   if (await member.locator('#body').inputValue() !== '') throw new Error('Successful send did not clear input');
   await page.locator('#chat-member').screenshot({path: `artifacts/chat-v9-${engine}-member.png`});
+  // Verify keyboard focus and reduced-motion styles on the real widget controls.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await member.locator('#messages').focus();
+  await member.locator('#messages').press('Tab');
+  if (!(await member.locator('#body').evaluate(el => el === document.activeElement))) throw new Error('Keyboard navigation did not reach composer');
+  const focus = await member.locator('#body').evaluate(el => {
+    const s = getComputedStyle(el);
+    return { visible: el.matches(':focus-visible'), outline: s.outlineStyle, width: parseFloat(s.outlineWidth) };
+  });
+  if (!focus.visible || focus.outline === 'none' || focus.width < 2) throw new Error('Composer keyboard focus not visible: ' + JSON.stringify(focus));
+  await member.locator('#body').press('Tab');
+  if (!(await member.locator('#send button').evaluate(el => el === document.activeElement))) throw new Error('Keyboard navigation did not reach send button');
+  const motion = await member.locator('#send button').evaluate(el => getComputedStyle(el).transitionDuration);
+  if (motion.split(',').some(value => parseFloat(value) > 0)) throw new Error('Send button animates despite reduced motion: ' + motion);
+  await page.locator('#chat-member').screenshot({path: `artifacts/chat-v9-${engine}-keyboard-focus.png`});
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
   // Exercise the same authenticated layout at desktop and narrow mobile widths.
   for (const width of [320, 960]) {
     const frame = page.locator('#chat-member');
