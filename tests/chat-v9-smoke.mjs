@@ -193,6 +193,16 @@ try {
   if (motion.split(',').some(value => parseFloat(value) > 0)) throw new Error('Send button animates despite reduced motion: ' + motion);
   await page.locator('#chat-member').screenshot({path: `artifacts/chat-v9-${engine}-keyboard-focus.png`});
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  // Long unbroken messages must wrap without widening the widget.
+  const longMessage = 'Dragon'.repeat(80);
+  await member.locator('#body').fill(longMessage);
+  await member.locator('#send button').click();
+  await member.locator('#messages').getByText(longMessage, { exact: true }).waitFor({ state: 'visible' });
+  const wrapping = await member.locator('#messages').evaluate(el => ({
+    width: el.clientWidth, scrollWidth: el.scrollWidth
+  }));
+  if (wrapping.scrollWidth > wrapping.width + 1) throw new Error('Long message causes horizontal overflow: ' + JSON.stringify(wrapping));
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-long-message.json`, JSON.stringify(wrapping, null, 2));
   // Exercise the same authenticated layout at desktop and narrow mobile widths.
   for (const width of [320, 960]) {
     const frame = page.locator('#chat-member');
