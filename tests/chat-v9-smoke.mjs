@@ -142,6 +142,9 @@ try {
 
   // Authenticated member: exercise the actual submit handler with a local service double.
   memberMode = true;
+  // Isolate the synthetic iframe from the fixed homepage launcher, already tested above.
+  // Keep the actual pointer click (no force or synthetic submit).
+  await page.locator('#dragon-chat').evaluate(el => { el.style.display = 'none'; });
   await addFrame('chat-member');
   const member = page.frameLocator('#chat-member');
   await member.locator('#messages').getByText('Bonjour clan').waitFor({state:'visible'});
