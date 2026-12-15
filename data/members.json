@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-15T19:17:42.691365+00:00",
+  "updatedAt": "2026-12-15T21:04:43.810388+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
     "members": 43,
     "clanPoints": 33800,
-    "warWins": 31,
+    "warWins": 32,
     "warLosses": 6,
     "warTies": 2
   },
@@ -187,10 +187,10 @@
       "name": "vhagar",
       "role": "coLeader",
       "expLevel": 122,
-      "trophies": 40,
+      "trophies": 228,
       "builderBaseTrophies": 2708,
       "townHallLevel": 13,
-      "donations": 2555,
+      "donations": 2595,
       "donationsReceived": 698,
       "warStats": {
         "attacks": 4,
@@ -231,7 +231,7 @@
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
       "donations": 1091,
-      "donationsReceived": 1085,
+      "donationsReceived": 1125,
       "warStats": {
         "attacks": 6,
         "stars": 14,
@@ -875,7 +875,7 @@
       "name": "Archeum",
       "role": "admin",
       "expLevel": 45,
-      "trophies": 193,
+      "trophies": 243,
       "builderBaseTrophies": 84,
       "townHallLevel": 8,
       "donations": 35,
