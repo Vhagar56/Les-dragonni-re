@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T05:38:29.037531+00:00",
+  "updatedAt": "2026-12-15T07:48:45.824949+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -16,38 +16,38 @@
       "name": "zoran",
       "role": "admin",
       "expLevel": 209,
-      "trophies": 0,
+      "trophies": 13,
       "builderBaseTrophies": 3094,
       "townHallLevel": 16,
       "donations": 1113,
       "donationsReceived": 675,
       "warStats": {
-        "attacks": 4,
-        "stars": 10,
-        "triples": 3,
-        "destruction": 376,
-        "netStars": 8,
-        "averageStars": 2.5,
-        "averageDestruction": 94.0
+        "attacks": 6,
+        "stars": 16,
+        "triples": 5,
+        "destruction": 576,
+        "netStars": 14,
+        "averageStars": 2.67,
+        "averageDestruction": 96.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 10,
-          "netStars": 8,
-          "triples": 3,
-          "destruction": 376,
-          "averageStars": 2.5,
-          "averageDestruction": 94.0
+          "attacks": 6,
+          "stars": 16,
+          "netStars": 14,
+          "triples": 5,
+          "destruction": 576,
+          "averageStars": 2.67,
+          "averageDestruction": 96.0
         },
         "month": {
-          "attacks": 4,
-          "stars": 10,
-          "netStars": 8,
-          "triples": 3,
-          "destruction": 376,
-          "averageStars": 2.5,
-          "averageDestruction": 94.0
+          "attacks": 6,
+          "stars": 16,
+          "netStars": 14,
+          "triples": 5,
+          "destruction": 576,
+          "averageStars": 2.67,
+          "averageDestruction": 96.0
         }
       }
     },
@@ -135,7 +135,7 @@
       "tag": "#GCU0LJ8VR",
       "name": "LIEUTNANT IAP",
       "role": "admin",
-      "expLevel": 92,
+      "expLevel": 93,
       "trophies": 0,
       "builderBaseTrophies": 1067,
       "townHallLevel": 14,
@@ -187,38 +187,38 @@
       "name": "vhagar",
       "role": "coLeader",
       "expLevel": 122,
-      "trophies": 0,
+      "trophies": 40,
       "builderBaseTrophies": 2707,
       "townHallLevel": 13,
-      "donations": 2412,
+      "donations": 2454,
       "donationsReceived": 621,
       "warStats": {
-        "attacks": 3,
-        "stars": 8,
+        "attacks": 4,
+        "stars": 10,
         "triples": 2,
-        "destruction": 275,
-        "netStars": 6,
-        "averageStars": 2.67,
-        "averageDestruction": 91.67
+        "destruction": 354,
+        "netStars": 8,
+        "averageStars": 2.5,
+        "averageDestruction": 88.5
       },
       "warPeriods": {
         "week": {
-          "attacks": 3,
-          "stars": 8,
-          "netStars": 6,
+          "attacks": 4,
+          "stars": 10,
+          "netStars": 8,
           "triples": 2,
-          "destruction": 275,
-          "averageStars": 2.67,
-          "averageDestruction": 91.67
+          "destruction": 354,
+          "averageStars": 2.5,
+          "averageDestruction": 88.5
         },
         "month": {
-          "attacks": 3,
-          "stars": 8,
-          "netStars": 6,
+          "attacks": 4,
+          "stars": 10,
+          "netStars": 8,
           "triples": 2,
-          "destruction": 275,
-          "averageStars": 2.67,
-          "averageDestruction": 91.67
+          "destruction": 354,
+          "averageStars": 2.5,
+          "averageDestruction": 88.5
         }
       }
     },
@@ -227,38 +227,38 @@
       "name": "soldier",
       "role": "coLeader",
       "expLevel": 99,
-      "trophies": 13,
+      "trophies": 29,
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
       "donations": 1091,
-      "donationsReceived": 1003,
+      "donationsReceived": 1045,
       "warStats": {
-        "attacks": 4,
-        "stars": 10,
-        "triples": 2,
-        "destruction": 317,
-        "netStars": 7,
-        "averageStars": 2.5,
-        "averageDestruction": 79.25
+        "attacks": 5,
+        "stars": 13,
+        "triples": 3,
+        "destruction": 417,
+        "netStars": 10,
+        "averageStars": 2.6,
+        "averageDestruction": 83.4
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 10,
-          "netStars": 7,
-          "triples": 2,
-          "destruction": 317,
-          "averageStars": 2.5,
-          "averageDestruction": 79.25
+          "attacks": 5,
+          "stars": 13,
+          "netStars": 10,
+          "triples": 3,
+          "destruction": 417,
+          "averageStars": 2.6,
+          "averageDestruction": 83.4
         },
         "month": {
-          "attacks": 4,
-          "stars": 10,
-          "netStars": 7,
-          "triples": 2,
-          "destruction": 317,
-          "averageStars": 2.5,
-          "averageDestruction": 79.25
+          "attacks": 5,
+          "stars": 13,
+          "netStars": 10,
+          "triples": 3,
+          "destruction": 417,
+          "averageStars": 2.6,
+          "averageDestruction": 83.4
         }
       }
     },
@@ -335,32 +335,32 @@
       "donations": 318,
       "donationsReceived": 963,
       "warStats": {
-        "attacks": 5,
-        "stars": 12,
-        "triples": 4,
-        "destruction": 447,
-        "netStars": 12,
-        "averageStars": 2.4,
-        "averageDestruction": 89.4
+        "attacks": 6,
+        "stars": 15,
+        "triples": 5,
+        "destruction": 547,
+        "netStars": 13,
+        "averageStars": 2.5,
+        "averageDestruction": 91.17
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 12,
-          "netStars": 12,
-          "triples": 4,
-          "destruction": 447,
-          "averageStars": 2.4,
-          "averageDestruction": 89.4
+          "attacks": 6,
+          "stars": 15,
+          "netStars": 13,
+          "triples": 5,
+          "destruction": 547,
+          "averageStars": 2.5,
+          "averageDestruction": 91.17
         },
         "month": {
-          "attacks": 5,
-          "stars": 12,
-          "netStars": 12,
-          "triples": 4,
-          "destruction": 447,
-          "averageStars": 2.4,
-          "averageDestruction": 89.4
+          "attacks": 6,
+          "stars": 15,
+          "netStars": 13,
+          "triples": 5,
+          "destruction": 547,
+          "averageStars": 2.5,
+          "averageDestruction": 91.17
         }
       }
     },
@@ -1239,7 +1239,7 @@
       "name": "The King",
       "role": "member",
       "expLevel": 23,
-      "trophies": 0,
+      "trophies": 25,
       "builderBaseTrophies": 155,
       "townHallLevel": 7,
       "donations": 0,
