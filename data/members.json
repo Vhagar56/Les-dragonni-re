@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T17:42:32.018294+00:00",
+  "updatedAt": "2026-12-15T18:45:26.710990+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -56,7 +56,7 @@
       "name": "ACE",
       "role": "admin",
       "expLevel": 176,
-      "trophies": 446,
+      "trophies": 472,
       "builderBaseTrophies": 2966,
       "townHallLevel": 15,
       "donations": 348,
@@ -96,7 +96,7 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 144,
-      "trophies": 10,
+      "trophies": 18,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 272,
@@ -370,7 +370,7 @@
       "role": "admin",
       "expLevel": 96,
       "trophies": 0,
-      "builderBaseTrophies": 2354,
+      "builderBaseTrophies": 2341,
       "townHallLevel": 11,
       "donations": 879,
       "donationsReceived": 770
@@ -383,7 +383,7 @@
       "trophies": 0,
       "builderBaseTrophies": 2423,
       "townHallLevel": 12,
-      "donations": 210,
+      "donations": 241,
       "donationsReceived": 596,
       "warStats": {
         "attacks": 1,
@@ -795,11 +795,11 @@
       "name": "karasco",
       "role": "member",
       "expLevel": 64,
-      "trophies": 230,
-      "builderBaseTrophies": 1457,
+      "trophies": 255,
+      "builderBaseTrophies": 1466,
       "townHallLevel": 9,
       "donations": 247,
-      "donationsReceived": 155,
+      "donationsReceived": 186,
       "warStats": {
         "attacks": 1,
         "stars": 3,
