@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T10:16:50.930427+00:00",
+  "updatedAt": "2026-12-15T11:30:25.023365+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -136,7 +136,7 @@
       "name": "LIEUTNANT IAP",
       "role": "admin",
       "expLevel": 93,
-      "trophies": 308,
+      "trophies": 400,
       "builderBaseTrophies": 1067,
       "townHallLevel": 14,
       "donations": 0,
@@ -190,7 +190,7 @@
       "trophies": 40,
       "builderBaseTrophies": 2708,
       "townHallLevel": 13,
-      "donations": 2525,
+      "donations": 2555,
       "donationsReceived": 621,
       "warStats": {
         "attacks": 4,
@@ -231,34 +231,34 @@
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
       "donations": 1091,
-      "donationsReceived": 1045,
+      "donationsReceived": 1085,
       "warStats": {
-        "attacks": 5,
-        "stars": 13,
+        "attacks": 6,
+        "stars": 14,
         "triples": 3,
-        "destruction": 417,
+        "destruction": 463,
         "netStars": 10,
-        "averageStars": 2.6,
-        "averageDestruction": 83.4
+        "averageStars": 2.33,
+        "averageDestruction": 77.17
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 13,
+          "attacks": 6,
+          "stars": 14,
           "netStars": 10,
           "triples": 3,
-          "destruction": 417,
-          "averageStars": 2.6,
-          "averageDestruction": 83.4
+          "destruction": 463,
+          "averageStars": 2.33,
+          "averageDestruction": 77.17
         },
         "month": {
-          "attacks": 5,
-          "stars": 13,
+          "attacks": 6,
+          "stars": 14,
           "netStars": 10,
           "triples": 3,
-          "destruction": 417,
-          "averageStars": 2.6,
-          "averageDestruction": 83.4
+          "destruction": 463,
+          "averageStars": 2.33,
+          "averageDestruction": 77.17
         }
       }
     },
@@ -370,9 +370,9 @@
       "role": "admin",
       "expLevel": 96,
       "trophies": 0,
-      "builderBaseTrophies": 2390,
+      "builderBaseTrophies": 2374,
       "townHallLevel": 11,
-      "donations": 803,
+      "donations": 879,
       "donationsReceived": 770
     },
     {
@@ -381,7 +381,7 @@
       "role": "admin",
       "expLevel": 98,
       "trophies": 0,
-      "builderBaseTrophies": 2372,
+      "builderBaseTrophies": 2394,
       "townHallLevel": 12,
       "donations": 179,
       "donationsReceived": 596,
@@ -547,6 +547,46 @@
       "donationsReceived": 0
     },
     {
+      "tag": "#GLQRU0JPV",
+      "name": "Caraxès",
+      "role": "admin",
+      "expLevel": 69,
+      "trophies": 9,
+      "builderBaseTrophies": 1197,
+      "townHallLevel": 10,
+      "donations": 64,
+      "donationsReceived": 166,
+      "warStats": {
+        "attacks": 4,
+        "stars": 9,
+        "triples": 3,
+        "destruction": 327,
+        "netStars": 9,
+        "averageStars": 2.25,
+        "averageDestruction": 81.75
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 4,
+          "stars": 9,
+          "netStars": 9,
+          "triples": 3,
+          "destruction": 327,
+          "averageStars": 2.25,
+          "averageDestruction": 81.75
+        },
+        "month": {
+          "attacks": 4,
+          "stars": 9,
+          "netStars": 9,
+          "triples": 3,
+          "destruction": 327,
+          "averageStars": 2.25,
+          "averageDestruction": 81.75
+        }
+      }
+    },
+    {
       "tag": "#QGRGUQP8Q",
       "name": "DragoonEleven",
       "role": "leader",
@@ -598,46 +638,6 @@
       "donationsReceived": 0
     },
     {
-      "tag": "#GLQRU0JPV",
-      "name": "Caraxès",
-      "role": "admin",
-      "expLevel": 69,
-      "trophies": 0,
-      "builderBaseTrophies": 1197,
-      "townHallLevel": 10,
-      "donations": 64,
-      "donationsReceived": 166,
-      "warStats": {
-        "attacks": 4,
-        "stars": 9,
-        "triples": 3,
-        "destruction": 327,
-        "netStars": 9,
-        "averageStars": 2.25,
-        "averageDestruction": 81.75
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 4,
-          "stars": 9,
-          "netStars": 9,
-          "triples": 3,
-          "destruction": 327,
-          "averageStars": 2.25,
-          "averageDestruction": 81.75
-        },
-        "month": {
-          "attacks": 4,
-          "stars": 9,
-          "netStars": 9,
-          "triples": 3,
-          "destruction": 327,
-          "averageStars": 2.25,
-          "averageDestruction": 81.75
-        }
-      }
-    },
-    {
       "tag": "#G8QRQR20P",
       "name": "sabo",
       "role": "admin",
@@ -681,39 +681,39 @@
       "tag": "#R8RPCQQLJ",
       "name": "Prkince",
       "role": "admin",
-      "expLevel": 73,
+      "expLevel": 74,
       "trophies": 0,
       "builderBaseTrophies": 1654,
       "townHallLevel": 10,
       "donations": 134,
-      "donationsReceived": 198,
+      "donationsReceived": 264,
       "warStats": {
-        "attacks": 5,
-        "stars": 11,
-        "triples": 3,
-        "destruction": 398,
+        "attacks": 6,
+        "stars": 14,
+        "triples": 4,
+        "destruction": 498,
         "netStars": 11,
-        "averageStars": 2.2,
-        "averageDestruction": 79.6
+        "averageStars": 2.33,
+        "averageDestruction": 83.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 11,
+          "attacks": 6,
+          "stars": 14,
           "netStars": 11,
-          "triples": 3,
-          "destruction": 398,
-          "averageStars": 2.2,
-          "averageDestruction": 79.6
+          "triples": 4,
+          "destruction": 498,
+          "averageStars": 2.33,
+          "averageDestruction": 83.0
         },
         "month": {
-          "attacks": 5,
-          "stars": 11,
+          "attacks": 6,
+          "stars": 14,
           "netStars": 11,
-          "triples": 3,
-          "destruction": 398,
-          "averageStars": 2.2,
-          "averageDestruction": 79.6
+          "triples": 4,
+          "destruction": 498,
+          "averageStars": 2.33,
+          "averageDestruction": 83.0
         }
       }
     },
