@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T18:45:26.710990+00:00",
+  "updatedAt": "2026-12-15T18:57:13.909091+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -278,7 +278,7 @@
       "name": "Soldier 2",
       "role": "admin",
       "expLevel": 87,
-      "trophies": 21,
+      "trophies": 31,
       "builderBaseTrophies": 1528,
       "townHallLevel": 12,
       "donations": 1148,
@@ -370,7 +370,7 @@
       "role": "admin",
       "expLevel": 96,
       "trophies": 0,
-      "builderBaseTrophies": 2341,
+      "builderBaseTrophies": 2310,
       "townHallLevel": 11,
       "donations": 879,
       "donationsReceived": 770
@@ -420,7 +420,7 @@
       "name": "Drakkaris",
       "role": "member",
       "expLevel": 86,
-      "trophies": 78,
+      "trophies": 165,
       "builderBaseTrophies": 2245,
       "townHallLevel": 11,
       "donations": 0,
@@ -874,7 +874,7 @@
       "tag": "#LRCUR9QRL",
       "name": "Archeum",
       "role": "admin",
-      "expLevel": 44,
+      "expLevel": 45,
       "trophies": 193,
       "builderBaseTrophies": 84,
       "townHallLevel": 8,
