@@ -763,6 +763,38 @@
         "destruction": 100,
         "defender": "#R8JR9PY0Y",
         "netStars": 1
+      },
+      "42": {
+        "tag": "#R8RPCQQLJ",
+        "name": "Prkince",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R29U0GVJV",
+        "netStars": 0
+      },
+      "41": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 1,
+        "destruction": 46,
+        "defender": "#YRR9CUUQJ",
+        "netStars": 0
+      },
+      "40": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GU9CRLQR2",
+        "netStars": 3
+      },
+      "39": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9JUL9G0C",
+        "netStars": 3
       }
     }
   }
