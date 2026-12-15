@@ -187,6 +187,16 @@ try {
       content: document.documentElement.scrollWidth
     }));
     if (metrics.content > metrics.viewport + 1) throw new Error('Horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics));
+    const controls = await member.locator('#send').evaluate(form => {
+      const bounds = form.getBoundingClientRect();
+      return [...form.querySelectorAll('input, textarea, button')].filter(el => el.getClientRects().length).map(el => {
+        const r = el.getBoundingClientRect();
+        return { tag: el.tagName, width: r.width, height: r.height, withinForm: r.left >= bounds.left - 1 && r.right <= bounds.right + 1 };
+      });
+    });
+    fs.writeFileSync(`artifacts/chat-v9-${engine}-member-${width}-metrics.json`, JSON.stringify({ width, ...metrics, controls }, null, 2));
+    console.log(`${engine}: member layout ${width}px: ${JSON.stringify({metrics, controls})}`);
+    if (!controls.length || controls.some(c => !c.withinForm || c.width <= 0 || c.height <= 0)) throw new Error('Composer controls clipped at ' + width + 'px');
     await frame.screenshot({path: `artifacts/chat-v9-${engine}-member-${width}.png`});
   }
   await page.setViewportSize({ width: 390, height: 760 });
