@@ -84,6 +84,22 @@ try {
   fs.mkdirSync('artifacts', { recursive: true });
   await page.screenshot({ path: `artifacts/chat-v9-${engine}-visitor.png`, fullPage: true });
 
+  // Reload the actual parent document and repeat the visitor handshake.
+  readyByFrame.clear();
+  await page.reload();
+  await page.evaluate(() => {
+    window.__chatFrameIds = new Map();
+    window.addEventListener('message', event => {
+      const id = window.__chatFrameIds.get(event.source);
+      if (event.origin === location.origin && id && event.data === 'dragon-chat-ready') window.recordChatReady(id);
+    });
+  });
+  await addFrame('chat-reloaded');
+  await page.frameLocator('#chat-reloaded').locator('#widgetLogin').waitFor({ state: 'visible', timeout: 15000 });
+  await page.waitForTimeout(300);
+  if (readyByFrame.get('chat-reloaded') !== 1) throw new Error('Reload handshake failed');
+  await page.locator('#chat-reloaded').screenshot({ path: `artifacts/chat-v9-${engine}-reload.png` });
+
   // Initialization/config failure must still reveal a visible error and emit ready once.
   failConfig = true;
   await addFrame('chat-error');
