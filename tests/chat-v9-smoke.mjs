@@ -133,6 +133,7 @@ try {
   const launcherMovement = baseline ? Math.max(...readySamples.map(sample => Math.max(...sample.rect.map((value, i) => Math.abs(value - baseline[i]))))) : null;
   console.log(`${engine}: homepage launcher samples=${samples.length}; ready samples=${readySamples.length}; post-ready movement=${launcherMovement} px`);
   fs.writeFileSync(`artifacts/chat-v9-${engine}-launcher-summary.json`, JSON.stringify({ samples: samples.length, readySamples: readySamples.length, launcherMovement }, null, 2));
+  if (readySamples.length < 2 || launcherMovement === null || launcherMovement > 1) throw new Error(`Launcher stability regression: ${launcherMovement} px, ${readySamples.length} ready samples`);
   await panel.screenshot({ path: `artifacts/chat-v9-${engine}-launcher.png` });
   await close.press('Escape');
   await panel.waitFor({ state: 'hidden' });
