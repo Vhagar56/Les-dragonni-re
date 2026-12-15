@@ -100,6 +100,45 @@ try {
   if (readyByFrame.get('chat-reloaded') !== 1) throw new Error('Reload handshake failed');
   await page.locator('#chat-reloaded').screenshot({ path: `artifacts/chat-v9-${engine}-reload.png` });
 
+  // Test the actual homepage launcher after reload.
+  await page.reload();
+  const toggle = page.locator('#dragon-chat-toggle');
+  const panel = page.locator('#dragon-chat-panel');
+  const close = page.locator('#dragon-chat-close');
+  await toggle.waitFor({ state: 'visible' });
+  await page.evaluate(() => {
+    window.__launcherFrames = [];
+    const panel = document.querySelector('#dragon-chat-panel');
+    const start = performance.now();
+    function sample(now) {
+      if (!panel.hidden) {
+        const r = panel.getBoundingClientRect();
+        window.__launcherFrames.push({ t: now-start, rect: [r.x,r.y,r.width,r.height], ready: document.querySelector('#dragon-chat-frame').classList.contains('chat-ready') });
+      }
+      if (now-start < 4000) requestAnimationFrame(sample);
+    }
+    requestAnimationFrame(sample);
+  });
+  await toggle.click();
+  await page.frameLocator('#dragon-chat-frame').locator('#widgetLogin').waitFor({ state: 'visible', timeout: 15000 });
+  await page.waitForTimeout(250);
+  if (await toggle.getAttribute('aria-expanded') !== 'true') throw new Error('Launcher expanded state incorrect');
+  if (!(await close.evaluate(el => el === document.activeElement))) throw new Error('Launcher did not focus close control');
+  const samples = await page.evaluate(() => window.__launcherFrames);
+  if (samples.length < 2) throw new Error('Insufficient launcher frame samples');
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-launcher.json`, JSON.stringify(samples, null, 2));
+  await panel.screenshot({ path: `artifacts/chat-v9-${engine}-launcher.png` });
+  await close.press('Escape');
+  await panel.waitFor({ state: 'hidden' });
+  if (!(await toggle.evaluate(el => el === document.activeElement))) throw new Error('Launcher did not restore focus');
+  await page.evaluate(() => {
+    window.__chatFrameIds = new Map();
+    window.addEventListener('message', event => {
+      const id = window.__chatFrameIds.get(event.source);
+      if (event.origin === location.origin && id && event.data === 'dragon-chat-ready') window.recordChatReady(id);
+    });
+  });
+
   // Initialization/config failure must still reveal a visible error and emit ready once.
   failConfig = true;
   await addFrame('chat-error');
