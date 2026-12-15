@@ -795,6 +795,14 @@
         "destruction": 46,
         "defender": "#YRR9CUUQJ",
         "netStars": 0
+      },
+      "43": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 1,
+        "destruction": 80,
+        "defender": "#GUP8RPCQR",
+        "netStars": 0
       }
     }
   }

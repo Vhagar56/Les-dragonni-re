@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T12:10:49.099800+00:00",
+  "updatedAt": "2026-12-15T13:15:27.768915+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -59,7 +59,7 @@
       "trophies": 417,
       "builderBaseTrophies": 2966,
       "townHallLevel": 15,
-      "donations": 283,
+      "donations": 348,
       "donationsReceived": 83,
       "warStats": {
         "attacks": 4,
@@ -191,7 +191,7 @@
       "builderBaseTrophies": 2708,
       "townHallLevel": 13,
       "donations": 2555,
-      "donationsReceived": 633,
+      "donationsReceived": 698,
       "warStats": {
         "attacks": 4,
         "stars": 10,
@@ -277,8 +277,8 @@
       "tag": "#GRL0U8GUJ",
       "name": "Soldier 2",
       "role": "admin",
-      "expLevel": 86,
-      "trophies": 13,
+      "expLevel": 87,
+      "trophies": 21,
       "builderBaseTrophies": 1528,
       "townHallLevel": 12,
       "donations": 1148,
@@ -460,8 +460,8 @@
       "name": "Princessedel56",
       "role": "coLeader",
       "expLevel": 88,
-      "trophies": 14,
-      "builderBaseTrophies": 1488,
+      "trophies": 39,
+      "builderBaseTrophies": 1507,
       "townHallLevel": 12,
       "donations": 38,
       "donationsReceived": 199,
@@ -642,7 +642,7 @@
       "name": "sabo",
       "role": "admin",
       "expLevel": 72,
-      "trophies": 251,
+      "trophies": 331,
       "builderBaseTrophies": 1775,
       "townHallLevel": 10,
       "donations": 0,
@@ -881,32 +881,32 @@
       "donations": 35,
       "donationsReceived": 6,
       "warStats": {
-        "attacks": 5,
-        "stars": 13,
+        "attacks": 6,
+        "stars": 14,
         "triples": 4,
-        "destruction": 457,
+        "destruction": 537,
         "netStars": 10,
-        "averageStars": 2.6,
-        "averageDestruction": 91.4
+        "averageStars": 2.33,
+        "averageDestruction": 89.5
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 13,
+          "attacks": 6,
+          "stars": 14,
           "netStars": 10,
           "triples": 4,
-          "destruction": 457,
-          "averageStars": 2.6,
-          "averageDestruction": 91.4
+          "destruction": 537,
+          "averageStars": 2.33,
+          "averageDestruction": 89.5
         },
         "month": {
-          "attacks": 5,
-          "stars": 13,
+          "attacks": 6,
+          "stars": 14,
           "netStars": 10,
           "triples": 4,
-          "destruction": 457,
-          "averageStars": 2.6,
-          "averageDestruction": 91.4
+          "destruction": 537,
+          "averageStars": 2.33,
+          "averageDestruction": 89.5
         }
       }
     },
@@ -965,7 +965,7 @@
       "tag": "#R9VYRQUY9",
       "name": "ilhomaslam",
       "role": "member",
-      "expLevel": 29,
+      "expLevel": 30,
       "trophies": 0,
       "builderBaseTrophies": 997,
       "townHallLevel": 9,
