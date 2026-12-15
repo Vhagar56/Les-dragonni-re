@@ -41,7 +41,7 @@ try {
     window.__chatFrameIds = new Map();
     window.addEventListener('message', event => {
       const id = window.__chatFrameIds.get(event.source);
-      if (id && event.data === 'dragon-chat-ready') window.recordChatReady(id);
+      if (event.origin === location.origin && id && event.data === 'dragon-chat-ready') window.recordChatReady(id);
     });
   });
   const addFrame = async id => page.evaluate(id => {
@@ -102,6 +102,11 @@ try {
   if (Object.values(geometry.movement).some(value => value > 1)) throw new Error(`Post-ready geometry moved: ${JSON.stringify(geometry.movement)}`);
   fs.mkdirSync('artifacts', { recursive: true });
   await page.screenshot({ path: `artifacts/chat-v9-${engine}-visitor.png`, fullPage: true });
+
+  // Preserve cold visitor geometry for comparison with the reload evidence.
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-cold-geometry.json`, JSON.stringify({
+    frames: 12, ...geometry
+  }, null, 2));
 
   // Reload the actual parent document and repeat the visitor handshake.
   readyByFrame.clear();
