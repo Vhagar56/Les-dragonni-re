@@ -667,6 +667,38 @@
         "destruction": 96,
         "defender": "#R00L2VGYP",
         "netStars": 2
+      },
+      "20": {
+        "tag": "#QPGUUVGL2",
+        "name": "DragoonTen",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LRQJPJQRL",
+        "netStars": 3
+      },
+      "21": {
+        "tag": "#QGRGUQP8Q",
+        "name": "DragoonEleven",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R29U0GVJV",
+        "netStars": 3
+      },
+      "22": {
+        "tag": "#QGRGUQP8Q",
+        "name": "DragoonEleven",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G992URR00",
+        "netStars": 3
+      },
+      "19": {
+        "tag": "#Q929VU0GV",
+        "name": "DragoonNine",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9CYGCP2R",
+        "netStars": 3
       }
     }
   }
