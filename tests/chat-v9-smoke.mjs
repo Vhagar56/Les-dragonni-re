@@ -159,6 +159,20 @@ try {
   await member.locator('#messages').getByText('Message V9 test', {exact:true}).waitFor({state:'visible'});
   if (await member.locator('#body').inputValue() !== '') throw new Error('Successful send did not clear input');
   await page.locator('#chat-member').screenshot({path: `artifacts/chat-v9-${engine}-member.png`});
+  // Exercise the same authenticated layout at desktop and narrow mobile widths.
+  for (const width of [320, 960]) {
+    const frame = page.locator('#chat-member');
+    await page.setViewportSize({ width: width === 320 ? 390 : 1280, height: 900 });
+    await frame.evaluate((el, width) => { el.style.width = width + 'px'; }, width);
+    const metrics = await member.locator('body').evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth
+    }));
+    if (metrics.content > metrics.viewport + 1) throw new Error('Horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics));
+    await frame.screenshot({path: `artifacts/chat-v9-${engine}-member-${width}.png`});
+  }
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.locator('#chat-member').evaluate(el => { el.style.width = '360px'; });
   memberMode = false;
   console.log(engine + ': simulated member submit and readback passed');
 
