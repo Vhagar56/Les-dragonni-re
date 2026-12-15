@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T13:32:00.418963+00:00",
+  "updatedAt": "2026-12-15T15:35:42.975347+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -227,7 +227,7 @@
       "name": "soldier",
       "role": "coLeader",
       "expLevel": 99,
-      "trophies": 29,
+      "trophies": 38,
       "builderBaseTrophies": 1063,
       "townHallLevel": 13,
       "donations": 1091,
@@ -795,7 +795,7 @@
       "name": "karasco",
       "role": "member",
       "expLevel": 64,
-      "trophies": 0,
+      "trophies": 30,
       "builderBaseTrophies": 1421,
       "townHallLevel": 9,
       "donations": 247,
