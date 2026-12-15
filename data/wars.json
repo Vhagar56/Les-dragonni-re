@@ -715,6 +715,30 @@
         "destruction": 100,
         "defender": "#GVUGUP9VC",
         "netStars": 3
+      },
+      "33": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 2,
+        "destruction": 79,
+        "defender": "#R8JR9PY0Y",
+        "netStars": 2
+      },
+      "34": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R00L2VGYP",
+        "netStars": 1
+      },
+      "32": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QLU8P9000",
+        "netStars": 3
       }
     }
   }
