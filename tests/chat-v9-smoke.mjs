@@ -62,6 +62,24 @@ try {
   if (!(await visitor.locator('#login').isVisible())) throw new Error('Visitor login panel is not visible');
   if ((await visitor.locator('#messages').getAttribute('aria-live')) !== 'polite') throw new Error('Message feed is missing polite live announcements');
 
+  // Capture the visitor panel at matching mobile and desktop widths.
+  for (const width of [320, 960]) {
+    const frame = page.locator('#chat-visitor');
+    await page.setViewportSize({ width: width === 320 ? 390 : 1280, height: 900 });
+    await frame.evaluate((el, width) => { el.style.width = width + 'px'; }, width);
+    const metrics = await visitor.locator('body').evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      content: document.documentElement.scrollWidth
+    }));
+    if (metrics.content > metrics.viewport + 1) throw new Error('Visitor horizontal overflow at ' + width + 'px: ' + JSON.stringify(metrics));
+    fs.mkdirSync('artifacts', { recursive: true });
+    fs.writeFileSync(`artifacts/chat-v9-${engine}-visitor-${width}-metrics.json`, JSON.stringify(metrics, null, 2));
+    await frame.screenshot({path: `artifacts/chat-v9-${engine}-visitor-${width}.png`});
+  }
+  await page.setViewportSize({ width: 390, height: 760 });
+  await page.locator('#chat-visitor').evaluate(el => { el.style.width = '360px'; });
+  await visitor.locator('#widgetLogin').waitFor({ state: 'visible' });
+
   // Record frame-by-frame geometry after the ready signal; no post-ready movement expected.
   const geometry = await page.frameLocator('#chat-visitor').locator('body').evaluate(async () => {
     const selectors = ['main', '#status', '#login', '#widgetLogin'];
