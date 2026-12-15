@@ -128,6 +128,11 @@ try {
   const samples = await page.evaluate(() => window.__launcherFrames);
   if (samples.length < 2) throw new Error('Insufficient launcher frame samples');
   fs.writeFileSync(`artifacts/chat-v9-${engine}-launcher.json`, JSON.stringify(samples, null, 2));
+  const readySamples = samples.filter(sample => sample.ready);
+  const baseline = readySamples[0]?.rect;
+  const launcherMovement = baseline ? Math.max(...readySamples.map(sample => Math.max(...sample.rect.map((value, i) => Math.abs(value - baseline[i]))))) : null;
+  console.log(`${engine}: homepage launcher samples=${samples.length}; ready samples=${readySamples.length}; post-ready movement=${launcherMovement} px`);
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-launcher-summary.json`, JSON.stringify({ samples: samples.length, readySamples: readySamples.length, launcherMovement }, null, 2));
   await panel.screenshot({ path: `artifacts/chat-v9-${engine}-launcher.png` });
   await close.press('Escape');
   await panel.waitFor({ state: 'hidden' });
