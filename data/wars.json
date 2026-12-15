@@ -739,6 +739,30 @@
         "destruction": 100,
         "defender": "#QLU8P9000",
         "netStars": 3
+      },
+      "36": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GUP8RPCQR",
+        "netStars": 3
+      },
+      "37": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#9UU9GPYYQ",
+        "netStars": 3
+      },
+      "38": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8JR9PY0Y",
+        "netStars": 1
       }
     }
   }
