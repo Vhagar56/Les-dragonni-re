@@ -99,6 +99,24 @@ try {
   await page.frameLocator('#chat-reloaded').locator('#widgetLogin').waitFor({ state: 'visible', timeout: 15000 });
   await page.waitForTimeout(300);
   if (readyByFrame.get('chat-reloaded') !== 1) throw new Error('Reload handshake failed');
+  // Measure the reloaded frame independently, not just its ready handshake.
+  const reloadMovement = await page.frameLocator('#chat-reloaded').locator('body').evaluate(async () => {
+    const selectors = ['main', '#status', '#login', '#widgetLogin'];
+    const read = () => selectors.map(s => {
+      const r = document.querySelector(s).getBoundingClientRect();
+      return [r.x, r.y, r.width, r.height];
+    }).flat();
+    const baseline = read();
+    let max = 0;
+    for (let i = 0; i < 30; i++) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      max = Math.max(max, ...read().map((v, j) => Math.abs(v - baseline[j])));
+    }
+    return max;
+  });
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-reload-geometry.json`, JSON.stringify({ frames: 30, reloadMovement }, null, 2));
+  console.log(`${engine}: reload post-ready movement=${reloadMovement} px`);
+  if (reloadMovement > 1) throw new Error(`Reload geometry regression: ${reloadMovement} px`);
   await page.locator('#chat-reloaded').screenshot({ path: `artifacts/chat-v9-${engine}-reload.png` });
 
   // Test the actual homepage launcher after reload.
