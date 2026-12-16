@@ -824,6 +824,30 @@
         "destruction": 100,
         "defender": "#R2P989UVY",
         "netStars": 3
+      },
+      "7": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9GC9VGL2",
+        "netStars": 3
+      },
+      "8": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2JCLV8Y9",
+        "netStars": 3
+      },
+      "9": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GJU0QGQGL",
+        "netStars": 3
       }
     }
   }
