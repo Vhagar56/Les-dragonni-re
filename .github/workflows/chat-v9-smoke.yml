@@ -5,6 +5,8 @@ on:
     paths:
       - 'chat.html'
       - 'tests/chat-v9-smoke.mjs'
+      - 'tests/build-chat-v9-preview.py'
+      - 'tests/chat-v9-preview.mjs'
       - '.github/workflows/chat-v9-smoke.yml'
   push:
     branches: [diagnostic/chat-v9-modernisation]
@@ -33,6 +35,11 @@ jobs:
         env:
           BROWSER: ${{ matrix.browser }}
         run: node tests/chat-v9-smoke.mjs
+
+      - name: Build and verify offline preview
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node tests/chat-v9-preview.mjs
 
       - name: Upload cold-open screenshots
         if: always()
