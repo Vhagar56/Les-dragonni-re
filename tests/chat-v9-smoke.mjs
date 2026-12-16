@@ -250,6 +250,19 @@ try {
   }
   await page.setViewportSize({ width: 390, height: 760 });
   await page.locator('#chat-member').evaluate(el => { el.style.width = '360px'; });
+  // Landscape: ensure the composer remains reachable in a short widget.
+  await page.setViewportSize({ width: 844, height: 390 });
+  const landscapeFrame = page.locator('#chat-member');
+  await landscapeFrame.evaluate(el => { el.style.width = '360px'; el.style.height = '300px'; });
+  const landscape = await member.locator('#send button').evaluate(el => {
+    const r = el.getBoundingClientRect();
+    return { top: r.top, bottom: r.bottom, height: r.height, viewport: innerHeight };
+  });
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-landscape.json`, JSON.stringify(landscape, null, 2));
+  await landscapeFrame.screenshot({path: `artifacts/chat-v9-${engine}-landscape.png`});
+  if (landscape.height <= 0 || landscape.top < -1 || landscape.bottom > landscape.viewport + 1) throw new Error('Landscape composer clipped: ' + JSON.stringify(landscape));
+  await landscapeFrame.evaluate(el => { el.style.height = '680px'; });
+  await page.setViewportSize({ width: 390, height: 760 });
   memberMode = false;
   console.log(engine + ': simulated member submit and readback passed');
 
