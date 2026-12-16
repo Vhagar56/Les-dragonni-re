@@ -191,6 +191,27 @@ try {
   await close.press('Escape');
   await panel.waitFor({ state: 'hidden' });
   if (!(await toggle.evaluate(el => el === document.activeElement))) throw new Error('Launcher did not restore focus');
+  // Reopen the real launcher without reloading: verify focus and stable geometry.
+  await toggle.click();
+  await panel.waitFor({ state: 'visible' });
+  await page.frameLocator('#dragon-chat-frame').locator('#widgetLogin').waitFor({ state: 'visible', timeout: 15000 });
+  if (await toggle.getAttribute('aria-expanded') !== 'true') throw new Error('Reopened launcher expanded state incorrect');
+  const reopenMovement = await panel.evaluate(async el => {
+    const read = () => { const r = el.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; };
+    const baseline = read();
+    let max = 0;
+    for (let i = 0; i < 30; i++) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      max = Math.max(max, ...read().map((v, j) => Math.abs(v - baseline[j])));
+    }
+    return max;
+  });
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-reopen.json`, JSON.stringify({ frames: 30, reopenMovement }, null, 2));
+  if (reopenMovement > 1) throw new Error('Reopened launcher geometry regression: ' + reopenMovement);
+  await close.click();
+  await panel.waitFor({ state: 'hidden' });
+  if (await toggle.getAttribute('aria-expanded') !== 'false') throw new Error('Closed launcher expanded state incorrect');
+  if (!(await toggle.evaluate(el => el === document.activeElement))) throw new Error('Reopened launcher did not restore focus');
   await page.evaluate(() => {
     window.__chatFrameIds = new Map();
     window.addEventListener('message', event => {
