@@ -157,6 +157,15 @@ html.widget-mode body #send button{white-space:normal;overflow-wrap:anywhere;max
 html.widget-mode body #widgetLogin a{padding-inline:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 html.widget-mode body #status.widget-error{scrollbar-color:#7899b8 #1c3c5b;scroll-padding:8px}
 html.widget-mode body #messages article small{white-space:normal}
+/* V9: keep keyboard focus and the composer visible in narrow widget layouts. */
+html.widget-mode body #send{min-width:0;box-sizing:border-box}
+html.widget-mode body #send button{min-width:0;box-sizing:border-box}
+html.widget-mode body #messages article small{font-variant-numeric:tabular-nums}
+@media(max-width:280px) and (min-height:241px){
+ html.widget-mode body #send textarea{grid-column:1}
+ html.widget-mode body #send button{grid-column:1;justify-self:stretch}
+}
+
 @media(prefers-reduced-motion:reduce){
  html.widget-mode body #messages article,html.widget-mode body #send textarea,html.widget-mode body #widgetLogin a{animation:none!important;transition:none!important}
 }
