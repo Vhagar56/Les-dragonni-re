@@ -273,6 +273,16 @@ try {
   await errorFrame.locator('#status.widget-error').waitFor({ state: 'visible', timeout: 10000 });
   await page.waitForTimeout(300);
   if (readyByFrame.get('chat-error') !== 1) throw new Error(`Error-path ready count: ${readyByFrame.get('chat-error') || 0}`);
+  const errorMetrics = await errorFrame.locator('body').evaluate(() => {
+    const status = document.querySelector('#status');
+    const rect = status.getBoundingClientRect();
+    return { viewport: document.documentElement.clientWidth, content: document.documentElement.scrollWidth,
+      statusWidth: rect.width, statusHeight: rect.height, text: status.textContent.trim() };
+  });
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-error-metrics.json`, JSON.stringify(errorMetrics, null, 2));
+  await page.locator('#chat-error').screenshot({ path: `artifacts/chat-v9-${engine}-error.png` });
+  if (!errorMetrics.text || errorMetrics.statusWidth <= 0 || errorMetrics.statusHeight <= 0 ||
+      errorMetrics.content > errorMetrics.viewport + 1) throw new Error('Error panel layout regression: ' + JSON.stringify(errorMetrics));
   console.log(`${engine}: visitor ready once; init-error ready once; post-ready geometry stable; movement=${JSON.stringify(geometry.movement)}; layoutShifts=${geometry.layoutShifts.length}`);
 } finally {
   await browser.close();
