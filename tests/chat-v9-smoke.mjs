@@ -151,13 +151,14 @@ try {
   await page.evaluate(() => {
     window.__launcherFrames = [];
     const panel = document.querySelector('#dragon-chat-panel');
-    const start = performance.now();
+    let start = null;
+    document.querySelector('#dragon-chat-toggle').addEventListener('click', () => { start = performance.now(); }, { capture: true, once: true });
     function sample(now) {
-      if (!panel.hidden) {
+      if (start !== null && !panel.hidden) {
         const r = panel.getBoundingClientRect();
         window.__launcherFrames.push({ t: now-start, rect: [r.x,r.y,r.width,r.height], ready: document.querySelector('#dragon-chat-frame').classList.contains('chat-ready') });
       }
-      if (now-start < 4000) requestAnimationFrame(sample);
+      if (start === null || now-start < 4000) requestAnimationFrame(sample);
     }
     requestAnimationFrame(sample);
   });
