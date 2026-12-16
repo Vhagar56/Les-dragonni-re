@@ -228,6 +228,18 @@ try {
   if (motion.split(',').some(value => parseFloat(value) > 0)) throw new Error('Send button animates despite reduced motion: ' + motion);
   await page.locator('#chat-member').screenshot({path: `artifacts/chat-v9-${engine}-keyboard-focus.png`});
   await page.emulateMedia({ reducedMotion: 'no-preference' });
+  // A second explicit refresh must preserve the sent message without duplication.
+  // This is a local service double, not a live Supabase check.
+  const sentMessage = member.locator('#messages').getByText('Message V9 test', { exact: true });
+  if (await sentMessage.count() !== 1) throw new Error('Sent message duplicated before readback');
+  // The widget hides the manual refresh control; use the actual readback path
+  // through a second submit and verify that the previous message survives.
+  await member.locator('#body').fill('Second V9 readback test');
+  await member.locator('#send button').click();
+  await member.locator('#messages').getByText('Second V9 readback test', { exact: true }).waitFor({ state: 'visible' });
+  if (await sentMessage.count() !== 1) throw new Error('Previous message lost or duplicated after second readback');
+  if (await member.locator('#body').inputValue() !== '') throw new Error('Second successful send did not clear input');
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-readback.json`, JSON.stringify({ firstMessageCount: await sentMessage.count(), secondMessageVisible: true, simulated: true }, null, 2));
   // Long unbroken messages must wrap without widening the widget.
   const longMessage = 'Dragon'.repeat(80);
   await member.locator('#body').fill(longMessage);
