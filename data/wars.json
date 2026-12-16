@@ -805,5 +805,26 @@
         "netStars": 0
       }
     }
+  },
+  "20261216T215846.000Z": {
+    "state": "inWar",
+    "attacks": {
+      "1": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9JV0QLPR",
+        "netStars": 3
+      },
+      "4": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2P989UVY",
+        "netStars": 3
+      }
+    }
   }
 }

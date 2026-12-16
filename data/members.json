@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T21:22:31.191451+00:00",
+  "updatedAt": "2026-12-16T22:18:59.624776+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -193,32 +193,32 @@
       "donations": 2595,
       "donationsReceived": 698,
       "warStats": {
-        "attacks": 4,
-        "stars": 10,
-        "triples": 2,
-        "destruction": 354,
-        "netStars": 8,
-        "averageStars": 2.5,
-        "averageDestruction": 88.5
+        "attacks": 5,
+        "stars": 13,
+        "triples": 3,
+        "destruction": 454,
+        "netStars": 11,
+        "averageStars": 2.6,
+        "averageDestruction": 90.8
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 10,
-          "netStars": 8,
-          "triples": 2,
-          "destruction": 354,
-          "averageStars": 2.5,
-          "averageDestruction": 88.5
+          "attacks": 5,
+          "stars": 13,
+          "netStars": 11,
+          "triples": 3,
+          "destruction": 454,
+          "averageStars": 2.6,
+          "averageDestruction": 90.8
         },
         "month": {
-          "attacks": 4,
-          "stars": 10,
-          "netStars": 8,
-          "triples": 2,
-          "destruction": 354,
-          "averageStars": 2.5,
-          "averageDestruction": 88.5
+          "attacks": 5,
+          "stars": 13,
+          "netStars": 11,
+          "triples": 3,
+          "destruction": 454,
+          "averageStars": 2.6,
+          "averageDestruction": 90.8
         }
       }
     },
@@ -314,6 +314,17 @@
       }
     },
     {
+      "tag": "#R2LRJVLUC",
+      "name": "kyfran89",
+      "role": "admin",
+      "expLevel": 97,
+      "trophies": 11,
+      "builderBaseTrophies": 2320,
+      "townHallLevel": 11,
+      "donations": 998,
+      "donationsReceived": 770
+    },
+    {
       "tag": "#GQVUPGPY",
       "name": "tof",
       "role": "coLeader",
@@ -363,17 +374,6 @@
           "averageDestruction": 91.17
         }
       }
-    },
-    {
-      "tag": "#R2LRJVLUC",
-      "name": "kyfran89",
-      "role": "admin",
-      "expLevel": 97,
-      "trophies": 0,
-      "builderBaseTrophies": 2320,
-      "townHallLevel": 11,
-      "donations": 998,
-      "donationsReceived": 770
     },
     {
       "tag": "#GCUG9V2RY",
@@ -466,32 +466,32 @@
       "donations": 38,
       "donationsReceived": 199,
       "warStats": {
-        "attacks": 5,
-        "stars": 13,
-        "triples": 4,
-        "destruction": 448,
-        "netStars": 10,
-        "averageStars": 2.6,
-        "averageDestruction": 89.6
+        "attacks": 6,
+        "stars": 16,
+        "triples": 5,
+        "destruction": 548,
+        "netStars": 13,
+        "averageStars": 2.67,
+        "averageDestruction": 91.33
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 13,
-          "netStars": 10,
-          "triples": 4,
-          "destruction": 448,
-          "averageStars": 2.6,
-          "averageDestruction": 89.6
+          "attacks": 6,
+          "stars": 16,
+          "netStars": 13,
+          "triples": 5,
+          "destruction": 548,
+          "averageStars": 2.67,
+          "averageDestruction": 91.33
         },
         "month": {
-          "attacks": 5,
-          "stars": 13,
-          "netStars": 10,
-          "triples": 4,
-          "destruction": 448,
-          "averageStars": 2.6,
-          "averageDestruction": 89.6
+          "attacks": 6,
+          "stars": 16,
+          "netStars": 13,
+          "triples": 5,
+          "destruction": 548,
+          "averageStars": 2.67,
+          "averageDestruction": 91.33
         }
       }
     },
