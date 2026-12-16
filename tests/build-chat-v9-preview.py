@@ -32,7 +32,7 @@ def make(mode):
 launcher_css=re.search(r'#dragon-chat\{.*?@media\(prefers-reduced-motion:no-preference\)\{.*?\}\s*(?=</style>)',idx,re.S).group(0)
 launcher_markup=re.search(r'<aside id="dragon-chat".*?</aside>',idx,re.S).group(0)
 crest='data:image/svg+xml;base64,'+base64.b64encode((p/'assets/dragon-crest.svg').read_bytes()).decode()
-launcher_markup=launcher_markup.replace('./assets/dragon-crest.svg',crest).replace('id="dragon-chat-frame"','id="dragon-chat-frame" sandbox="allow-scripts"')
+launcher_markup=launcher_markup.replace('./assets/dragon-crest.svg',crest).replace('id="dragon-chat-frame"','id="dragon-chat-frame" sandbox="allow-scripts allow-forms"')
 launcher_script=re.search(r"\(\(\)=>\{const toggle=document.getElementById\('dragon-chat-toggle'\).*?\}\)\(\);",idx,re.S).group(0)
 launcher_script=launcher_script.replace("if(!frame.hasAttribute('src'))","if(!frame.hasAttribute('srcdoc'))").replace("!frame.hasAttribute('src'))frame.src='./chat.html?widget=1'","!frame.hasAttribute('srcdoc'))frame.srcdoc=pages[mode]").replace("frame.removeAttribute('src')","frame.removeAttribute('srcdoc')").replace("e.origin!==location.origin","e.origin!=='null'").replace("else if(e.data==='dragon-chat-close'","else if(e.data==='preview-member'){document.getElementById('mode').value='member';changeMode('member')}else if(e.data==='dragon-chat-close'")
 assert "frame.src='./chat.html" not in launcher_script
