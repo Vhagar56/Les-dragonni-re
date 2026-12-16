@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T09:37:25.489529+00:00",
+  "updatedAt": "2026-12-16T10:33:00.412494+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -278,11 +278,11 @@
       "name": "Soldier 2",
       "role": "admin",
       "expLevel": 87,
-      "trophies": 132,
+      "trophies": 390,
       "builderBaseTrophies": 1528,
       "townHallLevel": 12,
       "donations": 1148,
-      "donationsReceived": 798,
+      "donationsReceived": 882,
       "warStats": {
         "attacks": 5,
         "stars": 13,
@@ -370,9 +370,9 @@
       "role": "admin",
       "expLevel": 96,
       "trophies": 0,
-      "builderBaseTrophies": 2299,
+      "builderBaseTrophies": 2327,
       "townHallLevel": 11,
-      "donations": 879,
+      "donations": 998,
       "donationsReceived": 770
     },
     {
@@ -504,7 +504,7 @@
       "builderBaseTrophies": 466,
       "townHallLevel": 10,
       "donations": 32,
-      "donationsReceived": 801,
+      "donationsReceived": 836,
       "warStats": {
         "attacks": 4,
         "stars": 12,
@@ -1078,7 +1078,7 @@
       "tag": "#R89QJQ8PJ",
       "name": "Luffy",
       "role": "admin",
-      "expLevel": 36,
+      "expLevel": 37,
       "trophies": 280,
       "builderBaseTrophies": 40,
       "townHallLevel": 8,
