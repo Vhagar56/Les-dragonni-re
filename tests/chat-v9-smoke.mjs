@@ -158,7 +158,8 @@ try {
         const r = panel.getBoundingClientRect();
         window.__launcherFrames.push({ t: now-start, rect: [r.x,r.y,r.width,r.height], ready: document.querySelector('#dragon-chat-frame').classList.contains('chat-ready') });
       }
-      if (start === null || now-start < 20000) requestAnimationFrame(sample);
+      // Keep sampling through the full login wait (15s) plus ready-frame wait (20s).
+      if (start === null || now-start < 40000) requestAnimationFrame(sample);
     }
     requestAnimationFrame(sample);
   });
