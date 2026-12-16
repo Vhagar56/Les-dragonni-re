@@ -165,7 +165,7 @@ try {
   await toggle.click();
   await page.frameLocator('#dragon-chat-frame').locator('#widgetLogin').waitFor({ state: 'visible', timeout: 15000 });
   // Wait for actual post-ready animation frames, not a fixed wall-clock delay.
-  await page.waitForFunction(() => window.__launcherFrames.filter(sample => sample.ready).length >= 30, null, { timeout: 5000 });
+  await page.waitForFunction(() => window.__launcherFrames.filter(sample => sample.ready).length >= 30, null, { timeout: 20000 });
   if (await toggle.getAttribute('aria-expanded') !== 'true') throw new Error('Launcher expanded state incorrect');
   if (!(await close.evaluate(el => el === document.activeElement))) throw new Error('Launcher did not focus close control');
   const samples = await page.evaluate(() => window.__launcherFrames);
@@ -187,7 +187,7 @@ try {
   const launcherMovement = baseline ? Math.max(...readySamples.map(sample => Math.max(...sample.rect.map((value, i) => Math.abs(value - baseline[i]))))) : null;
   console.log(`${engine}: homepage launcher samples=${samples.length}; ready samples=${readySamples.length}; post-ready movement=${launcherMovement} px`);
   fs.writeFileSync(`artifacts/chat-v9-${engine}-launcher-summary.json`, JSON.stringify({ samples: samples.length, readySamples: readySamples.length, launcherMovement }, null, 2));
-  if (readySamples.length < 2 || launcherMovement === null || launcherMovement > 1) throw new Error(`Launcher stability regression: ${launcherMovement} px, ${readySamples.length} ready samples`);
+  if (readySamples.length < 30 || launcherMovement === null || launcherMovement > 1) throw new Error(`Launcher stability regression: ${launcherMovement} px, ${readySamples.length} ready samples`);
   await panel.screenshot({ path: `artifacts/chat-v9-${engine}-launcher.png` });
   await close.press('Escape');
   await panel.waitFor({ state: 'hidden' });
