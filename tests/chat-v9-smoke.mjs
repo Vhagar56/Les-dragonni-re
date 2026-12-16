@@ -169,6 +169,17 @@ try {
   const samples = await page.evaluate(() => window.__launcherFrames);
   if (samples.length < 2) throw new Error('Insufficient launcher frame samples');
   fs.writeFileSync(`artifacts/chat-v9-${engine}-launcher.json`, JSON.stringify(samples, null, 2));
+  const firstRect = samples[0].rect;
+  const openingMovement = Math.max(...samples.map(sample => Math.max(...sample.rect.map((value, i) => Math.abs(value - firstRect[i])))));
+  const firstReady = samples.find(sample => sample.ready);
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-opening-timing.json`, JSON.stringify({
+    firstVisibleMs: samples[0].t,
+    firstReadyMs: firstReady?.t ?? null,
+    visibleToReadyMs: firstReady ? firstReady.t - samples[0].t : null,
+    openingMovement,
+    samples: samples.length
+  }, null, 2));
+  console.log(`${engine}: opening movement (including pre-ready)=${openingMovement} px`);
   const readySamples = samples.filter(sample => sample.ready);
   const baseline = readySamples[0]?.rect;
   const launcherMovement = baseline ? Math.max(...readySamples.map(sample => Math.max(...sample.rect.map((value, i) => Math.abs(value - baseline[i]))))) : null;
