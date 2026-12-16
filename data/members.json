@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T06:49:47.682371+00:00",
+  "updatedAt": "2026-12-16T07:54:53.564309+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -16,7 +16,7 @@
       "name": "zoran",
       "role": "admin",
       "expLevel": 209,
-      "trophies": 13,
+      "trophies": 33,
       "builderBaseTrophies": 3094,
       "townHallLevel": 16,
       "donations": 1113,
@@ -379,11 +379,11 @@
       "tag": "#GCUG9V2RY",
       "name": "karpachov",
       "role": "admin",
-      "expLevel": 98,
+      "expLevel": 99,
       "trophies": 0,
       "builderBaseTrophies": 2423,
       "townHallLevel": 12,
-      "donations": 241,
+      "donations": 272,
       "donationsReceived": 596,
       "warStats": {
         "attacks": 1,
@@ -799,7 +799,7 @@
       "builderBaseTrophies": 1466,
       "townHallLevel": 9,
       "donations": 247,
-      "donationsReceived": 186,
+      "donationsReceived": 217,
       "warStats": {
         "attacks": 1,
         "stars": 3,
