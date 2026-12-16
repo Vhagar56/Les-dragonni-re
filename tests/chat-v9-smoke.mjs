@@ -158,13 +158,14 @@ try {
         const r = panel.getBoundingClientRect();
         window.__launcherFrames.push({ t: now-start, rect: [r.x,r.y,r.width,r.height], ready: document.querySelector('#dragon-chat-frame').classList.contains('chat-ready') });
       }
-      if (start === null || now-start < 4000) requestAnimationFrame(sample);
+      if (start === null || now-start < 20000) requestAnimationFrame(sample);
     }
     requestAnimationFrame(sample);
   });
   await toggle.click();
   await page.frameLocator('#dragon-chat-frame').locator('#widgetLogin').waitFor({ state: 'visible', timeout: 15000 });
-  await page.waitForTimeout(250);
+  // Wait for actual post-ready animation frames, not a fixed wall-clock delay.
+  await page.waitForFunction(() => window.__launcherFrames.filter(sample => sample.ready).length >= 30, null, { timeout: 5000 });
   if (await toggle.getAttribute('aria-expanded') !== 'true') throw new Error('Launcher expanded state incorrect');
   if (!(await close.evaluate(el => el === document.activeElement))) throw new Error('Launcher did not focus close control');
   const samples = await page.evaluate(() => window.__launcherFrames);
