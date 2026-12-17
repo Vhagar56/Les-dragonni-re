@@ -928,6 +928,14 @@
         "destruction": 100,
         "defender": "#R9CJ0VPCC",
         "netStars": 3
+      },
+      "39": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8JGVGY9Y",
+        "netStars": 3
       }
     }
   }
