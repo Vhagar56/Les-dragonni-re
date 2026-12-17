@@ -976,6 +976,38 @@
         "destruction": 100,
         "defender": "#RYRJ8Y9VR",
         "netStars": 3
+      },
+      "53": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RY220UJLY",
+        "netStars": 3
+      },
+      "51": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RYPYGRC08",
+        "netStars": 3
+      },
+      "52": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9QY8JVPG",
+        "netStars": 3
+      },
+      "50": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2L22UPV9",
+        "netStars": 3
       }
     }
   }
