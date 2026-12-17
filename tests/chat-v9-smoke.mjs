@@ -12,14 +12,64 @@ try {
   const readyByFrame = new Map();
   let failConfig = false;
   let memberMode = false;
+  // Service double lives in Node, outside any document or iframe. A real page
+  // reload must read from this fixture again; no browser storage or live backend.
+  const mockRows = [{id:1,author_id:'other',body:'Bonjour clan',created_at:'2026-12-15T00:00:00Z'}];
+  let mockReads = 0;
+  let mockWrites = 0;
+  await page.exposeFunction('readSmokeMessages', () => {
+    mockReads++;
+    return [...mockRows].reverse();
+  });
+  await page.exposeFunction('writeSmokeMessage', body => {
+    mockWrites++;
+    mockRows.push({id:mockRows.length+1,author_id:'member',body,created_at:new Date().toISOString()});
+  });
+  // Block external service requests, keeping the existing public font loading.
+  // Specific Supabase module/config stubs below take precedence; no real backend.
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    return url.origin === 'http://127.0.0.1:4173' || ['https://fonts.googleapis.com','https://fonts.gstatic.com'].includes(url.origin)
+      ? route.continue() : route.abort('blockedbyclient');
+  });
   await page.exposeFunction('recordChatReady', frameId => readyByFrame.set(frameId, (readyByFrame.get(frameId) || 0) + 1));
   await page.addInitScript(() => {
     window.__chatLayoutShifts = [];
+    // Preserve raw frame-by-frame geometry from the first animation frame
+    // of each widget navigation, including the hidden/pre-ready phase.
+    if (new URLSearchParams(location.search).get('widget') === '1' && self !== top) {
+      window.__chatFrameTrace = [];
+      let postReady = 0;
+      const selectors = ['main', '#status', '#login', '#widgetLogin', '#room', '#messages', '#send'];
+      function capture() {
+        const ready = document.documentElement?.classList.contains('chat-ready') === true;
+        const rects = Object.fromEntries(selectors.map(selector => {
+          const el = document.querySelector(selector);
+          if (!el || !el.getClientRects().length) return [selector, null];
+          const r = el.getBoundingClientRect();
+          return [selector, {
+            rect: [r.x,r.y,r.width,r.height].map(n => Math.round(n*10)/10),
+            visible: getComputedStyle(el).visibility === 'visible'
+          }];
+        }));
+        window.__chatFrameTrace.push({ ms: performance.now(), ready, rects });
+        if (ready) postReady++;
+        if (postReady < 40 && window.__chatFrameTrace.length < 2400) requestAnimationFrame(capture);
+      }
+      requestAnimationFrame(capture);
+    }
     if ('PerformanceObserver' in window) {
       try {
         new PerformanceObserver(list => {
           for (const entry of list.getEntries()) {
-            if (!entry.hadRecentInput) window.__chatLayoutShifts.push({ value: entry.value, startTime: entry.startTime });
+            if (!entry.hadRecentInput) window.__chatLayoutShifts.push({
+              value: entry.value, startTime: entry.startTime,
+              sources: (entry.sources || []).map(source => ({
+                node: source.node ? (source.node.id ? '#' + source.node.id : source.node.nodeName) : null,
+                previous: source.previousRect ? [source.previousRect.x,source.previousRect.y,source.previousRect.width,source.previousRect.height] : null,
+                current: source.currentRect ? [source.currentRect.x,source.currentRect.y,source.currentRect.width,source.currentRect.height] : null
+              }))
+            });
           }
         }).observe({ type: 'layout-shift', buffered: true });
       } catch {}
@@ -33,7 +83,7 @@ try {
   await page.route('**/@supabase/supabase-js@*/+esm', route => route.fulfill({
     status: 200,
     contentType: 'application/javascript',
-    body: memberMode ? `export function createClient(){let rows=[{id:1,author_id:'other',body:'Bonjour clan',created_at:'2026-12-15T00:00:00Z'}];let receive;return {auth:{getUser:async()=>({data:{user:{id:'member'}},error:null}),onAuthStateChange:()=>({})},rpc:async name=>({data:name==='is_chat_member',error:null}),channel:()=>({on:(event,filter,cb)=>{receive=cb;return {subscribe:cb=>{cb('SUBSCRIBED');return {}}}}}),removeChannel:async()=>{},from:table=>({select:()=>table==='chat_messages'?{order:()=>({limit:async()=>({data:[...rows].reverse(),error:null})})}:Promise.resolve({data:[],error:null}),insert:async ({body})=>{rows.push({id:rows.length+1,author_id:'member',body,created_at:new Date().toISOString()});return {error:null}}})}}` : `export function createClient(){return {auth:{getUser:async()=>({data:{user:null},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})}}}`
+    body: memberMode ? `export function createClient(){let receive;return {auth:{getUser:async()=>({data:{user:{id:'member'}},error:null}),onAuthStateChange:()=>({})},rpc:async name=>({data:name==='is_chat_member',error:null}),channel:()=>({on:(event,filter,cb)=>{receive=cb;return {subscribe:cb=>{cb('SUBSCRIBED');return {}}}}}),removeChannel:async()=>{},from:table=>({select:()=>table==='chat_messages'?{order:()=>({limit:async()=>({data:await window.readSmokeMessages(),error:null})})}:Promise.resolve({data:[],error:null}),insert:async ({body})=>{await window.writeSmokeMessage(body);return {error:null}}})}}` : `export function createClient(){return {auth:{getUser:async()=>({data:{user:null},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})}}}`
   }));
 
   await page.goto('http://127.0.0.1:4173/');
@@ -156,7 +206,7 @@ try {
     function sample(now) {
       if (start !== null && !panel.hidden) {
         const r = panel.getBoundingClientRect();
-        window.__launcherFrames.push({ t: now-start, rect: [r.x,r.y,r.width,r.height], ready: document.querySelector('#dragon-chat-frame').classList.contains('chat-ready') });
+        window.__launcherFrames.push({ t: performance.now()-start, rect: [r.x,r.y,r.width,r.height], ready: document.querySelector('#dragon-chat-frame').classList.contains('chat-ready') });
       }
       // Keep sampling through the full login wait (15s) plus ready-frame wait (20s).
       if (start === null || now-start < 40000) requestAnimationFrame(sample);
@@ -171,6 +221,12 @@ try {
   if (!(await close.evaluate(el => el === document.activeElement))) throw new Error('Launcher did not focus close control');
   const samples = await page.evaluate(() => window.__launcherFrames);
   if (samples.length < 2) throw new Error('Insufficient launcher frame samples');
+  if (samples.some(sample => sample.t < 0)) throw new Error('Launcher sample predates click');
+  const coldTrace = await page.frameLocator('#dragon-chat-frame').locator('html').evaluate(() => ({
+    frames: window.__chatFrameTrace || [], shifts: window.__chatLayoutShifts || []
+  }));
+  if (!coldTrace.frames.some(frame => frame.ready)) throw new Error('Missing ready frames from real launcher');
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-launcher-inner-trace.json`, JSON.stringify(coldTrace, null, 2));
   fs.writeFileSync(`artifacts/chat-v9-${engine}-launcher.json`, JSON.stringify(samples, null, 2));
   const firstRect = samples[0].rect;
   const openingMovement = Math.max(...samples.map(sample => Math.max(...sample.rect.map((value, i) => Math.abs(value - firstRect[i])))));
@@ -310,8 +366,54 @@ try {
   if (landscape.height <= 0 || landscape.top < -1 || landscape.bottom > landscape.viewport + 1) throw new Error('Landscape composer clipped: ' + JSON.stringify(landscape));
   await landscapeFrame.evaluate(el => { el.style.height = '680px'; });
   await page.setViewportSize({ width: 390, height: 760 });
+
+  // Real browser reload, then open the real homepage launcher as the same
+  // simulated member. The fixture stays in Node; every DOM and JS instance
+  // from the previous page has been destroyed.
+  const readsBeforeReload = mockReads;
+  const writesBeforeReload = mockWrites;
+  await page.reload();
+  await toggle.waitFor({state:'visible'});
+  await toggle.click();
+  const reloadedMember = page.frameLocator('#dragon-chat-frame');
+  const reloadedFirst = reloadedMember.locator('#messages').getByText('Message V9 test', {exact:true});
+  const reloadedSecond = reloadedMember.locator('#messages').getByText('Second V9 readback test', {exact:true});
+  const reloadedLong = reloadedMember.locator('#messages').getByText(longMessage, {exact:true});
+  await reloadedFirst.waitFor({state:'visible', timeout:15000});
+  await reloadedSecond.waitFor({state:'visible'});
+  await reloadedLong.waitFor({state:'visible'});
+  await page.waitForFunction(() => document.querySelector('#dragon-chat-frame').classList.contains('chat-ready'));
+  const counts = await Promise.all([reloadedFirst.count(), reloadedSecond.count(), reloadedLong.count()]);
+  if (counts.some(count => count !== 1)) throw new Error('Reload lost or duplicated simulated message: ' + JSON.stringify(counts));
+  if (mockReads <= readsBeforeReload) throw new Error('Reload did not query the service double again');
+  if (mockWrites !== writesBeforeReload) throw new Error('Reload unexpectedly wrote to the service double');
+  if (await reloadedMember.locator('#body').inputValue() !== '') throw new Error('Composer not clear after reload');
+  // Wait for observed internal ready frames, not a fixed wall-clock sleep.
+  await reloadedMember.locator('html').evaluate(async () => {
+    for (let i=0; i<30; i++) await new Promise(resolve => requestAnimationFrame(resolve));
+  });
+  const reloadTrace = await reloadedMember.locator('html').evaluate(() => ({
+    frames: window.__chatFrameTrace || [], shifts: window.__chatLayoutShifts || []
+  }));
+  if (!reloadTrace.frames.some(frame => frame.ready)) throw new Error('Missing ready frames after authenticated reload');
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-member-reload-trace.json`, JSON.stringify(reloadTrace, null, 2));
+  fs.writeFileSync(`artifacts/chat-v9-${engine}-member-reload-readback.json`, JSON.stringify({
+    simulated:true, realPageReload:true, counts,
+    readsBeforeReload, readsAfterReload:mockReads, writesBeforeReload, writesAfterReload:mockWrites
+  }, null, 2));
+  await panel.screenshot({path:`artifacts/chat-v9-${engine}-member-reload.png`});
+  await close.click();
+  await panel.waitFor({state:'hidden'});
+  // Restore the synthetic-frame tracker for the error scenario after reload.
+  await page.evaluate(() => {
+    window.__chatFrameIds = new Map();
+    window.addEventListener('message', event => {
+      const id = window.__chatFrameIds.get(event.source);
+      if (event.origin === location.origin && id && event.data === 'dragon-chat-ready') window.recordChatReady(id);
+    });
+  });
   memberMode = false;
-  console.log(engine + ': simulated member submit and readback passed');
+  console.log(engine + ': simulated send, readback and real-page reload passed');
 
   // Initialization/config failure must still reveal a visible error and emit ready once.
   failConfig = true;
