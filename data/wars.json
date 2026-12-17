@@ -904,6 +904,30 @@
         "destruction": 100,
         "defender": "#R902GJLQU",
         "netStars": 3
+      },
+      "38": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8CRPLR22",
+        "netStars": 3
+      },
+      "36": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R89U2J9RG",
+        "netStars": 3
+      },
+      "34": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9CJ0VPCC",
+        "netStars": 3
       }
     }
   }
