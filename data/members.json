@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T02:42:23.484198+00:00",
+  "updatedAt": "2026-12-17T03:36:41.212701+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -192,12 +192,12 @@
       "name": "vhagar",
       "role": "coLeader",
       "expLevel": 122,
-      "trophies": 228,
+      "trophies": 240,
       "builderBaseTrophies": 2788,
       "townHallLevel": 13,
       "donations": 2595,
       "donationsReceived": 698,
-      "weeklyProgress": -110,
+      "weeklyProgress": -98,
       "warStats": {
         "attacks": 5,
         "stars": 13,
@@ -328,7 +328,7 @@
       "role": "admin",
       "expLevel": 97,
       "trophies": 11,
-      "builderBaseTrophies": 2321,
+      "builderBaseTrophies": 2178,
       "townHallLevel": 11,
       "donations": 998,
       "donationsReceived": 770,
@@ -1003,32 +1003,32 @@
       "donationsReceived": 0,
       "weeklyProgress": -62,
       "warStats": {
-        "attacks": 2,
-        "stars": 2,
-        "triples": 0,
-        "destruction": 114,
+        "attacks": 4,
+        "stars": 5,
+        "triples": 1,
+        "destruction": 245,
         "netStars": 2,
-        "averageStars": 1.0,
-        "averageDestruction": 57.0
+        "averageStars": 1.25,
+        "averageDestruction": 61.25
       },
       "warPeriods": {
         "week": {
-          "attacks": 2,
-          "stars": 2,
+          "attacks": 4,
+          "stars": 5,
           "netStars": 2,
-          "triples": 0,
-          "destruction": 114,
-          "averageStars": 1.0,
-          "averageDestruction": 57.0
+          "triples": 1,
+          "destruction": 245,
+          "averageStars": 1.25,
+          "averageDestruction": 61.25
         },
         "month": {
-          "attacks": 2,
-          "stars": 2,
+          "attacks": 4,
+          "stars": 5,
           "netStars": 2,
-          "triples": 0,
-          "destruction": 114,
-          "averageStars": 1.0,
-          "averageDestruction": 57.0
+          "triples": 1,
+          "destruction": 245,
+          "averageStars": 1.25,
+          "averageDestruction": 61.25
         }
       }
     },
