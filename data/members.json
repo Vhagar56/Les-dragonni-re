@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:37:03.794208+00:00",
+  "updatedAt": "2026-12-17T16:38:10.625425+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -58,7 +58,7 @@
       "role": "admin",
       "expLevel": 176,
       "trophies": 472,
-      "builderBaseTrophies": 2954,
+      "builderBaseTrophies": 2975,
       "townHallLevel": 15,
       "donations": 415,
       "donationsReceived": 83,
@@ -97,11 +97,11 @@
       "tag": "#Q2UQ9R8L0",
       "name": "supreme23",
       "role": "admin",
-      "expLevel": 144,
+      "expLevel": 145,
       "trophies": 65,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
-      "donations": 302,
+      "donations": 355,
       "donationsReceived": 750,
       "weeklyProgress": -163,
       "warStats": {
@@ -328,7 +328,7 @@
       "role": "admin",
       "expLevel": 97,
       "trophies": 11,
-      "builderBaseTrophies": 2307,
+      "builderBaseTrophies": 2281,
       "townHallLevel": 11,
       "donations": 998,
       "donationsReceived": 770,
@@ -395,7 +395,7 @@
       "trophies": 0,
       "builderBaseTrophies": 2448,
       "townHallLevel": 12,
-      "donations": 312,
+      "donations": 324,
       "donationsReceived": 668,
       "weeklyProgress": 0,
       "warStats": {
@@ -437,7 +437,7 @@
       "builderBaseTrophies": 2245,
       "townHallLevel": 11,
       "donations": 0,
-      "donationsReceived": 134,
+      "donationsReceived": 199,
       "weeklyProgress": -15,
       "warStats": {
         "attacks": 3,
@@ -481,32 +481,32 @@
       "donationsReceived": 199,
       "weeklyProgress": -283,
       "warStats": {
-        "attacks": 6,
-        "stars": 16,
+        "attacks": 7,
+        "stars": 17,
         "triples": 5,
-        "destruction": 548,
+        "destruction": 594,
         "netStars": 13,
-        "averageStars": 2.67,
-        "averageDestruction": 91.33
+        "averageStars": 2.43,
+        "averageDestruction": 84.86
       },
       "warPeriods": {
         "week": {
-          "attacks": 6,
-          "stars": 16,
+          "attacks": 7,
+          "stars": 17,
           "netStars": 13,
           "triples": 5,
-          "destruction": 548,
-          "averageStars": 2.67,
-          "averageDestruction": 91.33
+          "destruction": 594,
+          "averageStars": 2.43,
+          "averageDestruction": 84.86
         },
         "month": {
-          "attacks": 6,
-          "stars": 16,
+          "attacks": 7,
+          "stars": 17,
           "netStars": 13,
           "triples": 5,
-          "destruction": 548,
-          "averageStars": 2.67,
-          "averageDestruction": 91.33
+          "destruction": 594,
+          "averageStars": 2.43,
+          "averageDestruction": 84.86
         }
       }
     },
@@ -709,32 +709,32 @@
       "donationsReceived": 330,
       "weeklyProgress": -205,
       "warStats": {
-        "attacks": 7,
+        "attacks": 8,
         "stars": 17,
         "triples": 5,
-        "destruction": 598,
+        "destruction": 621,
         "netStars": 14,
-        "averageStars": 2.43,
-        "averageDestruction": 85.43
+        "averageStars": 2.12,
+        "averageDestruction": 77.62
       },
       "warPeriods": {
         "week": {
-          "attacks": 7,
+          "attacks": 8,
           "stars": 17,
           "netStars": 14,
           "triples": 5,
-          "destruction": 598,
-          "averageStars": 2.43,
-          "averageDestruction": 85.43
+          "destruction": 621,
+          "averageStars": 2.12,
+          "averageDestruction": 77.62
         },
         "month": {
-          "attacks": 7,
+          "attacks": 8,
           "stars": 17,
           "netStars": 14,
           "triples": 5,
-          "destruction": 598,
-          "averageStars": 2.43,
-          "averageDestruction": 85.43
+          "destruction": 621,
+          "averageStars": 2.12,
+          "averageDestruction": 77.62
         }
       }
     },
@@ -995,7 +995,7 @@
       "tag": "#R9VYRQUY9",
       "name": "ilhomaslam",
       "role": "member",
-      "expLevel": 31,
+      "expLevel": 32,
       "trophies": 0,
       "builderBaseTrophies": 997,
       "townHallLevel": 9,

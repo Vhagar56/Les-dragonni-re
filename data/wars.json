@@ -1048,6 +1048,22 @@
         "destruction": 79,
         "defender": "#P8Q8VCJ2",
         "netStars": 0
+      },
+      "67": {
+        "tag": "#R8RPCQQLJ",
+        "name": "Prkince",
+        "stars": 0,
+        "destruction": 23,
+        "defender": "#P8Q8VCJ2",
+        "netStars": 0
+      },
+      "66": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 1,
+        "destruction": 46,
+        "defender": "#P8Q8VCJ2",
+        "netStars": 0
       }
     }
   }
