@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T04:41:44.523759+00:00",
+  "updatedAt": "2026-12-17T05:40:26.752145+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -240,32 +240,32 @@
       "donationsReceived": 1125,
       "weeklyProgress": -290,
       "warStats": {
-        "attacks": 6,
-        "stars": 14,
-        "triples": 3,
-        "destruction": 463,
-        "netStars": 10,
-        "averageStars": 2.33,
-        "averageDestruction": 77.17
+        "attacks": 7,
+        "stars": 17,
+        "triples": 4,
+        "destruction": 563,
+        "netStars": 13,
+        "averageStars": 2.43,
+        "averageDestruction": 80.43
       },
       "warPeriods": {
         "week": {
-          "attacks": 6,
-          "stars": 14,
-          "netStars": 10,
-          "triples": 3,
-          "destruction": 463,
-          "averageStars": 2.33,
-          "averageDestruction": 77.17
+          "attacks": 7,
+          "stars": 17,
+          "netStars": 13,
+          "triples": 4,
+          "destruction": 563,
+          "averageStars": 2.43,
+          "averageDestruction": 80.43
         },
         "month": {
-          "attacks": 6,
-          "stars": 14,
-          "netStars": 10,
-          "triples": 3,
-          "destruction": 463,
-          "averageStars": 2.33,
-          "averageDestruction": 77.17
+          "attacks": 7,
+          "stars": 17,
+          "netStars": 13,
+          "triples": 4,
+          "destruction": 563,
+          "averageStars": 2.43,
+          "averageDestruction": 80.43
         }
       }
     },
@@ -1154,7 +1154,7 @@
       "tag": "#RP2RUCVR8",
       "name": "Soldier 5",
       "role": "admin",
-      "expLevel": 25,
+      "expLevel": 27,
       "trophies": 0,
       "builderBaseTrophies": 155,
       "townHallLevel": 8,
