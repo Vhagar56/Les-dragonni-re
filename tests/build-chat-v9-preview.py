@@ -15,6 +15,14 @@ assert 'new URLSearchParams(location.search).get' not in chat
 chat=chat.replace("'dragon-chat-close',location.origin","'dragon-chat-close','*'").replace("'dragon-chat-ready',location.origin","'dragon-chat-ready','*'")
 setup="""
 const mode = '__MODE__';
+// The smoke test keeps its service double in Node. The portable preview has
+// no Node bridge and remains sandboxed: provide the same interface in memory
+// inside each new iframe. Closing/changing scenario intentionally resets it.
+const demoRows=[{id:1,author_id:'other',body:'Bonjour clan',created_at:'2026-12-15T00:00:00Z'}];
+window.readSmokeMessages=async()=>[...demoRows].reverse();
+window.writeSmokeMessage=async body=>{
+ demoRows.push({id:demoRows.length+1,author_id:'member',body,created_at:new Date().toISOString()});
+};
 window.fetch=async input=>{
  if(String(input)==='./chat-config.json' && mode!=='error')return {ok:true,json:async()=>({url:'https://chat-smoke.invalid',publishableKey:'test-key'})};
  return {ok:false};
