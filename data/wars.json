@@ -944,6 +944,14 @@
         "destruction": 100,
         "defender": "#R9J9VUCCL",
         "netStars": 3
+      },
+      "41": {
+        "tag": "#GJ8JG2PU2",
+        "name": "Drakkaris",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8UPRGYG9",
+        "netStars": 3
       }
     }
   }
