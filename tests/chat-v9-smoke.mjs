@@ -7,6 +7,11 @@ const browserType = engines[engine];
 if (!browserType) throw new Error(`Unsupported BROWSER: ${engine}`);
 
 const browser = await browserType.launch({ headless: true });
+// Never let an engine hang silently until the CI job's multi-hour limit.
+let stage = 'initialization';
+const watchdog = setTimeout(() => { console.error(`${engine}: smoke timed out in stage: ${stage}`); process.exit(1); }, 180000);
+watchdog.unref();
+const markStage = name => { stage = name; console.log(`${engine}: ${name}`); };
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 760 }, deviceScaleFactor: 1 });
   const readyByFrame = new Map();
@@ -37,7 +42,7 @@ try {
     window.__chatLayoutShifts = [];
     // Preserve raw frame-by-frame geometry from the first animation frame
     // of each widget navigation, including the hidden/pre-ready phase.
-    if (new URLSearchParams(location.search).get('widget') === '1' && self !== top) {
+    if (new URLSearchParams(location.search).get('widget') === '1' && self !== top && window.frameElement?.id === 'dragon-chat-frame') {
       window.__chatFrameTrace = [];
       let postReady = 0;
       const selectors = ['main', '#status', '#login', '#widgetLogin', '#room', '#messages', '#send'];
@@ -104,6 +109,7 @@ try {
   }, id);
 
   // Visitor, no session: ready must be announced exactly once.
+  markStage('visitor handshake and responsive geometry');
   await addFrame('chat-visitor');
   const visitor = page.frameLocator('#chat-visitor');
   await visitor.locator('#widgetLogin').waitFor({ state: 'visible', timeout: 15000 });
@@ -159,6 +165,7 @@ try {
   }, null, 2));
 
   // Reload the actual parent document and repeat the visitor handshake.
+  markStage('visitor page reload');
   readyByFrame.clear();
   await page.reload();
   await page.evaluate(() => {
@@ -193,6 +200,7 @@ try {
   await page.locator('#chat-reloaded').screenshot({ path: `artifacts/chat-v9-${engine}-reload.png` });
 
   // Test the actual homepage launcher after reload.
+  markStage('real launcher cold open and reopen');
   await page.reload();
   const toggle = page.locator('#dragon-chat-toggle');
   const panel = page.locator('#dragon-chat-panel');
@@ -279,6 +287,7 @@ try {
   });
 
   // Authenticated member: exercise the actual submit handler with a local service double.
+  markStage('authenticated send and responsive geometry');
   memberMode = true;
   // Isolate the synthetic iframe from the fixed homepage launcher, already tested above.
   // Keep the actual pointer click (no force or synthetic submit).
@@ -370,6 +379,7 @@ try {
   // Real browser reload, then open the real homepage launcher as the same
   // simulated member. The fixture stays in Node; every DOM and JS instance
   // from the previous page has been destroyed.
+  markStage('authenticated page reload and service readback');
   const readsBeforeReload = mockReads;
   const writesBeforeReload = mockWrites;
   await page.reload();
@@ -388,10 +398,14 @@ try {
   if (mockReads <= readsBeforeReload) throw new Error('Reload did not query the service double again');
   if (mockWrites !== writesBeforeReload) throw new Error('Reload unexpectedly wrote to the service double');
   if (await reloadedMember.locator('#body').inputValue() !== '') throw new Error('Composer not clear after reload');
-  // Wait for observed internal ready frames, not a fixed wall-clock sleep.
-  await reloadedMember.locator('html').evaluate(async () => {
-    for (let i=0; i<30; i++) await new Promise(resolve => requestAnimationFrame(resolve));
-  });
+  // Wait for 30 recorded ready frames, with a bounded polling deadline.
+  // The recorder itself still uses requestAnimationFrame (not timer samples).
+  markStage('authenticated reload inner frame trace');
+  const reloadFrameHandle = await page.locator('#dragon-chat-frame').elementHandle();
+  const reloadFrame = await reloadFrameHandle?.contentFrame();
+  if (!reloadFrame) throw new Error('Authenticated reload frame unavailable');
+  await reloadFrame.waitForFunction(() => (window.__chatFrameTrace || []).filter(frame => frame.ready).length >= 30,
+    null, {polling:100, timeout:20000});
   const reloadTrace = await reloadedMember.locator('html').evaluate(() => ({
     frames: window.__chatFrameTrace || [], shifts: window.__chatLayoutShifts || []
   }));
@@ -416,6 +430,7 @@ try {
   console.log(engine + ': simulated send, readback and real-page reload passed');
 
   // Initialization/config failure must still reveal a visible error and emit ready once.
+  markStage('configuration error');
   failConfig = true;
   await addFrame('chat-error');
   const errorFrame = page.frameLocator('#chat-error');
@@ -434,5 +449,6 @@ try {
       errorMetrics.content > errorMetrics.viewport + 1) throw new Error('Error panel layout regression: ' + JSON.stringify(errorMetrics));
   console.log(`${engine}: visitor ready once; init-error ready once; post-ready geometry stable; movement=${JSON.stringify(geometry.movement)}; layoutShifts=${geometry.layoutShifts.length}`);
 } finally {
+  clearTimeout(watchdog);
   await browser.close();
 }
