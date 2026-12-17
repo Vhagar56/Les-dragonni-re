@@ -952,6 +952,30 @@
         "destruction": 100,
         "defender": "#R9J9VUCCL",
         "netStars": 3
+      },
+      "42": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 1,
+        "destruction": 88,
+        "defender": "#QPU8YPLVV",
+        "netStars": 1
+      },
+      "45": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GGUCVUR88",
+        "netStars": 3
+      },
+      "46": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RYRJ8Y9VR",
+        "netStars": 3
       }
     }
   }
