@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-17T21:34:04.825305+00:00",
+  "updatedAt": "2026-12-17T22:31:54.159256+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 43,
+    "members": 44,
     "clanPoints": 33800,
-    "warWins": 32,
+    "warWins": 33,
     "warLosses": 6,
     "warTies": 2
   },
@@ -887,6 +887,17 @@
           "averageDestruction": 100.0
         }
       }
+    },
+    {
+      "tag": "#GUV08QJP9",
+      "name": "Chooki",
+      "role": "member",
+      "expLevel": 65,
+      "trophies": 268,
+      "builderBaseTrophies": 2017,
+      "townHallLevel": 9,
+      "donations": 0,
+      "donationsReceived": 0
     },
     {
       "tag": "#LRCUR9QRL",
