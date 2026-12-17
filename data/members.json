@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T08:47:50.881898+00:00",
+  "updatedAt": "2026-12-17T09:44:11.857659+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -60,7 +60,7 @@
       "trophies": 472,
       "builderBaseTrophies": 2934,
       "townHallLevel": 15,
-      "donations": 348,
+      "donations": 415,
       "donationsReceived": 83,
       "weeklyProgress": 390,
       "warStats": {
@@ -273,7 +273,7 @@
       "tag": "#LP2VRVUYC",
       "name": "Rama",
       "role": "coLeader",
-      "expLevel": 119,
+      "expLevel": 120,
       "trophies": 0,
       "builderBaseTrophies": 2203,
       "townHallLevel": 14,
@@ -393,7 +393,7 @@
       "role": "admin",
       "expLevel": 99,
       "trophies": 0,
-      "builderBaseTrophies": 2465,
+      "builderBaseTrophies": 2448,
       "townHallLevel": 12,
       "donations": 272,
       "donationsReceived": 596,
@@ -437,7 +437,7 @@
       "builderBaseTrophies": 2245,
       "townHallLevel": 11,
       "donations": 0,
-      "donationsReceived": 67,
+      "donationsReceived": 134,
       "weeklyProgress": -15,
       "warStats": {
         "attacks": 2,
@@ -661,7 +661,7 @@
       "tag": "#G8QRQR20P",
       "name": "sabo",
       "role": "admin",
-      "expLevel": 72,
+      "expLevel": 73,
       "trophies": 361,
       "builderBaseTrophies": 1775,
       "townHallLevel": 10,
@@ -1121,30 +1121,30 @@
       "donationsReceived": 0,
       "weeklyProgress": 62,
       "warStats": {
-        "attacks": 5,
-        "stars": 15,
-        "triples": 5,
-        "destruction": 500,
-        "netStars": 15,
+        "attacks": 6,
+        "stars": 18,
+        "triples": 6,
+        "destruction": 600,
+        "netStars": 18,
         "averageStars": 3.0,
         "averageDestruction": 100.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 15,
-          "netStars": 15,
-          "triples": 5,
-          "destruction": 500,
+          "attacks": 6,
+          "stars": 18,
+          "netStars": 18,
+          "triples": 6,
+          "destruction": 600,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 5,
-          "stars": 15,
-          "netStars": 15,
-          "triples": 5,
-          "destruction": 500,
+          "attacks": 6,
+          "stars": 18,
+          "netStars": 18,
+          "triples": 6,
+          "destruction": 600,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
