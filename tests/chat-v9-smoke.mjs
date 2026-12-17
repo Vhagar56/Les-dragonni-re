@@ -108,6 +108,21 @@ try {
     frame.src = '/chat.html?widget=1';
   }, id);
 
+  // Geometry sampled from a visible widget must actually be on screen.
+  // WebKit throttles animation frames in offscreen iframes, especially
+  // immediately after a document reload. Scroll the test-only frames into
+  // the viewport before recording real animation frames; retain all counts.
+  const showTestFrame = async id => {
+    const frame = page.locator('#' + id);
+    await frame.scrollIntoViewIfNeeded({ timeout: 10000 });
+    const inView = await frame.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return Math.min(r.bottom, innerHeight) > Math.max(r.top, 0) &&
+             Math.min(r.right, innerWidth) > Math.max(r.left, 0);
+    });
+    if (!inView) throw new Error('Test iframe not in viewport: ' + id);
+  };
+
   // Visitor, no session: ready must be announced exactly once.
   markStage('visitor handshake and responsive geometry');
   await addFrame('chat-visitor');
@@ -136,6 +151,8 @@ try {
   await page.locator('#chat-visitor').evaluate(el => { el.style.width = '360px'; });
   await visitor.locator('#widgetLogin').waitFor({ state: 'visible' });
 
+  await showTestFrame('chat-visitor');
+  markStage('visible visitor animation frame geometry');
   // Record frame-by-frame geometry after the ready signal; no post-ready movement expected.
   const geometry = await page.frameLocator('#chat-visitor').locator('body').evaluate(async () => {
     const selectors = ['main', '#status', '#login', '#widgetLogin'];
@@ -157,6 +174,7 @@ try {
   });
   if (Object.values(geometry.movement).some(value => value > 1)) throw new Error(`Post-ready geometry moved: ${JSON.stringify(geometry.movement)}`);
   fs.mkdirSync('artifacts', { recursive: true });
+  markStage('visitor full-page screenshot');
   await page.screenshot({ path: `artifacts/chat-v9-${engine}-visitor.png`, fullPage: true });
 
   // Preserve cold visitor geometry for comparison with the reload evidence.
@@ -179,6 +197,8 @@ try {
   await page.frameLocator('#chat-reloaded').locator('#widgetLogin').waitFor({ state: 'visible', timeout: 15000 });
   await page.waitForTimeout(300);
   if (readyByFrame.get('chat-reloaded') !== 1) throw new Error('Reload handshake failed');
+  await showTestFrame('chat-reloaded');
+  markStage('visible reloaded visitor animation frame geometry');
   // Measure the reloaded frame independently, not just its ready handshake.
   const reloadMovement = await page.frameLocator('#chat-reloaded').locator('body').evaluate(async () => {
     const selectors = ['main', '#status', '#login', '#widgetLogin'];
