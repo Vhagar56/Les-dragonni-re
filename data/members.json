@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T18:38:06.138081+00:00",
+  "updatedAt": "2026-12-17T19:38:09.240024+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -192,12 +192,12 @@
       "name": "vhagar",
       "role": "coLeader",
       "expLevel": 122,
-      "trophies": 240,
+      "trophies": 252,
       "builderBaseTrophies": 2791,
       "townHallLevel": 13,
       "donations": 2595,
       "donationsReceived": 698,
-      "weeklyProgress": -98,
+      "weeklyProgress": -86,
       "warStats": {
         "attacks": 6,
         "stars": 16,
