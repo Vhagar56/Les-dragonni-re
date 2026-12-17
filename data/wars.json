@@ -848,6 +848,22 @@
         "destruction": 100,
         "defender": "#GJU0QGQGL",
         "netStars": 3
+      },
+      "25": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 0,
+        "destruction": 31,
+        "defender": "#R8CRPLR22",
+        "netStars": 0
+      },
+      "26": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9GC9VGL2",
+        "netStars": 0
       }
     }
   }
