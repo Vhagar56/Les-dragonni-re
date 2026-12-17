@@ -1008,6 +1008,30 @@
         "destruction": 100,
         "defender": "#R2L22UPV9",
         "netStars": 3
+      },
+      "60": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2JCLV8Y9",
+        "netStars": 0
+      },
+      "58": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 2,
+        "destruction": 87,
+        "defender": "#P8Q8VCJ2",
+        "netStars": 2
+      },
+      "59": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GCCLV90JY",
+        "netStars": 3
       }
     }
   }
