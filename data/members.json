@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T22:15:43.100455+00:00",
+  "updatedAt": "2026-12-17T23:13:28.594082+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -558,7 +558,7 @@
       "tag": "#GLQRU0JPV",
       "name": "Caraxès",
       "role": "admin",
-      "expLevel": 69,
+      "expLevel": 70,
       "trophies": 9,
       "builderBaseTrophies": 1197,
       "townHallLevel": 10,
@@ -947,7 +947,7 @@
       "expLevel": 45,
       "trophies": 10,
       "builderBaseTrophies": 0,
-      "townHallLevel": 8,
+      "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 78,
       "weeklyProgress": -80,
