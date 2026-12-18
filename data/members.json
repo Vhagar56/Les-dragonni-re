@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T01:49:45.713265+00:00",
+  "updatedAt": "2026-12-18T02:42:51.030307+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -905,12 +905,12 @@
       "name": "Archeum",
       "role": "admin",
       "expLevel": 46,
-      "trophies": 243,
+      "trophies": 254,
       "builderBaseTrophies": 84,
       "townHallLevel": 8,
       "donations": 35,
       "donationsReceived": 12,
-      "weeklyProgress": 155,
+      "weeklyProgress": 166,
       "warStats": {
         "attacks": 8,
         "stars": 20,
