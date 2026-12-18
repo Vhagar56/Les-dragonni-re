@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T19:00:59.221390+00:00",
+  "updatedAt": "2026-12-18T19:54:31.542140+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -327,12 +327,12 @@
       "name": "kyfran89",
       "role": "admin",
       "expLevel": 97,
-      "trophies": 59,
-      "builderBaseTrophies": 2293,
+      "trophies": 105,
+      "builderBaseTrophies": 2334,
       "townHallLevel": 11,
       "donations": 1090,
-      "donationsReceived": 770,
-      "weeklyProgress": -155
+      "donationsReceived": 805,
+      "weeklyProgress": -109
     },
     {
       "tag": "#GQVUPGPY",
@@ -811,9 +811,9 @@
       "tag": "#R0PUPQVJP",
       "name": "karasco",
       "role": "member",
-      "expLevel": 64,
+      "expLevel": 65,
       "trophies": 282,
-      "builderBaseTrophies": 1515,
+      "builderBaseTrophies": 1552,
       "townHallLevel": 9,
       "donations": 289,
       "donationsReceived": 217,
@@ -908,7 +908,7 @@
       "trophies": 254,
       "builderBaseTrophies": 84,
       "townHallLevel": 8,
-      "donations": 35,
+      "donations": 70,
       "donationsReceived": 12,
       "weeklyProgress": 237,
       "warStats": {
