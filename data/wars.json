@@ -1106,5 +1106,50 @@
         "netStars": 0
       }
     }
+  },
+  "20261218T220139.000Z": {
+    "state": "inWar",
+    "attacks": {
+      "5": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 1,
+        "destruction": 49,
+        "defender": "#GYYG82QY8",
+        "netStars": 1
+      },
+      "3": {
+        "tag": "#GJ8JG2PU2",
+        "name": "Drakkaris",
+        "stars": 1,
+        "destruction": 62,
+        "defender": "#GQGPCC88U",
+        "netStars": 1
+      },
+      "2": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GQGPUVLJU",
+        "netStars": 3
+      },
+      "1": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GCYLGJUG2",
+        "netStars": 3
+      },
+      "4": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R880LRGCV",
+        "netStars": 3
+      }
+    }
   }
 }
