@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T12:45:43.731088+00:00",
+  "updatedAt": "2026-12-18T13:48:21.436482+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -420,57 +420,16 @@
       }
     },
     {
-      "tag": "#GJ8JG2PU2",
-      "name": "Drakkaris",
-      "role": "member",
-      "expLevel": 87,
-      "trophies": 194,
-      "builderBaseTrophies": 2245,
-      "townHallLevel": 11,
-      "donations": 36,
-      "donationsReceived": 199,
-      "weeklyProgress": -15,
-      "warStats": {
-        "attacks": 3,
-        "stars": 7,
-        "triples": 1,
-        "destruction": 286,
-        "netStars": 7,
-        "averageStars": 2.33,
-        "averageDestruction": 95.33
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 3,
-          "stars": 7,
-          "netStars": 7,
-          "triples": 1,
-          "destruction": 286,
-          "averageStars": 2.33,
-          "averageDestruction": 95.33
-        },
-        "month": {
-          "attacks": 3,
-          "stars": 7,
-          "netStars": 7,
-          "triples": 1,
-          "destruction": 286,
-          "averageStars": 2.33,
-          "averageDestruction": 95.33
-        }
-      }
-    },
-    {
       "tag": "#QLYQ2J9YU",
       "name": "Princessedel56",
       "role": "coLeader",
       "expLevel": 89,
-      "trophies": 107,
+      "trophies": 329,
       "builderBaseTrophies": 1507,
       "townHallLevel": 12,
       "donations": 38,
       "donationsReceived": 199,
-      "weeklyProgress": -313,
+      "weeklyProgress": -91,
       "warStats": {
         "attacks": 7,
         "stars": 17,
@@ -498,6 +457,47 @@
           "destruction": 594,
           "averageStars": 2.43,
           "averageDestruction": 84.86
+        }
+      }
+    },
+    {
+      "tag": "#GJ8JG2PU2",
+      "name": "Drakkaris",
+      "role": "member",
+      "expLevel": 87,
+      "trophies": 234,
+      "builderBaseTrophies": 2245,
+      "townHallLevel": 11,
+      "donations": 36,
+      "donationsReceived": 199,
+      "weeklyProgress": 25,
+      "warStats": {
+        "attacks": 3,
+        "stars": 7,
+        "triples": 1,
+        "destruction": 286,
+        "netStars": 7,
+        "averageStars": 2.33,
+        "averageDestruction": 95.33
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 3,
+          "stars": 7,
+          "netStars": 7,
+          "triples": 1,
+          "destruction": 286,
+          "averageStars": 2.33,
+          "averageDestruction": 95.33
+        },
+        "month": {
+          "attacks": 3,
+          "stars": 7,
+          "netStars": 7,
+          "triples": 1,
+          "destruction": 286,
+          "averageStars": 2.33,
+          "averageDestruction": 95.33
         }
       }
     },
