@@ -100,7 +100,26 @@ try {
   try{
    await load();await open('visitor-cold',false);await shut('visitor-close');await open('visitor-reopen',false);await shut('visitor-close-2');
    member=true;await load(true);await open('member-cold-after-reload',true);
-   mark('compose');await chat.locator('#body').fill(message);await pause(250);mark('send');await chat.locator('#send button').click();
+   // Use real focus and sequential keystrokes in the actual launcher iframe.
+   // Firefox video on the first run showed an empty composer after fill(), and
+   // the service fixture saw zero writes. Separate input failure from submit.
+   const composer=chat.locator('#body');
+   const sendButton=chat.locator('#send button');
+   await chat.locator('#send').evaluate(form=>{
+    const doc=form.ownerDocument;
+    doc.defaultView.__visualComposerEvents=[];
+    for(const type of ['focusin','input','change','click','submit'])form.addEventListener(type,e=>{
+     doc.defaultView.__visualComposerEvents.push({type,target:e.target.id||e.target.tagName,value:doc.querySelector('#body')?.value,disabled:form.querySelector('button').disabled});
+    },true);
+   });
+   mark('compose');await composer.click();await composer.pressSequentially(message,{delay:18});
+   const entered=await composer.inputValue();
+   mark('composed',{entered,sendEnabled:await sendButton.isEnabled()});
+   await page.screenshot({path:`${out}/${label}-before-send.png`});
+   if(entered!==message)throw new Error('Actual keyboard input did not reach composer: '+JSON.stringify(entered));
+   if(!await sendButton.isEnabled())throw new Error('Send remained disabled with composed text');
+   await pause(250);mark('send');await sendButton.click();
+   mark('submit-click-result',{events:await chat.locator('#send').evaluate(form=>form.ownerDocument.defaultView.__visualComposerEvents||[])});
    await chat.getByText(message,{exact:true}).waitFor({state:'visible',timeout:15000});
    if(await chat.getByText(message,{exact:true}).count()!==1 || writes!==1)throw new Error('Message duplication or missing service write');
    await pause(400);await shut('member-close');await open('member-reopen',true);
