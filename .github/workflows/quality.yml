@@ -1,7 +1,7 @@
 name: Qualite du site
 on:
   push:
-    branches: [refonte-v2, main, feature/chat-flottant, feature/inscription-automatique-clan]
+    branches: [refonte-v2, main, feature/chat-flottant, feature/inscription-automatique-clan, integration/v9-refonte-recette]
     paths: ['index.html', 'chat.html', 'assets/**', 'tests/**', 'supabase/**', '.github/workflows/quality.yml']
   pull_request:
     branches: [main]
@@ -39,6 +39,10 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - name: Configuration de test sans Supabase distant
+        if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+        run: |
+          printf '%s' '{"url":"https://chat-smoke.invalid","publishableKey":"test-key"}' > chat-config.json
       - run: node tests/check-site.cjs
       - run: node tests/check-clan-membership.cjs
       - run: python3 -m unittest discover -s tests -p test_sync.py
@@ -64,6 +68,9 @@ jobs:
           done
           curl -fsS http://127.0.0.1:8000/ >/dev/null || { cat /tmp/site-server.log; exit 1; }
           npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }}
+          if [ "${GITHUB_REF}" = "refs/heads/integration/v9-refonte-recette" ]; then
+            npx playwright test tests/integration-layout.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/integration-${{ matrix.browser }}
+          fi
       - name: Configure audio virtuel (WebKit Linux)
         if: matrix.os == 'ubuntu-24.04' && matrix.browser == 'webkit'
         run: |
@@ -100,6 +107,11 @@ jobs:
         run: |
           git fetch origin main
           git worktree add --detach /tmp/dragonniere-main origin/main
+      - name: Isoler les deux sites comparés
+        if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+        run: |
+          printf '%s' '{"url":"https://chat-smoke.invalid","publishableKey":"test-key"}' > chat-config.json
+          cp chat-config.json /tmp/dragonniere-main/chat-config.json
       - name: Installer Chromium et Playwright
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
