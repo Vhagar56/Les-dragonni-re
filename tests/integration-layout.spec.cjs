@@ -36,3 +36,68 @@ for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960]]){
   expect(errors).toEqual([]);
  });
 }
+
+// Recette d'inscription: même page et même SDK call-site que la version candidate,
+// mais tous les appels externes bloqués et les réponses Auth simulées.
+const signupSdk=`
+export function createClient(url,key){
+ if(url!=='http://127.0.0.1:8000'||key!=='test-key')throw Error('Configuration de recette invalide');
+ const user=window.__recetteMember?{id:'membre-fictif'}:null;
+ return {
+  auth:{getUser:async()=>({data:{user}}),signUp:async payload=>{window.__recetteSignup=payload;return {data:{session:null},error:null}}},
+  rpc:async name=>({data:name==='is_chat_member'&&!!user,error:null}),
+  from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null,error:null}),then:resolve=>resolve({data:[],error:null})};return q}
+ };
+}
+`;
+async function isolateSignup(context){
+ await context.route('**/*',r=>{
+  const url=r.request().url();
+  if(url==='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm')return r.fulfill({contentType:'application/javascript',body:signupSdk});
+  if(new URL(url).origin!=='http://127.0.0.1:8000')return r.abort();
+  if(new URL(url).pathname==='/chat-config.json')return r.fulfill({json:{url:'http://127.0.0.1:8000',publishableKey:'test-key'}});
+  return r.continue();
+ });
+}
+for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960]]){
+ test('Inscription refondue, formulaire et session — '+width+' px',async({page,context},info)=>{
+  await isolateSignup(context);
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.setViewportSize({width,height});
+  await page.goto('http://127.0.0.1:8000/');
+  if(await page.locator('#navToggle').isVisible())await page.locator('#navToggle').click();
+  await page.locator('#siteNav a[href="./chat.html#inscription"]').click();
+  await expect(page.locator('html')).toHaveClass(/registration-mode/);
+  await expect(page.locator('#signupForm')).toBeVisible();
+  await expect(page.locator('#loginForm')).toBeHidden();
+  await expect(page.locator('.registration-aside')).toBeVisible();
+  await expect(page.locator('#signupForm button')).toBeEnabled();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  await page.screenshot({path:info.outputPath('inscription-'+width+'.png'),fullPage:true});
+  await page.locator('#signupNickname').fill('Dragon Test');
+  await page.locator('#signupPlayerTag').fill('#2U02QL99C');
+  await page.locator('#signupEmail').fill('dragon@example.test');
+  await page.locator('#signupPassword').fill('FictifInscription123!');
+  await page.locator('#signupForm button').click();
+  await expect(page.locator('#signupStatus')).toContainText('Confirme ton adresse e-mail');
+  const sent=await page.evaluate(()=>window.__recetteSignup);
+  expect(sent).toMatchObject({email:'dragon@example.test',options:{emailRedirectTo:'http://127.0.0.1:8000/chat.html',data:{nickname:'Dragon Test',player_tag:'#2U02QL99C'}}});
+  await page.locator('.registration-member-link a').click();
+  await expect(page.locator('#loginForm')).toBeVisible();
+  await expect(page.locator('html')).not.toHaveClass(/registration-mode/);
+  await page.goto('http://127.0.0.1:8000/');
+  await page.locator('a.btn.secondary-cta[href="./chat.html#inscription"]').click();
+  await expect(page.locator('html')).toHaveClass(/registration-mode/);
+  await expect(page.locator('#signupForm')).toBeVisible();
+  expect(errors).toEqual([]);
+ });
+}
+test('Inscription : une session membre existante conserve le salon',async({page,context})=>{
+ await isolateSignup(context);
+ await page.addInitScript(()=>{window.__recetteMember=true});
+ await page.goto('http://127.0.0.1:8000/chat.html#inscription');
+ await expect(page.locator('#room')).toBeVisible();
+ await expect(page.locator('#signupPanel')).toBeHidden();
+ await expect(page.locator('html')).not.toHaveClass(/registration-mode/);
+ await expect(page.locator('#send')).toBeVisible();
+});
