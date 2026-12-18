@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T10:39:45.014446+00:00",
+  "updatedAt": "2026-12-18T11:35:32.479080+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -328,7 +328,7 @@
       "role": "admin",
       "expLevel": 97,
       "trophies": 11,
-      "builderBaseTrophies": 2272,
+      "builderBaseTrophies": 2294,
       "townHallLevel": 11,
       "donations": 1044,
       "donationsReceived": 770,
@@ -640,7 +640,7 @@
       "tag": "#GVUUYQ9U0",
       "name": "wilou",
       "role": "admin",
-      "expLevel": 75,
+      "expLevel": 76,
       "trophies": 0,
       "builderBaseTrophies": 1939,
       "townHallLevel": 10,
