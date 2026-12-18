@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T13:00:43.236319+00:00",
+  "updatedAt": "2026-12-18T13:09:19.346158+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -424,12 +424,12 @@
       "name": "Princessedel56",
       "role": "coLeader",
       "expLevel": 89,
-      "trophies": 227,
+      "trophies": 329,
       "builderBaseTrophies": 1507,
       "townHallLevel": 12,
       "donations": 38,
       "donationsReceived": 199,
-      "weeklyProgress": -193,
+      "weeklyProgress": -91,
       "warStats": {
         "attacks": 7,
         "stars": 17,
@@ -465,12 +465,12 @@
       "name": "Drakkaris",
       "role": "member",
       "expLevel": 87,
-      "trophies": 194,
+      "trophies": 234,
       "builderBaseTrophies": 2245,
       "townHallLevel": 11,
       "donations": 36,
       "donationsReceived": 199,
-      "weeklyProgress": -15,
+      "weeklyProgress": 25,
       "warStats": {
         "attacks": 3,
         "stars": 7,
