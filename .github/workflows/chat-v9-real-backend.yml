@@ -1,0 +1,72 @@
+name: Chat V9 — Supabase local réel
+on:
+  push:
+    branches: [diagnostic/chat-v9-modernisation]
+    paths:
+      - 'index.html'
+      - 'chat.html'
+      - 'backend/**'
+      - 'tests/chat-v9-real-backend.mjs'
+      - '.github/workflows/chat-v9-real-backend.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-chat:
+    if: github.ref == 'refs/heads/diagnostic/chat-v9-modernisation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.78.1
+      - name: Install exact browser test version
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium webkit
+          command -v psql || { sudo apt-get update && sudo apt-get install -y postgresql-client; }
+      - name: Start fresh local Supabase (never link a project)
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          mkdir -p v9-supabase-isolated
+          cd v9-supabase-isolated
+          test ! -e supabase
+          supabase --version
+          supabase init --help >/dev/null
+          supabase start --help >/dev/null
+          supabase status --help >/dev/null
+          supabase init
+          # Never copy the repository's config.toml or partial migration history.
+          # No remote project reference, access token, or repository secrets.
+          supabase start >start.log 2>&1 || { tail -80 start.log; exit 1; }
+          umask 077
+          supabase status -o json >status.json
+      - name: Real Auth, Postgres RLS, Realtime and browser exchange
+        env:
+          LOCAL_SUPABASE_STATUS: ${{ runner.temp }}/v9-supabase-isolated/status.json
+          TEST_SITE_DIR: ${{ runner.temp }}/v9-chat-site
+          TEST_COMMIT: ${{ github.sha }}
+        run: node tests/chat-v9-real-backend.mjs
+      - name: Evidence (only fictitious messages and timings)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chat-v9-real-backend
+          path: artifacts/real-backend/
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Destroy local stack
+        if: always()
+        working-directory: ${{ runner.temp }}
+        run: |
+          if [ -d v9-supabase-isolated/supabase ]; then
+            cd v9-supabase-isolated
+            supabase stop --help >/dev/null
+            supabase stop --no-backup
+          fi
