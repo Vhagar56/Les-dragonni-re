@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T15:35:10.675133+00:00",
+  "updatedAt": "2026-12-18T16:32:54.728593+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -58,7 +58,7 @@
       "role": "admin",
       "expLevel": 177,
       "trophies": 501,
-      "builderBaseTrophies": 2933,
+      "builderBaseTrophies": 2967,
       "townHallLevel": 15,
       "donations": 419,
       "donationsReceived": 83,
@@ -98,12 +98,12 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 145,
-      "trophies": 89,
+      "trophies": 109,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 385,
-      "donationsReceived": 846,
-      "weeklyProgress": -139,
+      "donationsReceived": 892,
+      "weeklyProgress": -119,
       "warStats": {
         "attacks": 6,
         "stars": 14,
@@ -327,12 +327,12 @@
       "name": "kyfran89",
       "role": "admin",
       "expLevel": 97,
-      "trophies": 11,
+      "trophies": 38,
       "builderBaseTrophies": 2294,
       "townHallLevel": 11,
-      "donations": 1044,
+      "donations": 1090,
       "donationsReceived": 770,
-      "weeklyProgress": -203
+      "weeklyProgress": -176
     },
     {
       "tag": "#GQVUPGPY",
