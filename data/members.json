@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:32:54.728593+00:00",
+  "updatedAt": "2026-12-18T17:32:33.697315+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -327,12 +327,12 @@
       "name": "kyfran89",
       "role": "admin",
       "expLevel": 97,
-      "trophies": 38,
-      "builderBaseTrophies": 2294,
+      "trophies": 59,
+      "builderBaseTrophies": 2293,
       "townHallLevel": 11,
       "donations": 1090,
       "donationsReceived": 770,
-      "weeklyProgress": -176
+      "weeklyProgress": -155
     },
     {
       "tag": "#GQVUPGPY",
@@ -895,7 +895,7 @@
       "role": "member",
       "expLevel": 66,
       "trophies": 268,
-      "builderBaseTrophies": 2014,
+      "builderBaseTrophies": 2080,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0
