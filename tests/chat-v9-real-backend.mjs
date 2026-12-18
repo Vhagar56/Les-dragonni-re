@@ -12,6 +12,17 @@ import { once } from 'node:events';
 import path from 'node:path';
 
 const origin = 'http://127.0.0.1:4173';
+// Limit script-initiated network connections at the browser level, including
+// native WebSockets. The static server supplies this header for every document.
+const csp = "connect-src 'self' http://127.0.0.1:54321 ws://127.0.0.1:54321";
+const localServer = `import functools, sys
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+class Handler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        self.send_header("Content-Security-Policy", sys.argv[2])
+        super().end_headers()
+ThreadingHTTPServer(("127.0.0.1", 4173), functools.partial(Handler, directory=sys.argv[1])).serve_forever()
+`;
 const statusFile = process.env.LOCAL_SUPABASE_STATUS;
 const siteDir = process.env.TEST_SITE_DIR;
 assert(statusFile && siteDir && path.isAbsolute(siteDir), 'Isolated status and site paths required');
@@ -94,7 +105,7 @@ try {
   }
   // Serve the exact page files; never serve the checked-in production config.
   await writeFile(path.join(siteDir, 'chat-config.json'), JSON.stringify({ url: api.origin, publishableKey: config.ANON_KEY }));
-  server = spawn('python3', ['-m', 'http.server', '4173', '--bind', '127.0.0.1', '--directory', siteDir], { stdio: 'ignore' });
+  server = spawn('python3', ['-c', localServer, siteDir, csp], { stdio: 'ignore' });
   for (let i = 0; i < 50; i++) {
     try { if ((await fetch(origin, { redirect: 'error' })).ok) break; } catch {}
     assert(i < 49 && server.exitCode === null, 'Local site server failed');
@@ -102,7 +113,9 @@ try {
   }
   // Keep the actual pinned CDN module and its dependencies, not a client double.
   // HTTP requests are allowed only to the test site, isolated API and read-only
-  // package CDN. WebSockets can connect ONLY to the local Realtime endpoint.
+  // package CDN. The server CSP independently restricts native WebSockets.
+  // Avoid Playwright's WebSocket forwarding proxy during WebKit reloads;
+  // passively observe actual native frames instead.
   async function openClient(engine, viewport, user, label) {
     const browser = await engine.launch({ headless: true });
     browsers.push(browser);
@@ -115,16 +128,26 @@ try {
         (u.origin === 'https://cdn.jsdelivr.net' && u.pathname.startsWith('/npm/') && route.request().method() === 'GET');
       return allowed ? route.continue() : route.abort('blockedbyclient');
     });
-    await context.routeWebSocket('**/*', ws => {
+    const page = await context.newPage();
+    const pending = new Map();
+    const failedRequests = [];
+    // Discard URL queries, headers, raw WebSocket payloads and credentials.
+    const safePath = url => { const u = new URL(url); return u.origin + u.pathname; };
+    page.on('request', request => pending.set(request, safePath(request.url())));
+    page.on('requestfinished', request => pending.delete(request));
+    page.on('requestfailed', request => {
+      pending.delete(request);
+      failedRequests.push({ path: safePath(request.url()), reason: request.failure()?.errorText });
+      if (failedRequests.length > 30) failedRequests.shift();
+    });
+    let unexpectedSocket = false;
+    page.on('websocket', ws => {
       const u = new URL(ws.url());
       if (u.origin !== 'ws://127.0.0.1:54321' || !u.pathname.startsWith('/realtime/v1/')) {
-        ws.close({ code: 1008, reason: 'Only isolated Realtime is permitted' });
+        unexpectedSocket = true;
         return;
       }
-      const upstream = ws.connectToServer();
-      upstream.onMessage(message => {
-        // Forward the unmodified frame. Keep only the test message's body;
-        // never save JWTs, raw socket traffic, or service credentials.
+      ws.on('framereceived', ({ payload: message }) => {
         try {
           const value = JSON.parse(message.toString());
           const payload = Array.isArray(value) ? value[4] : value.payload;
@@ -133,18 +156,23 @@ try {
             frames.push({ body: payload.data.record.body, at: Date.now() });
           }
         } catch {}
-        ws.send(message);
       });
     });
-    const page = await context.newPage();
-    await page.goto(origin + '/chat.html', { waitUntil: 'domcontentloaded' });
+    function verifyPolicy(response) {
+      assert(response && (response.ok() || response.status() === 304), 'Local navigation failed');
+      assert.equal(response.headers()['content-security-policy'], csp, 'Missing isolation policy');
+    }
+    verifyPolicy(await page.goto(origin + '/chat.html', { waitUntil: 'domcontentloaded' }));
     await page.locator('#loginForm').waitFor({ state: 'visible', timeout: 30000 });
     await page.locator('#email').fill(user.email);
     await page.locator('#password').fill(user.password);
     await page.locator('#loginForm button[type=submit], #loginForm button:not([type])').first().click();
     await expect(page.locator('#identity')).toHaveText('Membre autorisé.', { timeout: 30000 });
-    await page.goto(origin + '/', { waitUntil: 'domcontentloaded' });
-    const client = { page, frames, label, user, frame: page.frameLocator('#dragon-chat-frame') };
+    verifyPolicy(await page.goto(origin + '/', { waitUntil: 'domcontentloaded' }));
+    const client = { page, frames, label, user, frame: page.frameLocator('#dragon-chat-frame'),
+      verifyPolicy, assertIsolated: () => assert(!unexpectedSocket, 'Unexpected WebSocket origin'),
+      diagnostics: () => ({ pending: [...pending.values()], failedRequests: [...failedRequests] })
+    };
     await openWidget(client);
     return client;
   }
@@ -176,6 +204,8 @@ try {
     const dbRows = await rows(receiver.user);
     assert(dbRows.ok && dbRows.data.filter(row => row.body === body && row.author_id === sender.user.id).length === 1,
       'Missing or duplicate real Postgres row');
+    sender.assertIsolated();
+    receiver.assertIsolated();
     report.messages.push({ from: sender.label, to: receiver.label, body,
       websocketMs: receiver.frames.find(f => f.body === body).at - start, observedInUiMs: Date.now() - start, count: 1 });
     return body;
@@ -195,10 +225,25 @@ try {
     await assertMessage(client, first, firstOwn);
     await assertMessage(client, second, !firstOwn);
     report.checks[client.label + ' close/reopen persistence'] = true;
-    await client.page.reload({ waitUntil: 'domcontentloaded' });
+    const device = firstOwn ? 'desktop' : 'mobile';
+    await client.page.screenshot({ path: path.join(out, device + '-before-reload.png') });
+    const reloadStart = Date.now();
+    // Same 30-second DOMContentLoaded requirement, real open-widget reload.
+    // On failure, capture sanitized pending requests and keep the red result.
+    try {
+      client.verifyPolicy(await client.page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 }));
+    } catch (error) {
+      report.checks[client.label + ' reload failure'] = {
+        elapsedMs: Date.now() - reloadStart, ...client.diagnostics()
+      };
+      console.error(client.label + ' reload diagnostics:', JSON.stringify(report.checks[client.label + ' reload failure']));
+      await client.page.screenshot({ path: path.join(out, device + '-reload-failure.png'), timeout: 5000 }).catch(() => {});
+      throw error;
+    }
     await openWidget(client);
     await assertMessage(client, first, firstOwn);
     await assertMessage(client, second, !firstOwn);
+    client.assertIsolated();
     report.checks[client.label + ' page reload persistence'] = true;
     await client.page.screenshot({ path: path.join(out, firstOwn ? 'desktop.png' : 'mobile.png') });
   }
