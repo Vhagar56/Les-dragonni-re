@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T04:29:05.948862+00:00",
+  "updatedAt": "2026-12-18T05:25:03.687476+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -1149,12 +1149,12 @@
       "name": "Soldier 5",
       "role": "admin",
       "expLevel": 27,
-      "trophies": 26,
+      "trophies": 257,
       "builderBaseTrophies": 155,
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 106,
-      "weeklyProgress": -224,
+      "weeklyProgress": 7,
       "warStats": {
         "attacks": 7,
         "stars": 17,
