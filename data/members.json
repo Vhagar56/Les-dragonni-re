@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T05:31:11.556252+00:00",
+  "updatedAt": "2026-12-19T06:44:08.869978+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -331,7 +331,7 @@
       "builderBaseTrophies": 2358,
       "townHallLevel": 11,
       "donations": 1090,
-      "donationsReceived": 904,
+      "donationsReceived": 941,
       "weeklyProgress": -99,
       "warStats": {
         "attacks": 1,
@@ -383,36 +383,36 @@
       "trophies": 0,
       "builderBaseTrophies": 1338,
       "townHallLevel": 11,
-      "donations": 390,
+      "donations": 427,
       "donationsReceived": 963,
       "weeklyProgress": -259,
       "warStats": {
-        "attacks": 8,
-        "stars": 20,
+        "attacks": 9,
+        "stars": 21,
         "triples": 6,
-        "destruction": 727,
-        "netStars": 16,
-        "averageStars": 2.5,
-        "averageDestruction": 90.88
+        "destruction": 783,
+        "netStars": 17,
+        "averageStars": 2.33,
+        "averageDestruction": 87.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 6,
-          "stars": 17,
-          "netStars": 13,
+          "attacks": 7,
+          "stars": 18,
+          "netStars": 14,
           "triples": 5,
-          "destruction": 580,
-          "averageStars": 2.83,
-          "averageDestruction": 96.67
+          "destruction": 636,
+          "averageStars": 2.57,
+          "averageDestruction": 90.86
         },
         "month": {
-          "attacks": 8,
-          "stars": 20,
-          "netStars": 16,
+          "attacks": 9,
+          "stars": 21,
+          "netStars": 17,
           "triples": 6,
-          "destruction": 727,
-          "averageStars": 2.5,
-          "averageDestruction": 90.88
+          "destruction": 783,
+          "averageStars": 2.33,
+          "averageDestruction": 87.0
         }
       }
     },
