@@ -1189,6 +1189,30 @@
         "destruction": 100,
         "defender": "#GY2PP92CL",
         "netStars": 3
+      },
+      "22": {
+        "tag": "#R2LRJVLUC",
+        "name": "kyfran89",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2QUQRRCG",
+        "netStars": 3
+      },
+      "21": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GYRU09UG9",
+        "netStars": 3
+      },
+      "23": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 2,
+        "destruction": 83,
+        "defender": "#R8Y8C0GL2",
+        "netStars": 2
       }
     }
   }
