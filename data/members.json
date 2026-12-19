@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T16:31:23.506707+00:00",
+  "updatedAt": "2026-12-19T17:26:38.900468+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -195,7 +195,7 @@
       "trophies": 252,
       "builderBaseTrophies": 2743,
       "townHallLevel": 13,
-      "donations": 3000,
+      "donations": 3035,
       "donationsReceived": 698,
       "weeklyProgress": -86,
       "warStats": {
@@ -575,7 +575,7 @@
       "tag": "#R8CR2GPUC",
       "name": "ZiK180",
       "role": "admin",
-      "expLevel": 82,
+      "expLevel": 83,
       "trophies": 0,
       "builderBaseTrophies": 1408,
       "townHallLevel": 12,
@@ -768,7 +768,7 @@
       "builderBaseTrophies": 1420,
       "townHallLevel": 10,
       "donations": 0,
-      "donationsReceived": 0,
+      "donationsReceived": 35,
       "weeklyProgress": 0
     },
     {
@@ -1011,32 +1011,32 @@
       "donationsReceived": 103,
       "weeklyProgress": -80,
       "warStats": {
-        "attacks": 5,
-        "stars": 13,
-        "triples": 4,
-        "destruction": 449,
+        "attacks": 6,
+        "stars": 16,
+        "triples": 5,
+        "destruction": 549,
         "netStars": 13,
-        "averageStars": 2.6,
-        "averageDestruction": 89.8
+        "averageStars": 2.67,
+        "averageDestruction": 91.5
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 13,
+          "attacks": 6,
+          "stars": 16,
           "netStars": 13,
-          "triples": 4,
-          "destruction": 449,
-          "averageStars": 2.6,
-          "averageDestruction": 89.8
+          "triples": 5,
+          "destruction": 549,
+          "averageStars": 2.67,
+          "averageDestruction": 91.5
         },
         "month": {
-          "attacks": 5,
-          "stars": 13,
+          "attacks": 6,
+          "stars": 16,
           "netStars": 13,
-          "triples": 4,
-          "destruction": 449,
-          "averageStars": 2.6,
-          "averageDestruction": 89.8
+          "triples": 5,
+          "destruction": 549,
+          "averageStars": 2.67,
+          "averageDestruction": 91.5
         }
       }
     },
@@ -1058,7 +1058,7 @@
       "role": "member",
       "expLevel": 33,
       "trophies": 0,
-      "builderBaseTrophies": 1177,
+      "builderBaseTrophies": 1154,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
