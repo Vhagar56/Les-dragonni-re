@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T21:44:26.455513+00:00",
+  "updatedAt": "2026-12-19T22:14:01.860069+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -8,7 +8,7 @@
     "clanPoints": 33800,
     "warWins": 33,
     "warLosses": 6,
-    "warTies": 2
+    "warTies": 3
   },
   "members": [
     {
@@ -129,7 +129,7 @@
       "tag": "#GCU0LJ8VR",
       "name": "LIEUTNANT IAP",
       "role": "admin",
-      "expLevel": 93,
+      "expLevel": 94,
       "trophies": 400,
       "builderBaseTrophies": 1067,
       "townHallLevel": 14,
