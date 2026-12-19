@@ -1173,6 +1173,22 @@
         "destruction": 39,
         "defender": "#R0J80C2QU",
         "netStars": 0
+      },
+      "12": {
+        "tag": "#QLQ90JURJ",
+        "name": "DragoonEight",
+        "stars": 2,
+        "destruction": 78,
+        "defender": "#GQQPJJL8L",
+        "netStars": 2
+      },
+      "11": {
+        "tag": "#Q929VU0GV",
+        "name": "DragoonNine",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GY2PP92CL",
+        "netStars": 3
       }
     }
   }
