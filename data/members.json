@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T11:45:12.472450+00:00",
+  "updatedAt": "2026-12-19T12:17:39.298451+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -57,12 +57,12 @@
       "name": "ACE",
       "role": "admin",
       "expLevel": 177,
-      "trophies": 501,
+      "trophies": 527,
       "builderBaseTrophies": 2930,
       "townHallLevel": 15,
       "donations": 466,
       "donationsReceived": 83,
-      "weeklyProgress": -36,
+      "weeklyProgress": -10,
       "warStats": {
         "attacks": 4,
         "stars": 12,
@@ -424,7 +424,7 @@
       "trophies": 0,
       "builderBaseTrophies": 2417,
       "townHallLevel": 12,
-      "donations": 361,
+      "donations": 381,
       "donationsReceived": 668,
       "weeklyProgress": 0,
       "warStats": {
@@ -460,32 +460,32 @@
       "donationsReceived": 271,
       "weeklyProgress": -91,
       "warStats": {
-        "attacks": 8,
-        "stars": 20,
-        "triples": 6,
-        "destruction": 694,
-        "netStars": 16,
-        "averageStars": 2.5,
-        "averageDestruction": 86.75
+        "attacks": 9,
+        "stars": 23,
+        "triples": 7,
+        "destruction": 794,
+        "netStars": 18,
+        "averageStars": 2.56,
+        "averageDestruction": 88.22
       },
       "warPeriods": {
         "week": {
-          "attacks": 6,
-          "stars": 16,
-          "netStars": 13,
-          "triples": 5,
-          "destruction": 546,
-          "averageStars": 2.67,
-          "averageDestruction": 91.0
+          "attacks": 7,
+          "stars": 19,
+          "netStars": 15,
+          "triples": 6,
+          "destruction": 646,
+          "averageStars": 2.71,
+          "averageDestruction": 92.29
         },
         "month": {
-          "attacks": 8,
-          "stars": 20,
-          "netStars": 16,
-          "triples": 6,
-          "destruction": 694,
-          "averageStars": 2.5,
-          "averageDestruction": 86.75
+          "attacks": 9,
+          "stars": 23,
+          "netStars": 18,
+          "triples": 7,
+          "destruction": 794,
+          "averageStars": 2.56,
+          "averageDestruction": 88.22
         }
       }
     },
@@ -689,32 +689,32 @@
       "donationsReceived": 0,
       "weeklyProgress": 101,
       "warStats": {
-        "attacks": 4,
-        "stars": 12,
+        "attacks": 6,
+        "stars": 16,
         "triples": 4,
-        "destruction": 400,
-        "netStars": 12,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
+        "destruction": 547,
+        "netStars": 15,
+        "averageStars": 2.67,
+        "averageDestruction": 91.17
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 12,
-          "netStars": 12,
+          "attacks": 6,
+          "stars": 16,
+          "netStars": 15,
           "triples": 4,
-          "destruction": 400,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "destruction": 547,
+          "averageStars": 2.67,
+          "averageDestruction": 91.17
         },
         "month": {
-          "attacks": 4,
-          "stars": 12,
-          "netStars": 12,
+          "attacks": 6,
+          "stars": 16,
+          "netStars": 15,
           "triples": 4,
-          "destruction": 400,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "destruction": 547,
+          "averageStars": 2.67,
+          "averageDestruction": 91.17
         }
       }
     },
@@ -1257,12 +1257,12 @@
       "name": "noam",
       "role": "member",
       "expLevel": 35,
-      "trophies": 97,
+      "trophies": 100,
       "builderBaseTrophies": 1010,
       "townHallLevel": 7,
       "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": -190,
+      "donationsReceived": 20,
+      "weeklyProgress": -187,
       "warStats": {
         "attacks": 4,
         "stars": 4,
