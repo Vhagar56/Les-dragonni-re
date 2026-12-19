@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T08:22:43.168510+00:00",
+  "updatedAt": "2026-12-19T09:17:26.591743+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -179,7 +179,7 @@
       "tag": "#R8PCYGJVV",
       "name": "Selfoss",
       "role": "admin",
-      "expLevel": 65,
+      "expLevel": 67,
       "trophies": 0,
       "builderBaseTrophies": 1376,
       "townHallLevel": 16,
@@ -275,7 +275,7 @@
       "role": "coLeader",
       "expLevel": 120,
       "trophies": 0,
-      "builderBaseTrophies": 2203,
+      "builderBaseTrophies": 2115,
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
@@ -1058,7 +1058,7 @@
       "role": "member",
       "expLevel": 33,
       "trophies": 0,
-      "builderBaseTrophies": 1160,
+      "builderBaseTrophies": 1177,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
