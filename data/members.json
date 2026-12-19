@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T09:17:26.591743+00:00",
+  "updatedAt": "2026-12-19T10:14:41.402675+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -199,32 +199,32 @@
       "donationsReceived": 698,
       "weeklyProgress": -86,
       "warStats": {
-        "attacks": 6,
-        "stars": 16,
-        "triples": 4,
-        "destruction": 554,
-        "netStars": 14,
-        "averageStars": 2.67,
-        "averageDestruction": 92.33
+        "attacks": 7,
+        "stars": 19,
+        "triples": 5,
+        "destruction": 654,
+        "netStars": 17,
+        "averageStars": 2.71,
+        "averageDestruction": 93.43
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 11,
-          "netStars": 11,
-          "triples": 3,
-          "destruction": 379,
-          "averageStars": 2.75,
-          "averageDestruction": 94.75
-        },
-        "month": {
-          "attacks": 6,
-          "stars": 16,
+          "attacks": 5,
+          "stars": 14,
           "netStars": 14,
           "triples": 4,
-          "destruction": 554,
-          "averageStars": 2.67,
-          "averageDestruction": 92.33
+          "destruction": 479,
+          "averageStars": 2.8,
+          "averageDestruction": 95.8
+        },
+        "month": {
+          "attacks": 7,
+          "stars": 19,
+          "netStars": 17,
+          "triples": 5,
+          "destruction": 654,
+          "averageStars": 2.71,
+          "averageDestruction": 93.43
         }
       }
     },
@@ -922,9 +922,9 @@
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "member",
-      "expLevel": 66,
+      "expLevel": 67,
       "trophies": 268,
-      "builderBaseTrophies": 2035,
+      "builderBaseTrophies": 1993,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 31,
