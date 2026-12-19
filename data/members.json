@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-19T13:25:00.780170+00:00",
+  "updatedAt": "2026-12-19T14:13:48.919121+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 44,
-    "clanPoints": 33800,
+    "members": 43,
+    "clanPoints": 32100,
     "warWins": 33,
     "warLosses": 6,
     "warTies": 2
@@ -131,47 +131,6 @@
           "destruction": 517,
           "averageStars": 2.33,
           "averageDestruction": 86.17
-        }
-      }
-    },
-    {
-      "tag": "#GCU0LJ8VR",
-      "name": "LIEUTNANT IAP",
-      "role": "admin",
-      "expLevel": 93,
-      "trophies": 400,
-      "builderBaseTrophies": 1067,
-      "townHallLevel": 14,
-      "donations": 78,
-      "donationsReceived": 115,
-      "weeklyProgress": 11,
-      "warStats": {
-        "attacks": 6,
-        "stars": 17,
-        "triples": 5,
-        "destruction": 587,
-        "netStars": 15,
-        "averageStars": 2.83,
-        "averageDestruction": 97.83
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 6,
-          "stars": 17,
-          "netStars": 15,
-          "triples": 5,
-          "destruction": 587,
-          "averageStars": 2.83,
-          "averageDestruction": 97.83
-        },
-        "month": {
-          "attacks": 6,
-          "stars": 17,
-          "netStars": 15,
-          "triples": 5,
-          "destruction": 587,
-          "averageStars": 2.83,
-          "averageDestruction": 97.83
         }
       }
     },
@@ -1257,12 +1216,12 @@
       "name": "noam",
       "role": "member",
       "expLevel": 35,
-      "trophies": 100,
-      "builderBaseTrophies": 1010,
+      "trophies": 110,
+      "builderBaseTrophies": 966,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
-      "weeklyProgress": -187,
+      "weeklyProgress": -177,
       "warStats": {
         "attacks": 4,
         "stars": 4,
