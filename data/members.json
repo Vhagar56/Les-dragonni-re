@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T08:36:20.505632+00:00",
+  "updatedAt": "2026-12-19T09:33:36.226411+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -275,7 +275,7 @@
       "role": "coLeader",
       "expLevel": 120,
       "trophies": 0,
-      "builderBaseTrophies": 2203,
+      "builderBaseTrophies": 2115,
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
@@ -922,7 +922,7 @@
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "member",
-      "expLevel": 66,
+      "expLevel": 67,
       "trophies": 268,
       "builderBaseTrophies": 2035,
       "townHallLevel": 9,
