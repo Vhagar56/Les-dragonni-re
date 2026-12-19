@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T14:51:05.918523+00:00",
+  "updatedAt": "2026-12-19T15:45:35.946689+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -137,7 +137,7 @@
     {
       "tag": "#GCU0LJ8VR",
       "name": "LIEUTNANT IAP",
-      "role": "member",
+      "role": "admin",
       "expLevel": 93,
       "trophies": 400,
       "builderBaseTrophies": 1067,
@@ -328,7 +328,7 @@
       "role": "admin",
       "expLevel": 97,
       "trophies": 125,
-      "builderBaseTrophies": 2368,
+      "builderBaseTrophies": 2375,
       "townHallLevel": 11,
       "donations": 1090,
       "donationsReceived": 1105,
@@ -921,7 +921,7 @@
     {
       "tag": "#GUV08QJP9",
       "name": "Chooki",
-      "role": "member",
+      "role": "admin",
       "expLevel": 67,
       "trophies": 268,
       "builderBaseTrophies": 1993,
@@ -1112,7 +1112,7 @@
       "expLevel": 38,
       "trophies": 0,
       "builderBaseTrophies": 750,
-      "townHallLevel": 8,
+      "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": -69
@@ -1258,7 +1258,7 @@
       "role": "member",
       "expLevel": 35,
       "trophies": 110,
-      "builderBaseTrophies": 966,
+      "builderBaseTrophies": 999,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
