@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-19T14:13:48.919121+00:00",
+  "updatedAt": "2026-12-19T14:51:05.918523+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 43,
-    "clanPoints": 32100,
+    "members": 44,
+    "clanPoints": 33800,
     "warWins": 33,
     "warLosses": 6,
     "warTies": 2
@@ -105,32 +105,73 @@
       "donationsReceived": 984,
       "weeklyProgress": -173,
       "warStats": {
-        "attacks": 6,
-        "stars": 14,
-        "triples": 2,
-        "destruction": 517,
-        "netStars": 11,
-        "averageStars": 2.33,
-        "averageDestruction": 86.17
+        "attacks": 8,
+        "stars": 20,
+        "triples": 4,
+        "destruction": 717,
+        "netStars": 13,
+        "averageStars": 2.5,
+        "averageDestruction": 89.62
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 10,
-          "netStars": 7,
-          "triples": 2,
-          "destruction": 340,
-          "averageStars": 2.5,
-          "averageDestruction": 85.0
+          "attacks": 6,
+          "stars": 16,
+          "netStars": 9,
+          "triples": 4,
+          "destruction": 540,
+          "averageStars": 2.67,
+          "averageDestruction": 90.0
         },
         "month": {
-          "attacks": 6,
-          "stars": 14,
-          "netStars": 11,
-          "triples": 2,
-          "destruction": 517,
-          "averageStars": 2.33,
-          "averageDestruction": 86.17
+          "attacks": 8,
+          "stars": 20,
+          "netStars": 13,
+          "triples": 4,
+          "destruction": 717,
+          "averageStars": 2.5,
+          "averageDestruction": 89.62
+        }
+      }
+    },
+    {
+      "tag": "#GCU0LJ8VR",
+      "name": "LIEUTNANT IAP",
+      "role": "member",
+      "expLevel": 93,
+      "trophies": 400,
+      "builderBaseTrophies": 1067,
+      "townHallLevel": 14,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": 11,
+      "warStats": {
+        "attacks": 8,
+        "stars": 23,
+        "triples": 7,
+        "destruction": 787,
+        "netStars": 21,
+        "averageStars": 2.88,
+        "averageDestruction": 98.38
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 8,
+          "stars": 23,
+          "netStars": 21,
+          "triples": 7,
+          "destruction": 787,
+          "averageStars": 2.88,
+          "averageDestruction": 98.38
+        },
+        "month": {
+          "attacks": 8,
+          "stars": 23,
+          "netStars": 21,
+          "triples": 7,
+          "destruction": 787,
+          "averageStars": 2.88,
+          "averageDestruction": 98.38
         }
       }
     },
