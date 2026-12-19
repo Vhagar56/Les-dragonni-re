@@ -1261,6 +1261,118 @@
         "destruction": 100,
         "defender": "#QPY0P9CP0",
         "netStars": 3
+      },
+      "45": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GVR80GJG2",
+        "netStars": 3
+      },
+      "48": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LJUVY0CP9",
+        "netStars": 3
+      },
+      "46": {
+        "tag": "#QPGUUVGL2",
+        "name": "DragoonTen",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R0J80C2QU",
+        "netStars": 3
+      },
+      "52": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QCLLG9VYR",
+        "netStars": 3
+      },
+      "53": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R0U0LQ28J",
+        "netStars": 3
+      },
+      "39": {
+        "tag": "#R2LRJVLUC",
+        "name": "kyfran89",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GUL9JU29G",
+        "netStars": 3
+      },
+      "40": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GR9QVQUJU",
+        "netStars": 3
+      },
+      "41": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8R8YCLPQ",
+        "netStars": 3
+      },
+      "42": {
+        "tag": "#QGRGUQP8Q",
+        "name": "DragoonEleven",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GQQPJJL8L",
+        "netStars": 1
+      },
+      "43": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 1,
+        "destruction": 50,
+        "defender": "#RYQRUVP08",
+        "netStars": 1
+      },
+      "47": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 0,
+        "destruction": 48,
+        "defender": "#QCLLG9VYR",
+        "netStars": 0
+      },
+      "44": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R0JURCQPC",
+        "netStars": 3
+      },
+      "50": {
+        "tag": "#Q929VU0GV",
+        "name": "DragoonNine",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RYQRUVP08",
+        "netStars": 2
+      },
+      "60": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 1,
+        "destruction": 80,
+        "defender": "#GYYG82QY8",
+        "netStars": 0
       }
     }
   }
