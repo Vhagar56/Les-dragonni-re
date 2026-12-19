@@ -1365,6 +1365,22 @@
         "destruction": 100,
         "defender": "#RYQRUVP08",
         "netStars": 2
+      },
+      "61": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GYYG82QY8",
+        "netStars": 2
+      },
+      "60": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 1,
+        "destruction": 80,
+        "defender": "#GYYG82QY8",
+        "netStars": 0
       }
     }
   }
