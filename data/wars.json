@@ -1445,6 +1445,14 @@
         "destruction": 100,
         "defender": "#GQGPCC88U",
         "netStars": 1
+      },
+      "75": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 2,
+        "destruction": 86,
+        "defender": "#QPY0P9CP0",
+        "netStars": 0
       }
     }
   }
