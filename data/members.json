@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T07:44:01.527392+00:00",
+  "updatedAt": "2026-12-19T08:36:20.505632+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -102,7 +102,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 385,
-      "donationsReceived": 939,
+      "donationsReceived": 984,
       "weeklyProgress": -173,
       "warStats": {
         "attacks": 6,
@@ -179,7 +179,7 @@
       "tag": "#R8PCYGJVV",
       "name": "Selfoss",
       "role": "admin",
-      "expLevel": 65,
+      "expLevel": 67,
       "trophies": 0,
       "builderBaseTrophies": 1376,
       "townHallLevel": 16,
@@ -843,35 +843,35 @@
       "expLevel": 65,
       "trophies": 282,
       "builderBaseTrophies": 1552,
-      "townHallLevel": 9,
-      "donations": 289,
+      "townHallLevel": 10,
+      "donations": 334,
       "donationsReceived": 217,
       "weeklyProgress": -6,
       "warStats": {
-        "attacks": 3,
-        "stars": 9,
-        "triples": 3,
-        "destruction": 300,
-        "netStars": 6,
+        "attacks": 4,
+        "stars": 12,
+        "triples": 4,
+        "destruction": 400,
+        "netStars": 9,
         "averageStars": 3.0,
         "averageDestruction": 100.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 3,
-          "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
           "attacks": 3,
           "stars": 9,
           "netStars": 6,
           "triples": 3,
           "destruction": 300,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 4,
+          "stars": 12,
+          "netStars": 9,
+          "triples": 4,
+          "destruction": 400,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
@@ -1058,7 +1058,7 @@
       "role": "member",
       "expLevel": 33,
       "trophies": 0,
-      "builderBaseTrophies": 1121,
+      "builderBaseTrophies": 1177,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,

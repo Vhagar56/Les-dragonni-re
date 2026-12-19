@@ -1229,6 +1229,14 @@
         "destruction": 100,
         "defender": "#R8Y8C0GL2",
         "netStars": 1
+      },
+      "33": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QCCUYR999",
+        "netStars": 3
       }
     }
   }
