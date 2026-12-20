@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T10:46:37.377788+00:00",
+  "updatedAt": "2026-12-20T11:45:21.779548+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -61,7 +61,7 @@
       "builderBaseTrophies": 2930,
       "townHallLevel": 15,
       "donations": 496,
-      "donationsReceived": 83,
+      "donationsReceived": 166,
       "weeklyProgress": -10,
       "warStats": {
         "attacks": 4,
@@ -186,7 +186,7 @@
       "trophies": 252,
       "builderBaseTrophies": 2743,
       "townHallLevel": 13,
-      "donations": 3260,
+      "donations": 3290,
       "donationsReceived": 698,
       "weeklyProgress": -86,
       "warStats": {
@@ -362,7 +362,7 @@
       "trophies": 155,
       "builderBaseTrophies": 2395,
       "townHallLevel": 11,
-      "donations": 1090,
+      "donations": 1143,
       "donationsReceived": 1172,
       "weeklyProgress": -59,
       "warStats": {
