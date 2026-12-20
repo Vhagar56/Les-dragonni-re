@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-20T22:41:47.844974+00:00",
+  "updatedAt": "2026-12-20T23:35:21.948479+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 45,
+    "members": 46,
     "clanPoints": 34200,
     "warWins": 33,
     "warLosses": 6,
@@ -16,12 +16,12 @@
       "name": "zoran",
       "role": "admin",
       "expLevel": 209,
-      "trophies": 67,
+      "trophies": 77,
       "builderBaseTrophies": 3094,
       "townHallLevel": 16,
       "donations": 1153,
       "donationsReceived": 675,
-      "weeklyProgress": -378,
+      "weeklyProgress": -368,
       "warStats": {
         "attacks": 10,
         "stars": 26,
@@ -1041,6 +1041,17 @@
           "averageDestruction": 91.5
         }
       }
+    },
+    {
+      "tag": "#GCY8PRV8P",
+      "name": "T.E.A",
+      "role": "member",
+      "expLevel": 49,
+      "trophies": 30,
+      "builderBaseTrophies": 789,
+      "townHallLevel": 9,
+      "donations": 0,
+      "donationsReceived": 0
     },
     {
       "tag": "#R9VYRQUY9",
