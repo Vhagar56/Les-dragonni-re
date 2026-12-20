@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T15:50:32.374635+00:00",
+  "updatedAt": "2026-12-20T17:00:42.638054+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -751,18 +751,6 @@
       }
     },
     {
-      "tag": "#GUU9R9GJP",
-      "name": "maël",
-      "role": "admin",
-      "expLevel": 63,
-      "trophies": 0,
-      "builderBaseTrophies": 1420,
-      "townHallLevel": 10,
-      "donations": 0,
-      "donationsReceived": 35,
-      "weeklyProgress": 0
-    },
-    {
       "tag": "#QPGUUVGL2",
       "name": "DragoonTen",
       "role": "admin",
@@ -869,6 +857,18 @@
       }
     },
     {
+      "tag": "#GUU9R9GJP",
+      "name": "maël",
+      "role": "admin",
+      "expLevel": 63,
+      "trophies": 0,
+      "builderBaseTrophies": 1420,
+      "townHallLevel": 10,
+      "donations": 0,
+      "donationsReceived": 35,
+      "weeklyProgress": 0
+    },
+    {
       "tag": "#Q929VU0GV",
       "name": "DragoonNine",
       "role": "admin",
@@ -915,7 +915,7 @@
       "role": "admin",
       "expLevel": 68,
       "trophies": 268,
-      "builderBaseTrophies": 2191,
+      "builderBaseTrophies": 2166,
       "townHallLevel": 9,
       "donations": 37,
       "donationsReceived": 31,
@@ -1237,7 +1237,7 @@
       "role": "member",
       "expLevel": 35,
       "trophies": 110,
-      "builderBaseTrophies": 950,
+      "builderBaseTrophies": 907,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
