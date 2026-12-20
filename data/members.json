@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-20T21:00:30.305579+00:00",
+  "updatedAt": "2026-12-20T21:04:34.884493+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 44,
-    "clanPoints": 33700,
+    "members": 43,
+    "clanPoints": 31800,
     "warWins": 33,
     "warLosses": 6,
     "warTies": 3
@@ -49,38 +49,6 @@
           "destruction": 964,
           "averageStars": 2.6,
           "averageDestruction": 96.4
-        }
-      }
-    },
-    {
-      "tag": "#9RP0PQYRY",
-      "name": "ACE",
-      "role": "admin",
-      "expLevel": 177,
-      "trophies": 527,
-      "builderBaseTrophies": 2945,
-      "townHallLevel": 15,
-      "donations": 496,
-      "donationsReceived": 166,
-      "weeklyProgress": -10,
-      "warStats": {
-        "attacks": 4,
-        "stars": 12,
-        "triples": 4,
-        "destruction": 400,
-        "netStars": 10,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
-      },
-      "warPeriods": {
-        "month": {
-          "attacks": 4,
-          "stars": 12,
-          "netStars": 10,
-          "triples": 4,
-          "destruction": 400,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
         }
       }
     },
