@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T20:48:36.054446+00:00",
+  "updatedAt": "2026-12-20T21:43:26.212418+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -55,13 +55,13 @@
     {
       "tag": "#9RP0PQYRY",
       "name": "ACE",
-      "role": "admin",
+      "role": "member",
       "expLevel": 177,
       "trophies": 527,
       "builderBaseTrophies": 2945,
       "townHallLevel": 15,
-      "donations": 496,
-      "donationsReceived": 166,
+      "donations": 0,
+      "donationsReceived": 0,
       "weeklyProgress": -10,
       "warStats": {
         "attacks": 4,
@@ -186,7 +186,7 @@
       "trophies": 252,
       "builderBaseTrophies": 2743,
       "townHallLevel": 13,
-      "donations": 3290,
+      "donations": 3356,
       "donationsReceived": 698,
       "weeklyProgress": -86,
       "warStats": {
@@ -579,12 +579,12 @@
       "name": "Caraxès",
       "role": "admin",
       "expLevel": 70,
-      "trophies": 168,
+      "trophies": 248,
       "builderBaseTrophies": 1197,
       "townHallLevel": 10,
       "donations": 64,
-      "donationsReceived": 298,
-      "weeklyProgress": -4,
+      "donationsReceived": 364,
+      "weeklyProgress": 76,
       "warStats": {
         "attacks": 8,
         "stars": 21,
@@ -915,7 +915,7 @@
       "role": "admin",
       "expLevel": 68,
       "trophies": 268,
-      "builderBaseTrophies": 2166,
+      "builderBaseTrophies": 2184,
       "townHallLevel": 9,
       "donations": 37,
       "donationsReceived": 31,
