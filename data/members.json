@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T09:31:47.170899+00:00",
+  "updatedAt": "2026-12-20T10:28:50.576274+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -266,7 +266,7 @@
       "role": "coLeader",
       "expLevel": 120,
       "trophies": 0,
-      "builderBaseTrophies": 2115,
+      "builderBaseTrophies": 2065,
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
@@ -358,9 +358,9 @@
       "tag": "#R2LRJVLUC",
       "name": "kyfran89",
       "role": "admin",
-      "expLevel": 97,
+      "expLevel": 98,
       "trophies": 155,
-      "builderBaseTrophies": 2403,
+      "builderBaseTrophies": 2366,
       "townHallLevel": 11,
       "donations": 1090,
       "donationsReceived": 1172,
@@ -488,7 +488,7 @@
       "trophies": 234,
       "builderBaseTrophies": 2245,
       "townHallLevel": 11,
-      "donations": 36,
+      "donations": 56,
       "donationsReceived": 266,
       "weeklyProgress": -4,
       "warStats": {
@@ -913,9 +913,9 @@
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "admin",
-      "expLevel": 67,
+      "expLevel": 68,
       "trophies": 268,
-      "builderBaseTrophies": 2064,
+      "builderBaseTrophies": 2087,
       "townHallLevel": 9,
       "donations": 37,
       "donationsReceived": 31,
@@ -1032,22 +1032,10 @@
       }
     },
     {
-      "tag": "#R8Q9GQLUL",
-      "name": "Rama>TH7",
-      "role": "admin",
-      "expLevel": 37,
-      "trophies": 0,
-      "builderBaseTrophies": 0,
-      "townHallLevel": 7,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": 0
-    },
-    {
       "tag": "#R9VYRQUY9",
       "name": "ilhomaslam",
       "role": "member",
-      "expLevel": 33,
+      "expLevel": 34,
       "trophies": 0,
       "builderBaseTrophies": 1155,
       "townHallLevel": 9,
@@ -1283,6 +1271,18 @@
           "averageDestruction": 56.5
         }
       }
+    },
+    {
+      "tag": "#R8Q9GQLUL",
+      "name": "Rama>TH7",
+      "role": "admin",
+      "expLevel": 37,
+      "trophies": 0,
+      "builderBaseTrophies": 0,
+      "townHallLevel": 7,
+      "donations": 0,
+      "donationsReceived": 20,
+      "weeklyProgress": 0
     },
     {
       "tag": "#QLRP2C0RG",
