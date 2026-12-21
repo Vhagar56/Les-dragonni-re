@@ -1490,6 +1490,14 @@
         "destruction": 100,
         "defender": "#R2VU0UVL2",
         "netStars": 3
+      },
+      "29": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GJ9CG8J8C",
+        "netStars": 3
       }
     }
   }
