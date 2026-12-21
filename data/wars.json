@@ -1674,6 +1674,30 @@
         "destruction": 89,
         "defender": "#PQ82RGQJ8",
         "netStars": 2
+      },
+      "61": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#PQ82RGQJ8",
+        "netStars": 1
+      },
+      "57": {
+        "tag": "#GJ8JG2PU2",
+        "name": "Drakkaris",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R0L9QLJJ9",
+        "netStars": 3
+      },
+      "63": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RY99VY9CG",
+        "netStars": 3
       }
     }
   }
