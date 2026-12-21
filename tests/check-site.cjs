@@ -19,3 +19,5 @@ const moduleCode=chat.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
 new vm.Script('(async()=>{'+moduleCode.replace(/^import .*;$/m,'')+'})',{filename:'chat.js'});
 assert(chat.includes('p.textContent=m.body'),'Messages non échappés');
 console.log('Chat, administration et performances : contrôles statiques OK');
+
+require("./check-member-dashboard.cjs");

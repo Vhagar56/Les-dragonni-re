@@ -70,6 +70,7 @@ for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960]]){
   await expect(page).toHaveURL('http://127.0.0.1:8000/chat.html#inscription');
   await expect(page.locator('html')).toHaveClass(/registration-mode/);
   await expect(page.locator('#signupForm')).toBeVisible();
+  await expect(page.locator('#dragon-chat-toggle')).toBeHidden();
   await expect(page.locator('#loginForm')).toBeHidden();
   await expect(page.locator('.registration-aside')).toBeVisible();
   await expect(page.locator('.registration-visual')).toHaveCSS('background-image', /\/assets\/feu-givre-dragonniers\.webp/);
@@ -95,14 +96,23 @@ for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960]]){
   expect(errors).toEqual([]);
  });
 }
-test('Inscription : une session membre existante conserve le salon',async({page,context})=>{
+test('Inscription : une session membre existante retrouve son quartier général et le tchat flottant',async({page,context})=>{
  await isolateSignup(context);
  await page.addInitScript(()=>{window.__recetteMember=true});
  await page.goto('http://127.0.0.1:8000/chat.html#inscription');
  await expect(page.locator('#room')).toBeVisible();
  await expect(page.locator('#signupPanel')).toBeHidden();
  await expect(page.locator('html')).not.toHaveClass(/registration-mode/);
- await expect(page.locator('#send')).toBeVisible();
+ await expect(page.locator('#member-dashboard')).toBeVisible();
+ await expect(page.locator('#send')).toBeHidden();
+ await expect(page.locator('#dragon-chat-toggle')).toBeVisible();
+ await page.locator('#dragon-chat-toggle').click();
+ const chat=page.frameLocator('#dragon-chat-frame');
+ await expect(chat.locator('#send')).toBeVisible();
+ await expect(chat.locator('#member-dashboard')).toBeHidden();
+ await expect(chat.locator('#dragon-chat-toggle')).toHaveCount(0);
+ await page.locator('#dragon-chat-close').click();
+ await expect(page.locator('#dragon-chat-panel')).toBeHidden();
 });
 
 // Régression du signalement utilisateur : le lien Espace membre ne doit pas revenir à l'accueil.
@@ -150,4 +160,44 @@ test('Navigation mobile : le menu ne déclenche pas la lecture automatique',asyn
  await expect(page).toHaveURL('http://127.0.0.1:8000/chat.html');
  await expect(page.locator('#loginForm')).toBeVisible();
  expect(await attempts()).toBe(2);
+});
+
+// Composition hivernale validée : préserver la présence du blason et le cadrage,
+// masquer uniquement la pastille, sans débordement à la transition de breakpoint.
+for (const [width,height] of [[320,740],[390,844],[430,932],[650,900],[651,900],[1440,960]]) {
+ test('Accueil hivernal : blason et pastille — '+width+' px', async ({page,context},info) => {
+  await isolateSignup(context);
+  await page.setViewportSize({width,height});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.clock.setFixedTime(new Date('2026-12-21T12:00:00Z'));
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:8000/');
+  await expect(page.locator('body')).toHaveClass(/\bwinter\b/);
+  const crest=page.locator('#accueil .hero-crest');
+  await expect(crest).toHaveClass(/\bwinter-crest\b/);
+  await expect(crest).toBeVisible();
+  await expect(page.locator('#accueil .winter-label')).toHaveCSS('visibility','hidden');
+  await expect.poll(()=>crest.evaluate(e=>e.complete&&e.naturalWidth>0&&e.currentSrc.endsWith('/assets/blason-hiver.webp'))).toBeTruthy();
+  const expected=width<=650?Math.min(250,Math.max(190,width*.52)):Math.min(300,Math.max(170,width*.24));
+  const layout=await crest.evaluate(e=>{const r=e.getBoundingClientRect();const title=document.querySelector('#accueil h1').getBoundingClientRect();return {width:r.width,left:r.left,right:r.right,bottom:r.bottom,titleTop:title.top,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}});
+  expect(Math.abs(layout.width-expected)).toBeLessThanOrEqual(1);
+  expect(layout.left).toBeGreaterThanOrEqual(0);
+  expect(layout.right).toBeLessThanOrEqual(layout.viewport+1);
+  expect(layout.bottom).toBeLessThanOrEqual(layout.titleTop+1);
+  expect(layout.scrollWidth).toBeLessThanOrEqual(layout.viewport+1);
+  await expect(page.locator('#clan-audio-toggle')).toBeVisible();
+  await expect(page.locator('#dragon-chat-toggle')).toBeVisible();
+  await page.screenshot({path:info.outputPath('accueil-hiver-'+width+'.png')});
+  expect(errors).toEqual([]);
+ });
+}
+
+test('Accueil hors saison : blason normal conservé',async({page,context})=>{
+ await isolateSignup(context);
+ await page.setViewportSize({width:390,height:844});
+ await page.clock.setFixedTime(new Date('2027-01-08T12:00:00Z'));
+ await page.goto('http://127.0.0.1:8000/');
+ await expect(page.locator('body')).not.toHaveClass(/\bwinter\b/);
+ await expect(page.locator('#accueil .hero-crest')).not.toHaveClass(/\bwinter-crest\b/);
+ await expect.poll(()=>page.locator('#accueil .hero-crest').evaluate(e=>e.complete&&e.naturalWidth>0&&e.currentSrc.endsWith('/assets/dragon-crest.svg'))).toBeTruthy();
 });

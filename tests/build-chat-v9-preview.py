@@ -9,6 +9,9 @@ stub=re.search(r"body: memberMode \? `(.*?)` : `(.*?)`",test,re.S)
 assert stub
 # Exact app source; only adapt environment for the offline, sandboxed preview.
 chat=chat.replace('<link rel="stylesheet" href="./assets/feu-givre.css">','<style>'+css+'</style>')
+member_css=p/'assets/member-dashboard.css'
+if member_css.exists():
+    chat=chat.replace('<link rel="stylesheet" href="./assets/member-dashboard.css">','<style>'+member_css.read_text()+'</style>')
 chat=chat.replace('<meta charset="utf-8">','<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'">')
 chat=re.sub(r'new URLSearchParams\(location.search\).get\((?:"widget"|\'widget\')\)===["\']1["\']&&window.parent!==window','window.parent!==window',chat)
 assert 'new URLSearchParams(location.search).get' not in chat

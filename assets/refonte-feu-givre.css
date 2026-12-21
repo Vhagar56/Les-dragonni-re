@@ -285,3 +285,27 @@ body:not(.chat-page) #playerDialog #playerTitle{color:#f2dfb6;font-size:clamp(23
  body:not(.chat-page) .hero>.btn:not(.secondary-cta){grid-column:1;justify-self:end}
  body:not(.chat-page) .hero>.btn.secondary-cta{grid-column:2;justify-self:start}
 }
+
+/* Blason de l'accueil : retrouver la présence de l'illustration d'origine.
+   La composition place le blason hivernal devant le château, sans toucher
+   à la navigation, aux données ni aux autres pages. */
+body:not(.chat-page).winter .hero .hero-crest.winter-crest{
+  width:clamp(170px,24vw,300px);
+  max-width:min(85vw,300px);
+  height:auto;
+  margin-inline:auto;
+}
+@media(min-width:651px){
+  body:not(.chat-page).winter .hero{padding-top:clamp(190px,32vw,520px)}
+}
+@media(max-width:650px){
+  body:not(.chat-page).winter .hero{padding-top:clamp(86px,31vw,200px)}
+  body:not(.chat-page).winter .hero .hero-crest.winter-crest{
+    width:clamp(190px,52vw,250px);
+    max-width:calc(100vw - 48px);
+    margin-bottom:8px;
+  }
+}
+
+/* Supprimer la pastille saisonnière du visuel, sans déplacer le blason. */
+body:not(.chat-page).winter #accueil .winter-label{visibility:hidden;pointer-events:none}

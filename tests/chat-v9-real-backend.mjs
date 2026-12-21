@@ -140,13 +140,15 @@ try {
       failedRequests.push({ path: safePath(request.url()), reason: request.failure()?.errorText });
       if (failedRequests.length > 30) failedRequests.shift();
     });
-    let unexpectedSocket = false;
+    let unexpectedSocket = false, realtimeSockets = 0, messageRequests = 0;
+    page.on('request', request => { if(new URL(request.url()).pathname === '/rest/v1/chat_messages') messageRequests++; });
     page.on('websocket', ws => {
       const u = new URL(ws.url());
       if (u.origin !== 'ws://127.0.0.1:54321' || !u.pathname.startsWith('/realtime/v1/')) {
         unexpectedSocket = true;
         return;
       }
+      realtimeSockets++;
       ws.on('framereceived', ({ payload: message }) => {
         try {
           const value = JSON.parse(message.toString());
@@ -168,7 +170,16 @@ try {
     await page.locator('#password').fill(user.password);
     await page.locator('#loginForm button[type=submit], #loginForm button:not([type])').first().click();
     await expect(page.locator('#identity')).toHaveText('Membre autorisé.', { timeout: 30000 });
-    verifyPolicy(await page.goto(origin + '/', { waitUntil: 'domcontentloaded' }));
+    await expect(page.locator('#member-dashboard')).toBeVisible();
+    await expect(page.locator('#send button')).toBeEnabled(); // account load has completed
+    await expect(page.locator('#send')).toBeHidden();
+    await expect(page.locator('#messages')).toBeHidden();
+    await expect(page.locator('#member-moderation-feed')).toBeHidden();
+    assert.equal(messageRequests,0,'Member dashboard must not fetch conversation');
+    assert.equal(realtimeSockets,0,'Member dashboard must not subscribe to the conversation');
+    report.checks[label+' member dashboard has no conversation traffic']=true;
+    // Test both real launch locations: desktop home and mobile member dashboard.
+    if(viewport.width>650)verifyPolicy(await page.goto(origin + '/', { waitUntil: 'domcontentloaded' }));
     const client = { page, frames, label, user, frame: page.frameLocator('#dragon-chat-frame'),
       verifyPolicy, assertIsolated: () => assert(!unexpectedSocket, 'Unexpected WebSocket origin'),
       diagnostics: () => ({ pending: [...pending.values()], failedRequests: [...failedRequests] })

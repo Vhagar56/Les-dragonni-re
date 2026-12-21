@@ -67,7 +67,9 @@ test('Inscription : le tag prérempli est vérifié automatiquement après confi
  export const getCalls=()=>calls;
  `}));
  await page.goto('http://127.0.0.1:8000/chat.html');
- await expect(page.locator('#send')).toBeVisible();
+ await expect(page.locator('#member-dashboard')).toBeVisible();
+ await expect(page.locator('#send')).toBeHidden();
+ await expect(page.locator('#dragon-chat-toggle')).toBeVisible();
  await expect(page.locator('#joinRequest')).toBeHidden();
  await expect(page.locator('#identity')).toContainText('Membre autorisé');
  expect(errors).toEqual([]);
@@ -88,7 +90,9 @@ test('Inscription : un tag reconnu est vérifié automatiquement après confirma
  `}));
  await page.goto('http://127.0.0.1:8000/chat.html');
  await expect(page.locator('#joinRequest')).toBeHidden();
- await expect(page.locator('#send')).toBeVisible();
+ await expect(page.locator('#member-dashboard')).toBeVisible();
+ await expect(page.locator('#send')).toBeHidden();
+ await expect(page.locator('#dragon-chat-toggle')).toBeVisible();
  await expect(page.locator('#signupForm')).toBeHidden();
  await expect(page.locator('#playerTag')).toHaveCount(0);
  await expect(page.locator('#joinRequestForm')).toHaveCount(0);
@@ -100,10 +104,24 @@ test('Chat : interface '+role,async({page})=>{
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const uid='11111111-1111-4111-8111-111111111111';
 await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://example.invalid',publishableKey:'test'}}));
-await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`export function createClient(){const uid='${uid}';const role='${role}';return {auth:{getUser:async()=>({data:{user:{id:uid}}})},rpc:async n=>({data:n==='is_chat_member'||(n==='is_chat_admin'&&role==='owner')||(n==='is_chat_moderator'&&role==='moderator')}),from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null}),then:(resolve)=>resolve({data:[]})};return q}}}`}));
+await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`export function createClient(){const uid='${uid}';const role='${role}';window.__roleReads=0;return {auth:{getUser:async()=>({data:{user:{id:uid}}})},rpc:async n=>({data:n==='is_chat_member'||(n==='is_chat_admin'&&role==='owner')||(n==='is_chat_moderator'&&role==='moderator')}),from:table=>{const q={select:()=>{if(table==='chat_messages')window.__roleReads++;return q},eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null}),then:(resolve)=>resolve({data:table==='chat_messages'?[{id:1,author_id:'22222222-2222-4222-8222-222222222222',body:'Message fictif à modérer',created_at:'2026-12-21T12:00:00Z'}]:[]})};return q}}}`}));
 await page.goto('http://127.0.0.1:8000/chat.html');
 await expect(page.locator('#room')).toBeVisible();
-await expect(page.locator('#send')).toBeVisible();
+await expect(page.locator('#member-dashboard')).toBeVisible();
+await expect(page.locator('#send')).toBeHidden();
+await expect(page.locator('#send button')).toBeEnabled();
+await expect(page.locator('#dragon-chat-toggle')).toBeVisible();
+if(role==='member'){
+ await expect(page.locator('#member-moderation-feed')).toBeHidden();
+ expect(await page.evaluate(()=>window.__roleReads)).toBe(0);
+}else{
+ await expect(page.locator('#member-moderation-feed')).toBeVisible();
+ await page.locator('#member-moderation-feed summary').click();
+ await expect(page.locator('#messages')).toContainText('Message fictif à modérer');
+ await expect(page.locator('#messages').getByRole('button',{name:'Supprimer'})).toBeVisible();
+ await expect(page.locator('#messages').getByRole('button',{name:'Suspendre'})).toBeVisible();
+ expect(await page.evaluate(()=>window.__roleReads)).toBeGreaterThan(0);
+}
 if(role==='member')await expect(page.locator('#admin')).toBeHidden();
 else await expect(page.locator('#admin')).toBeVisible();
 if(role==='owner')await expect(page.locator('#ownerControls')).toBeVisible();
@@ -261,12 +279,13 @@ test('Chat : synchronise les changements de session et ferme Realtime à la déc
  await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://session-chat.invalid',publishableKey:'test'}}));
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
  let currentUser={id:'11111111-1111-4111-8111-111111111111'},authListener=null;
- window.__authMock={removed:0,subscriptions:0};
+ const signOut=async()=>{currentUser=null;authListener?.('SIGNED_OUT',null);return {error:null}};
+ window.__authMock={removed:0,subscriptions:0,signOut};
  export function createClient(){return {
   auth:{
    getUser:async()=>({data:{user:currentUser}}),
    onAuthStateChange:callback=>{authListener=callback;return {data:{subscription:{unsubscribe(){}}}}},
-   signOut:async()=>{currentUser=null;authListener?.('SIGNED_OUT',null);return {error:null}}
+   signOut
   },
   rpc:async name=>({data:name==='is_chat_member',error:null}),
   channel:()=>{const channel={on:()=>channel,subscribe:callback=>{window.__authMock.subscriptions++;callback('SUBSCRIBED');return channel}};return channel},
@@ -275,18 +294,29 @@ test('Chat : synchronise les changements de session et ferme Realtime à la déc
  }}
  `}));
  await page.goto('http://127.0.0.1:8000/chat.html');
- await expect(page.locator('#room')).toBeVisible();
- await expect.poll(()=>page.evaluate(()=>window.__authMock.subscriptions)).toBe(1);
+ await expect(page.locator('#member-dashboard')).toBeVisible();
+ await expect(page.locator('#send button')).toBeEnabled();
+ expect(await page.evaluate(()=>window.__authMock.subscriptions)).toBe(0);
+ await page.locator('#dragon-chat-toggle').click();
+ const widget=page.frameLocator('#dragon-chat-frame');
+ await expect(widget.locator('#send')).toBeVisible();
+ await expect.poll(()=>widget.locator('html').evaluate(()=>window.__authMock.subscriptions)).toBe(1);
+ await widget.locator('html').evaluate(()=>window.__authMock.signOut());
+ await expect(widget.locator('#login')).toBeVisible();
+ await expect(widget.locator('#room')).toBeHidden();
+ await expect.poll(()=>widget.locator('html').evaluate(()=>window.__authMock.removed)).toBe(1);
+ await expect(widget.locator('#realtimeStatus')).toBeHidden();
  await page.locator('#logout').click();
  await expect(page.locator('#login')).toBeVisible();
  await expect(page.locator('#room')).toBeHidden();
- await expect.poll(()=>page.evaluate(()=>window.__authMock.removed)).toBe(1);
- await expect(page.locator('#realtimeStatus')).toBeHidden();
+ await expect(page.locator('#dragon-chat-panel')).toBeHidden();
+ expect(await page.evaluate(()=>window.__authMock.subscriptions)).toBe(0);
  expect(errors).toEqual([]);
 });
 
 
 test('Chat : retire puis rétablit Realtime après changement de droits',async({page})=>{
+ test.setTimeout(60000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://access-chat.invalid',publishableKey:'test'}}));
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
@@ -302,16 +332,21 @@ test('Chat : retire puis rétablit Realtime après changement de droits',async({
  }}
  `}));
  await page.goto('http://127.0.0.1:8000/chat.html');
- await expect.poll(()=>page.evaluate(()=>window.__accessMock.subscriptions)).toBe(1);
- await page.evaluate(()=>window.__accessMock.setBanned(true));
- await page.locator('#refresh').click();
- await expect(page.locator('#status')).toHaveText('Compte suspendu.');
- await expect.poll(()=>page.evaluate(()=>window.__accessMock.removed)).toBe(1);
+ await expect(page.locator('#member-dashboard')).toBeVisible();
+ await expect(page.locator('#send button')).toBeEnabled();
+ expect(await page.evaluate(()=>window.__accessMock.subscriptions)).toBe(0);
+ await page.locator('#dragon-chat-toggle').click();
+ const widget=page.frameLocator('#dragon-chat-frame');
+ await expect(widget.locator('#send')).toBeVisible();
+ await expect.poll(()=>widget.locator('html').evaluate(()=>window.__accessMock.subscriptions)).toBe(1);
+ await widget.locator('html').evaluate(()=>window.__accessMock.setBanned(true));
+ await expect(widget.locator('#status')).toHaveText('Compte suspendu.',{timeout:15000});
+ await expect.poll(()=>widget.locator('html').evaluate(()=>window.__accessMock.removed),{timeout:15000}).toBe(1);
+ await expect(widget.locator('#send')).toBeHidden();
+ await widget.locator('html').evaluate(()=>window.__accessMock.setBanned(false));
+ await expect.poll(()=>widget.locator('html').evaluate(()=>window.__accessMock.subscriptions),{timeout:15000}).toBe(2);
+ await expect(widget.locator('#send')).toBeVisible();
  await expect(page.locator('#send')).toBeHidden();
- await page.evaluate(()=>window.__accessMock.setBanned(false));
- await page.locator('#refresh').click();
- await expect.poll(()=>page.evaluate(()=>window.__accessMock.subscriptions)).toBe(2);
- await expect(page.locator('#send')).toBeVisible();
  expect(errors).toEqual([]);
 });
 
