@@ -1463,5 +1463,26 @@
         "netStars": 0
       }
     }
+  },
+  "20261221T010412.000Z": {
+    "state": "inWar",
+    "attacks": {
+      "4": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LRC0UGLVJ",
+        "netStars": 3
+      },
+      "6": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#9VQYJR2J",
+        "netStars": 3
+      }
+    }
   }
 }
