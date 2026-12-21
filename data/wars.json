@@ -1666,6 +1666,14 @@
         "destruction": 100,
         "defender": "#R8G9PC0YG",
         "netStars": 3
+      },
+      "56": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 2,
+        "destruction": 89,
+        "defender": "#PQ82RGQJ8",
+        "netStars": 2
       }
     }
   }
