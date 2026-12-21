@@ -1570,6 +1570,94 @@
         "destruction": 100,
         "defender": "#R2YRP8QQL",
         "netStars": 3
+      },
+      "41": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#8RQ9UL2RG",
+        "netStars": 3
+      },
+      "49": {
+        "tag": "#QPGUUVGL2",
+        "name": "DragoonTen",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G8QVLGY2C",
+        "netStars": 3
+      },
+      "42": {
+        "tag": "#R8Q9GQLUL",
+        "name": "Rama>TH7",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9CQQ9VYJ",
+        "netStars": 3
+      },
+      "51": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RL80QQRQ2",
+        "netStars": 3
+      },
+      "43": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 2,
+        "destruction": 93,
+        "defender": "#9PQ00GJ0U",
+        "netStars": 2
+      },
+      "50": {
+        "tag": "#QGRGUQP8Q",
+        "name": "DragoonEleven",
+        "stars": 2,
+        "destruction": 87,
+        "defender": "#9YUJCUQP8",
+        "netStars": 2
+      },
+      "46": {
+        "tag": "#QLRP2C0RG",
+        "name": "DragoonSeven",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9GCCPRRU",
+        "netStars": 3
+      },
+      "47": {
+        "tag": "#QLQ90JURJ",
+        "name": "DragoonEight",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GPPRCYV8R",
+        "netStars": 3
+      },
+      "44": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RPJQQLCGC",
+        "netStars": 3
+      },
+      "48": {
+        "tag": "#Q929VU0GV",
+        "name": "DragoonNine",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8CUUGPLC",
+        "netStars": 3
+      },
+      "45": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G9YJYGC9V",
+        "netStars": 3
       }
     }
   }
