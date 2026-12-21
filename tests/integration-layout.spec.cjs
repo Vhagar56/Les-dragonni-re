@@ -120,3 +120,34 @@ for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960]]){
   expect(errors).toEqual([]);
  });
 }
+
+// Vérifier le report du démarrage automatique lorsque le navigateur exige un geste.
+// La politique de lecture est simulée ici seulement ; les parcours ci-dessus gardent le vrai MP3.
+test('Navigation mobile : le menu ne déclenche pas la lecture automatique',async({page,context})=>{
+ await isolateSignup(context);
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>{
+  const nativePlay=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(...args){
+   if(this.id!=='clan-track')return nativePlay.apply(this,args);
+   const count=Number(sessionStorage.getItem('recetteAudioAttempts')||0);
+   sessionStorage.setItem('recetteAudioAttempts',String(count+1));
+   return Promise.reject(new DOMException('Lecture automatique bloquée dans ce scénario','NotAllowedError'));
+  };
+ });
+ await page.goto('http://127.0.0.1:8000/');
+ const attempts=()=>page.evaluate(()=>Number(sessionStorage.getItem('recetteAudioAttempts')||0));
+ await expect.poll(attempts).toBe(1);
+ await page.locator('#navToggle').click();
+ await expect(page.locator('#siteNav')).toBeVisible();
+ expect(await attempts()).toBe(1);
+ // Un geste de consultation de la même page reste éligible au démarrage.
+ await page.locator('#siteNav a[href="#membres"]').click();
+ await expect.poll(attempts).toBe(2);
+ await page.locator('#navToggle').click();
+ expect(await attempts()).toBe(2);
+ await page.locator('#siteNav a[href="./chat.html"]').click();
+ await expect(page).toHaveURL('http://127.0.0.1:8000/chat.html');
+ await expect(page.locator('#loginForm')).toBeVisible();
+ expect(await attempts()).toBe(2);
+});
