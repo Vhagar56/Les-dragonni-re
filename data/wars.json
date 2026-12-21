@@ -1650,6 +1650,14 @@
         "destruction": 100,
         "defender": "#R8CUUGPLC",
         "netStars": 3
+      },
+      "51": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RL80QQRQ2",
+        "netStars": 3
       }
     }
   }

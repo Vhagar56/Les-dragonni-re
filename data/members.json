@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T08:31:04.033918+00:00",
+  "updatedAt": "2026-12-21T09:39:56.945746+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -195,7 +195,7 @@
       "trophies": 0,
       "builderBaseTrophies": 2743,
       "townHallLevel": 13,
-      "donations": 3524,
+      "donations": 3561,
       "donationsReceived": 698,
       "weeklyProgress": 0,
       "warStats": {
@@ -527,7 +527,7 @@
       "builderBaseTrophies": 2245,
       "townHallLevel": 11,
       "donations": 56,
-      "donationsReceived": 266,
+      "donationsReceived": 303,
       "weeklyProgress": -50,
       "warStats": {
         "attacks": 4,
@@ -1103,32 +1103,32 @@
       "donationsReceived": 0,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 6,
-        "stars": 10,
-        "triples": 2,
-        "destruction": 428,
-        "netStars": 7,
-        "averageStars": 1.67,
-        "averageDestruction": 71.33
+        "attacks": 7,
+        "stars": 13,
+        "triples": 3,
+        "destruction": 528,
+        "netStars": 10,
+        "averageStars": 1.86,
+        "averageDestruction": 75.43
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 8,
-          "netStars": 5,
-          "triples": 2,
-          "destruction": 314,
-          "averageStars": 2.0,
-          "averageDestruction": 78.5
+          "attacks": 5,
+          "stars": 11,
+          "netStars": 8,
+          "triples": 3,
+          "destruction": 414,
+          "averageStars": 2.2,
+          "averageDestruction": 82.8
         },
         "month": {
-          "attacks": 6,
-          "stars": 10,
-          "netStars": 7,
-          "triples": 2,
-          "destruction": 428,
-          "averageStars": 1.67,
-          "averageDestruction": 71.33
+          "attacks": 7,
+          "stars": 13,
+          "netStars": 10,
+          "triples": 3,
+          "destruction": 528,
+          "averageStars": 1.86,
+          "averageDestruction": 75.43
         }
       }
     },
