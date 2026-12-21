@@ -1498,6 +1498,78 @@
         "destruction": 100,
         "defender": "#GJ9CG8J8C",
         "netStars": 3
+      },
+      "40": {
+        "tag": "#LP2VRVUYC",
+        "name": "Rama",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#28YL9Y22J",
+        "netStars": 3
+      },
+      "37": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#JJRVPV2C",
+        "netStars": 3
+      },
+      "38": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8UUG02QU",
+        "netStars": 3
+      },
+      "39": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#Q0CQPVJ9V",
+        "netStars": 3
+      },
+      "35": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9GY8GC0L",
+        "netStars": 3
+      },
+      "34": {
+        "tag": "#R8RPCQQLJ",
+        "name": "Prkince",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8J82PLGP",
+        "netStars": 3
+      },
+      "36": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2QPVLGYR",
+        "netStars": 3
+      },
+      "32": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 2,
+        "destruction": 81,
+        "defender": "#G2Q09Y2J2",
+        "netStars": 2
+      },
+      "33": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2YRP8QQL",
+        "netStars": 3
       }
     }
   }
