@@ -1514,6 +1514,102 @@
         "destruction": 100,
         "defender": "#R2YRP8QQL",
         "netStars": 3
+      },
+      "41": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#8RQ9UL2RG",
+        "netStars": 3
+      },
+      "40": {
+        "tag": "#LP2VRVUYC",
+        "name": "Rama",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#28YL9Y22J",
+        "netStars": 3
+      },
+      "37": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#JJRVPV2C",
+        "netStars": 3
+      },
+      "38": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8UUG02QU",
+        "netStars": 3
+      },
+      "39": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#Q0CQPVJ9V",
+        "netStars": 3
+      },
+      "35": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9GY8GC0L",
+        "netStars": 3
+      },
+      "42": {
+        "tag": "#R8Q9GQLUL",
+        "name": "Rama>TH7",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9CQQ9VYJ",
+        "netStars": 3
+      },
+      "34": {
+        "tag": "#R8RPCQQLJ",
+        "name": "Prkince",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8J82PLGP",
+        "netStars": 3
+      },
+      "43": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 2,
+        "destruction": 93,
+        "defender": "#9PQ00GJ0U",
+        "netStars": 2
+      },
+      "36": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2QPVLGYR",
+        "netStars": 3
+      },
+      "44": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RPJQQLCGC",
+        "netStars": 3
+      },
+      "45": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G9YJYGC9V",
+        "netStars": 3
       }
     }
   }
