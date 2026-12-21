@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T23:50:21.671955+00:00",
+  "updatedAt": "2026-12-21T01:00:29.525360+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -21,7 +21,7 @@
       "townHallLevel": 16,
       "donations": 1153,
       "donationsReceived": 675,
-      "weeklyProgress": -368,
+      "weeklyProgress": 77,
       "warStats": {
         "attacks": 10,
         "stars": 26,
@@ -58,11 +58,11 @@
       "role": "member",
       "expLevel": 177,
       "trophies": 527,
-      "builderBaseTrophies": 2945,
+      "builderBaseTrophies": 2858,
       "townHallLevel": 15,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -10,
+      "weeklyProgress": 110,
       "warStats": {
         "attacks": 4,
         "stars": 12,
@@ -94,7 +94,7 @@
       "townHallLevel": 14,
       "donations": 385,
       "donationsReceived": 984,
-      "weeklyProgress": -145,
+      "weeklyProgress": 201,
       "warStats": {
         "attacks": 8,
         "stars": 20,
@@ -135,7 +135,7 @@
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 11,
+      "weeklyProgress": 400,
       "warStats": {
         "attacks": 8,
         "stars": 23,
@@ -188,7 +188,7 @@
       "townHallLevel": 13,
       "donations": 3356,
       "donationsReceived": 698,
-      "weeklyProgress": -86,
+      "weeklyProgress": 252,
       "warStats": {
         "attacks": 8,
         "stars": 21,
@@ -229,7 +229,7 @@
       "townHallLevel": 13,
       "donations": 1224,
       "donationsReceived": 1328,
-      "weeklyProgress": -214,
+      "weeklyProgress": 130,
       "warStats": {
         "attacks": 10,
         "stars": 25,
@@ -282,7 +282,7 @@
       "townHallLevel": 12,
       "donations": 1296,
       "donationsReceived": 924,
-      "weeklyProgress": 66,
+      "weeklyProgress": 377,
       "warStats": {
         "attacks": 9,
         "stars": 23,
@@ -323,7 +323,7 @@
       "townHallLevel": 11,
       "donations": 427,
       "donationsReceived": 1097,
-      "weeklyProgress": -31,
+      "weeklyProgress": 228,
       "warStats": {
         "attacks": 9,
         "stars": 21,
@@ -364,7 +364,7 @@
       "townHallLevel": 11,
       "donations": 1143,
       "donationsReceived": 1172,
-      "weeklyProgress": -59,
+      "weeklyProgress": 155,
       "warStats": {
         "attacks": 2,
         "stars": 6,
@@ -449,7 +449,7 @@
       "townHallLevel": 12,
       "donations": 63,
       "donationsReceived": 271,
-      "weeklyProgress": -91,
+      "weeklyProgress": 315,
       "warStats": {
         "attacks": 9,
         "stars": 23,
@@ -490,7 +490,7 @@
       "townHallLevel": 11,
       "donations": 56,
       "donationsReceived": 266,
-      "weeklyProgress": 23,
+      "weeklyProgress": 211,
       "warStats": {
         "attacks": 4,
         "stars": 8,
@@ -531,7 +531,7 @@
       "townHallLevel": 10,
       "donations": 58,
       "donationsReceived": 1028,
-      "weeklyProgress": -51,
+      "weeklyProgress": 199,
       "warStats": {
         "attacks": 8,
         "stars": 22,
@@ -595,7 +595,7 @@
       "townHallLevel": 10,
       "donations": 64,
       "donationsReceived": 364,
-      "weeklyProgress": 76,
+      "weeklyProgress": 248,
       "warStats": {
         "attacks": 8,
         "stars": 21,
@@ -636,7 +636,7 @@
       "townHallLevel": 11,
       "donations": 37,
       "donationsReceived": 151,
-      "weeklyProgress": -110,
+      "weeklyProgress": 0,
       "warStats": {
         "attacks": 5,
         "stars": 13,
@@ -677,7 +677,7 @@
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -27
+      "weeklyProgress": 0
     },
     {
       "tag": "#G8QRQR20P",
@@ -689,7 +689,7 @@
       "townHallLevel": 10,
       "donations": 37,
       "donationsReceived": 0,
-      "weeklyProgress": 101,
+      "weeklyProgress": 110,
       "warStats": {
         "attacks": 6,
         "stars": 16,
@@ -730,7 +730,7 @@
       "townHallLevel": 10,
       "donations": 160,
       "donationsReceived": 330,
-      "weeklyProgress": -235,
+      "weeklyProgress": 0,
       "warStats": {
         "attacks": 8,
         "stars": 17,
@@ -771,7 +771,7 @@
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -67,
+      "weeklyProgress": 0,
       "warStats": {
         "attacks": 5,
         "stars": 15,
@@ -836,7 +836,7 @@
       "townHallLevel": 10,
       "donations": 334,
       "donationsReceived": 217,
-      "weeklyProgress": -6,
+      "weeklyProgress": 282,
       "warStats": {
         "attacks": 5,
         "stars": 13,
@@ -970,7 +970,7 @@
       "townHallLevel": 8,
       "donations": 70,
       "donationsReceived": 12,
-      "weeklyProgress": 166,
+      "weeklyProgress": 75,
       "warStats": {
         "attacks": 10,
         "stars": 24,
@@ -1011,7 +1011,7 @@
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 129,
-      "weeklyProgress": 144,
+      "weeklyProgress": 234,
       "warStats": {
         "attacks": 6,
         "stars": 16,
@@ -1063,7 +1063,7 @@
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -62,
+      "weeklyProgress": 0,
       "warStats": {
         "attacks": 6,
         "stars": 10,
@@ -1116,7 +1116,7 @@
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -96
+      "weeklyProgress": 0
     },
     {
       "tag": "#R299YL9GG",
@@ -1140,7 +1140,7 @@
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -10,
+      "weeklyProgress": 0,
       "warStats": {
         "attacks": 3,
         "stars": 8,
@@ -1181,7 +1181,7 @@
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 62,
+      "weeklyProgress": 240,
       "warStats": {
         "attacks": 6,
         "stars": 18,
@@ -1222,7 +1222,7 @@
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 133,
-      "weeklyProgress": 7,
+      "weeklyProgress": 257,
       "warStats": {
         "attacks": 7,
         "stars": 17,
@@ -1263,7 +1263,7 @@
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
-      "weeklyProgress": -177,
+      "weeklyProgress": 110,
       "warStats": {
         "attacks": 4,
         "stars": 4,
@@ -1316,7 +1316,7 @@
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -57,
+      "weeklyProgress": 0,
       "warStats": {
         "attacks": 2,
         "stars": 2,
@@ -1357,7 +1357,7 @@
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 10,
+      "weeklyProgress": 25,
       "warStats": {
         "attacks": 1,
         "stars": 0,
