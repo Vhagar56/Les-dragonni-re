@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T22:52:11.533318+00:00",
+  "updatedAt": "2026-12-21T23:48:13.190205+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -195,7 +195,7 @@
       "trophies": 267,
       "builderBaseTrophies": 2673,
       "townHallLevel": 13,
-      "donations": 3789,
+      "donations": 3815,
       "donationsReceived": 698,
       "weeklyProgress": 267,
       "warStats": {
@@ -564,12 +564,12 @@
       "name": "Caraxès",
       "role": "admin",
       "expLevel": 70,
-      "trophies": 10,
+      "trophies": 90,
       "builderBaseTrophies": 1197,
       "townHallLevel": 10,
       "donations": 64,
       "donationsReceived": 430,
-      "weeklyProgress": 10,
+      "weeklyProgress": 90,
       "warStats": {
         "attacks": 10,
         "stars": 26,
@@ -910,12 +910,12 @@
       "name": "Kiillyy",
       "role": "admin",
       "expLevel": 46,
-      "trophies": 40,
+      "trophies": 80,
       "builderBaseTrophies": 0,
       "townHallLevel": 9,
       "donations": 0,
-      "donationsReceived": 155,
-      "weeklyProgress": 40,
+      "donationsReceived": 181,
+      "weeklyProgress": 80,
       "warStats": {
         "attacks": 8,
         "stars": 20,
