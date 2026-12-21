@@ -1,57 +1,16 @@
 {
-  "updatedAt": "2026-12-21T11:43:36.938525+00:00",
+  "updatedAt": "2026-12-21T12:53:02.550913+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 44,
-    "clanPoints": 34700,
+    "members": 42,
+    "clanPoints": 32500,
     "warWins": 33,
     "warLosses": 6,
     "warTies": 3
   },
   "members": [
-    {
-      "tag": "#9RP0PQYRY",
-      "name": "ACE",
-      "role": "admin",
-      "expLevel": 177,
-      "trophies": 0,
-      "builderBaseTrophies": 2858,
-      "townHallLevel": 15,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": -417,
-      "warStats": {
-        "attacks": 6,
-        "stars": 18,
-        "triples": 6,
-        "destruction": 600,
-        "netStars": 16,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 6,
-          "stars": 18,
-          "netStars": 16,
-          "triples": 6,
-          "destruction": 600,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        }
-      }
-    },
     {
       "tag": "#2U2CUC2L",
       "name": "zoran",
@@ -530,32 +489,32 @@
       "donationsReceived": 303,
       "weeklyProgress": -50,
       "warStats": {
-        "attacks": 4,
-        "stars": 8,
-        "triples": 1,
-        "destruction": 348,
-        "netStars": 8,
-        "averageStars": 2.0,
-        "averageDestruction": 87.0
+        "attacks": 5,
+        "stars": 11,
+        "triples": 2,
+        "destruction": 448,
+        "netStars": 11,
+        "averageStars": 2.2,
+        "averageDestruction": 89.6
       },
       "warPeriods": {
         "week": {
-          "attacks": 3,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 1,
-          "destruction": 258,
-          "averageStars": 2.0,
-          "averageDestruction": 86.0
+          "attacks": 4,
+          "stars": 9,
+          "netStars": 9,
+          "triples": 2,
+          "destruction": 358,
+          "averageStars": 2.25,
+          "averageDestruction": 89.5
         },
         "month": {
-          "attacks": 4,
-          "stars": 8,
-          "netStars": 8,
-          "triples": 1,
-          "destruction": 348,
-          "averageStars": 2.0,
-          "averageDestruction": 87.0
+          "attacks": 5,
+          "stars": 11,
+          "netStars": 11,
+          "triples": 2,
+          "destruction": 448,
+          "averageStars": 2.2,
+          "averageDestruction": 89.6
         }
       }
     },
@@ -716,47 +675,6 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0
-    },
-    {
-      "tag": "#G8QRQR20P",
-      "name": "sabo",
-      "role": "admin",
-      "expLevel": 74,
-      "trophies": 0,
-      "builderBaseTrophies": 1779,
-      "townHallLevel": 10,
-      "donations": 37,
-      "donationsReceived": 0,
-      "weeklyProgress": -251,
-      "warStats": {
-        "attacks": 6,
-        "stars": 16,
-        "triples": 4,
-        "destruction": 547,
-        "netStars": 15,
-        "averageStars": 2.67,
-        "averageDestruction": 91.17
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 6,
-          "stars": 16,
-          "netStars": 15,
-          "triples": 4,
-          "destruction": 547,
-          "averageStars": 2.67,
-          "averageDestruction": 91.17
-        },
-        "month": {
-          "attacks": 6,
-          "stars": 16,
-          "netStars": 15,
-          "triples": 4,
-          "destruction": 547,
-          "averageStars": 2.67,
-          "averageDestruction": 91.17
-        }
-      }
     },
     {
       "tag": "#R8RPCQQLJ",
@@ -1396,7 +1314,7 @@
       "role": "member",
       "expLevel": 24,
       "trophies": 0,
-      "builderBaseTrophies": 155,
+      "builderBaseTrophies": 152,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 0,
@@ -1438,7 +1356,7 @@
       "tag": "#QVL808CR0",
       "name": "clyteauturbo",
       "role": "admin",
-      "expLevel": 56,
+      "expLevel": 57,
       "trophies": 0,
       "builderBaseTrophies": 1137,
       "townHallLevel": 9,
