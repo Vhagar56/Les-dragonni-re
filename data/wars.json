@@ -1698,6 +1698,14 @@
         "destruction": 100,
         "defender": "#RY99VY9CG",
         "netStars": 3
+      },
+      "65": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RL80QQRQ2",
+        "netStars": 0
       }
     }
   }
