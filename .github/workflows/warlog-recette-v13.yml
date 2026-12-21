@@ -1,0 +1,114 @@
+name: "Recette isolée — journal de guerre"
+on:
+  push:
+    branches: [diagnostic/warlog-recette-v13-20261221]
+    paths: ['.github/workflows/warlog-recette-v13.yml']
+permissions: {}
+jobs:
+  read-war:
+    if: github.ref == 'refs/heads/diagnostic/warlog-recette-v13-20261221'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Lire deux endpoints et chiffrer avant sortie
+        shell: bash
+        env:
+          COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+          CLAN_TAG: ${{ secrets.CLAN_TAG }}
+        run: |
+          set -euo pipefail
+          umask 077
+          dir="$(mktemp -d)"
+          trap 'rm -rf "$dir"' EXIT
+          cd "$dir"
+          cat > recipient.pem <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEQTCCAqmgAwIBAgIUZnhORc8RZB2hVLua4Ha1jqyoI6EwDQYJKoZIhvcNAQEL
+          BQAwMDEuMCwGA1UEAwwlRHJhZ29ubmllcmUgcmVjZXR0ZSBwcml2ZWUgdGVtcG9y
+          YWlyZTAeFw0yNjEyMjExOTA2MDFaFw0yNjEyMjMxOTA2MDFaMDAxLjAsBgNVBAMM
+          JURyYWdvbm5pZXJlIHJlY2V0dGUgcHJpdmVlIHRlbXBvcmFpcmUwggGiMA0GCSqG
+          SIb3DQEBAQUAA4IBjwAwggGKAoIBgQDE0Bmw0f4cnssMRVGXtG55GNjUaxzbqKm8
+          f6+8CPn/MomCLO1Y+Xl9ZdN8EBNkgj8/zOEDhrWVUU3nJv7XEVRJK81FkrZGrBCT
+          m3e+knDuCMJPhaYKPqTt/K3+HsgybY8Sz+j1K9N4lZGB1DL0ky3bKy73rCCvv+qX
+          dfmTffzp9vLZ+5yQkjjRnq2xoRCcXIBm/+PjJyj6IHcjrJcD16RdRNJFKP6MGr0N
+          0P5R0KElH1QeNdb36n0wNFr+s72xCO6r0P4QyHdIYcKWOox1ytOm8GmNpyL8t4qk
+          fBIVcXn/TLGC/6I+vwJyWdOd0F0itR046fZX6hff76g+9VyC9e78w/RrFwX4klY5
+          QWhPi7yhNGwTdZjzw08Ys1TJGW0knb+jyntaJuerSF2NzNRsV+WRxcUmFQSHCsRR
+          a0VmtQI+njlEg5Qeru3rFVFgGAzJRyFbmRwzP5h1MXsnHfr/iMMYpkrP53x7Wobz
+          +EdEGCtU4354tYop9LFnf1phqic0hUkCAwEAAaNTMFEwHQYDVR0OBBYEFFFkO6L8
+          W+h7g9dGzNxdPHW8ESOXMB8GA1UdIwQYMBaAFFFkO6L8W+h7g9dGzNxdPHW8ESOX
+          MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGBADfsM2yrPZxKcgjF
+          vbfledwX0/HoZeaa6Pg6IIpMpv/YXLohk8P7mh2pOsroHLk+L4ePJWKJtLeRvz1V
+          ev8TQMpiLObEXHa1lhLa7yxNatUvnsJlaktAuxuD8TXCCroG/F6yX3qql0sZ832m
+          D11IsYEqFZSADpM4dwHsk63nS6TsZD51RPSkobPjuoIwniTZXv64QAPxKDdSsvv2
+          mVHdJtt1jqIkwFoNsAVQtg5rZ3z1hp0GCbeIuqlsQM4A5v8vLbg21q1yoji1Zaxa
+          mPi8VpMAyD1ZLjnw1Cpa8eAzepeAu0QAfZiv46r2+UXhT3fccDpwjRdD5FS6FzL4
+          bdwLqBMmaFRly7gxsaKzZVqHgw1rLU687JLtk+Bo8jdDuQ+MonM31lnTgwRxWGQO
+          pj4FTWoatbjNZDJTexBq0gy9U2HMynlI1+h03CyXLSXrjLjmX2KgrGjxWFs3ekNM
+          OPgVwsYSOSzj3rZA1zZ9S2/QDFB08SXnq5XYZu8Wc9YmtMA3Gw==
+          -----END CERTIFICATE-----
+          CERT
+          python3 - <<'PYTHON'
+          import json, os, sys, urllib.request, urllib.error
+          from datetime import datetime, timezone
+          from urllib.parse import quote
+
+          token = os.environ.get("COC_API_TOKEN")
+          tag = (os.environ.get("CLAN_TAG") or "#2U02QL99C").strip().upper()
+          if tag != "#2U02QL99C":
+              sys.exit("Le tag configure ne correspond pas au clan attendu.")
+          if not token:
+              sys.exit("Acces API non configure.")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          base = "https://cocproxy.royaleapi.dev/v1/clans/" + quote(tag, safe="")
+          def get(path):
+              try:
+                  req=urllib.request.Request(base+path, headers={"Authorization":"Bearer "+token,"Accept":"application/json","User-Agent":"Dragonniere-Recette-Warlog/1.0"})
+                  with opener.open(req, timeout=25) as response:
+                      value=json.loads(response.read(4_000_000))
+                  if not isinstance(value,dict):
+                      return {"status":"invalid-response"}, {}
+                  return {"status":"ok"},value
+              except urllib.error.HTTPError as error:
+                  return {"status":"http-error","httpStatus":error.code}, {}
+              except (urllib.error.URLError, TimeoutError, ValueError):
+                  return {"status":"unavailable"}, {}
+          def side(value):
+              if not isinstance(value,dict): return {}
+              fields=("name","tag","clanLevel","stars","destructionPercentage","attacks")
+              result={k:value[k] for k in fields if k in value and value[k] is not None}
+              badge=(value.get("badgeUrls") or {}).get("medium")
+              if isinstance(badge,str) and badge.startswith("https://api-assets.clashofclans.com/badges/"): result["badgeUrls"]={"medium":badge}
+              return result
+          def summary(war):
+              fields=("state","result","teamSize","attacksPerMember","preparationStartTime","startTime","endTime")
+              result={k:war[k] for k in fields if k in war and war[k] is not None}
+              result.update(clan=side(war.get("clan")),opponent=side(war.get("opponent")))
+              return result
+          status, current = get("/currentwar")
+          log_status, log = get("/warlog?limit=50")
+          items=log.get("items")
+          if log_status["status"]=="ok" and not isinstance(items,list):
+              log_status={"status":"invalid-response"}
+          if status["status"]=="ok" and current.get("state") not in ("preparation","inWar","warEnded","notInWar"):
+              status={"status":"invalid-response"}
+          result={"collectedAt":datetime.now(timezone.utc).isoformat(),"currentWarStatus":status,
+           "journalStatus":log_status,"currentWar":summary(current) if status["status"]=="ok" else None,
+           "warLog":[summary(row) for row in (items or []) if isinstance(row,dict)] if log_status["status"]=="ok" else []}
+          with open("result.json","w",encoding="utf-8") as file:
+              json.dump(result,file,ensure_ascii=False,separators=(",",":"))
+          # Only generic endpoint status, not any name, tag, score or secret, in the plaintext logs.
+          print("Current war:",status.get("status"),"; journal:",log_status.get("status"))
+          PYTHON
+          openssl cms -encrypt -binary -aes-256-cbc -outform DER -in result.json -out result.der recipient.pem
+          python3 - <<'PRINT'
+          import base64
+          from pathlib import Path
+          blob=base64.b64encode(Path("result.der").read_bytes()).decode("ascii")
+          chunks=[blob[i:i+700] for i in range(0,len(blob),700)]
+          print("WAR_CMS_COUNT:"+str(len(chunks)))
+          for i,c in enumerate(chunks): print(f"WAR_CMS_{i:04d}:"+c)
+          PRINT
