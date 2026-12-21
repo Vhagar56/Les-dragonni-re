@@ -1466,6 +1466,31 @@
   },
   "20261221T010412.000Z": {
     "state": "inWar",
-    "attacks": {}
+    "attacks": {
+      "4": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LRC0UGLVJ",
+        "netStars": 3
+      },
+      "6": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#9VQYJR2J",
+        "netStars": 3
+      },
+      "21": {
+        "tag": "#R2LRJVLUC",
+        "name": "kyfran89",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2VU0UVL2",
+        "netStars": 3
+      }
+    }
   }
 }
