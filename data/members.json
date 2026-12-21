@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T21:37:01.393212+00:00",
+  "updatedAt": "2026-12-21T22:36:38.712199+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -192,12 +192,12 @@
       "name": "vhagar",
       "role": "coLeader",
       "expLevel": 123,
-      "trophies": 106,
+      "trophies": 267,
       "builderBaseTrophies": 2673,
       "townHallLevel": 13,
-      "donations": 3693,
+      "donations": 3719,
       "donationsReceived": 698,
-      "weeklyProgress": 106,
+      "weeklyProgress": 267,
       "warStats": {
         "attacks": 9,
         "stars": 24,
@@ -665,6 +665,47 @@
       "weeklyProgress": 0
     },
     {
+      "tag": "#G8QRQR20P",
+      "name": "sabo",
+      "role": "admin",
+      "expLevel": 74,
+      "trophies": 173,
+      "builderBaseTrophies": 1779,
+      "townHallLevel": 10,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": -78,
+      "warStats": {
+        "attacks": 6,
+        "stars": 16,
+        "triples": 4,
+        "destruction": 547,
+        "netStars": 15,
+        "averageStars": 2.67,
+        "averageDestruction": 91.17
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 4,
+          "stars": 10,
+          "netStars": 9,
+          "triples": 2,
+          "destruction": 347,
+          "averageStars": 2.5,
+          "averageDestruction": 86.75
+        },
+        "month": {
+          "attacks": 6,
+          "stars": 16,
+          "netStars": 15,
+          "triples": 4,
+          "destruction": 547,
+          "averageStars": 2.67,
+          "averageDestruction": 91.17
+        }
+      }
+    },
+    {
       "tag": "#QGRGUQP8Q",
       "name": "DragoonEleven",
       "role": "leader",
@@ -716,47 +757,6 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0
-    },
-    {
-      "tag": "#G8QRQR20P",
-      "name": "sabo",
-      "role": "admin",
-      "expLevel": 74,
-      "trophies": 0,
-      "builderBaseTrophies": 1779,
-      "townHallLevel": 10,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": -251,
-      "warStats": {
-        "attacks": 6,
-        "stars": 16,
-        "triples": 4,
-        "destruction": 547,
-        "netStars": 15,
-        "averageStars": 2.67,
-        "averageDestruction": 91.17
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 4,
-          "stars": 10,
-          "netStars": 9,
-          "triples": 2,
-          "destruction": 347,
-          "averageStars": 2.5,
-          "averageDestruction": 86.75
-        },
-        "month": {
-          "attacks": 6,
-          "stars": 16,
-          "netStars": 15,
-          "triples": 4,
-          "destruction": 547,
-          "averageStars": 2.67,
-          "averageDestruction": 91.17
-        }
-      }
     },
     {
       "tag": "#R8RPCQQLJ",
@@ -926,7 +926,7 @@
       "builderBaseTrophies": 0,
       "townHallLevel": 9,
       "donations": 0,
-      "donationsReceived": 129,
+      "donationsReceived": 155,
       "weeklyProgress": 0,
       "warStats": {
         "attacks": 8,
