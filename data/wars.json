@@ -1682,6 +1682,30 @@
         "destruction": 100,
         "defender": "#R0L9QLJJ9",
         "netStars": 3
+      },
+      "61": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#PQ82RGQJ8",
+        "netStars": 1
+      },
+      "65": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RL80QQRQ2",
+        "netStars": 0
+      },
+      "63": {
+        "tag": "#LRCUR9QRL",
+        "name": "Archeum",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RY99VY9CG",
+        "netStars": 3
       }
     }
   }
