@@ -67,10 +67,12 @@ for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960]]){
   await page.goto('http://127.0.0.1:8000/');
   if(await page.locator('#navToggle').isVisible())await page.locator('#navToggle').click();
   await page.locator('#siteNav a[href="./chat.html#inscription"]').click();
+  await expect(page).toHaveURL('http://127.0.0.1:8000/chat.html#inscription');
   await expect(page.locator('html')).toHaveClass(/registration-mode/);
   await expect(page.locator('#signupForm')).toBeVisible();
   await expect(page.locator('#loginForm')).toBeHidden();
   await expect(page.locator('.registration-aside')).toBeVisible();
+  await expect(page.locator('.registration-visual')).toHaveCSS('background-image', /\/assets\/feu-givre-dragonniers\.webp/);
   await expect(page.locator('#signupForm button')).toBeEnabled();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
   await page.screenshot({path:info.outputPath('inscription-'+width+'.png'),fullPage:true});
@@ -87,6 +89,7 @@ for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960]]){
   await expect(page.locator('html')).not.toHaveClass(/registration-mode/);
   await page.goto('http://127.0.0.1:8000/');
   await page.locator('a.btn.secondary-cta[href="./chat.html#inscription"]').click();
+  await expect(page).toHaveURL('http://127.0.0.1:8000/chat.html#inscription');
   await expect(page.locator('html')).toHaveClass(/registration-mode/);
   await expect(page.locator('#signupForm')).toBeVisible();
   expect(errors).toEqual([]);
@@ -101,3 +104,19 @@ test('Inscription : une session membre existante conserve le salon',async({page,
  await expect(page.locator('html')).not.toHaveClass(/registration-mode/);
  await expect(page.locator('#send')).toBeVisible();
 });
+
+// Régression du signalement utilisateur : le lien Espace membre ne doit pas revenir à l'accueil.
+for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960]]){
+ test('Espace membre depuis le menu — '+width+' px',async({page,context})=>{
+  await isolateSignup(context);
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.setViewportSize({width,height});
+  await page.goto('http://127.0.0.1:8000/');
+  if(await page.locator('#navToggle').isVisible())await page.locator('#navToggle').click();
+  await page.locator('#siteNav a[href="./chat.html"]').click();
+  await expect(page).toHaveURL('http://127.0.0.1:8000/chat.html');
+  await expect(page.locator('#loginForm')).toBeVisible();
+  await expect(page.locator('html')).not.toHaveClass(/registration-mode/);
+  expect(errors).toEqual([]);
+ });
+}

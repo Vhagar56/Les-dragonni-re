@@ -51,6 +51,16 @@ jobs:
       - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm install --no-save --package-lock=false @playwright/test@1.56.1 http-server@14.1.1
+      # Le premier geste utilisateur peut lancer le MP3, même dans la recette d'inscription.
+      - name: Configure audio virtuel (WebKit Linux)
+        if: matrix.os == 'ubuntu-24.04' && matrix.browser == 'webkit'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=dragon_ci rate=48000
+          pactl set-default-sink dragon_ci
+          pactl list short sinks
       - run: |
           cat > playwright.config.cjs <<'EOF'
           module.exports = { use: { screenshot: 'only-on-failure', video: 'retain-on-failure' } };
@@ -73,15 +83,6 @@ jobs:
           if [ "${GITHUB_REF}" = "refs/heads/integration/v9-refonte-recette" ]; then
             npx playwright test tests/integration-layout.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/integration-${{ matrix.browser }}
           fi
-      - name: Configure audio virtuel (WebKit Linux)
-        if: matrix.os == 'ubuntu-24.04' && matrix.browser == 'webkit'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pulseaudio pulseaudio-utils
-          pulseaudio --start --exit-idle-time=-1
-          pactl load-module module-null-sink sink_name=dragon_ci rate=48000
-          pactl set-default-sink dragon_ci
-          pactl list short sinks
       - name: Tests musicaux isolés (WebKit Linux et macOS natif)
         if: matrix.browser == 'webkit' && (matrix.os == 'ubuntu-24.04' || matrix.os == 'macos-26-intel')
         run: npx playwright test tests/music.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/music-webkit
