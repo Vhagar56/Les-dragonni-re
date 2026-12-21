@@ -44,6 +44,8 @@ jobs:
           done
           curl -fsS http://127.0.0.1:4173/ >/dev/null
           node qa/recette-video.mjs
+          # Independent lossless capture on Firefox only, without video recording.
+          if [ "$BROWSER" = "firefox" ]; then EVIDENCE_MODE=png node qa/recette-video.mjs; fi
       - name: Retain visual evidence even if an assertion fails
         if: always()
         uses: actions/upload-artifact@v4

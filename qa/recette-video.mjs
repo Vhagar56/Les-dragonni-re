@@ -7,22 +7,25 @@ const engine = process.env.BROWSER || 'chromium';
 const browserType = {chromium, firefox, webkit}[engine];
 if (!browserType) throw new Error('Unsupported browser ' + engine);
 const base = 'http://127.0.0.1:4173';
-const out = `artifacts/recette-video/${engine}`;
+const pngOnly = process.env.EVIDENCE_MODE === 'png';
+const out = `artifacts/recette-video/${engine}${pngOnly?'-png':''}`;
 mkdirSync(out, {recursive:true});
 const browser = await browserType.launch({headless:true});
-const report = { engine, commit: process.env.GITHUB_SHA || 'local', simulated: true, videoFpsNote: 'Playwright video sampled by recorder; requestAnimationFrame geometry is independent', viewports: [] };
+const report = { engine, commit: process.env.GITHUB_SHA || 'local', simulated: true, captureMode: pngOnly?'independent-png':'video', videoFpsNote: 'Playwright video sampled by recorder; requestAnimationFrame geometry is independent', viewports: [] };
 const guard = setTimeout(()=>{console.error('Visual evidence timed out'); process.exit(1);}, 180000);
 guard.unref();
 const visitorSDK = `export function createClient(){return {auth:{getUser:async()=>({data:{user:null},error:null}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})}}}`;
 const memberSDK = `export function createClient(){return {auth:{getUser:async()=>({data:{user:{id:'member'}},error:null}),onAuthStateChange:()=>({})},rpc:async name=>({data:name==='is_chat_member',error:null}),channel:()=>({on:()=>({subscribe:cb=>{cb('SUBSCRIBED');return {}}})}),removeChannel:async()=>{},from:table=>({select:()=>table==='chat_messages'?{order:()=>({limit:async()=>({data:await window.readVisualMessages(),error:null})})}:Promise.resolve({data:[],error:null}),insert:async ({body})=>{await window.writeVisualMessage(body);return {error:null}}})}}`;
 try {
  for (const [label,width,height] of [['mobile',390,844],['desktop',1440,900]]) {
-  const context = await browser.newContext({viewport:{width,height},deviceScaleFactor:1,locale:'fr-FR',recordVideo:{dir:out,size:{width,height}}});
+  // PNG mode uses a fresh browser context with no recorder, for independent compositor evidence.
+  const context = await browser.newContext({viewport:{width,height},deviceScaleFactor:1,locale:'fr-FR',...(pngOnly?{}:{recordVideo:{dir:out,size:{width,height}}})});
   const page = await context.newPage();
   const video = page.video();
   const start = performance.now();
   const events = [];
   const entries = [];
+  const imageBursts = [];
   const requests = [];
   const rows = [{id:1,author_id:'other',body:'Bienvenue pour les essais Feu & Givre.',created_at:'2026-12-18T08:30:00Z'}];
   let member = false, writes = 0, reads = 0;
@@ -45,6 +48,24 @@ try {
   const chat = page.frameLocator('#dragon-chat-frame');
   const message = 'Test vidéo V9 — message fictif.';
   const pause = ms => page.waitForTimeout(ms); // intentional evidence dwell, not an assertion
+  // Take lossless browser screenshots with NO video recorder active. Actual sampling
+  // times are reported; screenshots are a second observation method, not every rAF.
+  async function captureBurst(name,count=14) {
+   if(!pngOnly)return;
+   const box=await panel.boundingBox();
+   if(!box)throw new Error('PNG capture panel not visible: '+name);
+   const clip={x:Math.floor(box.x),y:Math.floor(box.y),width:Math.floor(box.width),height:Math.floor(box.height)};
+   const samples=[];
+   for(let i=0;i<count;i++){
+    const before=await page.evaluate(()=>({now:performance.now(),ready:document.querySelector('#dragon-chat-frame').classList.contains('chat-ready'),hidden:document.querySelector('#dragon-chat-panel').hidden}));
+    const file=`${label}-${name}-${String(i+1).padStart(2,'0')}.png`;
+    const startMs=Math.round(performance.now()-start);
+    await page.screenshot({path:`${out}/${file}`,clip,scale:'css',type:'png'});
+    samples.push({file,startMs,endMs:Math.round(performance.now()-start),...before});
+    await pause(16);
+   }
+   imageBursts.push({name,clip,samples});
+  }
   async function load(reload=false) {
    mark(reload?'reload':'navigate');
    if (reload) await page.reload({waitUntil:'load'}); else await page.goto(base,{waitUntil:'load'});
@@ -76,6 +97,7 @@ try {
    mark(name+' click');
    await toggle.click();
    await panel.waitFor({state:'visible',timeout:15000});
+   await captureBurst(name);
    await (isMember?chat.locator('#messages').getByText(rows[0].body,{exact:true}):chat.locator('#widgetLogin')).waitFor({state:'visible',timeout:15000});
    await page.waitForFunction(()=>window.__visualCapture.filter(x=>x.ready).length>=30,null,{timeout:20000});
    // Preserve the actual visual record and inspect geometry without changing app code.
@@ -112,7 +134,9 @@ try {
      doc.defaultView.__visualComposerEvents.push({type,target:e.target.id||e.target.tagName,value:doc.querySelector('#body')?.value,disabled:form.querySelector('button').disabled});
     },true);
    });
-   mark('compose');await composer.click();await composer.pressSequentially(message,{delay:18});
+   mark('compose');await composer.click();
+   if(pngOnly)await Promise.all([composer.pressSequentially(message,{delay:18}),captureBurst('member-compose',18)]);
+   else await composer.pressSequentially(message,{delay:18});
    const entered=await composer.inputValue();
    mark('composed',{entered,sendEnabled:await sendButton.isEnabled()});
    await page.screenshot({path:`${out}/${label}-before-send.png`});
@@ -122,17 +146,18 @@ try {
    mark('submit-click-result',{events:await chat.locator('#send').evaluate(form=>form.ownerDocument.defaultView.__visualComposerEvents||[])});
    await chat.getByText(message,{exact:true}).waitFor({state:'visible',timeout:15000});
    if(await chat.getByText(message,{exact:true}).count()!==1 || writes!==1)throw new Error('Message duplication or missing service write');
+   await captureBurst('member-after-send',10);
    await pause(400);await shut('member-close');await open('member-reopen',true);
    if(await chat.getByText(message,{exact:true}).count()!==1)throw new Error('Message lost or duplicated when reopening');
    await load(true);await open('member-reload',true);
    if(await chat.getByText(message,{exact:true}).count()!==1 || writes!==1 || reads<3)throw new Error('Message persistence/readback failure');
    await shut('finished');mark('end');
-   report.viewports.push({label,width,height,events,entries,reads,writes,blockedExternalRequests:requests});
+   report.viewports.push({label,width,height,events,entries,imageBursts,reads,writes,blockedExternalRequests:requests});
   } finally {
    await context.close();
    if(video) await video.saveAs(`${out}/${label}.webm`);
    // Including partial evidence on failure is important for diagnosing a concrete defect.
-   writeFileSync(`${out}/${label}-partial.json`,JSON.stringify({label,events,entries,reads,writes,blockedExternalRequests:requests},null,2));
+   writeFileSync(`${out}/${label}-partial.json`,JSON.stringify({label,events,entries,imageBursts,reads,writes,blockedExternalRequests:requests},null,2));
   }
  }
 } finally {
