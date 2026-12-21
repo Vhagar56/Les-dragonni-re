@@ -1802,6 +1802,30 @@
         "destruction": 100,
         "defender": "#R0L9QLJJ9",
         "netStars": 0
+      },
+      "85": {
+        "tag": "#LP2VRVUYC",
+        "name": "Rama",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LRC0UGLVJ",
+        "netStars": 0
+      },
+      "86": {
+        "tag": "#R8Q9GQLUL",
+        "name": "Rama>TH7",
+        "stars": 0,
+        "destruction": 3,
+        "defender": "#LRC0UGLVJ",
+        "netStars": 0
+      },
+      "87": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2QPVLGYR",
+        "netStars": 0
       }
     }
   }
