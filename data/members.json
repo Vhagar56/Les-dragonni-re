@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T15:04:02.343863+00:00",
+  "updatedAt": "2026-12-21T15:59:17.351753+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -64,32 +64,32 @@
       "donationsReceived": 984,
       "weeklyProgress": -10,
       "warStats": {
-        "attacks": 9,
-        "stars": 23,
-        "triples": 5,
-        "destruction": 817,
-        "netStars": 14,
-        "averageStars": 2.56,
-        "averageDestruction": 90.78
+        "attacks": 10,
+        "stars": 26,
+        "triples": 6,
+        "destruction": 917,
+        "netStars": 15,
+        "averageStars": 2.6,
+        "averageDestruction": 91.7
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 13,
-          "netStars": 4,
-          "triples": 3,
-          "destruction": 440,
-          "averageStars": 2.6,
-          "averageDestruction": 88.0
+          "attacks": 6,
+          "stars": 16,
+          "netStars": 5,
+          "triples": 4,
+          "destruction": 540,
+          "averageStars": 2.67,
+          "averageDestruction": 90.0
         },
         "month": {
-          "attacks": 9,
-          "stars": 23,
-          "netStars": 14,
-          "triples": 5,
-          "destruction": 817,
-          "averageStars": 2.56,
-          "averageDestruction": 90.78
+          "attacks": 10,
+          "stars": 26,
+          "netStars": 15,
+          "triples": 6,
+          "destruction": 917,
+          "averageStars": 2.6,
+          "averageDestruction": 91.7
         }
       }
     },
@@ -688,32 +688,32 @@
       "donationsReceived": 330,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 9,
+        "attacks": 10,
         "stars": 20,
         "triples": 6,
-        "destruction": 721,
+        "destruction": 751,
         "netStars": 17,
-        "averageStars": 2.22,
-        "averageDestruction": 80.11
+        "averageStars": 2.0,
+        "averageDestruction": 75.1
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
+          "attacks": 6,
           "stars": 12,
           "netStars": 9,
           "triples": 4,
-          "destruction": 423,
-          "averageStars": 2.4,
-          "averageDestruction": 84.6
+          "destruction": 453,
+          "averageStars": 2.0,
+          "averageDestruction": 75.5
         },
         "month": {
-          "attacks": 9,
+          "attacks": 10,
           "stars": 20,
           "netStars": 17,
           "triples": 6,
-          "destruction": 721,
-          "averageStars": 2.22,
-          "averageDestruction": 80.11
+          "destruction": 751,
+          "averageStars": 2.0,
+          "averageDestruction": 75.1
         }
       }
     },
@@ -882,7 +882,7 @@
       "role": "admin",
       "expLevel": 68,
       "trophies": 0,
-      "builderBaseTrophies": 2179,
+      "builderBaseTrophies": 2180,
       "townHallLevel": 9,
       "donations": 37,
       "donationsReceived": 31,
@@ -961,7 +961,7 @@
       "tag": "#LRCUR9QRL",
       "name": "Archeum",
       "role": "admin",
-      "expLevel": 47,
+      "expLevel": 48,
       "trophies": 0,
       "builderBaseTrophies": 84,
       "townHallLevel": 8,
@@ -1015,7 +1015,7 @@
       "role": "member",
       "expLevel": 34,
       "trophies": 0,
-      "builderBaseTrophies": 1228,
+      "builderBaseTrophies": 1317,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
@@ -1232,7 +1232,7 @@
       "role": "member",
       "expLevel": 36,
       "trophies": 0,
-      "builderBaseTrophies": 976,
+      "builderBaseTrophies": 974,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
