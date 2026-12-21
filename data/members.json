@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T22:36:38.712199+00:00",
+  "updatedAt": "2026-12-21T23:30:59.644980+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -60,8 +60,8 @@
       "trophies": 0,
       "builderBaseTrophies": 3094,
       "townHallLevel": 16,
-      "donations": 1153,
-      "donationsReceived": 675,
+      "donations": 1154,
+      "donationsReceived": 758,
       "weeklyProgress": 0,
       "warStats": {
         "attacks": 10,
@@ -195,7 +195,7 @@
       "trophies": 267,
       "builderBaseTrophies": 2673,
       "townHallLevel": 13,
-      "donations": 3719,
+      "donations": 3815,
       "donationsReceived": 698,
       "weeklyProgress": 267,
       "warStats": {
@@ -237,7 +237,7 @@
       "builderBaseTrophies": 1201,
       "townHallLevel": 13,
       "donations": 1266,
-      "donationsReceived": 1493,
+      "donationsReceived": 1534,
       "weeklyProgress": -13,
       "warStats": {
         "attacks": 12,
@@ -450,12 +450,12 @@
       "name": "Princessedel56",
       "role": "coLeader",
       "expLevel": 90,
-      "trophies": 27,
+      "trophies": 37,
       "builderBaseTrophies": 1507,
       "townHallLevel": 12,
       "donations": 146,
       "donationsReceived": 271,
-      "weeklyProgress": 13,
+      "weeklyProgress": 23,
       "warStats": {
         "attacks": 11,
         "stars": 28,
@@ -564,12 +564,12 @@
       "name": "Caraxès",
       "role": "admin",
       "expLevel": 70,
-      "trophies": 10,
+      "trophies": 90,
       "builderBaseTrophies": 1197,
       "townHallLevel": 10,
       "donations": 64,
       "donationsReceived": 430,
-      "weeklyProgress": 10,
+      "weeklyProgress": 90,
       "warStats": {
         "attacks": 10,
         "stars": 26,
@@ -608,7 +608,7 @@
       "trophies": 4,
       "builderBaseTrophies": 1148,
       "townHallLevel": 11,
-      "donations": 42,
+      "donations": 95,
       "donationsReceived": 0
     },
     {
@@ -906,28 +906,16 @@
       }
     },
     {
-      "tag": "#GUU9R9GJP",
-      "name": "maël",
-      "role": "admin",
-      "expLevel": 63,
-      "trophies": 0,
-      "builderBaseTrophies": 1420,
-      "townHallLevel": 10,
-      "donations": 0,
-      "donationsReceived": 35,
-      "weeklyProgress": 0
-    },
-    {
       "tag": "#R8QUPYQUR",
       "name": "Kiillyy",
       "role": "admin",
       "expLevel": 46,
-      "trophies": 0,
+      "trophies": 80,
       "builderBaseTrophies": 0,
       "townHallLevel": 9,
       "donations": 0,
-      "donationsReceived": 155,
-      "weeklyProgress": 0,
+      "donationsReceived": 181,
+      "weeklyProgress": 80,
       "warStats": {
         "attacks": 8,
         "stars": 20,
@@ -957,6 +945,18 @@
           "averageDestruction": 86.38
         }
       }
+    },
+    {
+      "tag": "#GUU9R9GJP",
+      "name": "maël",
+      "role": "admin",
+      "expLevel": 63,
+      "trophies": 0,
+      "builderBaseTrophies": 1420,
+      "townHallLevel": 10,
+      "donations": 0,
+      "donationsReceived": 35,
+      "weeklyProgress": 0
     },
     {
       "tag": "#GUV08QJP9",
@@ -1055,12 +1055,12 @@
       "name": "DragoonISAGA",
       "role": "member",
       "expLevel": 38,
-      "trophies": 142,
+      "trophies": 156,
       "builderBaseTrophies": 750,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 142
+      "weeklyProgress": 156
     },
     {
       "tag": "#R89QJQ8PJ",
