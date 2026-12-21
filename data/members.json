@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-21T16:43:16.241971+00:00",
+  "updatedAt": "2026-12-21T17:38:21.913192+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 42,
-    "clanPoints": 32500,
+    "members": 41,
+    "clanPoints": 32400,
     "warWins": 33,
     "warLosses": 6,
     "warTies": 3
@@ -57,12 +57,12 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 145,
-      "trophies": 0,
+      "trophies": 28,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 385,
       "donationsReceived": 984,
-      "weeklyProgress": -10,
+      "weeklyProgress": 18,
       "warStats": {
         "attacks": 10,
         "stars": 26,
@@ -105,32 +105,32 @@
       "donationsReceived": 0,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 9,
-        "stars": 25,
-        "triples": 7,
-        "destruction": 876,
-        "netStars": 23,
-        "averageStars": 2.78,
-        "averageDestruction": 97.33
+        "attacks": 10,
+        "stars": 28,
+        "triples": 8,
+        "destruction": 976,
+        "netStars": 24,
+        "averageStars": 2.8,
+        "averageDestruction": 97.6
       },
       "warPeriods": {
         "week": {
-          "attacks": 7,
-          "stars": 19,
-          "netStars": 17,
-          "triples": 5,
-          "destruction": 676,
-          "averageStars": 2.71,
-          "averageDestruction": 96.57
+          "attacks": 8,
+          "stars": 22,
+          "netStars": 18,
+          "triples": 6,
+          "destruction": 776,
+          "averageStars": 2.75,
+          "averageDestruction": 97.0
         },
         "month": {
-          "attacks": 9,
-          "stars": 25,
-          "netStars": 23,
-          "triples": 7,
-          "destruction": 876,
-          "averageStars": 2.78,
-          "averageDestruction": 97.33
+          "attacks": 10,
+          "stars": 28,
+          "netStars": 24,
+          "triples": 8,
+          "destruction": 976,
+          "averageStars": 2.8,
+          "averageDestruction": 97.6
         }
       }
     },
@@ -311,28 +311,16 @@
       }
     },
     {
-      "tag": "#GQVUPGPY",
-      "name": "tof",
-      "role": "coLeader",
-      "expLevel": 125,
-      "trophies": 0,
-      "builderBaseTrophies": 2118,
-      "townHallLevel": 13,
-      "donations": 0,
-      "donationsReceived": 154,
-      "weeklyProgress": 0
-    },
-    {
       "tag": "#R8UGY2LR2",
       "name": "Soldier 3",
       "role": "admin",
       "expLevel": 79,
-      "trophies": 0,
+      "trophies": 27,
       "builderBaseTrophies": 1338,
       "townHallLevel": 11,
       "donations": 427,
       "donationsReceived": 1229,
-      "weeklyProgress": 0,
+      "weeklyProgress": 27,
       "warStats": {
         "attacks": 11,
         "stars": 26,
@@ -362,6 +350,18 @@
           "averageDestruction": 88.55
         }
       }
+    },
+    {
+      "tag": "#GQVUPGPY",
+      "name": "tof",
+      "role": "coLeader",
+      "expLevel": 125,
+      "trophies": 0,
+      "builderBaseTrophies": 2118,
+      "townHallLevel": 13,
+      "donations": 0,
+      "donationsReceived": 154,
+      "weeklyProgress": 0
     },
     {
       "tag": "#R2LRJVLUC",
@@ -482,12 +482,12 @@
       "name": "Drakkaris",
       "role": "member",
       "expLevel": 88,
-      "trophies": 0,
+      "trophies": 30,
       "builderBaseTrophies": 2245,
       "townHallLevel": 11,
       "donations": 56,
       "donationsReceived": 303,
-      "weeklyProgress": -50,
+      "weeklyProgress": -20,
       "warStats": {
         "attacks": 6,
         "stars": 14,
@@ -958,47 +958,6 @@
       }
     },
     {
-      "tag": "#LRCUR9QRL",
-      "name": "Archeum",
-      "role": "admin",
-      "expLevel": 48,
-      "trophies": 0,
-      "builderBaseTrophies": 84,
-      "townHallLevel": 8,
-      "donations": 70,
-      "donationsReceived": 12,
-      "weeklyProgress": -179,
-      "warStats": {
-        "attacks": 12,
-        "stars": 30,
-        "triples": 9,
-        "destruction": 1117,
-        "netStars": 23,
-        "averageStars": 2.5,
-        "averageDestruction": 93.08
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 8,
-          "stars": 20,
-          "netStars": 16,
-          "triples": 6,
-          "destruction": 760,
-          "averageStars": 2.5,
-          "averageDestruction": 95.0
-        },
-        "month": {
-          "attacks": 12,
-          "stars": 30,
-          "netStars": 23,
-          "triples": 9,
-          "destruction": 1117,
-          "averageStars": 2.5,
-          "averageDestruction": 93.08
-        }
-      }
-    },
-    {
       "tag": "#GCY8PRV8P",
       "name": "T.E.A",
       "role": "member",
@@ -1008,6 +967,18 @@
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0
+    },
+    {
+      "tag": "#R9G889PU2",
+      "name": "DragoonISAGA",
+      "role": "member",
+      "expLevel": 38,
+      "trophies": 142,
+      "builderBaseTrophies": 750,
+      "townHallLevel": 9,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": 142
     },
     {
       "tag": "#R9VYRQUY9",
@@ -1090,18 +1061,6 @@
           "averageDestruction": 89.78
         }
       }
-    },
-    {
-      "tag": "#R9G889PU2",
-      "name": "DragoonISAGA",
-      "role": "member",
-      "expLevel": 38,
-      "trophies": 0,
-      "builderBaseTrophies": 750,
-      "townHallLevel": 9,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": 0
     },
     {
       "tag": "#QLQ90JURJ",
