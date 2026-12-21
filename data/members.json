@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T09:39:56.945746+00:00",
+  "updatedAt": "2026-12-21T10:35:24.385093+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -232,7 +232,7 @@
       "tag": "#LP2VRVUYC",
       "name": "Rama",
       "role": "coLeader",
-      "expLevel": 120,
+      "expLevel": 121,
       "trophies": 0,
       "builderBaseTrophies": 2065,
       "townHallLevel": 14,
@@ -1238,30 +1238,30 @@
       "donationsReceived": 0,
       "weeklyProgress": -40,
       "warStats": {
-        "attacks": 6,
-        "stars": 18,
-        "triples": 6,
-        "destruction": 600,
-        "netStars": 18,
+        "attacks": 7,
+        "stars": 21,
+        "triples": 7,
+        "destruction": 700,
+        "netStars": 21,
         "averageStars": 3.0,
         "averageDestruction": 100.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 12,
-          "netStars": 12,
-          "triples": 4,
-          "destruction": 400,
+          "attacks": 5,
+          "stars": 15,
+          "netStars": 15,
+          "triples": 5,
+          "destruction": 500,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 6,
-          "stars": 18,
-          "netStars": 18,
-          "triples": 6,
-          "destruction": 600,
+          "attacks": 7,
+          "stars": 21,
+          "netStars": 21,
+          "triples": 7,
+          "destruction": 700,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }

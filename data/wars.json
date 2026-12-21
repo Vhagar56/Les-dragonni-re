@@ -1658,6 +1658,14 @@
         "destruction": 100,
         "defender": "#RL80QQRQ2",
         "netStars": 3
+      },
+      "52": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8G9PC0YG",
+        "netStars": 3
       }
     }
   }
