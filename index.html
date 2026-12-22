@@ -88,7 +88,7 @@ footer{text-align:center;padding:30px;background:#08080b;border-top:1px solid #f
  </div>
 </section>
 <section class="dark" id="membres" aria-labelledby="roster-title"><div class="roster-back"><a href="#apercu-effectif">Retour à l’accueil</a></div><div class="heading"><small>La famille</small><h2 id="roster-title" tabindex="-1">NOS GUERRIERS</h2><p>Liste synchronisée automatiquement depuis Clash of Clans.</p></div>
-<div class="toolbar"><span id="memberStatus">Chargement des membres…</span><input id="search" placeholder="Rechercher un joueur…" aria-label="Rechercher un joueur"></div>
+<div class="toolbar"><span id="memberStatus" role="status">Chargement des membres…</span><input id="search" placeholder="Rechercher un joueur…" aria-label="Rechercher un joueur"></div>
 <div class="table-wrap"><table><thead><tr><th>Joueur</th><th>Rôle</th><th>HDV</th><th>Trophées</th><th>Dons</th></tr></thead><tbody id="members"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div></section>
 <section id="recrutement"><div class="heading"><small>Rejoindre la légende</small><h2>RECRUTEMENT</h2><p>Tu veux combattre à nos côtés ? La porte est ouverte !</p></div><div class="clan-identity"><strong>Les Dragonnière</strong><span>Chef : Dragooneleven</span><a class="btn secondary-cta" href="https://link.clashofclans.com/fr?action=OpenClanProfile&amp;tag=2U02QL99C" target="_blank" rel="noopener">Voir le clan dans Clash of Clans</a></div><div class="cards">
 <div class="card"><h3>🏰 Village actif</h3><p>Des joueurs qui prennent le temps de faire progresser leur village.</p></div><div class="card"><h3>🤝 Esprit d'équipe</h3><p>Respect, entraide et bonne humeur sont essentiels.</p></div><div class="card"><h3>🔥 Motivation</h3><p>Envie de participer aux activités et de progresser ensemble.</p></div></div><p style="text-align:center;margin-top:28px"><a class="btn" href="https://discord.gg/HRrpQcQvS" target="_blank" rel="noopener">Candidater sur Discord</a></p></section>
@@ -200,7 +200,7 @@ async function loadClan(){
   document.getElementById("clanPoints").textContent=data.clan?.clanPoints==null?"—":fmt(data.clan.clanPoints);
   document.getElementById("level").textContent=data.clan?.clanLevel??"—";
   const updated=document.getElementById("updated"),stamp=Date.parse(data.updatedAt),age=Date.now()-stamp;updated.textContent=Number.isFinite(stamp)?"Données mises à jour : "+new Date(stamp).toLocaleString("fr-FR")+(age>90*60000?" · Actualisation en retard":""):"Date de synchronisation inconnue";updated.dataset.freshness=!Number.isFinite(stamp)||age>90*60000?"delayed":"current";
-  document.getElementById("memberStatus").textContent=allMembers.length+" membre(s) synchronisé(s)";
+  document.getElementById("memberStatus").textContent=allMembers.length+" membre"+(allMembers.length===1?"":"s")+" synchronisé"+(allMembers.length===1?"":"s");
   const count=allMembers.length,leader=allMembers.find(m=>m.role==="leader"&&m.name),lead=document.getElementById("home-roster-leader");
   document.getElementById("home-roster-count").textContent=count+" guerrier"+(count===1?"":"s")+" synchronisé"+(count===1?"":"s");
   lead.textContent=leader?"Chef : "+leader.name:"";lead.hidden=!leader;
