@@ -341,7 +341,38 @@ body:not(.chat-page) main>#front-de-guerre{padding-block:15px 10px;background:ra
 html.season-hiver body:not(.chat-page) #accueil .winter-label{position:absolute}
 @media(min-width:651px){
  body:not(.chat-page) #accueil.hero{padding-top:clamp(36px,calc(100svh - 500px),min(23vw,370px))}
- html.season-hiver body:not(.chat-page) #accueil.hero{padding-top:clamp(24px,calc(100svh - 685px),min(28vw,370px));background-position:center top,center clamp(-260px,calc(100svh - 950px),0px)}
+ /* A desktop scene scales as one coherent composition, rather than cropping its riders.
+    The heraldic crest is anchored to the castle below the line of the four riders. */
+ html.season-hiver body:not(.chat-page) #accueil.hero{
+  --scene-height:clamp(300px,min(calc(100svh - 305px),56.28vw),740px);
+  --scene-width:calc(var(--scene-height) * 1.777);
+  padding-top:calc(var(--scene-height) * .555);
+  background-color:#0a192a;
+  background-image:linear-gradient(180deg,#0a192aeb 0,#0a192a 100%),url("./feu-givre-dragonniers.webp");
+  background-size:100% 100%,100% auto;
+  background-position:center top;
+  background-repeat:no-repeat;
+ }
+ html.season-hiver body:not(.chat-page) #accueil.hero::before{
+  inset:0 0 auto;width:100%;height:var(--scene-height);transform:none;z-index:0;opacity:.38;
+  background:url("./feu-givre-dragonniers.webp") center 48% / cover no-repeat;
+  filter:blur(30px);mask-image:linear-gradient(#000 0,#000 52%,transparent 100%);
+ }
+ html.season-hiver body:not(.chat-page) #accueil.hero::after{
+  inset:0 auto auto 50%;width:var(--scene-width);height:calc(var(--scene-height) + 1px);
+  transform:translateX(-50%);z-index:0;opacity:1!important;mix-blend-mode:normal;animation:none!important;
+  background:url("./feu-givre-dragonniers.webp") center top / 100% 100% no-repeat;
+  mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,#000 0,#000 82%,transparent 100%);
+  mask-composite:intersect;
+
+ }
+ html.season-hiver body:not(.chat-page) #accueil.hero .hero-crest-picture{
+  width:clamp(165px,calc(var(--scene-height) * .41),300px);
+  margin:0 auto;
+ }
+ html.season-hiver body:not(.chat-page) #accueil.hero h1{font-size:clamp(36px,5.25vw,72px);line-height:1.04;margin:7px 0 8px}
+ html.season-hiver body:not(.chat-page) #accueil.hero .eyebrow{margin-top:0}
+
 }
 @media(max-width:650px){
  body:not(.chat-page) #accueil.hero{padding-top:clamp(48px,min(53vw,calc(100svh - 360px)),350px)}
