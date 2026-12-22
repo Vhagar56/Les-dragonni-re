@@ -290,8 +290,19 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
  await page.goto('http://127.0.0.1:8000/');
  await expect(page.locator('#cc-war-title')).toHaveText('Guerre en cours');
  await expect(page.locator('#cc-war-other .cc-clan-name')).toHaveText('Adversaire fictif');
- await expect(page.locator('#cc-spot-score')).toContainText('Classement provisoire');
- await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-state','provisional');
+ await expect(page.locator('#cc-spot-name')).toHaveText('En attente de la première élection');
+ await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-state','waiting');
+ await page.locator('.cc-crown-card').click();
+ await expect(page.locator('#cc-month-status')).toContainText('Classement provisoire');
+ await expect(page.locator('#cc-month-rows')).toContainText(player.name);
+ // Les anciennes attaques existent mais ne sont pas attribuées à un mois tant que la fin n'est pas confirmée.
+ const savedEnd=fakeWars['20261210T010000.000Z'].summary.endTime;
+ delete fakeWars['20261210T010000.000Z'].summary.endTime;
+ await page.reload();
+ await expect(page.locator('#cc-month-podium')).toContainText('Aucune guerre terminée avec une date de fin confirmée');
+ await expect(page.locator('#cc-month-note')).toContainText('4 attaque(s) archivée(s) dans 1 guerre(s) sans date de fin confirmée');
+ fakeWars['20261210T010000.000Z'].summary.endTime=savedEnd;
+ await page.goto('http://127.0.0.1:8000/');
  fixture.currentWar.endTime='20261222T110000.000Z';
  await page.reload();
  await expect(page.locator('#cc-war-title')).toHaveText('Dernière guerre relevée');
@@ -307,6 +318,18 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
  await expect(page.locator('#cc-spot-score')).toContainText('définitif');
  await expect(page.locator('#cc-spot-name')).toHaveText(player.name);
  await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-state','final');
+ // Un mois suivant sans titre ne remplace jamais le dernier champion élu.
+ fixture.updatedAt='2027-02-02T11:00:00Z';
+ fixture.monthlyHonors['2027-01']={month:'2027-01',status:'unawarded',finalizedAt:'2027-02-01T19:00:00Z',rows:[]};
+ await page.reload();
+ await expect(page.locator('#cc-spot-name')).toHaveText(player.name);
+ await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-month','2026-12');
+ const nextPlayer=roster.members[1];
+ fixture.updatedAt='2027-03-02T11:00:00Z';
+ fixture.monthlyHonors['2027-02']={...fixture.monthlyHonors['2026-12'],month:'2027-02',finalizedAt:'2027-03-01T19:00:00Z',rows:[{...fixture.monthlyHonors['2026-12'].rows[0],tag:nextPlayer.tag,name:nextPlayer.name}]};
+ await page.reload();
+ await expect(page.locator('#cc-spot-name')).toHaveText(nextPlayer.name);
+ await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-month','2027-02');
 });
 
 for(const [width,height] of [[320,740],[390,844],[1440,960]]){
