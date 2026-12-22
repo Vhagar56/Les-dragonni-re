@@ -31,7 +31,9 @@ for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960]]){
   await expect(page.locator('#playerDialog')).toBeHidden();
   await page.locator('#search').fill('');
   await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
+  await page.locator('#cc-tab-rank').click();
   await expect(page.locator('#ranking')).toBeVisible();
+  await expect(page.locator('#cc-tab-rank')).toHaveAttribute('aria-selected','true');
   await expect(page.locator('[aria-label="Filtrer la galerie"]')).toBeVisible();
   expect(errors).toEqual([]);
  });

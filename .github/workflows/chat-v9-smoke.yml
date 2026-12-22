@@ -36,6 +36,12 @@ jobs:
           BROWSER: ${{ matrix.browser }}
         run: node tests/chat-v9-smoke.mjs
 
+      - name: Verify chat access states and first message
+        if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node tests/chat-gate-browser.mjs
+
       - name: Build and verify offline preview
         env:
           BROWSER: ${{ matrix.browser }}

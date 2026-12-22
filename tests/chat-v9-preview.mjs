@@ -38,7 +38,8 @@ try {
       await page.screenshot({path:join(tmp,`preview-${width}.png`)});
       await page.locator('#mode').selectOption('visitor');
       await f.locator('#widgetLogin').waitFor({state:'visible'});
-      await f.locator('#widgetLogin a').click();
+      await f.getByRole('link',{name:'Créer un compte',exact:true}).waitFor({state:'visible'});
+      await f.getByRole('link',{name:'Se connecter',exact:true}).click();
       await body.waitFor({state:'visible'});
       await page.locator('#mode').selectOption('error');
       await f.locator('#status.widget-error').waitFor({state:'visible'});

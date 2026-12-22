@@ -46,3 +46,5 @@ html:not(.widget-mode) #member-dashboard .member-card p{margin-bottom:14px}
 @media(max-width:650px){html:not(.widget-mode):not(.registration-mode) body.chat-page main{padding:12px 14px 110px}html:not(.widget-mode):not(.registration-mode) .chat-banner{min-height:115px;padding:15px 16px}html:not(.widget-mode) #member-dashboard .member-hero{min-height:90px;padding:12px 14px;gap:12px}html:not(.widget-mode) #member-dashboard .member-hero img{width:50px;height:50px}html:not(.widget-mode) #member-dashboard .member-card{padding:16px}}
 
 html.registration-mode #dragon-chat{display:none!important}
+
+#honorInbox article{border:1px solid #b996605e;border-radius:10px;padding:12px;margin:10px 0;background:#b9966010}#honorInbox article h4{margin:0 0 6px;color:#d9b675}#honorInbox article small{display:block;opacity:.85}#honorInbox article p{margin:8px 0 0;overflow-wrap:anywhere}

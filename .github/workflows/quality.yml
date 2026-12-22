@@ -48,6 +48,16 @@ jobs:
       - run: node tests/check-site.cjs
       - run: node tests/check-clan-membership.cjs
       - run: python3 -m unittest discover -s tests -p test_sync.py
+      - name: Vérifications du candidat intégré
+        if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+        run: |
+          node tests/check-commandement.cjs ..
+          node tests/check-member-dashboard.cjs
+          node tests/check-access-feedback.cjs
+          node tests/check-honor-inbox.cjs
+          node tests/check-chat-gate.cjs
+          python3 -m unittest discover -s tests -p 'test_*.py'
+
       - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm install --no-save --package-lock=false @playwright/test@1.56.1 http-server@14.1.1
