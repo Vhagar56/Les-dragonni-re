@@ -21,6 +21,9 @@ for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960],[1920,900]
   await expect(page.locator('#dragon-chat-toggle')).toBeVisible();
   await expect(page.locator('#clan-audio-toggle')).toBeVisible();
   await page.screenshot({path:info.outputPath('accueil-'+width+'.png')});
+  await expect(page.locator('#membres')).toBeHidden();
+  await page.locator('#home-roster-link').click();
+  await expect(page.locator('#membres')).toBeVisible();
   const first=page.locator('#members [data-player]').first();
   const name=await first.innerText();
   await page.locator('#search').fill(name);
@@ -31,6 +34,8 @@ for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960],[1920,900]
   await expect(page.locator('#playerDialog')).toBeHidden();
   await page.locator('#search').fill('');
   await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
+  await page.locator('#membres .roster-back a').click();
+  await expect(page.locator('#membres')).toBeHidden();
   await page.locator('#cc-tab-rank').click();
   await expect(page.locator('#ranking')).toBeVisible();
   await expect(page.locator('#cc-tab-rank')).toHaveAttribute('aria-selected','true');
@@ -303,3 +308,48 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
  await expect(page.locator('#cc-spot-name')).toHaveText(player.name);
  await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-state','final');
 });
+
+for(const [width,height] of [[320,740],[390,844],[1440,960]]){
+ test('V28 — effectif compact, rubrique guerriers et retour — '+width+' px',async({page,context})=>{
+  await isolateSignup(context);
+  await page.setViewportSize({width,height});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:8000/#accueil');
+  await expect(page.locator('#home-roster-count')).toHaveText(roster.members.length+' guerriers synchronisés');
+  await expect(page.locator('#apercu-effectif')).toBeVisible();
+  await expect(page.locator('#membres')).toBeHidden();
+  await expect(page.locator('#recrutement')).toBeVisible();
+  expect(await page.locator('#apercu-effectif').evaluate(e=>e.clientHeight)).toBeLessThan(260);
+  await page.locator('#home-roster-link').click();
+  await expect(page).toHaveURL(/#membres$/);
+  await expect(page.locator('#membres')).toBeVisible();
+  await expect(page.locator('#accueil')).toBeHidden();
+  await expect(page.locator('#recrutement')).toBeHidden();
+  await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
+  await expect(page.locator('#siteNav a[href="#membres"]')).toHaveAttribute('aria-current','page');
+  await page.locator('#search').fill('aucun-joueur-ne-possede-ce-pseudo');
+  await expect(page.locator('#members [data-player]')).toHaveCount(0);
+  await page.locator('#search').fill('');
+  await page.locator('#members [data-player]').first().click();
+  await expect(page.locator('#playerDialog')).toBeVisible();
+  await page.locator('#playerDialog form button').click();
+  await page.locator('#membres .roster-back a').click();
+  await expect(page).toHaveURL(/#apercu-effectif$/);
+  await expect(page.locator('#membres')).toBeHidden();
+  await expect(page.locator('#accueil')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('#membres')).toBeVisible();
+  if(width<=700)await page.locator('#navToggle').click();
+  await page.locator('#siteNav a[href="#classement"]').click();
+  await expect(page.locator('#classement')).toBeVisible();
+  await expect(page.locator('#membres')).toBeHidden();
+  await page.goBack();
+  await expect(page.locator('#membres')).toBeVisible();
+  await page.reload();
+  await expect(page.locator('#membres')).toBeVisible();
+  await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  expect(errors).toEqual([]);
+ });
+}

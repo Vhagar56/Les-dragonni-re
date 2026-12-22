@@ -8,6 +8,9 @@ await page.route('**/data/members.json*',route=>route.fulfill({json:{clan:{membe
 await page.goto('http://127.0.0.1:8000/');
 await expect(page.locator('#members')).toContainText('Test Dragon');
 await expect(page.locator('#ranking')).toContainText('Test Dragon');
+await expect(page.locator('#membres')).toBeHidden();
+await page.locator('#home-roster-link').click();
+await expect(page.locator('#membres')).toBeVisible();
 await page.locator('#search').fill('introuvable');
 await expect(page.locator('#members')).not.toContainText('Test Dragon');
 await page.locator('#search').fill('');
