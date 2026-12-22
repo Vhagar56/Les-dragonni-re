@@ -353,3 +353,53 @@ for(const [width,height] of [[320,740],[390,844],[1440,960]]){
   expect(errors).toEqual([]);
  });
 }
+
+test('V28 — accès direct et rechargement de la rubrique en lecture audio bloquée',async({page,context})=>{
+ await isolateSignup(context);
+ await page.setViewportSize({width:390,height:844});
+ // Un navigateur peut refuser la lecture automatique. Le routage doit rester indépendant.
+ await page.addInitScript(()=>{
+  const play=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(...args){
+   if(this.id==='clan-track')return Promise.reject(new DOMException('Lecture bloquée en recette','NotAllowedError'));
+   return play.apply(this,args);
+  };
+  window.__recetteDocument=crypto.randomUUID();
+ });
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8000/#membres');
+ await expect(page.locator('#membres')).toBeVisible();
+ await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
+ const oldDocument=await page.evaluate(()=>window.__recetteDocument);
+ await page.reload();
+ expect(await page.evaluate(()=>window.__recetteDocument)).not.toBe(oldDocument);
+ expect(await page.evaluate(()=>performance.getEntriesByType('navigation')[0].type)).toBe('reload');
+ await expect(page).toHaveURL(/#membres$/);
+ await expect(page.locator('#membres')).toBeVisible();
+ await expect(page.locator('#accueil')).toBeHidden();
+ await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
+ await page.locator('#membres .roster-back a').click();
+ await expect(page.locator('#accueil')).toBeVisible();
+ expect(errors).toEqual([]);
+});
+
+test('V28 — rechargement avec lecture musicale réelle en cours',async({page,context})=>{
+ await isolateSignup(context);
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>{window.__recetteDocument=crypto.randomUUID()});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8000/#membres');
+ const audio=page.locator('#clan-track'),toggle=page.locator('#clan-audio-toggle');
+ await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
+ if(await audio.evaluate(a=>a.paused))await toggle.click();
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ await expect.poll(()=>audio.evaluate(a=>a.currentTime),{timeout:15000}).toBeGreaterThan(0);
+ const oldDocument=await page.evaluate(()=>window.__recetteDocument);
+ await page.reload();
+ expect(await page.evaluate(()=>window.__recetteDocument)).not.toBe(oldDocument);
+ expect(await page.evaluate(()=>performance.getEntriesByType('navigation')[0].type)).toBe('reload');
+ await expect(page).toHaveURL(/#membres$/);
+ await expect(page.locator('#membres')).toBeVisible();
+ await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
+ expect(errors).toEqual([]);
+});

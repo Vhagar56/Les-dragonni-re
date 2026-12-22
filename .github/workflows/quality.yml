@@ -75,7 +75,8 @@ jobs:
           cat > playwright.config.cjs <<'EOF'
           module.exports = { use: { screenshot: 'only-on-failure', video: 'retain-on-failure' } };
           EOF
-          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/site-server.log 2>&1 &
+          # Servir le MP3 en requêtes partielles comme l'hébergement réel.
+          ./node_modules/.bin/http-server . -a 127.0.0.1 -p 8000 -c-1 > /tmp/site-server.log 2>&1 &
           SERVER_PID=$!
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:8000/ >/dev/null; then
@@ -89,6 +90,10 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:8000/ >/dev/null || { cat /tmp/site-server.log; exit 1; }
+          range_status=$(curl -fsS -H 'Range: bytes=0-31' -D /tmp/audio-range-headers -o /tmp/audio-range-sample -w '%{http_code}' http://127.0.0.1:8000/assets/the-descent.mp3)
+          test "$range_status" = 206
+          test "$(wc -c </tmp/audio-range-sample | tr -d '[:space:]')" = 32
+          grep -i '^content-range: bytes 0-31/' /tmp/audio-range-headers
           npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }}
           if [ "${GITHUB_REF}" = "refs/heads/integration/v9-refonte-recette" ]; then
             npx playwright test tests/integration-layout.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/integration-${{ matrix.browser }}
