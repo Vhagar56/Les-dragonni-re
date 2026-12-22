@@ -362,16 +362,19 @@ html.season-hiver body:not(.chat-page) #accueil .hero-crest{
  html.season-hiver body:not(.chat-page) #accueil.hero .hero-crest-picture{
   width:clamp(170px,24vw,300px);margin:0 auto;
  }
- html.season-hiver body:not(.chat-page) #accueil.hero .eyebrow{margin-top:12px}
+ html.season-hiver body:not(.chat-page) #accueil.hero .eyebrow{margin-top:2px}
  html.season-hiver body:not(.chat-page) #accueil.hero h1{
-  font-size:clamp(42px,6.1vw,80px);line-height:1.04;margin:6px 0 10px;
+  font-size:clamp(42px,5.6vw,78px);line-height:1.04;margin:2px 0 8px;
  }
 }
 /* Header compact, without changing navigation or the existing theme. */
 @media(min-width:1100px){
- body:not(.chat-page) header{padding-block:8px;gap:4px}
- body:not(.chat-page) header #siteNav{gap:clamp(4px,.5vw,10px);justify-content:center}
- body:not(.chat-page) header #siteNav a{padding-inline:7px}
+ body:not(.chat-page) header{padding:6px clamp(12px,1.5vw,25px);gap:6px}
+ body:not(.chat-page) header .logo{gap:8px}
+ body:not(.chat-page) header .logo>span{font-size:17px}
+ body:not(.chat-page) header #siteNav{gap:2px;justify-content:center}
+ body:not(.chat-page) header #siteNav a{padding:6px 5px;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;font-size:11.5px}
+
 }
 @media(max-width:650px){
  body:not(.chat-page) #accueil.hero{padding-top:clamp(48px,min(53vw,calc(100svh - 360px)),350px)}

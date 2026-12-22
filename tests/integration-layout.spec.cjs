@@ -198,10 +198,11 @@ for (const [width,height] of [[320,568],[320,740],[390,844],[430,932],[650,900],
   expect(layout.left).toBeGreaterThanOrEqual(0);
   expect(layout.right).toBeLessThanOrEqual(layout.viewport+1);
   expect(layout.bottom).toBeLessThanOrEqual(layout.titleTop+1);
+  if(width>650)expect(layout.titleTop-layout.bottom).toBeLessThanOrEqual(26);
   expect(layout.scrollY).toBe(0);
   // The reference layout keeps the original large crest and the title below it.
   // Short desktop screens may scroll naturally; the title must never overlap the crest.
-  if(width<=650)expect(layout.titleBottom).toBeLessThanOrEqual(layout.viewportHeight-8);
+  if(width<=650||(width===1440&&height===960))expect(layout.titleBottom).toBeLessThanOrEqual(layout.viewportHeight-8);
   expect(layout.scrollWidth).toBeLessThanOrEqual(layout.viewport+1);
   await expect(page.locator('#clan-audio-toggle')).toBeVisible();
   await expect(page.locator('#dragon-chat-toggle')).toBeVisible();
