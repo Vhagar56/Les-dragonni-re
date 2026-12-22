@@ -380,18 +380,6 @@ html.season-hiver body:not(.chat-page) #accueil .hero-crest{
  body:not(.chat-page) header #siteNav{gap:clamp(4px,.5vw,10px);justify-content:center}
  body:not(.chat-page) header #siteNav a{padding-inline:7px}
 }
-/* Very wide/short displays cannot show a 16:9 artwork and a stacked title at once.
-   Keep the title above the artwork in that specific format without cutting the scene. */
-@media(min-width:1000px) and (min-aspect-ratio:2/1){
- html.season-hiver body:not(.chat-page) #accueil.hero{
-  --title-strip:76px;
-  padding-top:0;
-  background-position:center top,center var(--title-strip);
-  background-image:linear-gradient(to bottom,#0a192a 0,#0a192a var(--title-strip),transparent calc(var(--title-strip) + 1px),transparent calc(var(--title-strip) + var(--scene-height) * .72),#0a192a66 calc(var(--title-strip) + var(--scene-height) * .93),#0a192a calc(var(--title-strip) + var(--scene-height))),url("./feu-givre-dragonniers.webp");
- }
- html.season-hiver body:not(.chat-page) #accueil.hero h1{order:-1;min-height:var(--title-strip);display:flex;align-items:center;justify-content:center;gap:.24em;margin:0;font-size:clamp(36px,4.1vw,64px)}
- html.season-hiver body:not(.chat-page) #accueil.hero .hero-crest-picture{margin-top:var(--castle-top);width:clamp(170px,20vw,300px)}
-}
 @media(max-width:650px){
  body:not(.chat-page) #accueil.hero{padding-top:clamp(48px,min(53vw,calc(100svh - 360px)),350px)}
  html.season-hiver body:not(.chat-page) #accueil.hero{
@@ -403,15 +391,17 @@ html.season-hiver body:not(.chat-page) #accueil .hero-crest{
  }
 }
 
-/* Le bandeau de scénarios de la recette ne doit jamais masquer le titre. */
-@media(min-width:901px){html.season-hiver body:not(.chat-page):has(#preview-info) #accueil.hero{--hero-ui-height:265px}}
-@media(min-width:1000px) and (min-aspect-ratio:1.65/1){
- html.season-hiver body:not(.chat-page):has(#preview-info) #accueil.hero{
-  --title-strip:76px;
-  padding-top:0;
-  background-position:center top,center var(--title-strip);
-  background-image:linear-gradient(to bottom,#0a192a 0,#0a192a var(--title-strip),transparent calc(var(--title-strip) + 1px),transparent calc(var(--title-strip) + var(--scene-height) * .72),#0a192a66 calc(var(--title-strip) + var(--scene-height) * .93),#0a192a calc(var(--title-strip) + var(--scene-height))),url("./feu-givre-dragonniers.webp");
+/* Le titre reste toujours sous le blason. Adaptation verticale sans déplacer le décor. */
+@media(min-width:901px){
+ html.season-hiver body:not(.chat-page) #accueil.hero .hero-crest-picture{
+  width:clamp(116px,min(22vw,calc((100svh - var(--castle-top) - var(--hero-ui-height)) * 1.09)),300px)
  }
- html.season-hiver body:not(.chat-page):has(#preview-info) #accueil.hero h1{order:-1;min-height:var(--title-strip);display:flex;align-items:center;justify-content:center;gap:.24em;margin:0;font-size:clamp(36px,4.1vw,64px)}
- html.season-hiver body:not(.chat-page):has(#preview-info) #accueil.hero .hero-crest-picture{margin-top:var(--castle-top);width:clamp(170px,20vw,300px)}
+ html.season-hiver body:not(.chat-page):has(#preview-info) #accueil.hero{--hero-ui-height:245px}
+ body:not(.chat-page) #preview-info{padding-block:4px;gap:4px}
+ body:not(.chat-page) #preview-info select,body:not(.chat-page) #preview-info #preview-reset{padding-block:4px}
+}
+@media(min-width:901px) and (min-aspect-ratio:1.65/1){
+ html.season-hiver body:not(.chat-page) #accueil.hero h1{
+  font-size:clamp(36px,3.7vw,56px)
+ }
 }

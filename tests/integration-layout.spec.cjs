@@ -183,8 +183,7 @@ for (const [width,height] of [[320,568],[320,740],[390,844],[430,932],[650,900],
   await expect.poll(()=>crest.evaluate(e=>e.complete&&e.naturalWidth>0&&e.currentSrc.endsWith('/assets/blason-hiver.webp'))).toBeTruthy();
   const sceneHeight=width*.5628;
   const castleTop=sceneHeight*.555;
-  const wide=width>=1000&&width/height>=2;
-  const expected=width<=650?Math.min(250,Math.max(190,width*.52)):width<=900?Math.min(250,Math.max(190,width*.32)):wide?Math.min(300,Math.max(170,width*.20)):Math.min(300,Math.max(140,Math.min(width*.22,(height-castleTop-185)*1.09)));
+  const expected=width<=650?Math.min(250,Math.max(190,width*.52)):width<=900?Math.min(250,Math.max(190,width*.32)):Math.min(300,Math.max(116,Math.min(width*.22,(height-castleTop-185)*1.09)));
   const layout=await crest.evaluate(e=>{const r=e.getBoundingClientRect();const title=document.querySelector('#accueil h1').getBoundingClientRect();const hero=document.querySelector('#accueil');const style=getComputedStyle(hero),crestStyle=getComputedStyle(e),pictureStyle=getComputedStyle(e.parentElement);return {crestTop:r.top-hero.getBoundingClientRect().top,backgroundSize:style.backgroundSize,backgroundImage:style.backgroundImage,crestBg:crestStyle.backgroundColor,pictureBg:pictureStyle.backgroundColor,crestBorder:crestStyle.borderWidth,pictureBorder:pictureStyle.borderWidth,crestShadow:crestStyle.boxShadow,pictureShadow:pictureStyle.boxShadow,width:r.width,left:r.left,right:r.right,top:r.top,bottom:r.bottom,titleTop:title.top,titleBottom:title.bottom,viewportHeight:innerHeight,scrollY:window.scrollY,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}});
   expect(Math.abs(layout.width-expected)).toBeLessThanOrEqual(1);
   // One undistorted full-width scene, and no rectangular plate behind the crest.
@@ -195,11 +194,10 @@ for (const [width,height] of [[320,568],[320,740],[390,844],[430,932],[650,900],
   expect(layout.pictureBorder).toBe('0px');
   expect(layout.crestShadow).toBe('none');
   expect(layout.pictureShadow).toBe('none');
-  if(width>650)expect(Math.abs(layout.crestTop-(castleTop+(wide?76:0)))).toBeLessThanOrEqual(3);
+  if(width>650)expect(Math.abs(layout.crestTop-castleTop)).toBeLessThanOrEqual(3);
   expect(layout.left).toBeGreaterThanOrEqual(0);
   expect(layout.right).toBeLessThanOrEqual(layout.viewport+1);
-  if(wide)expect(layout.titleBottom).toBeLessThanOrEqual(layout.top+1);
-  else expect(layout.bottom).toBeLessThanOrEqual(layout.titleTop+1);
+  expect(layout.bottom).toBeLessThanOrEqual(layout.titleTop+1);
   expect(layout.scrollY).toBe(0);
   expect(layout.titleBottom).toBeLessThanOrEqual(layout.viewportHeight-8);
   expect(layout.scrollWidth).toBeLessThanOrEqual(layout.viewport+1);
