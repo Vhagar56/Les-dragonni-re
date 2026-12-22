@@ -1465,7 +1465,7 @@
     }
   },
   "20261221T010412.000Z": {
-    "state": "inWar",
+    "state": "warEnded",
     "attacks": {
       "4": {
         "tag": "#9RP0PQYRY",
