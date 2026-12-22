@@ -417,3 +417,56 @@ test('V28 — rechargement avec lecture musicale réelle en cours',async({page,c
  await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
  expect(errors).toEqual([]);
 });
+
+async function verifyActualAudioReload(page){
+ await page.setViewportSize({width:390,height:844});
+ await page.addInitScript(()=>{window.__recetteDocument=crypto.randomUUID()});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8000/#membres');
+ const audio=page.locator('#clan-track'),toggle=page.locator('#clan-audio-toggle');
+ await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
+ if(await audio.evaluate(a=>a.paused))await toggle.click();
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ await expect.poll(()=>audio.evaluate(a=>a.currentTime),{timeout:15000}).toBeGreaterThan(0);
+ const oldDocument=await page.evaluate(()=>window.__recetteDocument);
+ const response=await page.reload({timeout:30000});
+ expect(response).not.toBeNull();
+ expect(response.request().isNavigationRequest()).toBe(true);
+ expect(response.request().frame()).toBe(page.mainFrame());
+ expect(response.ok()||response.status()===304).toBe(true);
+ const newDocument=await page.evaluate(()=>window.__recetteDocument);
+ expect(newDocument).toEqual(expect.any(String));
+ expect(newDocument).not.toBe(oldDocument);
+ await expect(page).toHaveURL(/#membres$/);
+ await expect(page.locator('#membres')).toBeVisible();
+ await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
+ expect(errors).toEqual([]);
+}
+
+// Conserver le serveur HTTP local et le MP3 réels ; aucun routage de requête
+// Playwright. Le proxy non disponible bloque les accès externes ; le serveur
+// de recette localhost est explicitement exclu du proxy.
+test.describe('V28 — réseau local sans interception Playwright',()=>{
+ test.use({proxy:{server:'http://127.0.0.1:9',bypass:'127.0.0.1,localhost'}});
+ test('lecture réelle et rechargement complet',async({page,request})=>{
+  test.setTimeout(65000);
+  const c=await request.get('http://127.0.0.1:8000/chat-config.json');
+  expect(c.ok()).toBe(true);
+  expect(await c.json()).toEqual({url:'http://127.0.0.1:8000',publishableKey:'test-key'});
+  await verifyActualAudioReload(page);
+ });
+});
+
+test('V28 — lecture réelle, rechargement et interception des seules ressources externes',async({page,context,request})=>{
+ test.setTimeout(65000);
+ const c=await request.get('http://127.0.0.1:8000/chat-config.json');
+ expect(c.ok()).toBe(true);
+ expect(await c.json()).toEqual({url:'http://127.0.0.1:8000',publishableKey:'test-key'});
+ // Les requêtes document, musique, JSON et configuration à localhost passent
+ // directement par le serveur ; le CDN Supabase reste simulé.
+ await context.route(url=>url.origin!=='http://127.0.0.1:8000',r=>{
+  if(r.request().url()==='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm')return r.fulfill({contentType:'application/javascript',body:signupSdk});
+  return r.abort();
+ });
+ await verifyActualAudioReload(page);
+});
