@@ -99,7 +99,7 @@
       const observed=Date.parse(data.warUpdatedAt||data.updatedAt);
       note=(num(cw.teamSize)!==null?cw.teamSize+' vs '+cw.teamSize+' · ':'')+(Number.isFinite(observed)?'Relevé '+new Date(observed).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}):'Dernier relevé')+' · pas en direct';
       if(cw.state==='warEnded'&&num(own.stars)!==null&&num(opponent?.stars)!==null&&num(own.destructionPercentage)!==null&&num(opponent?.destructionPercentage)!==null){const result=own.stars-opponent.stars||own.destructionPercentage-opponent.destructionPercentage;status=result>0?'Victoire':result<0?'Défaite':'Égalité';}
-      if(num(cw.teamSize)!==null&&num(cw.attacksPerMember)!==null&&num(own.attacks)!==null)note+=' · '+Math.max(0,cw.teamSize*cw.attacksPerMember-own.attacks)+' attaques restantes';
+      if(num(cw.teamSize)!==null&&num(cw.attacksPerMember)!==null&&num(own.attacks)!==null)note+=' · '+Math.max(0,cw.teamSize*cw.attacksPerMember-own.attacks)+' attaques restantes au relevé';
     }else{
       if(known&&cw.state==='notInWar'){status='Aucune guerre en cours au relevé';title='Dernière guerre archivée';}
       if(last){const [key,w]=last;const attacks=Object.values(w.attacks||{});const net=attacks.reduce((tot,a)=>tot+(num(a.netStars)||0),0);
@@ -111,7 +111,7 @@
       if(legacyActive){title='Guerre en cours au relevé';status='Dernier relevé disponible';}
       else if(data.warStatus==='unavailable')status='Service de guerre indisponible au relevé';
     }
-    $('cc-war-panel').dataset.warState=known?cw.state:legacyActive?'inWar':'unknown';
+    const panel=$('cc-war-panel');panel.dataset.warState=known?cw.state:legacyActive?'inWar':'unknown';delete panel.dataset.warConfirmation;
     set('cc-war-title',title);set('cc-war-state',status);set('cc-war-note',note);
     side('cc-war-own',own,'Dragonnière',true);side('cc-war-other',opponent,'Adversaire non renseigné',false);
     updateClock();
@@ -120,7 +120,12 @@
     const t=$('cc-war-clock');if(!t)return;
     if(!timing){t.hidden=true;return;}t.hidden=false;
     const sec=Math.max(0,Math.floor((timing.ms-Date.now())/1000));
-    if(!sec){t.textContent='Horaire prévu atteint · statut en attente du prochain relevé';return}
+    if(!sec){
+      $('cc-war-panel').dataset.warConfirmation='pending';
+      set('cc-war-title','Dernière guerre relevée');
+      set('cc-war-state',timing.state==='inWar'?'Résultat à confirmer':'Début à confirmer');
+      t.textContent=timing.state==='inWar'?'Fin prévue atteinte · résultat officiel attendu.':'Horaire de début atteint · nouveau relevé attendu.';return;
+    }
     const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);t.textContent=timing.label+' : '+h+' h '+String(m).padStart(2,'0')+' min';
   }
   function renderBars(container,series,description){
@@ -151,8 +156,8 @@
     const displayedMonth=lastAward?lastAward[0]:currentMonth;
     const title=leaders.length?leaders.map(p=>p.name).join(' · '):lastAward?'Titre non attribué':'En attente d’un joueur éligible';
     const caption=lastAward?'Titre '+monthLabel(displayedMonth)+' · définitif':leaders.length?'Classement provisoire · '+monthLabel(displayedMonth):'En attente du classement';
-    set('cc-spot-name',title);set('cc-spot-score',caption);set('cc-overview-leader',title);set('cc-overview-score',caption);
-    document.querySelector('.cc-crown-card').dataset.honorMonth=displayedMonth;
+    set('cc-spot-name',title);set('cc-spot-score',lastAward?caption:leaders.length?'En tête · '+caption:'En attente du classement');set('cc-overview-leader',title);set('cc-overview-score',caption);
+    const spotlight=document.querySelector('.cc-crown-card');spotlight.dataset.honorMonth=displayedMonth;spotlight.dataset.honorState=lastAward?'final':leaders.length?'provisional':'waiting';
     set('cc-overview-wars',wars?nfmt(summarize(wars).count)+' archivées':'—');set('cc-overview-members',nfmt(m.length)+' membres');
     const days=Number($('cc-history-period').value);
     const series=historySeries(history,m,days,data.updatedAt);

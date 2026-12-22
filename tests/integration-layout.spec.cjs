@@ -224,3 +224,66 @@ test('Accueil hors saison : blason normal conservé',async({page,context})=>{
  await expect.poll(()=>page.locator('#accueil .hero-crest').evaluate(e=>e.complete&&e.naturalWidth>0&&e.currentSrc.endsWith('/assets/dragon-crest.svg'))).toBeTruthy();
  expect(await page.locator('#accueil h1').evaluate(e=>{const r=e.getBoundingClientRect();return scrollY===0&&r.top>=0&&r.bottom<=innerHeight-8})).toBeTruthy();
 });
+
+// Finitions V27 : le parcours conserve chaque destination et l'accès au tchat.
+for(const [width,height] of [[390,844],[1440,960]]){
+ test('Accueil final : raccourcis utiles et tchat accessible — '+width+' px',async({page,context},info)=>{
+  await isolateSignup(context);
+  await page.setViewportSize({width,height});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('http://127.0.0.1:8000/');
+  const blocks=await page.locator('main>section').evaluateAll(nodes=>nodes.slice(0,4).map(n=>n.id));
+  expect(blocks).toEqual(['accueil','front-de-guerre','home-identity','home-quarter']);
+  await expect(page.locator('#home-quarter .portal-tile')).toHaveCount(4);
+  await expect(page.locator('#home-quarter [data-battle-metric]')).toHaveCount(2);
+  const launcher=page.getByRole('button',{name:'Tchat du clan',exact:true});
+  await expect(launcher).toBeVisible();
+  const bounds=await launcher.boundingBox();
+  expect(bounds.height).toBeGreaterThanOrEqual(44);
+  if(width<=650)expect(bounds.width).toBeLessThanOrEqual(100);
+  await launcher.click();
+  await expect(page.locator('#dragon-chat-panel')).toBeVisible();
+  await page.locator('#dragon-chat-close').click();
+  await expect(page.locator('#dragon-chat-panel')).toBeHidden();
+  await page.locator('#home-quarter [data-battle-metric="netStars"]').click();
+  await expect(page.locator('#cc-tab-rank')).toHaveAttribute('aria-selected','true');
+  await expect(page.locator('#metric')).toHaveValue('netStars');
+  await page.locator('#home-quarter [data-battle-metric="cwlStars"]').click();
+  await expect(page.locator('#cc-tab-rank')).toHaveAttribute('aria-selected','true');
+  await expect(page.locator('#metric')).toHaveValue('cwlStars');
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+  await page.locator('#home-quarter').screenshot({path:info.outputPath('quartier-general-'+width+'.png')});
+ });
+}
+test('Accueil : guerre active, horaire échu et remise mensuelle définitive restent distincts',async({page,context})=>{
+ await isolateSignup(context);
+ await page.setViewportSize({width:390,height:844});
+ const player=roster.members[0];
+ const fixture={...structuredClone(roster),updatedAt:'2026-12-22T11:00:00Z',warUpdatedAt:'2026-12-22T11:00:00Z',warStatus:'available',monthlyHonors:{},
+  currentWar:{state:'inWar',teamSize:10,attacksPerMember:2,startTime:'20261222T010000.000Z',endTime:'20261223T010000.000Z',
+   clan:{name:'Dragonnière',stars:23,destructionPercentage:91,attacks:16},opponent:{name:'Adversaire fictif',stars:20,destructionPercentage:88,attacks:15}}};
+ const fakeWars={'20261210T010000.000Z':{state:'warEnded',summary:{endTime:'20261211T010000.000Z'},attacks:Object.fromEntries([1,2,3,4].map(i=>[i,{tag:player.tag,name:player.name,stars:3,netStars:2,destruction:100}]))}};
+ await page.route('**/data/members.json*',r=>r.fulfill({json:fixture}));
+ await page.route('**/data/wars.json*',r=>r.fulfill({json:fakeWars}));
+ await page.clock.setFixedTime(new Date('2026-12-22T12:00:00Z'));
+ await page.goto('http://127.0.0.1:8000/');
+ await expect(page.locator('#cc-war-title')).toHaveText('Guerre en cours');
+ await expect(page.locator('#cc-war-other .cc-clan-name')).toHaveText('Adversaire fictif');
+ await expect(page.locator('#cc-spot-score')).toContainText('Classement provisoire');
+ await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-state','provisional');
+ fixture.currentWar.endTime='20261222T110000.000Z';
+ await page.reload();
+ await expect(page.locator('#cc-war-title')).toHaveText('Dernière guerre relevée');
+ await expect(page.locator('#cc-war-state')).toHaveText('Résultat à confirmer');
+ await expect(page.locator('#cc-war-other .cc-score')).toContainText('20');
+ await expect(page.locator('#cc-war-panel')).toHaveAttribute('data-war-confirmation','pending');
+ fixture.updatedAt='2027-01-02T11:00:00Z';
+ fixture.currentWar.state='warEnded';
+ fixture.monthlyHonors={'2026-12':{month:'2026-12',status:'awarded',finalizedAt:'2027-01-01T19:00:00Z',wars:1,partialWars:0,officialWars:1,rows:[{tag:player.tag,name:player.name,rank:1,score:100,netStars:8,triples:4,attacks:4,destruction:400}]}};
+ await page.clock.setFixedTime(new Date('2027-01-02T12:00:00Z'));
+ await page.reload();
+ await expect(page.locator('#cc-war-state')).toHaveText('Victoire');
+ await expect(page.locator('#cc-spot-score')).toContainText('définitif');
+ await expect(page.locator('#cc-spot-name')).toHaveText(player.name);
+ await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-state','final');
+});

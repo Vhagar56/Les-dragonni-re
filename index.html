@@ -46,8 +46,9 @@ footer{text-align:center;padding:30px;background:#08080b;border-top:1px solid #f
  <div class="cc-shell">
   <a class="cc-spotlight cc-crown-card" href="#dragonnier-du-mois" aria-labelledby="cc-spot-title cc-spot-name cc-spot-score">
    <span class="cc-label" id="cc-spot-title">Dragonnier du mois</span>
+   <span id="cc-spot-score" class="cc-muted">Classement provisoire</span>
    <span class="cc-crown-ornament" aria-hidden="true"><span class="cc-crown"><span></span></span></span>
-   <strong id="cc-spot-name">En attente du classement</strong><span id="cc-spot-score" class="cc-muted">Classement provisoire</span>
+   <strong id="cc-spot-name">En attente du classement</strong>
   </a>
   <article class="cc-panel" id="cc-war-panel" aria-labelledby="cc-war-title">
    <div class="cc-header"><div><h2 id="cc-war-title">Guerres des clans</h2></div><span class="cc-state" id="cc-war-state" role="status">Chargement du relevé…</span></div>
@@ -59,13 +60,27 @@ footer{text-align:center;padding:30px;background:#08080b;border-top:1px solid #f
   </article>
  </div>
 </section>
-<section class="portal" aria-label="Accès rapides"><div class="heading"><small>Le repaire</small><h2>TON QUARTIER GÉNÉRAL</h2><p>Retrouve toute la vie du clan en un instant.</p></div><div class="portal-grid"><a class="portal-tile" href="#membres"><span aria-hidden="true">⚔</span><strong>Nos guerriers</strong><small>Effectif et profils des joueurs</small></a><a class="portal-tile" href="#classement"><span aria-hidden="true">🏆</span><strong>Statistiques</strong><small>Centre de commandement et classements</small></a><a class="portal-tile" href="#recrutement"><span aria-hidden="true">🔥</span><strong>Recrutement</strong><small>Combats à nos côtés</small></a><a class="portal-tile" href="./chat.html"><span aria-hidden="true">🛡</span><strong>Espace membre</strong><small>Profil, compte et services réservés aux membres</small></a></div></section>
-<section><div class="heading"><small>Notre identité</small><h2>PLUS QU'UN CLAN</h2><p>La force du clan repose sur ses guerriers.</p></div><div class="cards">
-<div class="card"><div style="font-size:30px">🐉</div><h3>Notre histoire</h3><p>Une équipe soudée qui veut avancer et laisser sa marque dans Clash of Clans.</p></div>
-<div class="card"><div style="font-size:30px">⚔️</div><h3>La guerre</h3><p>De la stratégie, de la préparation et de la solidarité à chaque combat.</p></div>
-<div class="card"><div style="font-size:30px">🏆</div><h3>Nos ambitions</h3><p>Progresser ensemble, améliorer nos villages et viser toujours plus haut.</p></div></div></section>
-
-<section class="battle-hub" aria-labelledby="battle-title"><div class="heading"><small>Clash of Clans</small><h2 id="battle-title">LE CONSEIL DE GUERRE</h2><p>Prépare tes batailles et retrouve les performances de nos guerriers.</p></div><div class="cards"><div class="card"><h3>⚔ Guerres de clans</h3><p>Attaques, étoiles rapportées et destruction.</p><a class="btn" href="#cc-classements" data-battle-metric="netStars">Voir les performances</a></div><div class="card"><h3>🏆 Ligues de guerre (CWL)</h3><p>Retrouve les étoiles rapportées par saison.</p><a class="btn" href="#cc-classements" data-battle-metric="cwlStars">Voir les ligues</a></div><div class="card"><h3>🏰 Hôtels de ville</h3><p>Découvre les villages et les profils de nos membres.</p><a class="btn" href="#membres">Voir les guerriers</a></div></div></section>
+<section id="home-identity" class="home-finish" aria-labelledby="home-identity-title">
+ <div class="heading"><h2 id="home-identity-title">PLUS QU'UN CLAN</h2></div>
+ <div class="home-identity-grid">
+  <article><h3>Notre histoire</h3><p>Une équipe soudée qui veut avancer et laisser sa marque dans Clash of Clans.</p></article>
+  <article><h3>La guerre</h3><p>Stratégie, préparation et solidarité à chaque combat.</p></article>
+  <article><h3>Nos ambitions</h3><p>Progresser ensemble, améliorer nos villages et viser toujours plus haut.</p></article>
+ </div>
+</section>
+<section class="portal home-finish" id="home-quarter" aria-label="Accès rapides">
+ <div class="heading"><h2>TON QUARTIER GÉNÉRAL</h2></div>
+ <div class="portal-grid">
+  <a class="portal-tile" href="#membres"><span class="home-symbol" aria-hidden="true">⚔︎</span><strong>Nos guerriers</strong><small>Effectif, villages et profils</small></a>
+  <a class="portal-tile" href="#classement"><span class="home-symbol" aria-hidden="true">▥</span><strong>Statistiques</strong><small>Classements et performances</small></a>
+  <a class="portal-tile" href="#recrutement"><span class="home-symbol" aria-hidden="true">✦</span><strong>Recrutement</strong><small>Combats à nos côtés</small></a>
+  <a class="portal-tile" href="./chat.html"><span class="home-symbol" aria-hidden="true">⛨</span><strong>Espace membre</strong><small>Profil et services du clan</small></a>
+ </div>
+ <nav class="home-war-shortcuts" aria-label="Accès rapides aux performances de guerre">
+  <a href="#cc-classements" data-battle-metric="netStars">Guerres de clans <span aria-hidden="true">›</span></a>
+  <a href="#cc-classements" data-battle-metric="cwlStars">Ligues de guerre (CWL) <span aria-hidden="true">›</span></a>
+ </nav>
+</section>
 <section class="dark" id="membres"><div class="heading"><small>La famille</small><h2>NOS GUERRIERS</h2><p>Liste synchronisée automatiquement depuis Clash of Clans.</p></div>
 <div class="toolbar"><span id="memberStatus">Chargement des membres…</span><input id="search" placeholder="Rechercher un joueur…" aria-label="Rechercher un joueur"></div>
 <div class="table-wrap"><table><thead><tr><th>Joueur</th><th>Rôle</th><th>HDV</th><th>Trophées</th><th>Dons</th></tr></thead><tbody id="members"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div></section>
@@ -204,7 +219,7 @@ setInterval(()=>{if(!document.hidden)loadClan()},300000);
 </style>
 <aside id="dragon-chat" aria-label="Tchat du clan">
 <div id="dragon-chat-panel" hidden role="region" aria-labelledby="dragon-chat-title"><div id="dragon-chat-bar"><strong id="dragon-chat-title">Tchat des Dragonnière</strong><button type="button" id="dragon-chat-close" aria-label="Fermer le tchat">×</button></div><iframe id="dragon-chat-frame" title="Conversation sécurisée du clan"></iframe></div>
-<button type="button" id="dragon-chat-toggle" aria-expanded="false" aria-controls="dragon-chat-panel"><img src="./assets/dragon-crest.svg" alt=""><span>Tchat du clan</span></button>
+<button type="button" id="dragon-chat-toggle" aria-label="Tchat du clan" aria-expanded="false" aria-controls="dragon-chat-panel"><img src="./assets/dragon-crest.svg" alt=""><span class="home-chat-full">Tchat du clan</span><span class="home-chat-short" aria-hidden="true">Tchat</span></button>
 </aside>
 <script>
 (()=>{const toggle=document.getElementById('dragon-chat-toggle'),panel=document.getElementById('dragon-chat-panel'),frame=document.getElementById('dragon-chat-frame'),close=document.getElementById('dragon-chat-close');let widgetReady=false;function setOpen(open){if(open){panel.hidden=false;toggle.setAttribute('aria-expanded','true');close.focus({preventScroll:true});if(!frame.hasAttribute('src'))requestAnimationFrame(()=>{if(!panel.hidden&&!frame.hasAttribute('src'))frame.src='./chat.html?widget=1'})}else{panel.hidden=true;frame.removeAttribute('src');widgetReady=false;frame.classList.remove('chat-ready');toggle.setAttribute('aria-expanded','false');toggle.focus({preventScroll:true})}}toggle.addEventListener('click',()=>setOpen(panel.hidden));close.addEventListener('click',()=>setOpen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)setOpen(false)});window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==frame.contentWindow)return;if(e.data==='dragon-chat-ready'){widgetReady=true;frame.classList.add('chat-ready')}else if(e.data==='dragon-chat-close'&&!panel.hidden)setOpen(false)})})();
