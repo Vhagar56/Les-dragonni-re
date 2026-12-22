@@ -1,7 +1,7 @@
 const {test,expect}=require('@playwright/test');
 const fs=require('node:fs');
 const roster=JSON.parse(fs.readFileSync('data/members.json','utf8'));
-for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960]]){
+for(const [width,height] of [[320,844],[390,844],[430,932],[1440,960],[1920,900]]){
  test('Refonte intégrée — '+width+' px',async({page,context},info)=>{
   await context.route('**/*',r=>{
    const url=r.request().url();
@@ -181,19 +181,25 @@ for (const [width,height] of [[320,568],[320,740],[390,844],[430,932],[650,900],
   await expect(crest).toBeVisible();
   await expect(page.locator('#accueil .winter-label')).toHaveCSS('visibility','hidden');
   await expect.poll(()=>crest.evaluate(e=>e.complete&&e.naturalWidth>0&&e.currentSrc.endsWith('/assets/blason-hiver.webp'))).toBeTruthy();
-  const sceneHeight=Math.min(740,Math.max(300,Math.min(height-305,width*.5628)));
-  const expected=width<=650?Math.min(250,Math.max(190,width*.52)):Math.min(300,Math.max(165,sceneHeight*.41));
-  const layout=await crest.evaluate(e=>{const r=e.getBoundingClientRect();const title=document.querySelector('#accueil h1').getBoundingClientRect();const hero=document.querySelector('#accueil');return {crestTop:r.top-hero.getBoundingClientRect().top,sceneHeight:parseFloat(getComputedStyle(hero,'::after').height),width:r.width,left:r.left,right:r.right,bottom:r.bottom,titleTop:title.top,titleBottom:title.bottom,viewportHeight:innerHeight,scrollY:window.scrollY,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}});
+  const sceneHeight=width*.5628;
+  const castleTop=sceneHeight*.555;
+  const wide=width>=1000&&width/height>=2;
+  const expected=width<=650?Math.min(250,Math.max(190,width*.52)):width<=900?Math.min(250,Math.max(190,width*.32)):wide?Math.min(300,Math.max(170,width*.20)):Math.min(300,Math.max(140,Math.min(width*.22,(height-castleTop-185)*1.09)));
+  const layout=await crest.evaluate(e=>{const r=e.getBoundingClientRect();const title=document.querySelector('#accueil h1').getBoundingClientRect();const hero=document.querySelector('#accueil');const style=getComputedStyle(hero),crestStyle=getComputedStyle(e),pictureStyle=getComputedStyle(e.parentElement);return {crestTop:r.top-hero.getBoundingClientRect().top,backgroundSize:style.backgroundSize,backgroundImage:style.backgroundImage,crestBg:crestStyle.backgroundColor,pictureBg:pictureStyle.backgroundColor,crestBorder:crestStyle.borderWidth,pictureBorder:pictureStyle.borderWidth,crestShadow:crestStyle.boxShadow,pictureShadow:pictureStyle.boxShadow,width:r.width,left:r.left,right:r.right,top:r.top,bottom:r.bottom,titleTop:title.top,titleBottom:title.bottom,viewportHeight:innerHeight,scrollY:window.scrollY,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}});
   expect(Math.abs(layout.width-expected)).toBeLessThanOrEqual(1);
-  if(width>650){
-   // The crest must begin below the four riders (bottom of riders = 55% of source art).
-   expect(Math.abs(layout.sceneHeight-sceneHeight-1)).toBeLessThanOrEqual(2);
-   expect(layout.crestTop).toBeGreaterThanOrEqual(sceneHeight*.55-1);
-   expect(layout.crestTop).toBeLessThanOrEqual(sceneHeight*.57+1);
-  }
+  // One undistorted full-width scene, and no rectangular plate behind the crest.
+  expect(layout.backgroundSize).toBe('100% 100%, 100% auto');
+  expect(layout.backgroundImage.match(/feu-givre-dragonniers\.webp/g)).toHaveLength(1);
+  for(const bg of [layout.crestBg,layout.pictureBg])expect(['transparent','rgba(0, 0, 0, 0)']).toContain(bg);
+  expect(layout.crestBorder).toBe('0px');
+  expect(layout.pictureBorder).toBe('0px');
+  expect(layout.crestShadow).toBe('none');
+  expect(layout.pictureShadow).toBe('none');
+  if(width>650)expect(Math.abs(layout.crestTop-(castleTop+(wide?76:0)))).toBeLessThanOrEqual(3);
   expect(layout.left).toBeGreaterThanOrEqual(0);
   expect(layout.right).toBeLessThanOrEqual(layout.viewport+1);
-  expect(layout.bottom).toBeLessThanOrEqual(layout.titleTop+1);
+  if(wide)expect(layout.titleBottom).toBeLessThanOrEqual(layout.top+1);
+  else expect(layout.bottom).toBeLessThanOrEqual(layout.titleTop+1);
   expect(layout.scrollY).toBe(0);
   expect(layout.titleBottom).toBeLessThanOrEqual(layout.viewportHeight-8);
   expect(layout.scrollWidth).toBeLessThanOrEqual(layout.viewport+1);
