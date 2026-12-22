@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T22:23:17.246551+00:00",
+  "updatedAt": "2026-12-22T23:18:28.952470+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -19,7 +19,7 @@
       "trophies": 367,
       "builderBaseTrophies": 2979,
       "townHallLevel": 15,
-      "donations": 0,
+      "donations": 2,
       "donationsReceived": 0,
       "weeklyProgress": -105,
       "warStats": {
@@ -102,7 +102,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 479,
-      "donationsReceived": 1030,
+      "donationsReceived": 1032,
       "weeklyProgress": 88,
       "warStats": {
         "attacks": 10,
@@ -804,12 +804,12 @@
       "name": "karasco",
       "role": "member",
       "expLevel": 66,
-      "trophies": 189,
+      "trophies": 218,
       "builderBaseTrophies": 2140,
       "townHallLevel": 10,
       "donations": 334,
       "donationsReceived": 217,
-      "weeklyProgress": -66,
+      "weeklyProgress": -37,
       "warStats": {
         "attacks": 6,
         "stars": 16,
