@@ -45,10 +45,12 @@
     return parts.find(x=>x.type==='year').value+'-'+parts.find(x=>x.type==='month').value;
   }
   function honorMonth(war){return parisMonth(parseWarDate(war?.summary?.endTime));}
-  function monthlyHonors(wars,month,members){return monthly(wars,month,members,k=>honorMonth(wars[k])===month);}
+  function monthlyHonors(wars,month,members){return monthly(wars,month,members,k=>wars[k]?.state==='warEnded'&&honorMonth(wars[k])===month);}
   function officialHonors(data){
     return Object.entries(data?.monthlyHonors||{}).filter(([month,a])=>/^\d{4}-\d{2}$/.test(month)&&a?.month===month&&['awarded','unawarded'].includes(a.status)&&Array.isArray(a.rows)&&Number.isFinite(Date.parse(a.finalizedAt))).sort((a,b)=>b[0].localeCompare(a[0]));
   }
+  // Only an officially elected champion can occupy the home page. A month without a winner never dethrones the last champion.
+  function activeHonor(data){return officialHonors(data).find(([,award])=>award.status==='awarded'&&award.rows.some(p=>p.rank===1&&p.name))||null;}
   const monthLabel=month=>new Date(month+'-15T12:00Z').toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'Europe/Paris'});
   function historySeries(history,members,days,asOf) {
     const end=String(asOf||'').slice(0,10), endMs=Date.parse(end+'T00:00:00Z');
@@ -62,7 +64,7 @@
     }
     return [...dates.values()].sort((a,b)=>a.date.localeCompare(b.date)).map(d=>({...d,value:d.total/d.count}));
   }
-  const api={num,nfmt,parseWarDate,warEntries,summarize,monthly,monthlyHonors,officialHonors,parisMonth,historySeries};
+  const api={num,nfmt,parseWarDate,warEntries,summarize,monthly,monthlyHonors,officialHonors,activeHonor,parisMonth,historySeries};
   if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
   root.DragonCommand=api;
   if(!root.document)return;
@@ -151,13 +153,13 @@
     const officialSeries=Object.entries(official).filter(([date,value])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&num(value?.[officialKey])!==null).sort((a,b)=>a[0].localeCompare(b[0])).slice(-30).map(([date,value])=>({date,value:value[officialKey]}));
     renderBars($('cc-clan-chart'),officialSeries,'Évolution officielle du clan');
     set('cc-clan-history-note',officialSeries.length>1?'Un relevé réel par jour · '+officialSeries.length+' jours disponibles.':'Un seul relevé officiel disponible. La courbe se complétera au fil des synchronisations après activation de la collecte.');
-    const currentMonth=parisMonth(Date.parse(data.updatedAt)),honors=officialHonors(data),lastAward=honors[0],provisional=monthlyHonors(wars,currentMonth,m).rows.filter(p=>p.rank===1);
-    const leaders=lastAward?lastAward[1].rows.filter(p=>p.rank===1):provisional;
+    const currentMonth=parisMonth(Date.parse(data.updatedAt)),honors=officialHonors(data),lastAward=activeHonor(data);
+    const leaders=lastAward?lastAward[1].rows.filter(p=>p.rank===1&&p.name):[];
     const displayedMonth=lastAward?lastAward[0]:currentMonth;
-    const title=leaders.length?leaders.map(p=>p.name).join(' · '):lastAward?'Titre non attribué':'En attente d’un joueur éligible';
-    const caption=lastAward?'Titre '+monthLabel(displayedMonth)+' · définitif':leaders.length?'Classement provisoire · '+monthLabel(displayedMonth):'En attente du classement';
-    set('cc-spot-name',title);set('cc-spot-score',lastAward?caption:leaders.length?'En tête · '+caption:'En attente du classement');set('cc-overview-leader',title);set('cc-overview-score',caption);
-    const spotlight=document.querySelector('.cc-crown-card');spotlight.dataset.honorMonth=displayedMonth;spotlight.dataset.honorState=lastAward?'final':leaders.length?'provisional':'waiting';
+    const title=lastAward?leaders.map(p=>p.name).join(' · '):'En attente de la première élection';
+    const caption=lastAward?'Titre '+monthLabel(displayedMonth)+' · définitif':'Classement mensuel dans les statistiques';
+    set('cc-spot-name',title);set('cc-spot-score',caption);set('cc-overview-leader',title);set('cc-overview-score',caption);
+    const spotlight=document.querySelector('.cc-crown-card');spotlight.dataset.honorMonth=displayedMonth;spotlight.dataset.honorState=lastAward?'final':'waiting';
     set('cc-overview-wars',wars?nfmt(summarize(wars).count)+' archivées':'—');set('cc-overview-members',nfmt(m.length)+' membres');
     const days=Number($('cc-history-period').value);
     const series=historySeries(history,m,days,data.updatedAt);
@@ -189,7 +191,12 @@
     for(const [key,a] of officialHonors(data)){const b=el('button','cc-more',monthLabel(key)+' · '+(a.rows.filter(p=>p.rank===1).map(p=>p.name).join(' · ')||'Titre non attribué'));b.type='button';b.addEventListener('click',()=>{$('cc-month').value=key;renderMonthly();});historyList.append(b);}
     if(!historyList.children.length)historyList.append(el('p','cc-muted','Aucun titre définitif enregistré. Première remise prévue le 1er janvier 2027 à 20 h.'));
     const podium=$('cc-month-podium');podium.replaceChildren();
-    if(!r.length){podium.append(el('p','cc-muted','Aucun joueur éligible : quatre attaques enregistrées sont nécessaires.'));$('cc-month-rows').replaceChildren();set('cc-month-note',archived?'Résultat définitif : aucun titre attribué.':'Aucun joueur éligible sur les archives disponibles.');return;}
+    if(!r.length){
+      const undated=summarize(wars,k=>!honorMonth(wars[k]));
+      const reason=archived?'Aucun titre attribué.':!result.summary.count?'Aucune guerre terminée avec une date de fin confirmée pour ce mois.':'Aucun joueur éligible : quatre attaques avec statistiques complètes sont nécessaires.';
+      podium.append(el('p','cc-muted',reason));$('cc-month-rows').replaceChildren();
+      set('cc-month-note',archived?'Résultat définitif : aucun titre attribué.':undated.count?undated.total.attacks+' attaque(s) archivée(s) dans '+undated.count+' guerre(s) sans date de fin confirmée (tous mois confondus). Elles ne seront comptabilisées qu’après validation des informations.':'Aucun joueur éligible sur les archives disponibles.');return;
+    }
     for(const rank of [2,1,3]){
       const group=r.filter(p=>p.rank===rank);
       if(!group.length){const empty=el('div','cc-podium-empty place-'+rank);empty.setAttribute('aria-label','Rang '+rank+' non attribué');podium.append(empty);continue;}

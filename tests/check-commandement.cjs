@@ -40,3 +40,13 @@ assert.equal(c.monthlyHonors(sampleMonth,'2027-01',[{tag:'a'}]).rows[0].attacks,
 assert.equal(c.officialHonors({monthlyHonors:{'2026-12':{month:'2026-12',status:'awarded',rows:[],finalizedAt:'2027-01-01T19:00:00Z'}}}).length,1);
 assert(html.includes('id="cc-honor-history"'));
 console.log('V17 : frontières du mois Paris, archives et palmarès OK');
+
+// Le titre décerné reste officiel jusqu'à la prochaine élection effective.
+const awarded=(month,name)=>({month,status:'awarded',rows:[{rank:1,name}],finalizedAt:'2027-03-01T19:00:00Z'});
+const unawarded=month=>({month,status:'unawarded',rows:[],finalizedAt:'2027-03-01T19:00:00Z'});
+assert.equal(c.activeHonor({monthlyHonors:{}}),null);
+assert.equal(c.activeHonor({monthlyHonors:{'2027-01':unawarded('2027-01'),'2026-12':awarded('2026-12','Champion décembre')}})[0],'2026-12');
+assert.equal(c.activeHonor({monthlyHonors:{'2027-02':awarded('2027-02','Champion février'),'2027-01':unawarded('2027-01'),'2026-12':awarded('2026-12','Champion décembre')}})[1].rows[0].name,'Champion février');
+assert.equal(c.activeHonor({monthlyHonors:{'2027-01':unawarded('2027-01')}}),null);
+assert.equal(c.monthlyHonors({'20261230T225900.000Z':{...sampleMonth['20261230T225900.000Z'],state:'inWar'}},'2026-12',[{tag:'a'}]).rows.length,0);
+console.log('Titre officiel stable : aucun remplacement par un classement provisoire ou un mois sans vainqueur');
