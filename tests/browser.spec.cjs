@@ -161,7 +161,7 @@ for(const mobile of [false,true]){
 test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page})=>{
  await page.setViewportSize(mobile?{width:390,height:844}:{width:1440,height:900});
  let loads=0;
- await page.route('**/chat.html?widget=1',r=>{loads++;return r.fulfill({contentType:'text/html',body:'<!doctype html><button id="inside">Salon test</button><script>document.addEventListener("keydown",e=>{if(e.key==="Escape")parent.postMessage("dragon-chat-close",location.origin)})</script>'})});
+ await page.route('**/chat.html?widget=1',r=>{loads++;return r.fulfill({contentType:'text/html',body:'<!doctype html><button id="inside">Salon test</button><script>parent.postMessage("dragon-chat-ready",location.origin);document.addEventListener("keydown",e=>{if(e.key==="Escape")parent.postMessage("dragon-chat-close",location.origin)})</script>'})});
  await page.goto('http://127.0.0.1:8000/');
  const toggle=page.locator('#dragon-chat-toggle'),panel=page.locator('#dragon-chat-panel'),frame=page.locator('#dragon-chat-frame'),close=page.locator('#dragon-chat-close');
  await expect(panel).toBeHidden();
@@ -172,6 +172,7 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
  await expect(panel).toBeVisible();
  await expect(toggle).toHaveAttribute('aria-expanded','true');
  await expect(close).toBeFocused();
+ await expect(frame).toHaveClass(/chat-ready/);
  await expect(page.frameLocator('#dragon-chat-frame').locator('#inside')).toBeVisible();
  const frameBox=await frame.boundingBox();
  expect(frameBox.width).toBeGreaterThan(300);
@@ -192,6 +193,7 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
  await expect(toggle).toBeFocused();
  expect(await frame.getAttribute('src')).toBeNull();
  await toggle.click();
+ await expect(frame).toHaveClass(/chat-ready/);
  await expect(page.frameLocator('#dragon-chat-frame').locator('#inside')).toBeVisible();
  expect(loads).toBe(2);
  await close.click();
@@ -204,7 +206,7 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
 test('Tchat flottant : aucun chargement du salon avant ouverture',async({page})=>{
  const requests=[];
  page.on('request',r=>{if((new URL(r.url()).pathname.endsWith('/chat.html') && new URL(r.url()).searchParams.get('widget')==='1'))requests.push(r.url())});
- await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon test</p>'}));
+ await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon test</p><script>parent.postMessage("dragon-chat-ready",location.origin)</script>'}));
  await page.goto('http://127.0.0.1:8000/');
  await page.waitForLoadState('load');
  expect(requests).toEqual([]);
@@ -381,7 +383,7 @@ test('Tchat flottant : aucune erreur console ni requête en échec au cycle comp
   const url=new URL(request.url());
   if(url.pathname==='/chat.html'&&url.searchParams.get('widget')==='1')failedChatRequests.push({url:request.url(),error:request.failure()?.errorText});
  });
- await page.route('**/chat.html?widget=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Chat test</title><p>Salon prêt</p>'}));
+ await page.route('**/chat.html?widget=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Chat test</title><p>Salon prêt</p><script>parent.postMessage("dragon-chat-ready",location.origin)</script>'}));
  await page.goto('http://127.0.0.1:8000/');
  const toggle=page.locator('#dragon-chat-toggle'),panel=page.locator('#dragon-chat-panel'),close=page.locator('#dragon-chat-close');
  await toggle.click();
@@ -402,7 +404,7 @@ test('Tchat flottant : aucune erreur console ni requête en échec au cycle comp
 
 test('Tchat flottant : ouverture indépendante de la musique',async({page})=>{
  await page.addInitScript(()=>{window.__chatAudioPlayCalls=0;const original=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...args){if(this.id==='clan-track')window.__chatAudioPlayCalls++;return original.apply(this,args)}});
- await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon prêt</p>'}));
+ await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon prêt</p><script>parent.postMessage("dragon-chat-ready",location.origin)</script>'}));
  await page.goto('http://127.0.0.1:8000/');
  const playCallsAtLoad=await page.evaluate(()=>window.__chatAudioPlayCalls);
  await expect(page.locator('#clan-audio-toggle')).toBeVisible();
@@ -489,3 +491,30 @@ test('V8 : affichage initial '+scenario,async({page})=>{
  await expect(frame).not.toHaveClass(/chat-ready/);
 });
 }
+
+test('Galerie publique : lecture réelle du SDK sans session ni verrou auth',async({page})=>{
+ const pageErrors=[],authRequests=[],galleryRequests=[];
+ page.on('pageerror',error=>pageErrors.push(error.message));
+ page.on('request',req=>{if(new URL(req.url()).pathname.startsWith('/auth/v1/'))authRequests.push(req.url())});
+ await page.addInitScript(()=>{
+  window.__galleryAuthLocks=[];
+  if(navigator.locks){const request=navigator.locks.request;Object.defineProperty(navigator.locks,'request',{configurable:true,value:function(name,...args){if(String(name).includes('auth-token'))window.__galleryAuthLocks.push(String(name));return request.call(this,name,...args)}})}
+ });
+ await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'http://127.0.0.1:8000',publishableKey:'test-key'}}));
+ // Réponse locale seulement : le client Supabase importé reste réel, sans mock du SDK.
+ await page.route(url=>url.pathname==='/rest/v1/clan_gallery',r=>{
+  const request=r.request();galleryRequests.push({method:request.method(),headers:request.headers()});
+  return r.fulfill({json:[{id:'00000000-0000-4000-8000-000000000001',title:'Souvenir de recette',category:'clips',media_url:'https://example.invalid/recette.mp4',description:'Donnée fictive locale'}]});
+ });
+ await page.goto('http://127.0.0.1:8000/#galerie');
+ await expect(page.locator('#galleryItems article').getByRole('heading',{name:'Souvenir de recette'})).toBeVisible({timeout:15000});
+ await expect(page.locator('#galleryItems article a')).toHaveAttribute('href','https://example.invalid/recette.mp4');
+ await expect(page.locator('#galleryEmpty')).toBeHidden();
+ expect(galleryRequests).toHaveLength(1);
+ expect(galleryRequests[0].method).toBe('GET');
+ expect(galleryRequests[0].headers.apikey).toBe('test-key');
+ expect(galleryRequests[0].headers.authorization).toBe('Bearer test-key');
+ expect(authRequests).toEqual([]);
+ expect(await page.evaluate(()=>window.__galleryAuthLocks)).toEqual([]);
+ expect(pageErrors).toEqual([]);
+});

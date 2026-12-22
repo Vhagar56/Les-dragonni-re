@@ -91,10 +91,13 @@ jobs:
           test "$range_status" = 206
           test "$(wc -c </tmp/audio-range-sample | tr -d '[:space:]')" = 32
           grep -i '^content-range: bytes 0-31/' /tmp/audio-range-headers
-          npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }}
+          browser_status=0
+          integration_status=0
+          npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }} || browser_status=$?
           if [ "${GITHUB_REF}" = "refs/heads/diagnostic/webkit-recette-complete-20261222" ]; then
-            npx playwright test tests/integration-layout.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/integration-${{ matrix.browser }}
+            npx playwright test tests/integration-layout.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/integration-${{ matrix.browser }} || integration_status=$?
           fi
+          test "$browser_status" -eq 0 && test "$integration_status" -eq 0
       - name: Tests musicaux isolés (WebKit Linux et macOS natif)
         if: ${{ always() && !cancelled() && matrix.browser == 'webkit' && (matrix.os == 'ubuntu-24.04' || matrix.os == 'macos-26-intel') }}
         run: |
