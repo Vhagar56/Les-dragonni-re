@@ -340,12 +340,16 @@ test('Chat : retire puis rétablit Realtime après changement de droits',async({
  await expect(widget.locator('#send')).toBeVisible();
  await expect.poll(()=>widget.locator('html').evaluate(()=>window.__accessMock.subscriptions)).toBe(1);
  await widget.locator('html').evaluate(()=>window.__accessMock.setBanned(true));
- await expect(widget.locator('#status')).toHaveText('Compte suspendu.',{timeout:15000});
+ await expect(widget.locator('#status')).toHaveText('Compte suspendu. Contacte les responsables du clan.',{timeout:15000});
+ await expect(widget.getByRole('heading',{name:'Compte suspendu',exact:true})).toBeVisible();
+ await expect(widget.getByRole('link',{name:'Aide & assistance',exact:true})).toBeVisible();
+ await expect(widget.locator('#messages article')).toHaveCount(0);
  await expect.poll(()=>widget.locator('html').evaluate(()=>window.__accessMock.removed),{timeout:15000}).toBe(1);
  await expect(widget.locator('#send')).toBeHidden();
  await widget.locator('html').evaluate(()=>window.__accessMock.setBanned(false));
  await expect.poll(()=>widget.locator('html').evaluate(()=>window.__accessMock.subscriptions),{timeout:15000}).toBe(2);
  await expect(widget.locator('#send')).toBeVisible();
+ await expect(widget.getByRole('heading',{name:'La conversation commence ici',exact:true})).toBeVisible();
  await expect(page.locator('#send')).toBeHidden();
  expect(errors).toEqual([]);
 });
