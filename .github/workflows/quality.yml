@@ -58,9 +58,9 @@ jobs:
           node tests/check-chat-gate.cjs
           python3 -m unittest discover -s tests -p 'test_*.py'
 
-      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
+      - run: npm install --no-save --package-lock=false @playwright/test@1.66.1
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1 http-server@14.1.1
+      - run: npm install --no-save --package-lock=false @playwright/test@1.66.1 http-server@14.1.1
       # Le premier geste utilisateur peut lancer le MP3, même dans la recette d'inscription.
       - name: Configure audio virtuel (WebKit Linux)
         if: matrix.os == 'ubuntu-24.04' && matrix.browser == 'webkit'
@@ -94,15 +94,24 @@ jobs:
           test "$range_status" = 206
           test "$(wc -c </tmp/audio-range-sample | tr -d '[:space:]')" = 32
           grep -i '^content-range: bytes 0-31/' /tmp/audio-range-headers
-          npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }}
+          browser_status=0
+          integration_status=0
+          npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }} || browser_status=$?
           if [ "${GITHUB_REF}" = "refs/heads/integration/v9-refonte-recette" ]; then
-            npx playwright test tests/integration-layout.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/integration-${{ matrix.browser }}
+            npx playwright test tests/integration-layout.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/integration-${{ matrix.browser }} || integration_status=$?
           fi
+          test "$browser_status" -eq 0 && test "$integration_status" -eq 0
       - name: Tests musicaux isolés (WebKit Linux et macOS natif)
         if: ${{ always() && !cancelled() && matrix.browser == 'webkit' && (matrix.os == 'ubuntu-24.04' || matrix.os == 'macos-26-intel') }}
         run: |
           curl -fsS http://127.0.0.1:8000/ >/dev/null
           npx playwright test tests/music.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/music-webkit
+
+      - name: Musique réelle — pause et reprise sans exception Linux
+        if: ${{ always() && !cancelled() }}
+        run: |
+          curl -fsS http://127.0.0.1:8000/ >/dev/null
+          npx playwright test tests/music-strict.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/music-strict-${{ matrix.browser }}
 
       - uses: actions/upload-artifact@v7
         if: always()
@@ -137,7 +146,7 @@ jobs:
           cp rest/v1/clan_gallery /tmp/dragonniere-main/rest/v1/clan_gallery
       - name: Installer Chromium et Playwright
         run: |
-          npm install --no-save --package-lock=false playwright@1.56.1
+          npm install --no-save --package-lock=false playwright@1.66.1
           npx playwright install --with-deps chromium
       - name: Mesurer main et feature (desktop/mobile, chat fermé/ouvert)
         run: |
