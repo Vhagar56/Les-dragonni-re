@@ -1,6 +1,6 @@
 {
   "20261210T183133.000Z": {
-    "state": "inWar",
+    "state": "warEnded",
     "attacks": {
       "1": {
         "tag": "#GLG8PUGYG",
@@ -322,10 +322,36 @@
         "defender": "#QLVRPQ290",
         "netStars": 0
       }
+    },
+    "summary": {
+      "teamSize": 25,
+      "attacksPerMember": 2,
+      "endTime": "20261211T192326.000Z",
+      "clan": {
+        "name": "Dragonnière",
+        "tag": "#2U02QL99C",
+        "clanLevel": 7,
+        "stars": 73,
+        "destructionPercentage": 97.84,
+        "attacks": 40,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
+      },
+      "opponent": {
+        "name": "BIBI BOYS_OG",
+        "tag": "#2CYLJ2UVG",
+        "clanLevel": 4,
+        "stars": 62,
+        "destructionPercentage": 85.52,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/UpsMW0oDBbrkFRohqyng4UPkGAxvG-rszjrAjHcOpZQ.png"
+      },
+      "state": "warEnded",
+      "result": "win",
+      "archiveStartTime": "20261210T183133.000Z",
+      "startTime": "20261210T183133.000Z"
     }
   },
   "20261212T194324.000Z": {
-    "state": "inWar",
+    "state": "warEnded",
     "attacks": {
       "6": {
         "tag": "#GRL0U8GUJ",
@@ -599,10 +625,36 @@
         "defender": "#9Y890JQ82",
         "netStars": 0
       }
+    },
+    "summary": {
+      "teamSize": 25,
+      "attacksPerMember": 2,
+      "endTime": "20261213T194324.000Z",
+      "clan": {
+        "name": "Dragonnière",
+        "tag": "#2U02QL99C",
+        "clanLevel": 7,
+        "stars": 75,
+        "destructionPercentage": 100.0,
+        "attacks": 34,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
+      },
+      "opponent": {
+        "name": "ESMERINGHOY",
+        "tag": "#2CJ998JLP",
+        "clanLevel": 4,
+        "stars": 52,
+        "destructionPercentage": 73.4,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/fWervXVIi92UOVSbkcHIcOJBRx63pSr-ExM6M-ZqO54.png"
+      },
+      "state": "warEnded",
+      "result": "win",
+      "archiveStartTime": "20261212T194324.000Z",
+      "startTime": "20261212T194324.000Z"
     }
   },
   "20261214T201407.000Z": {
-    "state": "inWar",
+    "state": "warEnded",
     "attacks": {
       "8": {
         "tag": "#GRL0U8GUJ",
@@ -804,10 +856,36 @@
         "defender": "#GUP8RPCQR",
         "netStars": 0
       }
+    },
+    "summary": {
+      "teamSize": 20,
+      "attacksPerMember": 2,
+      "endTime": "20261215T201407.000Z",
+      "clan": {
+        "name": "Dragonnière",
+        "tag": "#2U02QL99C",
+        "clanLevel": 7,
+        "stars": 60,
+        "destructionPercentage": 100.0,
+        "attacks": 25,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
+      },
+      "opponent": {
+        "name": "《UNREAL-BASE》",
+        "tag": "#2CUPLYYQJ",
+        "clanLevel": 3,
+        "stars": 47,
+        "destructionPercentage": 84.9,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/I59k70zrW6pAHIj4cM0HgPHiysVLFWoOGrE_vUrci7M.png"
+      },
+      "state": "warEnded",
+      "result": "win",
+      "archiveStartTime": "20261214T201407.000Z",
+      "startTime": "20261214T201407.000Z"
     }
   },
   "20261216T215846.000Z": {
-    "state": "inWar",
+    "state": "warEnded",
     "attacks": {
       "1": {
         "tag": "#GLG8PUGYG",
@@ -1105,10 +1183,36 @@
         "defender": "#P8Q8VCJ2",
         "netStars": 0
       }
+    },
+    "summary": {
+      "teamSize": 25,
+      "attacksPerMember": 2,
+      "endTime": "20261217T215847.000Z",
+      "clan": {
+        "name": "Dragonnière",
+        "tag": "#2U02QL99C",
+        "clanLevel": 7,
+        "stars": 73,
+        "destructionPercentage": 97.92,
+        "attacks": 37,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
+      },
+      "opponent": {
+        "name": "無言B",
+        "tag": "#2RCR8G90J",
+        "clanLevel": 6,
+        "stars": 62,
+        "destructionPercentage": 92.4,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/BUFa_zCk1LkuaEdzjDWOKh9o_RUDM1UpCzGsijJA0S8.png"
+      },
+      "state": "warEnded",
+      "result": "win",
+      "archiveStartTime": "20261216T215846.000Z",
+      "startTime": "20261216T215846.000Z"
     }
   },
   "20261218T220139.000Z": {
-    "state": "inWar",
+    "state": "warEnded",
     "attacks": {
       "5": {
         "tag": "#R8QUPYQUR",
@@ -1462,6 +1566,32 @@
         "defender": "#GYRU09UG9",
         "netStars": 0
       }
+    },
+    "summary": {
+      "teamSize": 30,
+      "attacksPerMember": 2,
+      "endTime": "20261219T220140.000Z",
+      "clan": {
+        "name": "Dragonnière",
+        "tag": "#2U02QL99C",
+        "clanLevel": 7,
+        "stars": 90,
+        "destructionPercentage": 100.0,
+        "attacks": 45,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
+      },
+      "opponent": {
+        "name": "warrior",
+        "tag": "#2CC9CR2YJ",
+        "clanLevel": 6,
+        "stars": 90,
+        "destructionPercentage": 100.0,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/JxCD4bS1Kyc42hwdcoQpglfZUcFDD67rzsgN76dFBcQ.png"
+      },
+      "state": "warEnded",
+      "result": "tie",
+      "archiveStartTime": "20261218T220139.000Z",
+      "startTime": "20261218T220139.000Z"
     }
   },
   "20261221T010412.000Z": {
@@ -1827,6 +1957,62 @@
         "defender": "#R2QPVLGYR",
         "netStars": 0
       }
+    },
+    "summary": {
+      "teamSize": 30,
+      "attacksPerMember": 2,
+      "endTime": "20261222T010414.000Z",
+      "clan": {
+        "name": "Dragonnière",
+        "tag": "#2U02QL99C",
+        "clanLevel": 7,
+        "stars": 90,
+        "destructionPercentage": 100.0,
+        "attacks": 46,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
+      },
+      "opponent": {
+        "name": "WENOS PAL CATRE",
+        "tag": "#2J0URQU0Y",
+        "clanLevel": 3,
+        "stars": 83,
+        "destructionPercentage": 96.1,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/APiJmSG0NrvdwPww93DdUXcKFR_Fa1jm4XF_M63TUL0.png"
+      },
+      "state": "warEnded",
+      "result": "win",
+      "archiveStartTime": "20261221T010412.000Z",
+      "startTime": "20261221T010412.000Z"
     }
+  },
+  "20261223T074257.000Z": {
+    "state": "preparation",
+    "summary": {
+      "state": "preparation",
+      "teamSize": 30,
+      "attacksPerMember": 2,
+      "preparationStartTime": "20261222T084257.000Z",
+      "startTime": "20261223T074257.000Z",
+      "endTime": "20261224T074257.000Z",
+      "clan": {
+        "name": "Dragonnière",
+        "tag": "#2U02QL99C",
+        "clanLevel": 7,
+        "stars": 0,
+        "destructionPercentage": 0.0,
+        "attacks": 0,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
+      },
+      "opponent": {
+        "name": "Green Hornet",
+        "tag": "#Q2JP02UQ",
+        "clanLevel": 13,
+        "stars": 0,
+        "destructionPercentage": 0.0,
+        "attacks": 0,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
+      }
+    },
+    "attacks": {}
   }
 }
