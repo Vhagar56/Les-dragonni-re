@@ -56,12 +56,40 @@ def merge_summary(old, new):
         merged[side] = {**((old or {}).get(side) or {}), **(new.get(side) or {})}
     return merged
 
-def reconcile_warlog(wars, old_log, log, clan_tag):
-    """Preserve official results separately; enrich only uniquely matched classic wars.
+def archive_fingerprint(archive, entry):
+    """Match a delayed result only if the complete recorded battle agrees."""
+    own = entry.get("clan") or {}
+    attacks = list((archive.get("attacks") or {}).values())
+    size = entry.get("teamSize")
+    if not isinstance(size, int) or size <= 0 or own.get("attacks") != len(attacks) or not attacks:
+        return False
+    # Compare one best result per opposing village (stars first, then destruction).
+    best = {}
+    for attack in attacks:
+        defender = attack.get("defender")
+        stars, destruction = attack.get("stars"), attack.get("destruction")
+        if not defender or not isinstance(stars, (int, float)) or not isinstance(destruction, (int, float)):
+            return False
+        if not 0 <= stars <= 3 or not 0 <= destruction <= 100:
+            return False
+        best[defender] = max(best.get(defender, (0, 0)), (stars, destruction))
+    if len(best) != size or sum(v[0] for v in best.values()) != own.get("stars"):
+        return False
+    official_destruction = own.get("destructionPercentage")
+    calculated_destruction = sum(v[1] for v in best.values()) / size
+    # Allow only rounding at the official hundredth of a percentage point.
+    return isinstance(official_destruction, (int, float)) and abs(calculated_destruction - official_destruction) <= 0.005000001
 
-    The regular battle day lasts 24h (Supercell). Older archives contain the
-    battle start only. Require an exact UTC end timestamp (stored end, or start
-    + 24h), a unique archive match, and consistent known clan/opponent tags.
+
+def reconcile_warlog(wars, old_log, log, clan_tag):
+    """Preserve official results; enrich only one-to-one classic-war matches.
+
+    First use the recorded UTC end, or nominal start + 24 hours for older
+    archives. A few seconds of clock skew require corroborating stars and
+    attack count. An official end reported later than the nominal end can
+    match an old archive only within two hours and with a complete matching
+    fingerprint: total attacks, all opposing villages, stars and destruction.
+    These are verification rules, not a reconstruction from dates alone.
     No attacks are invented for war-log-only results.
     """
     entries = {}
@@ -81,9 +109,12 @@ def reconcile_warlog(wars, old_log, log, clan_tag):
         summary.update(state="warEnded", result=item["result"])
         identity = end.isoformat()
         entries[identity] = merge_summary(entries.get(identity), summary)
-    for entry in entries.values():
+
+    # Build both directions BEFORE modifying archives. A result cannot be
+    # assigned to multiple wars, or a war to multiple possible results.
+    matches_by_result, matches_by_archive = {}, {}
+    for identity, entry in entries.items():
         end = war_timestamp(entry.get("endTime"))
-        matches = []
         for key, archive in wars.items():
             if key.startswith("cwl:") or not isinstance(archive, dict):
                 continue
@@ -91,29 +122,40 @@ def reconcile_warlog(wars, old_log, log, clan_tag):
             if start is None:
                 continue
             existing = archive.get("summary") or {}
-            expected = war_timestamp(existing.get("endTime")) or (start + timedelta(hours=24))
-            if expected != end:
-                # Archived millisecond precision may differ by one second.
-                # Only allow that boundary if archived net stars are equal
-                # and the official attack count covers the archived attacks.
-                if abs((expected - end).total_seconds()) > 1:
-                    continue
-                attacks = list((archive.get("attacks") or {}).values())
-                totals = sum(a.get("netStars", 0) for a in attacks)
-                if not attacks or entry["clan"].get("stars") != totals or not isinstance(entry["clan"].get("attacks"), int) or entry["clan"]["attacks"] < len(attacks):
-                    continue
+            stored_end = war_timestamp(existing.get("endTime"))
+            expected = stored_end or (start + timedelta(hours=24))
             if (existing.get("clan") or {}).get("tag") not in (None, clan_tag):
                 continue
             if (existing.get("opponent") or {}).get("tag") not in (None, entry["opponent"]["tag"]):
                 continue
-            matches.append(key)
-        if len(matches) == 1:
-            key = matches[0]
-            entry["archiveStartTime"] = key
-            summary = dict(entry, startTime=key)
-            wars[key]["summary"] = merge_summary(wars[key].get("summary"), summary)
-            wars[key]["state"] = "warEnded"
+            delta = (end - expected).total_seconds()
+            if delta != 0:
+                if abs(delta) <= 5:
+                    # Small timestamp skew still requires verified archived stars
+                    # and an official attack count covering the archived attacks.
+                    attacks = list((archive.get("attacks") or {}).values())
+                    totals = sum(a.get("netStars", 0) for a in attacks)
+                    if not attacks or entry["clan"].get("stars") != totals or not isinstance(entry["clan"].get("attacks"), int) or entry["clan"]["attacks"] < len(attacks):
+                        continue
+                elif stored_end is None and 0 < delta <= 2 * 3600:
+                    if not archive_fingerprint(archive, entry):
+                        continue
+                else:
+                    continue
+            matches_by_result.setdefault(identity, []).append(key)
+            matches_by_archive.setdefault(key, []).append(identity)
+
+    for identity, keys in matches_by_result.items():
+        if len(keys) != 1 or len(matches_by_archive[keys[0]]) != 1:
+            continue
+        key = keys[0]
+        entry = entries[identity]
+        entry["archiveStartTime"] = key
+        summary = dict(entry, startTime=key)
+        wars[key]["summary"] = merge_summary(wars[key].get("summary"), summary)
+        wars[key]["state"] = "warEnded"
     return sorted(entries.values(), key=lambda item: war_timestamp(item["endTime"]), reverse=True)[:100]
+
 
 from zoneinfo import ZoneInfo
 PARIS = ZoneInfo("Europe/Paris")

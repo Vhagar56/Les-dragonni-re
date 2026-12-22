@@ -76,6 +76,52 @@ class CommandementSync(unittest.TestCase):
         bad={start:{"state":"inWar","attacks":{"1":{"netStars":2}}}}
         self.assertNotIn("archiveStartTime",sync.reconcile_warlog(bad,[],[match],tag)[0])
 
+    def test_delayed_end_requires_complete_fingerprint_and_unique_match(self):
+        tag = sync.CLAN_TAG.strip().upper()
+        start = "20261210T180000.000Z"
+        def archive():
+            return {start: {"state": "inWar", "attacks": {
+                "1": {"tag": "#P", "defender": "#D1", "stars": 2, "destruction": 80, "netStars": 2},
+                "2": {"tag": "#P", "defender": "#D1", "stars": 3, "destruction": 100, "netStars": 1},
+                "3": {"tag": "#Q", "defender": "#D2", "stars": 2, "destruction": 92, "netStars": 2},
+            }}}
+        entry = {"endTime": "20261211T185300.000Z", "result": "win", "teamSize": 2,
+                 "clan": {"tag": tag, "name": "Clan test", "stars": 5, "attacks": 3, "destructionPercentage": 96},
+                 "opponent": {"tag": "#RIVAL", "name": "Adversaire vérifié", "stars": 4}}
+        wars = archive()
+        result = sync.reconcile_warlog(wars, [], [entry], tag)
+        self.assertEqual(result[0]["archiveStartTime"], start)
+        self.assertEqual(wars[start]["summary"]["opponent"]["name"], "Adversaire vérifié")
+        self.assertEqual(wars[start]["state"], "warEnded")
+        self.assertEqual(sync.reconcile_warlog(wars, result, [], tag), result)
+        for changes in ({"destructionPercentage": 95.5}, {"attacks": 4}, {"stars": 4}):
+            with self.subTest(changes=changes):
+                invalid = dict(entry, clan={**entry["clan"], **changes})
+                bad = archive()
+                self.assertNotIn("archiveStartTime", sync.reconcile_warlog(bad, [], [invalid], tag)[0])
+                self.assertNotIn("summary", bad[start])
+        incomplete = archive()
+        incomplete[start]["attacks"].pop("3")
+        self.assertNotIn("archiveStartTime", sync.reconcile_warlog(incomplete, [], [entry], tag)[0])
+        too_late = dict(entry, endTime="20261211T200100.000Z")
+        self.assertNotIn("archiveStartTime", sync.reconcile_warlog(archive(), [], [too_late], tag)[0])
+        ambiguous = dict(entry, endTime="20261211T190000.000Z", opponent={"tag": "#RIVAL2", "name": "Autre adversaire"})
+        bad = archive()
+        self.assertTrue(all("archiveStartTime" not in row for row in sync.reconcile_warlog(bad, [], [entry, ambiguous], tag)))
+        self.assertNotIn("summary", bad[start])
+
+    def test_two_second_clock_skew_with_partial_attacks(self):
+        tag = sync.CLAN_TAG.strip().upper()
+        start = "20261221T010412.000Z"
+        wars = {start: {"state": "warEnded", "attacks": {"1": {"netStars": 3}}}}
+        entry = {"endTime": "20261222T010414.000Z", "result": "win",
+                 "clan": {"tag": tag, "stars": 3, "attacks": 2},
+                 "opponent": {"tag": "#RIVAL", "name": "Adversaire vérifié"}}
+        result = sync.reconcile_warlog(wars, [], [entry], tag)
+        self.assertEqual(result[0]["archiveStartTime"], start)
+        self.assertEqual(wars[start]["summary"]["opponent"]["name"], "Adversaire vérifié")
+        self.assertEqual(len(wars[start]["attacks"]), 1)
+
 class MonthlyHonors(unittest.TestCase):
     def test_timezone_boundary_finalization_and_immutability(self):
         from datetime import datetime
