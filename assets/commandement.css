@@ -335,3 +335,15 @@ body:not(.chat-page) main>#front-de-guerre{padding-block:15px 10px;background:ra
 }
 
 .cc-honor-history{display:grid;gap:8px;margin-top:12px}.cc-honor-history button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+
+/* Accueil : le nom du clan doit être lisible dès la première vue.
+   On conserve le blason et le décor, en adaptant la réserve d'espace à l'écran. */
+html.season-hiver body:not(.chat-page) #accueil .winter-label{position:absolute}
+@media(min-width:651px){
+ body:not(.chat-page) #accueil.hero{padding-top:clamp(36px,calc(100svh - 500px),min(23vw,370px))}
+ html.season-hiver body:not(.chat-page) #accueil.hero{padding-top:clamp(24px,calc(100svh - 685px),min(28vw,370px));background-position:center top,center clamp(-260px,calc(100svh - 950px),0px)}
+}
+@media(max-width:650px){
+ body:not(.chat-page) #accueil.hero{padding-top:clamp(48px,min(53vw,calc(100svh - 360px)),350px)}
+ html.season-hiver body:not(.chat-page) #accueil.hero{padding-top:clamp(48px,min(31vw,calc(100svh - 410px)),200px)}
+}

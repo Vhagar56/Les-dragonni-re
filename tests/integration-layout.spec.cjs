@@ -166,7 +166,7 @@ test('Navigation mobile : le menu ne déclenche pas la lecture automatique',asyn
 
 // Composition hivernale validée : préserver la présence du blason et le cadrage,
 // masquer uniquement la pastille, sans débordement à la transition de breakpoint.
-for (const [width,height] of [[320,740],[390,844],[430,932],[650,900],[651,900],[1440,960]]) {
+for (const [width,height] of [[320,568],[320,740],[390,844],[430,932],[650,900],[651,900],[1280,720],[1366,768],[1440,960]]) {
  test('Accueil hivernal : blason et pastille — '+width+' px', async ({page,context},info) => {
   await isolateSignup(context);
   await page.setViewportSize({width,height});
@@ -182,11 +182,13 @@ for (const [width,height] of [[320,740],[390,844],[430,932],[650,900],[651,900],
   await expect(page.locator('#accueil .winter-label')).toHaveCSS('visibility','hidden');
   await expect.poll(()=>crest.evaluate(e=>e.complete&&e.naturalWidth>0&&e.currentSrc.endsWith('/assets/blason-hiver.webp'))).toBeTruthy();
   const expected=width<=650?Math.min(250,Math.max(190,width*.52)):Math.min(300,Math.max(170,width*.24));
-  const layout=await crest.evaluate(e=>{const r=e.getBoundingClientRect();const title=document.querySelector('#accueil h1').getBoundingClientRect();return {width:r.width,left:r.left,right:r.right,bottom:r.bottom,titleTop:title.top,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}});
+  const layout=await crest.evaluate(e=>{const r=e.getBoundingClientRect();const title=document.querySelector('#accueil h1').getBoundingClientRect();return {width:r.width,left:r.left,right:r.right,bottom:r.bottom,titleTop:title.top,titleBottom:title.bottom,viewportHeight:innerHeight,scrollY:window.scrollY,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}});
   expect(Math.abs(layout.width-expected)).toBeLessThanOrEqual(1);
   expect(layout.left).toBeGreaterThanOrEqual(0);
   expect(layout.right).toBeLessThanOrEqual(layout.viewport+1);
   expect(layout.bottom).toBeLessThanOrEqual(layout.titleTop+1);
+  expect(layout.scrollY).toBe(0);
+  expect(layout.titleBottom).toBeLessThanOrEqual(layout.viewportHeight-8);
   expect(layout.scrollWidth).toBeLessThanOrEqual(layout.viewport+1);
   await expect(page.locator('#clan-audio-toggle')).toBeVisible();
   await expect(page.locator('#dragon-chat-toggle')).toBeVisible();
@@ -204,4 +206,5 @@ test('Accueil hors saison : blason normal conservé',async({page,context})=>{
  await expect(page.locator('html')).not.toHaveClass(/\bseason-hiver\b/);
  await expect(page.locator('#accueil picture.hero-crest-picture source#winterCrest')).toHaveAttribute('media','not all');
  await expect.poll(()=>page.locator('#accueil .hero-crest').evaluate(e=>e.complete&&e.naturalWidth>0&&e.currentSrc.endsWith('/assets/dragon-crest.svg'))).toBeTruthy();
+ expect(await page.locator('#accueil h1').evaluate(e=>{const r=e.getBoundingClientRect();return scrollY===0&&r.top>=0&&r.bottom<=innerHeight-8})).toBeTruthy();
 });
