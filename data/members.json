@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T08:02:00.579037+00:00",
+  "updatedAt": "2026-12-22T09:47:29.518181+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -142,7 +142,7 @@
       "trophies": 0,
       "builderBaseTrophies": 1067,
       "townHallLevel": 14,
-      "donations": 30,
+      "donations": 32,
       "donationsReceived": 0,
       "weeklyProgress": -400,
       "warStats": {
@@ -195,7 +195,7 @@
       "trophies": 267,
       "builderBaseTrophies": 2671,
       "townHallLevel": 13,
-      "donations": 3815,
+      "donations": 3882,
       "donationsReceived": 698,
       "weeklyProgress": 39,
       "warStats": {
@@ -236,7 +236,7 @@
       "trophies": 0,
       "builderBaseTrophies": 1201,
       "townHallLevel": 13,
-      "donations": 1266,
+      "donations": 1319,
       "donationsReceived": 1534,
       "weeklyProgress": -38,
       "warStats": {
@@ -451,9 +451,9 @@
       "role": "admin",
       "expLevel": 100,
       "trophies": 40,
-      "builderBaseTrophies": 2417,
+      "builderBaseTrophies": 2419,
       "townHallLevel": 12,
-      "donations": 411,
+      "donations": 423,
       "donationsReceived": 668,
       "weeklyProgress": 40,
       "warStats": {
@@ -523,12 +523,12 @@
       "name": "Drakkaris",
       "role": "member",
       "expLevel": 88,
-      "trophies": 30,
+      "trophies": 90,
       "builderBaseTrophies": 2245,
       "townHallLevel": 11,
       "donations": 56,
-      "donationsReceived": 370,
-      "weeklyProgress": -135,
+      "donationsReceived": 504,
+      "weeklyProgress": -75,
       "warStats": {
         "attacks": 6,
         "stars": 14,
@@ -563,7 +563,7 @@
       "tag": "#GLQRU0JPV",
       "name": "Caraxès",
       "role": "admin",
-      "expLevel": 70,
+      "expLevel": 71,
       "trophies": 90,
       "builderBaseTrophies": 1197,
       "townHallLevel": 10,
@@ -870,7 +870,7 @@
       "role": "member",
       "expLevel": 65,
       "trophies": 0,
-      "builderBaseTrophies": 1607,
+      "builderBaseTrophies": 1692,
       "townHallLevel": 10,
       "donations": 334,
       "donationsReceived": 217,
@@ -947,23 +947,11 @@
       }
     },
     {
-      "tag": "#GUU9R9GJP",
-      "name": "maël",
-      "role": "admin",
-      "expLevel": 63,
-      "trophies": 0,
-      "builderBaseTrophies": 1420,
-      "townHallLevel": 10,
-      "donations": 0,
-      "donationsReceived": 35,
-      "weeklyProgress": 0
-    },
-    {
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "admin",
       "expLevel": 68,
-      "trophies": 0,
+      "trophies": 29,
       "builderBaseTrophies": 2207,
       "townHallLevel": 10,
       "donations": 74,
@@ -997,6 +985,18 @@
           "averageDestruction": 100.0
         }
       }
+    },
+    {
+      "tag": "#GUU9R9GJP",
+      "name": "maël",
+      "role": "admin",
+      "expLevel": 63,
+      "trophies": 0,
+      "builderBaseTrophies": 1420,
+      "townHallLevel": 10,
+      "donations": 0,
+      "donationsReceived": 35,
+      "weeklyProgress": 0
     },
     {
       "tag": "#Q929VU0GV",
