@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T06:55:57.907564+00:00",
+  "updatedAt": "2026-12-22T08:02:00.579037+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -191,9 +191,9 @@
       "tag": "#GLG8PUGYG",
       "name": "vhagar",
       "role": "coLeader",
-      "expLevel": 123,
+      "expLevel": 124,
       "trophies": 267,
-      "builderBaseTrophies": 2673,
+      "builderBaseTrophies": 2671,
       "townHallLevel": 13,
       "donations": 3815,
       "donationsReceived": 698,
@@ -413,7 +413,7 @@
       "builderBaseTrophies": 2398,
       "townHallLevel": 11,
       "donations": 1143,
-      "donationsReceived": 1276,
+      "donationsReceived": 1306,
       "weeklyProgress": 0,
       "warStats": {
         "attacks": 4,
@@ -453,7 +453,7 @@
       "trophies": 40,
       "builderBaseTrophies": 2417,
       "townHallLevel": 12,
-      "donations": 381,
+      "donations": 411,
       "donationsReceived": 668,
       "weeklyProgress": 40,
       "warStats": {
@@ -964,7 +964,7 @@
       "role": "admin",
       "expLevel": 68,
       "trophies": 0,
-      "builderBaseTrophies": 2186,
+      "builderBaseTrophies": 2207,
       "townHallLevel": 10,
       "donations": 74,
       "donationsReceived": 31,
