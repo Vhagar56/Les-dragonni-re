@@ -184,3 +184,74 @@ body:not(.chat-page) main>section:not(.hero):not(.portal):not(.join){border-bott
 #discord h2{font-family:Cinzel,Georgia,serif;text-shadow:0 3px 12px #07182c;overflow-wrap:anywhere}
 #discord .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;white-space:normal;text-align:center;box-shadow:0 6px 22px #a91f3d55}
 @media(max-width:650px){#recrutement .clan-identity .btn{width:100%}#reglement .rule{gap:10px}#reglement .rule b{min-width:36px;min-height:36px}#discord{background-position:65% center}}
+
+
+/* PREVIEW — Accueil signature Dragonnière, variante allégée après mesure. */
+body:not(.chat-page) .hero{
+ position:relative;isolation:isolate;min-height:min(820px,calc(100svh - 72px));
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ overflow:hidden;padding:clamp(64px,8vw,112px) 20px 58px;
+ background:linear-gradient(180deg,rgba(8,24,43,.18),rgba(9,28,49,.52) 58%,#102b49 100%),url("./feu-givre-dragonniers.webp") center 28%/cover no-repeat,#102b49;
+ color:#fff
+}
+body:not(.chat-page) .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,24,43,.28),transparent 50%,rgba(8,24,43,.22));pointer-events:none}
+body:not(.chat-page) .hero>*{position:relative;z-index:1}
+body:not(.chat-page) .hero .dragon-art{opacity:.16}
+body:not(.chat-page) .hero .winter-label{color:#e7f5ff;border:1px solid #c2e5ff66;border-radius:999px;padding:8px 14px;background:#102b4977;letter-spacing:.16em}
+body:not(.chat-page) .hero .eyebrow{color:#c8e9ff;letter-spacing:.22em;text-shadow:0 2px 8px #07182c}
+body:not(.chat-page) .hero h1{max-width:1000px;margin:16px 0 12px;color:#fff;font-family:Cinzel,Georgia,serif;font-size:clamp(42px,8.2vw,88px);line-height:1.04;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 3px 14px #061a30}
+body:not(.chat-page) .hero h1 span{color:#cceaff}
+body:not(.chat-page) .hero>p{color:#f0f7ff;font-size:clamp(15px,2vw,19px);text-shadow:0 2px 8px #07182c}
+body:not(.chat-page) .hero .hero-crest{width:clamp(150px,19vw,230px);height:auto;max-width:65vw}
+body:not(.chat-page) .hero .btn{min-height:48px;margin:5px 6px;padding:14px 22px;border-radius:999px;box-shadow:0 4px 12px #07182c44;transition:transform .18s ease}
+body:not(.chat-page) .hero .btn:hover{transform:translateY(-2px)}
+body:not(.chat-page) .hero .stats{width:min(100%,760px);gap:12px}
+body:not(.chat-page) .hero .stat{flex:1 1 150px;background:rgba(12,35,59,.92);border:1px solid #b8ddf566;box-shadow:0 4px 12px #061a3044}
+body:not(.chat-page) .hero .stat strong{color:#fff;font-family:Cinzel,Georgia,serif}
+body:not(.chat-page) .hero .stat small{color:#d9edff}
+body:not(.chat-page) .hero .status{color:#e0efff;text-shadow:0 1px 6px #061a30}
+body:not(.chat-page) #galerie .gallery-categories article{min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;transition:transform .18s ease}
+body:not(.chat-page) #galerie .gallery-categories article:hover{transform:translateY(-3px)}
+body:not(.chat-page) #galerie .gallery-categories article p{color:#d9e8f7}
+body:not(.chat-page) #galerie .gallery-empty{margin-top:22px;padding:clamp(26px,5vw,48px)}
+body:not(.chat-page) #galerie .gallery-empty p{max-width:520px;margin:12px auto 22px;line-height:1.7;color:#52647a}
+body:not(.chat-page) #galerie #galleryItems:empty{display:none}
+body:not(.chat-page) #discord .eyebrow{color:#c8e9ff}
+@media(max-width:650px){
+ body:not(.chat-page) .hero{min-height:0;padding:48px 16px 42px;background-position:center 25%}
+ body:not(.chat-page) .hero h1{font-size:clamp(38px,11vw,58px)}
+ body:not(.chat-page) .hero .hero-crest{width:clamp(132px,38vw,185px)}
+ body:not(.chat-page) .hero .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ body:not(.chat-page) .hero .stat{min-width:0;padding:12px 6px}
+ body:not(.chat-page) .hero .stat strong{font-size:clamp(17px,5vw,22px)}
+ body:not(.chat-page) .hero .stat small{font-size:9px;letter-spacing:0}
+ body:not(.chat-page) #galerie .gallery-categories article{min-height:160px;padding:16px}
+}
+@media(prefers-reduced-motion:reduce){body:not(.chat-page) .hero .btn,body:not(.chat-page) #galerie .gallery-categories article{transition:none}}
+
+/* Neige légère de l'accueil — couche au-dessus du décor, sous le contenu. */
+@media (prefers-reduced-motion: no-preference) {
+ body:not(.chat-page).winter .hero .snow{
+  display:block!important;position:absolute!important;inset:0!important;
+  z-index:1!important;overflow:hidden!important;pointer-events:none!important;
+  opacity:.72;contain:layout paint
+ }
+ body:not(.chat-page).winter .hero .snow i{
+  display:block;position:absolute;top:-12px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff 0%,#f4faff 55%,#c9e6ff 100%);
+  box-shadow:0 0 5px #d9efff66;pointer-events:none;
+  animation-name:dragon-snowfall!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+ }
+ @keyframes dragon-snowfall{
+  0%{transform:translate3d(0,-12px,0);opacity:0}
+  12%{opacity:.72}
+  88%{opacity:.72}
+  100%{transform:translate3d(22px,var(--snow-distance,900px),0);opacity:0}
+ }
+}
+@media (prefers-reduced-motion: reduce){
+ body:not(.chat-page).winter .hero .snow{display:none!important}
+ body:not(.chat-page).winter .hero .snow i{animation:none!important}
+}

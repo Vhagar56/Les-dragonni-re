@@ -385,3 +385,28 @@ test('Inscription : le formulaire unique conserve le pseudo et le tag après con
   expect(source).toContain('signupNickname');
   expect(source).toContain('signupPlayerTag');
 });
+
+test('Accueil hivernal : neige légère, adaptée au mobile et aux préférences de mouvement',async({page})=>{
+ await page.addInitScript(()=>{
+  const RealDate=Date;
+  class FixedDate extends RealDate{
+   constructor(...args){super(...(args.length?args:['2026-12-14T12:00:00Z']))}
+   static now(){return new RealDate('2026-12-14T12:00:00Z').getTime()}
+  }
+  window.Date=FixedDate;
+ });
+ await page.setViewportSize({width:1440,height:900});
+ await page.goto('http://127.0.0.1:8000/');
+ await expect(page.locator('body')).toHaveClass(/winter/);
+ await expect(page.locator('.snow i')).toHaveCount(9);
+ let snowStyle=await page.locator('.snow').evaluate(el=>({display:getComputedStyle(el).display,zIndex:getComputedStyle(el).zIndex,animation:getComputedStyle(el.firstElementChild).animationName}));
+ expect(snowStyle.display).toBe('block');
+ expect(snowStyle.zIndex).toBe('1');
+ expect(snowStyle.animation).toBe('dragon-snowfall');
+ await page.setViewportSize({width:390,height:844});
+ await page.reload();
+ await expect(page.locator('.snow i')).toHaveCount(5);
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.reload();
+ await expect(page.locator('.snow i')).toHaveCount(0);
+});
