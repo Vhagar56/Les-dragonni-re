@@ -7,6 +7,14 @@
     const m=/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})(?:\.\d+)?Z$/.exec(s||'');
     return m ? Date.parse(m[1]+'-'+m[2]+'-'+m[3]+'T'+m[4]+':'+m[5]+':'+m[6]+'Z') : NaN;
   };
+  // Un état en direct exige un relevé de guerre officiel suffisamment récent et un horaire valide.
+  function warPresentation(war,status,observed,now=Date.now()){
+    if(status!=='available'||!Number.isFinite(observed)||observed>now+120000||now-observed>90*60000)return 'unconfirmed';
+    const start=parseWarDate(war?.startTime),end=parseWarDate(war?.endTime);
+    if(war?.state==='preparation'&&start>now)return 'upcoming';
+    if(war?.state==='inWar'&&start<=now&&end>now)return 'live';
+    return 'unconfirmed';
+  }
   const warEntries = wars => Object.entries(wars||{}).filter(([id,w])=>!id.startsWith('cwl:')&&w&&Number.isFinite(parseWarDate(id))).sort((a,b)=>parseWarDate(b[0])-parseWarDate(a[0]));
   const empty = () => ({attacks:0,stars:0,netStars:0,triples:0,destruction:0,destructionCount:0});
   function addAttack(stats,a){
@@ -64,7 +72,7 @@
     }
     return [...dates.values()].sort((a,b)=>a.date.localeCompare(b.date)).map(d=>({...d,value:d.total/d.count}));
   }
-  const api={num,nfmt,parseWarDate,warEntries,summarize,monthly,monthlyHonors,officialHonors,activeHonor,parisMonth,historySeries};
+  const api={num,nfmt,parseWarDate,warPresentation,warEntries,summarize,monthly,monthlyHonors,officialHonors,activeHonor,parisMonth,historySeries};
   if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
   root.DragonCommand=api;
   if(!root.document)return;
@@ -92,29 +100,27 @@
     const legacyActive=!cw&&data.warStatus==='available'&&last?.[1]?.state==='inWar'&&Number.isFinite(stamp)&&stamp>=legacyStart&&stamp<legacyStart+86400000;
     timing=null;
     const known=cw&&['preparation','inWar','warEnded','notInWar'].includes(cw.state);
-    let status='Informations de guerre incomplètes',title='Dernière guerre archivée',own={name:data.clan?.name},opponent=null,note='Le nom adverse, le score officiel et les horaires ne sont pas inclus dans les archives actuelles.';
+    let status='Informations de guerre incomplètes',title='Dernière guerre archivée',own={name:data.clan?.name},opponent=null;
     if(known&&cw.state!=='notInWar'){
-      status={preparation:'Préparation',inWar:'En cours au dernier relevé',warEnded:'Guerre terminée'}[cw.state];title=cw.state==='preparation'?'Prochaine guerre':cw.state==='inWar'?'Guerre en cours':'Dernière guerre terminée';
+      status={preparation:'À confirmer',inWar:'À confirmer',warEnded:'Guerre terminée'}[cw.state];title=cw.state==='preparation'?'Prochaine guerre':cw.state==='inWar'?'Guerre en cours':'Dernière guerre terminée';
       own={...cw.clan,name:cw.clan?.name||data.clan?.name};opponent=cw.opponent;
       const target=cw.state==='preparation'?cw.startTime:cw.state==='inWar'?cw.endTime:null;
       const ms=parseWarDate(target);if(Number.isFinite(ms))timing={ms,label:cw.state==='preparation'?'Début dans':'Fin prévue dans',state:cw.state};
-      const observed=Date.parse(data.warUpdatedAt||data.updatedAt);
-      note=(num(cw.teamSize)!==null?cw.teamSize+' vs '+cw.teamSize+' · ':'')+(Number.isFinite(observed)?'Relevé '+new Date(observed).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Paris'}):'Dernier relevé')+' · pas en direct';
       if(cw.state==='warEnded'&&num(own.stars)!==null&&num(opponent?.stars)!==null&&num(own.destructionPercentage)!==null&&num(opponent?.destructionPercentage)!==null){const result=own.stars-opponent.stars||own.destructionPercentage-opponent.destructionPercentage;status=result>0?'Victoire':result<0?'Défaite':'Égalité';}
-      if(num(cw.teamSize)!==null&&num(cw.attacksPerMember)!==null&&num(own.attacks)!==null)note+=' · '+Math.max(0,cw.teamSize*cw.attacksPerMember-own.attacks)+' attaques restantes au relevé';
     }else{
       if(known&&cw.state==='notInWar'){status='Aucune guerre en cours au relevé';title='Dernière guerre archivée';}
       if(last){const [key,w]=last;const attacks=Object.values(w.attacks||{});const net=attacks.reduce((tot,a)=>tot+(num(a.netStars)||0),0);
-        const summary=w.summary;if(summary){own={...summary.clan,name:summary.clan?.name||data.clan?.name};opponent=summary.opponent;note='Guerre du '+dateFmt(parseWarDate(key))+' · dernier score archivé.';}
-        else{own.attacks=attacks.length;own.archivedStars=net;note='Guerre commencée le '+dateFmt(parseWarDate(key))+' · '+nfmt(net)+' étoiles supplémentaires archivées côté clan. Score officiel adverse et horaires non enregistrés.';}
-      }else{title='Guerres du clan';note='Aucune archive exploitable pour le moment.';}
+        const summary=w.summary;if(summary){own={...summary.clan,name:summary.clan?.name||data.clan?.name};opponent=summary.opponent;}
+        else{own.attacks=attacks.length;own.archivedStars=net;}
+      }else{title='Guerres du clan';}
       const official=(data.warLog||[])[0];
-      if(!legacyActive&&official&&Number.isFinite(parseWarDate(official.endTime))&&(!last||parseWarDate(official.endTime)>((parseWarDate(last[1].summary?.endTime)||parseWarDate(last[0])+86400000)))){own={...official.clan,name:official.clan?.name||data.clan?.name};opponent=official.opponent;title='Dernière guerre terminée';note='Journal officiel · fin le '+dateFmt(official.endTime)+'.';}
+      if(!legacyActive&&official&&Number.isFinite(parseWarDate(official.endTime))&&(!last||parseWarDate(official.endTime)>((parseWarDate(last[1].summary?.endTime)||parseWarDate(last[0])+86400000)))){own={...official.clan,name:official.clan?.name||data.clan?.name};opponent=official.opponent;title='Dernière guerre terminée';}
       if(legacyActive){title='Guerre en cours au relevé';status='Dernier relevé disponible';}
       else if(data.warStatus==='unavailable')status='Service de guerre indisponible au relevé';
     }
     const panel=$('cc-war-panel');panel.dataset.warState=known?cw.state:legacyActive?'inWar':'unknown';delete panel.dataset.warConfirmation;
-    set('cc-war-title',title);set('cc-war-state',status);set('cc-war-note',note);
+    panel.dataset.warPresentation='neutral';$('cc-war-state').removeAttribute('title');
+    set('cc-war-title',title);set('cc-war-state',status);
     side('cc-war-own',own,'Dragonnière',true);side('cc-war-other',opponent,'Adversaire non renseigné',false);
     updateClock();
   }
@@ -124,10 +130,18 @@
     const sec=Math.max(0,Math.floor((timing.ms-Date.now())/1000));
     if(!sec){
       $('cc-war-panel').dataset.warConfirmation='pending';
+      $('cc-war-panel').dataset.warPresentation='pending';$('cc-war-state').removeAttribute('title');
       set('cc-war-title','Dernière guerre relevée');
       set('cc-war-state',timing.state==='inWar'?'Résultat à confirmer':'Début à confirmer');
       t.textContent=timing.state==='inWar'?'Fin prévue atteinte · résultat officiel attendu.':'Horaire de début atteint · nouveau relevé attendu.';return;
     }
+    const presentation=warPresentation(data.currentWar,data.warStatus,Date.parse(data.warUpdatedAt||data.updatedAt));
+    const panel=$('cc-war-panel'),state=$('cc-war-state');
+    panel.dataset.warPresentation=presentation;
+    const label={upcoming:'À venir',live:'En live',unconfirmed:'À confirmer'}[presentation];
+    if(state.textContent!==label)set('cc-war-state',label);
+    if(presentation==='live')state.title='Guerre en cours : les scores sont actualisés périodiquement par synchronisation.';
+    else state.removeAttribute('title');
     const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);t.textContent=timing.label+' : '+h+' h '+String(m).padStart(2,'0')+' min';
   }
   function renderBars(container,series,description){
@@ -308,7 +322,7 @@
     more.onclick=()=>{warListLimit+=8;renderWarList(accept)};
   }
   document.addEventListener('dragon-clan-data',e=>{load(e.detail);});
-  document.addEventListener('dragon-clan-error',()=>{++serial;timing=null;set('cc-source','Synchronisation indisponible · derniers chiffres affichés non actualisés');set('cc-war-state','Synchronisation indisponible');updateClock()});
+  document.addEventListener('dragon-clan-error',()=>{++serial;timing=null;set('cc-source','Synchronisation indisponible · derniers chiffres affichés non actualisés');set('cc-war-state','Synchronisation indisponible');$('cc-war-panel').dataset.warPresentation='unavailable';$('cc-war-state').removeAttribute('title');updateClock()});
   for(const id of ['cc-history-period','cc-war-period','cc-clan-metric'])$(id)?.addEventListener('change',()=>{if(id==='cc-war-period')warListLimit=8;renderStats()});
   $('cc-month')?.addEventListener('change',renderMonthly);
   document.addEventListener('click',e=>{const b=e.target.closest?.('[data-player]');if(b)renderPlayer(b.dataset.player)});

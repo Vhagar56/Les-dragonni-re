@@ -276,7 +276,8 @@ for(const [width,height] of [[390,844],[1440,960]]){
   await page.locator('#home-quarter').screenshot({path:info.outputPath('quartier-general-'+width+'.png')});
  });
 }
-test('Accueil : guerre active, horaire échu et remise mensuelle définitive restent distincts',async({page,context})=>{
+test('Accueil : guerre active, horaire échu et remise mensuelle définitive restent distincts',async({page,context},info)=>{
+ test.setTimeout(90000);
  await isolateSignup(context);
  await page.setViewportSize({width:390,height:844});
  const player=roster.members[0];
@@ -289,9 +290,41 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
  await page.clock.setFixedTime(new Date('2026-12-22T12:00:00Z'));
  await page.goto('http://127.0.0.1:8000/');
  await expect(page.locator('#cc-war-title')).toHaveText('Guerre en cours');
+ const board=page.locator('#cc-war-panel'),status=page.locator('#cc-war-state');
+ await expect(status).toHaveText('En live');
+ await expect(board).toHaveAttribute('data-war-presentation','live');
+ await expect(page.locator('#cc-war-note')).toHaveCount(0);
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ expect(await status.evaluate(e=>getComputedStyle(e,'::before').animationName)).toBe('cc-live-pulse');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ expect(await status.evaluate(e=>getComputedStyle(e,'::before').animationName)).toBe('none');
+ for(const width of [320,390,1440]){
+  await page.setViewportSize({width,height:844});
+  const rect=await board.boundingBox();
+  expect(rect.x).toBeGreaterThanOrEqual(-1);
+  expect(rect.x+rect.width).toBeLessThanOrEqual(width+1);
+  expect(await board.evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth))).toBeGreaterThan(0);
+  expect(await board.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBeTruthy();
+  await board.screenshot({path:info.outputPath('tableau-guerre-live-'+width+'.png')});
+ }
+ await page.setViewportSize({width:390,height:844});
  await expect(page.locator('#cc-war-other .cc-clan-name')).toHaveText('Adversaire fictif');
  await expect(page.locator('#cc-spot-name')).toHaveText('En attente de la première élection');
  await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-state','waiting');
+ fixture.currentWar.state='preparation';fixture.currentWar.startTime='20261223T010000.000Z';
+ await page.reload();
+ await expect(status).toHaveText('À venir');
+ await expect(board).toHaveAttribute('data-war-presentation','upcoming');
+ expect(await status.evaluate(e=>getComputedStyle(e,'::before').content)).toBe('none');
+ await board.screenshot({path:info.outputPath('tableau-guerre-a-venir-390.png')});
+ fixture.currentWar.state='inWar';fixture.currentWar.startTime='20261222T010000.000Z';
+ await page.clock.setFixedTime(new Date('2026-12-22T13:00:00Z'));
+ await page.reload();
+ await expect(status).toHaveText('À confirmer');
+ await expect(board).toHaveAttribute('data-war-presentation','unconfirmed');
+ await page.clock.setFixedTime(new Date('2026-12-22T12:00:00Z'));
+ await page.reload();
+ await expect(status).toHaveText('En live');
  await page.locator('.cc-crown-card').click();
  await expect(page.locator('#cc-month-status')).toContainText('Classement provisoire');
  await expect(page.locator('#cc-month-rows')).toContainText(player.name);
@@ -309,6 +342,8 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
  await expect(page.locator('#cc-war-state')).toHaveText('Résultat à confirmer');
  await expect(page.locator('#cc-war-other .cc-score')).toContainText('20');
  await expect(page.locator('#cc-war-panel')).toHaveAttribute('data-war-confirmation','pending');
+ await expect(board).toHaveAttribute('data-war-presentation','pending');
+ expect(await status.evaluate(e=>getComputedStyle(e,'::before').animationName)).toBe('none');
  fixture.updatedAt='2027-01-02T11:00:00Z';
  fixture.currentWar.state='warEnded';
  fixture.monthlyHonors={'2026-12':{month:'2026-12',status:'awarded',finalizedAt:'2027-01-01T19:00:00Z',wars:1,partialWars:0,officialWars:1,rows:[{tag:player.tag,name:player.name,rank:1,score:100,netStars:8,triples:4,attacks:4,destruction:400}]}};

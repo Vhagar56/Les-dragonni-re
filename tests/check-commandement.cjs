@@ -50,3 +50,17 @@ assert.equal(c.activeHonor({monthlyHonors:{'2027-02':awarded('2027-02','Champion
 assert.equal(c.activeHonor({monthlyHonors:{'2027-01':unawarded('2027-01')}}),null);
 assert.equal(c.monthlyHonors({'20261230T225900.000Z':{...sampleMonth['20261230T225900.000Z'],state:'inWar'}},'2026-12',[{tag:'a'}]).rows.length,0);
 console.log('Titre officiel stable : aucun remplacement par un classement provisoire ou un mois sans vainqueur');
+
+const now=Date.parse('2026-12-22T12:00:00Z'),fresh=now-60*60000;
+const activeWar={state:'inWar',startTime:'20261222T010000.000Z',endTime:'20261223T010000.000Z'};
+assert.equal(c.warPresentation(activeWar,'available',fresh,now),'live');
+assert.equal(c.warPresentation(activeWar,'available',now-91*60000,now),'unconfirmed');
+assert.equal(c.warPresentation(activeWar,'unavailable',fresh,now),'unconfirmed');
+assert.equal(c.warPresentation(activeWar,'available',NaN,now),'unconfirmed');
+assert.equal(c.warPresentation(activeWar,'available',now+180000,now),'unconfirmed');
+assert.equal(c.warPresentation({...activeWar,endTime:'20261222T120000.000Z'},'available',fresh,now),'unconfirmed');
+assert.equal(c.warPresentation({...activeWar,state:'preparation',startTime:'20261223T010000.000Z'},'available',fresh,now),'upcoming');
+assert.equal(c.warPresentation({...activeWar,state:'preparation'},'available',fresh,now),'unconfirmed');
+assert.equal(c.warPresentation({...activeWar,state:'warEnded'},'available',fresh,now),'unconfirmed');
+assert(!home.includes('id="cc-war-note"'));
+console.log('Tableau de guerre : statut confirmé, fraîcheur, échéance et suppression du pied de relevé OK');

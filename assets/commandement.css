@@ -462,3 +462,49 @@ html.roster-view body:not(.chat-page) main>#membres{padding-top:clamp(20px,3vw,4
 #membres .toolbar{margin-bottom:14px}
 #siteNav a[aria-current="page"]{color:#f1dfb5;text-decoration:underline;text-underline-offset:5px}
 @media(max-width:650px){#apercu-effectif .home-roster-summary{padding:14px;gap:12px}#apercu-effectif .home-roster-action{width:100%}#membres .roster-back{margin-bottom:16px}html.roster-view body:not(.chat-page) main>#membres{padding-bottom:75px}}
+
+/* Tableau de guerre — Feu & Givre. Un seul panneau de score, indépendant du titre mensuel. */
+#front-de-guerre>.cc-shell{gap:10px;border-bottom:0}
+#front-de-guerre #cc-war-panel,#front-de-guerre #cc-war-panel[data-war-state]{
+ box-sizing:border-box;position:relative;max-width:890px;min-width:0;margin-inline:auto;
+ padding:clamp(12px,2.4vw,22px);border:1px solid #aa9363;border-radius:12px;
+ background:linear-gradient(155deg,#1d2b3c 0%,#101c2c 46%,#14283b 100%);
+ box-shadow:inset 0 0 0 4px #0e1929,inset 0 0 0 5px #ad956534,0 8px 24px #02091155;
+}
+#front-de-guerre #cc-war-panel .cc-header{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:0;padding:0 2px 10px;border-bottom:1px solid #ad95654d}
+#front-de-guerre #cc-war-panel h2{margin:0;color:#f0d9a8;font:700 clamp(16px,2.5vw,25px)/1.2 Georgia,serif;letter-spacing:.025em}
+#front-de-guerre #cc-war-panel .cc-state,#front-de-guerre #cc-war-panel[data-war-state] .cc-state{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:5px 10px;
+ border:1px solid #8e9ba357;border-radius:5px;background:#0b1624;color:#c7d9e8;
+ font-size:.75rem;font-weight:700;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;
+}
+#front-de-guerre #cc-war-panel[data-war-presentation="live"] .cc-state{color:#ffd4d3;background:#321a22;border-color:#b75f60}
+#front-de-guerre #cc-war-panel[data-war-presentation="live"] .cc-state::before{content:"";display:block;width:9px;height:9px;flex:0 0 9px;border-radius:50%;background:#ff565c;box-shadow:0 0 8px #fb535d;animation:cc-live-pulse 1.6s ease-in-out infinite}
+#front-de-guerre #cc-war-panel[data-war-presentation="upcoming"] .cc-state{color:#c3e4f6;border-color:#728fa5}
+#front-de-guerre #cc-war-panel[data-war-presentation="pending"] .cc-state,#front-de-guerre #cc-war-panel[data-war-presentation="unconfirmed"] .cc-state{color:#e9cf9d;border-color:#a99161}
+@keyframes cc-live-pulse{0%,100%{opacity:1}50%{opacity:.42;box-shadow:0 0 2px #fb535d}}
+#front-de-guerre #cc-war-panel .cc-match{display:grid;grid-template-columns:minmax(0,1fr) clamp(22px,6vw,48px) minmax(0,1fr);align-items:stretch;gap:clamp(3px,1vw,10px);padding:12px 0 9px}
+#front-de-guerre #cc-war-panel .cc-team,#front-de-guerre #cc-war-panel .cc-team:last-child{
+ box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(2.4em,auto) auto auto;
+ align-items:center;justify-items:center;gap:4px;text-align:center;padding:clamp(8px,2vw,17px) 7px;
+ min-width:0;border:1px solid #846d6470;border-radius:7px;
+ background:radial-gradient(ellipse at 50% 30%,#79403744,transparent 83%),linear-gradient(160deg,#35232c,#151c29);
+}
+#front-de-guerre #cc-war-panel .cc-team:last-child{border-color:#5c8ca779;background:radial-gradient(ellipse at 50% 30%,#417d9b40,transparent 83%),linear-gradient(160deg,#20374c,#111e2c)}
+#front-de-guerre #cc-war-panel .cc-team .cc-clan-name,#front-de-guerre #cc-war-panel .cc-team:last-child .cc-clan-name{grid-row:1;grid-column:1;display:block;min-height:0;margin:0;max-width:100%;font-size:clamp(.8rem,2.2vw,1.15rem);font-weight:700;line-height:1.25;color:#f2dfc2;overflow-wrap:anywhere;text-align:center}
+#front-de-guerre #cc-war-panel .cc-team:last-child .cc-clan-name{color:#d5e9f8}
+#front-de-guerre #cc-war-panel .cc-team .cc-score,#front-de-guerre #cc-war-panel .cc-team:last-child .cc-score{grid-row:2;grid-column:1;min-width:0;color:#ffe1a6;font:700 clamp(1.48rem,5.2vw,2.9rem)/1.1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.04em;text-shadow:0 2px 12px #fbab6133;white-space:nowrap;margin:0}
+#front-de-guerre #cc-war-panel .cc-team:last-child .cc-score{color:#d5e9fc;text-shadow:0 2px 12px #8bd1fb33}
+#front-de-guerre #cc-war-panel .cc-team .cc-side-details,#front-de-guerre #cc-war-panel .cc-team:last-child .cc-side-details{grid-row:3;grid-column:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#c3d1df;font-size:clamp(.7rem,1.6vw,.85rem);line-height:1.3;text-align:center;min-height:0}
+#front-de-guerre #cc-war-panel .cc-versus{align-self:center;justify-self:center;display:grid;place-items:center;width:100%;max-width:40px;aspect-ratio:1;border:1px solid #9a845c80;border-radius:50%;background:#111c29;color:#e5cc98;font:700 clamp(.62rem,2vw,.86rem)/1 Georgia,serif}
+#front-de-guerre #cc-war-clock{margin:4px 0 2px;color:#e5cda0;font-size:.81rem;text-align:center;font-variant-numeric:tabular-nums}
+#front-de-guerre #cc-war-panel .cc-war-footer{display:flex;justify-content:center;align-items:center;margin-top:3px;padding:3px 0 0;border:0;text-align:center}
+#front-de-guerre #cc-war-panel .cc-war-footer a{min-height:44px;display:inline-flex;align-items:center;color:#e4cc9d;font-size:.8rem;text-underline-offset:3px}
+@media(max-width:650px){
+ #front-de-guerre #cc-war-panel,#front-de-guerre #cc-war-panel[data-war-state]{padding:12px 10px 6px}
+ #front-de-guerre #cc-war-panel .cc-header{gap:6px;padding-bottom:8px}
+ #front-de-guerre #cc-war-panel .cc-state,#front-de-guerre #cc-war-panel[data-war-state] .cc-state{padding:4px 7px;font-size:.67rem}
+ #front-de-guerre #cc-war-panel .cc-match{padding:9px 0 5px}
+ #front-de-guerre #cc-war-panel .cc-team,#front-de-guerre #cc-war-panel .cc-team:last-child{padding:7px 4px;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){#front-de-guerre #cc-war-panel[data-war-presentation="live"] .cc-state::before{animation:none}}
