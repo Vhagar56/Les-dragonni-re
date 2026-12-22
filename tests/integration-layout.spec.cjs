@@ -371,9 +371,16 @@ test('V28 — accès direct et rechargement de la rubrique en lecture audio bloq
  await expect(page.locator('#membres')).toBeVisible();
  await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
  const oldDocument=await page.evaluate(()=>window.__recetteDocument);
- await page.reload();
- expect(await page.evaluate(()=>window.__recetteDocument)).not.toBe(oldDocument);
- expect(await page.evaluate(()=>performance.getEntriesByType('navigation')[0].type)).toBe('reload');
+ // Vérifier le rechargement réseau et le remplacement réel du document.
+ // Firefox peut classer page.reload() comme "navigate" dans Navigation Timing.
+ const response=await page.reload();
+ expect(response).not.toBeNull();
+ expect(response.request().isNavigationRequest()).toBe(true);
+ expect(response.request().frame()).toBe(page.mainFrame());
+ expect(response.ok()||response.status()===304).toBe(true);
+ const newDocument=await page.evaluate(()=>window.__recetteDocument);
+ expect(newDocument).toEqual(expect.any(String));
+ expect(newDocument).not.toBe(oldDocument);
  await expect(page).toHaveURL(/#membres$/);
  await expect(page.locator('#membres')).toBeVisible();
  await expect(page.locator('#accueil')).toBeHidden();
@@ -395,9 +402,16 @@ test('V28 — rechargement avec lecture musicale réelle en cours',async({page,c
  await expect(toggle).toHaveAttribute('aria-pressed','true');
  await expect.poll(()=>audio.evaluate(a=>a.currentTime),{timeout:15000}).toBeGreaterThan(0);
  const oldDocument=await page.evaluate(()=>window.__recetteDocument);
- await page.reload();
- expect(await page.evaluate(()=>window.__recetteDocument)).not.toBe(oldDocument);
- expect(await page.evaluate(()=>performance.getEntriesByType('navigation')[0].type)).toBe('reload');
+ // Vérifier le rechargement réseau et le remplacement réel du document.
+ // Firefox peut classer page.reload() comme "navigate" dans Navigation Timing.
+ const response=await page.reload();
+ expect(response).not.toBeNull();
+ expect(response.request().isNavigationRequest()).toBe(true);
+ expect(response.request().frame()).toBe(page.mainFrame());
+ expect(response.ok()||response.status()===304).toBe(true);
+ const newDocument=await page.evaluate(()=>window.__recetteDocument);
+ expect(newDocument).toEqual(expect.any(String));
+ expect(newDocument).not.toBe(oldDocument);
  await expect(page).toHaveURL(/#membres$/);
  await expect(page.locator('#membres')).toBeVisible();
  await expect(page.locator('#members [data-player]')).toHaveCount(roster.members.length);
