@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T18:23:16.524591+00:00",
+  "updatedAt": "2026-12-22T19:30:29.262057+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -195,7 +195,7 @@
       "trophies": 267,
       "builderBaseTrophies": 2671,
       "townHallLevel": 13,
-      "donations": 3882,
+      "donations": 3937,
       "donationsReceived": 698,
       "weeklyProgress": 39,
       "warStats": {
@@ -237,7 +237,7 @@
       "builderBaseTrophies": 1201,
       "townHallLevel": 13,
       "donations": 1319,
-      "donationsReceived": 1574,
+      "donationsReceived": 1616,
       "weeklyProgress": -38,
       "warStats": {
         "attacks": 12,
@@ -451,9 +451,9 @@
       "role": "admin",
       "expLevel": 100,
       "trophies": 40,
-      "builderBaseTrophies": 2417,
+      "builderBaseTrophies": 2373,
       "townHallLevel": 12,
-      "donations": 463,
+      "donations": 515,
       "donationsReceived": 668,
       "weeklyProgress": 40,
       "warStats": {
@@ -524,10 +524,10 @@
       "role": "member",
       "expLevel": 88,
       "trophies": 90,
-      "builderBaseTrophies": 2245,
+      "builderBaseTrophies": 2216,
       "townHallLevel": 11,
       "donations": 56,
-      "donationsReceived": 504,
+      "donationsReceived": 571,
       "weeklyProgress": -75,
       "warStats": {
         "attacks": 6,
@@ -605,10 +605,10 @@
       "name": "timeo",
       "role": "member",
       "expLevel": 83,
-      "trophies": 43,
+      "trophies": 83,
       "builderBaseTrophies": 1148,
       "townHallLevel": 11,
-      "donations": 95,
+      "donations": 97,
       "donationsReceived": 0
     },
     {
@@ -1231,12 +1231,12 @@
       "name": "noam",
       "role": "member",
       "expLevel": 38,
-      "trophies": 12,
-      "builderBaseTrophies": 435,
+      "trophies": 15,
+      "builderBaseTrophies": 465,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
-      "weeklyProgress": 12,
+      "weeklyProgress": 15,
       "warStats": {
         "attacks": 5,
         "stars": 7,
