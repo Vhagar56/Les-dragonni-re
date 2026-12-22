@@ -176,7 +176,8 @@ for (const [width,height] of [[320,740],[390,844],[430,932],[650,900],[651,900],
   await page.goto('http://127.0.0.1:8000/');
   await expect(page.locator('body')).toHaveClass(/\bwinter\b/);
   const crest=page.locator('#accueil .hero-crest');
-  await expect(crest).toHaveClass(/\bwinter-crest\b/);
+  await expect(page.locator('html')).toHaveClass(/\bseason-hiver\b/);
+  await expect(page.locator('#accueil picture.hero-crest-picture source#winterCrest')).toHaveAttribute('media','all');
   await expect(crest).toBeVisible();
   await expect(page.locator('#accueil .winter-label')).toHaveCSS('visibility','hidden');
   await expect.poll(()=>crest.evaluate(e=>e.complete&&e.naturalWidth>0&&e.currentSrc.endsWith('/assets/blason-hiver.webp'))).toBeTruthy();
@@ -200,6 +201,7 @@ test('Accueil hors saison : blason normal conservé',async({page,context})=>{
  await page.clock.setFixedTime(new Date('2027-01-08T12:00:00Z'));
  await page.goto('http://127.0.0.1:8000/');
  await expect(page.locator('body')).not.toHaveClass(/\bwinter\b/);
- await expect(page.locator('#accueil .hero-crest')).not.toHaveClass(/\bwinter-crest\b/);
+ await expect(page.locator('html')).not.toHaveClass(/\bseason-hiver\b/);
+ await expect(page.locator('#accueil picture.hero-crest-picture source#winterCrest')).toHaveAttribute('media','not all');
  await expect.poll(()=>page.locator('#accueil .hero-crest').evaluate(e=>e.complete&&e.naturalWidth>0&&e.currentSrc.endsWith('/assets/dragon-crest.svg'))).toBeTruthy();
 });

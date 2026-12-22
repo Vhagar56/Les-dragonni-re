@@ -219,6 +219,7 @@ body:not(.chat-page) main>#front-de-guerre{padding-block:14px 18px}
 body:not(.chat-page) .hero .hero-crest-picture{display:block;width:clamp(116px,14vw,182px);aspect-ratio:154/167;max-width:85%;margin-inline:auto}
 body:not(.chat-page) .hero .hero-crest-picture .hero-crest{width:100%;height:100%;object-fit:contain;max-width:none;margin:0}
 html.season-hiver body:not(.chat-page) .hero .hero-crest-picture{width:clamp(170px,24vw,300px);aspect-ratio:720/658}
+@media(max-width:650px){html.season-hiver body:not(.chat-page) .hero .hero-crest-picture{width:clamp(190px,52vw,250px);max-width:calc(100vw - 48px);margin-bottom:8px}}
 body:not(.chat-page) .hero h1,body:not(.chat-page) .hero .stats{animation:none}
 body:not(.chat-page) main>#front-de-guerre{padding-block:12px;background:#101d2c}
 #front-de-guerre>.cc-shell{grid-template-columns:minmax(0,1fr) minmax(140px,190px);gap:0;align-items:center;border-block:1px solid #ac93613d;background:transparent}
