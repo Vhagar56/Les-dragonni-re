@@ -167,7 +167,7 @@ test('Navigation mobile : le menu ne déclenche pas la lecture automatique',asyn
 // Composition hivernale validée : préserver la présence du blason et le cadrage,
 // masquer uniquement la pastille, sans débordement à la transition de breakpoint.
 for (const [width,height] of [[320,568],[320,740],[390,844],[430,932],[650,900],[651,900],[1280,720],[1366,768],[1440,960]]) {
- test('Accueil hivernal : blason et pastille — '+width+' px', async ({page,context},info) => {
+ test('Accueil hivernal : blason et pastille — '+width+' × '+height+' px', async ({page,context},info) => {
   await isolateSignup(context);
   await page.setViewportSize({width,height});
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -206,7 +206,7 @@ for (const [width,height] of [[320,568],[320,740],[390,844],[430,932],[650,900],
   expect(layout.scrollWidth).toBeLessThanOrEqual(layout.viewport+1);
   await expect(page.locator('#clan-audio-toggle')).toBeVisible();
   await expect(page.locator('#dragon-chat-toggle')).toBeVisible();
-  await page.screenshot({path:info.outputPath('accueil-hiver-'+width+'.png')});
+  await page.screenshot({path:info.outputPath('accueil-hiver-'+width+'x'+height+'.png')});
   await page.locator('#accueil h1').scrollIntoViewIfNeeded();
   await expect(page.locator('#accueil h1')).toBeInViewport({ratio:1});
   expect(errors).toEqual([]);
