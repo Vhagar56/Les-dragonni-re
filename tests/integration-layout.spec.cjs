@@ -187,7 +187,23 @@ for (const [width,height] of [[320,568],[320,740],[390,844],[430,932],[650,900],
   const layout=await crest.evaluate(e=>{const r=e.getBoundingClientRect();const title=document.querySelector('#accueil h1').getBoundingClientRect();const hero=document.querySelector('#accueil');const style=getComputedStyle(hero),crestStyle=getComputedStyle(e),pictureStyle=getComputedStyle(e.parentElement);return {crestTop:r.top-hero.getBoundingClientRect().top,backgroundSize:style.backgroundSize,backgroundImage:style.backgroundImage,crestBg:crestStyle.backgroundColor,pictureBg:pictureStyle.backgroundColor,crestBorder:crestStyle.borderWidth,pictureBorder:pictureStyle.borderWidth,crestShadow:crestStyle.boxShadow,pictureShadow:pictureStyle.boxShadow,width:r.width,left:r.left,right:r.right,top:r.top,bottom:r.bottom,titleTop:title.top,titleBottom:title.bottom,viewportHeight:innerHeight,scrollY:window.scrollY,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth}});
   expect(Math.abs(layout.width-expected)).toBeLessThanOrEqual(1);
   // One undistorted full-width scene, and no rectangular plate behind the crest.
-  expect(layout.backgroundSize).toBe('100% 100%, 100% auto');
+  // CSSOM differs by engine: 100% means 100% auto; Firefox can expose an
+  // unused trailing auto. Validate the two painted layers and their used sizes.
+  const layers=[];let depth=0,start=0;
+  for(let i=0;i<layout.backgroundImage.length;i++){
+   const ch=layout.backgroundImage[i];
+   if(ch==='(')depth++;
+   else if(ch===')')depth--;
+   else if(ch===','&&depth===0){layers.push(layout.backgroundImage.slice(start,i).trim());start=i+1;}
+  }
+  layers.push(layout.backgroundImage.slice(start).trim());
+  expect(layers[0]).toMatch(/^linear-gradient\(/);
+  expect(layers[1]).toMatch(/^url\(.*\/feu-givre-dragonniers\.webp["']?\)$/);
+  expect(layers.slice(2).every(layer=>layer==='none')).toBeTruthy();
+  const sizes=layout.backgroundSize.split(',').map(s=>s.trim().replace(/\s+/g,' '));
+  expect(sizes[0]).toBe('100% 100%');
+  expect(sizes[1]==='100%'?'100% auto':sizes[1]).toBe('100% auto');
+  expect(sizes.slice(2).every(size=>size==='auto'||size==='auto auto')).toBeTruthy();
   expect(layout.backgroundImage.match(/feu-givre-dragonniers\.webp/g)).toHaveLength(1);
   for(const bg of [layout.crestBg,layout.pictureBg])expect(['transparent','rgba(0, 0, 0, 0)']).toContain(bg);
   expect(layout.crestBorder).toBe('0px');
