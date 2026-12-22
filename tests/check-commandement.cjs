@@ -64,3 +64,6 @@ assert.equal(c.warPresentation({...activeWar,state:'preparation'},'available',fr
 assert.equal(c.warPresentation({...activeWar,state:'warEnded'},'available',fresh,now),'unconfirmed');
 assert(!home.includes('id="cc-war-note"'));
 console.log('Tableau de guerre : statut confirmé, fraîcheur, échéance et suppression du pied de relevé OK');
+
+assert(home.includes('<h2 id="cc-war-title">Front de guerre</h2>'));
+console.log('Titre permanent Front de guerre : OK');

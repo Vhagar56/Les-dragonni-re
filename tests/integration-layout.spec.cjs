@@ -289,7 +289,7 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
  await page.route('**/data/wars.json*',r=>r.fulfill({json:fakeWars}));
  await page.clock.setFixedTime(new Date('2026-12-22T12:00:00Z'));
  await page.goto('http://127.0.0.1:8000/');
- await expect(page.locator('#cc-war-title')).toHaveText('Guerre en cours');
+ await expect(page.locator('#cc-war-title')).toHaveText('Front de guerre');
  const board=page.locator('#cc-war-panel'),status=page.locator('#cc-war-state');
  await expect(status).toHaveText('En live');
  await expect(board).toHaveAttribute('data-war-presentation','live');
@@ -305,6 +305,13 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
   expect(rect.x+rect.width).toBeLessThanOrEqual(width+1);
   expect(await board.evaluate(e=>parseFloat(getComputedStyle(e).borderTopWidth))).toBeGreaterThan(0);
   expect(await board.evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBeTruthy();
+  const headerGeometry=await board.evaluate(e=>{
+   const panel=e.getBoundingClientRect(),title=e.querySelector('h2').getBoundingClientRect(),badge=e.querySelector('.cc-state').getBoundingClientRect();
+   return {centerDelta:Math.abs(panel.x+panel.width/2-title.x-title.width/2),overlap:title.left<badge.right&&title.right>badge.left&&title.top<badge.bottom&&title.bottom>badge.top,stacked:badge.top>=title.bottom};
+  });
+  expect(headerGeometry.centerDelta).toBeLessThan(2);
+  expect(headerGeometry.overlap).toBeFalsy();
+  expect(headerGeometry.stacked).toBe(width<=440);
   await board.screenshot({path:info.outputPath('tableau-guerre-live-'+width+'.png')});
  }
  await page.setViewportSize({width:390,height:844});
@@ -314,6 +321,7 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
  fixture.currentWar.state='preparation';fixture.currentWar.startTime='20261223T010000.000Z';
  await page.reload();
  await expect(status).toHaveText('À venir');
+ await expect(page.locator('#cc-war-title')).toHaveText('Front de guerre');
  await expect(board).toHaveAttribute('data-war-presentation','upcoming');
  expect(await status.evaluate(e=>getComputedStyle(e,'::before').content)).toBe('none');
  await board.screenshot({path:info.outputPath('tableau-guerre-a-venir-390.png')});
@@ -338,7 +346,7 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
  await page.goto('http://127.0.0.1:8000/');
  fixture.currentWar.endTime='20261222T110000.000Z';
  await page.reload();
- await expect(page.locator('#cc-war-title')).toHaveText('Dernière guerre relevée');
+ await expect(page.locator('#cc-war-title')).toHaveText('Front de guerre');
  await expect(page.locator('#cc-war-state')).toHaveText('Résultat à confirmer');
  await expect(page.locator('#cc-war-other .cc-score')).toContainText('20');
  await expect(page.locator('#cc-war-panel')).toHaveAttribute('data-war-confirmation','pending');
@@ -350,6 +358,7 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
  await page.clock.setFixedTime(new Date('2027-01-02T12:00:00Z'));
  await page.reload();
  await expect(page.locator('#cc-war-state')).toHaveText('Victoire');
+ await expect(page.locator('#cc-war-title')).toHaveText('Front de guerre');
  await expect(page.locator('#cc-spot-score')).toContainText('définitif');
  await expect(page.locator('#cc-spot-name')).toHaveText(player.name);
  await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-state','final');
