@@ -336,8 +336,9 @@ body:not(.chat-page) main>#front-de-guerre{padding-block:15px 10px;background:ra
 
 .cc-honor-history{display:grid;gap:8px;margin-top:12px}.cc-honor-history button{text-align:left;white-space:normal;overflow-wrap:anywhere}
 
-/* Accueil : une seule illustration à pleine largeur, jamais de double fond ni de bandes.
-   Le blason suit la forteresse dans les proportions du décor d'origine (1672 × 941). */
+/* Accueil : reprendre la composition du site officiel. Une seule illustration,
+   pleine largeur, blason centré devant la forteresse puis accroche et titre.
+   Les couleurs et les autres éléments de la refonte sont conservés. */
 html.season-hiver body:not(.chat-page) #accueil .winter-label{position:absolute}
 html.season-hiver body:not(.chat-page) #accueil .hero-crest-picture,
 html.season-hiver body:not(.chat-page) #accueil .hero-crest{
@@ -351,8 +352,7 @@ html.season-hiver body:not(.chat-page) #accueil .hero-crest{
  html.season-hiver body:not(.chat-page) #accueil.hero{
   --scene-height:56.28vw;
   --castle-top:calc(var(--scene-height) * .555);
-  --hero-ui-height:185px;
-  padding-top:var(--castle-top);
+  padding-top:max(clamp(190px,32vw,520px),var(--castle-top));
   background-color:#0a192a;
   background-image:linear-gradient(to bottom,transparent 0,transparent calc(var(--scene-height) * .72),#0a192a66 calc(var(--scene-height) * .93),#0a192a var(--scene-height)),url("./feu-givre-dragonniers.webp");
   background-size:100% 100%,100% auto;
@@ -360,21 +360,14 @@ html.season-hiver body:not(.chat-page) #accueil .hero-crest{
   background-repeat:no-repeat;
  }
  html.season-hiver body:not(.chat-page) #accueil.hero .hero-crest-picture{
-  width:clamp(140px,min(22vw,calc((100svh - var(--castle-top) - var(--hero-ui-height)) * 1.09)),300px);
-  margin:0 auto;
+  width:clamp(170px,24vw,300px);margin:0 auto;
  }
+ html.season-hiver body:not(.chat-page) #accueil.hero .eyebrow{margin-top:12px}
  html.season-hiver body:not(.chat-page) #accueil.hero h1{
-  order:1;font-size:clamp(36px,4.7vw,72px);line-height:1.04;margin:4px 0 5px;
+  font-size:clamp(42px,6.1vw,80px);line-height:1.04;margin:6px 0 10px;
  }
- html.season-hiver body:not(.chat-page) #accueil.hero .eyebrow{order:2;margin:0}
- html.season-hiver body:not(.chat-page) #accueil.hero>p,
- html.season-hiver body:not(.chat-page) #accueil.hero>.btn,
- html.season-hiver body:not(.chat-page) #accueil.hero>.stats{order:3}
 }
-@media(min-width:651px) and (max-width:900px){
- html.season-hiver body:not(.chat-page) #accueil.hero .hero-crest-picture{width:clamp(190px,32vw,250px)}
-}
-/* A short, two-row desktop header gives the original artwork its space. */
+/* Header compact, without changing navigation or the existing theme. */
 @media(min-width:1100px){
  body:not(.chat-page) header{padding-block:8px;gap:4px}
  body:not(.chat-page) header #siteNav{gap:clamp(4px,.5vw,10px);justify-content:center}
@@ -383,25 +376,17 @@ html.season-hiver body:not(.chat-page) #accueil .hero-crest{
 @media(max-width:650px){
  body:not(.chat-page) #accueil.hero{padding-top:clamp(48px,min(53vw,calc(100svh - 360px)),350px)}
  html.season-hiver body:not(.chat-page) #accueil.hero{
-  padding-top:clamp(48px,min(31vw,calc(100svh - 410px)),200px);
+  padding-top:clamp(155px,54vw,350px);
   background-image:linear-gradient(to bottom,transparent 0,transparent 30vw,#0a192a22 40vw,#0a192aa6 50vw,#0a192a 56.28vw,#0a192a 100%),url("./feu-givre-dragonniers.webp");
   background-size:100% 100%,100% auto;
   background-position:center top;
   background-repeat:no-repeat;
  }
-}
-
-/* Le titre reste toujours sous le blason. Adaptation verticale sans déplacer le décor. */
-@media(min-width:901px){
  html.season-hiver body:not(.chat-page) #accueil.hero .hero-crest-picture{
-  width:clamp(116px,min(22vw,calc((100svh - var(--castle-top) - var(--hero-ui-height)) * 1.09)),300px)
+  width:clamp(170px,24vw,300px);margin:0 auto 8px;
  }
- html.season-hiver body:not(.chat-page):has(#preview-info) #accueil.hero{--hero-ui-height:245px}
+}
+@media(min-width:901px){
  body:not(.chat-page) #preview-info{padding-block:4px;gap:4px}
  body:not(.chat-page) #preview-info select,body:not(.chat-page) #preview-info #preview-reset{padding-block:4px}
-}
-@media(min-width:901px) and (min-aspect-ratio:1.65/1){
- html.season-hiver body:not(.chat-page) #accueil.hero h1{
-  font-size:clamp(36px,3.7vw,56px)
- }
 }
