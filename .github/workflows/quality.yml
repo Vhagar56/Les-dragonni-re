@@ -1,7 +1,7 @@
 name: Qualite du site
 on:
   push:
-    branches: [refonte-v2, main, feature/chat-flottant, feature/inscription-automatique-clan]
+    branches: [refonte-v2, main, feature/chat-flottant, feature/inscription-automatique-clan, integration/v9-refonte-recette]
     paths: ['index.html', 'chat.html', 'assets/**', 'tests/**', 'supabase/**', '.github/workflows/quality.yml']
   pull_request:
     branches: [main]
@@ -39,17 +39,44 @@ jobs:
         with:
           node-version: '24'
           package-manager-cache: false
+      - name: Configuration de test sans Supabase distant
+        if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+        run: |
+          printf '%s' '{"url":"http://127.0.0.1:8000","publishableKey":"test-key"}' > chat-config.json
+          mkdir -p rest/v1
+          printf '%s' '[]' > rest/v1/clan_gallery
       - run: node tests/check-site.cjs
       - run: node tests/check-clan-membership.cjs
       - run: python3 -m unittest discover -s tests -p test_sync.py
-      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1
+      - name: Vérifications du candidat intégré
+        if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+        run: |
+          node tests/check-commandement.cjs ..
+          node tests/check-member-dashboard.cjs
+          node tests/check-access-feedback.cjs
+          node tests/check-honor-inbox.cjs
+          node tests/check-chat-gate.cjs
+          python3 -m unittest discover -s tests -p 'test_*.py'
+
+      - run: npm install --no-save --package-lock=false @playwright/test@1.66.1
       - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npm install --no-save --package-lock=false @playwright/test@1.56.1 http-server@14.1.1
+      - run: npm install --no-save --package-lock=false @playwright/test@1.66.1 http-server@14.1.1
+      # Le premier geste utilisateur peut lancer le MP3, même dans la recette d'inscription.
+      - name: Configure audio virtuel (WebKit Linux)
+        if: matrix.os == 'ubuntu-24.04' && matrix.browser == 'webkit'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=dragon_ci rate=48000
+          pactl set-default-sink dragon_ci
+          pactl list short sinks
       - run: |
           cat > playwright.config.cjs <<'EOF'
           module.exports = { use: { screenshot: 'only-on-failure', video: 'retain-on-failure' } };
           EOF
-          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/site-server.log 2>&1 &
+          # Servir le MP3 en requêtes partielles comme l'hébergement réel.
+          ./node_modules/.bin/http-server . -a 127.0.0.1 -p 8000 -c-1 > /tmp/site-server.log 2>&1 &
           SERVER_PID=$!
           for i in $(seq 1 30); do
             if curl -fsS http://127.0.0.1:8000/ >/dev/null; then
@@ -63,19 +90,28 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:8000/ >/dev/null || { cat /tmp/site-server.log; exit 1; }
-          npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }}
-      - name: Configure audio virtuel (WebKit Linux)
-        if: matrix.os == 'ubuntu-24.04' && matrix.browser == 'webkit'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pulseaudio pulseaudio-utils
-          pulseaudio --start --exit-idle-time=-1
-          pactl load-module module-null-sink sink_name=dragon_ci rate=48000
-          pactl set-default-sink dragon_ci
-          pactl list short sinks
+          range_status=$(curl -fsS -H 'Range: bytes=0-31' -D /tmp/audio-range-headers -o /tmp/audio-range-sample -w '%{http_code}' http://127.0.0.1:8000/assets/the-descent.mp3)
+          test "$range_status" = 206
+          test "$(wc -c </tmp/audio-range-sample | tr -d '[:space:]')" = 32
+          grep -i '^content-range: bytes 0-31/' /tmp/audio-range-headers
+          browser_status=0
+          integration_status=0
+          npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }} || browser_status=$?
+          if [ "${GITHUB_REF}" = "refs/heads/integration/v9-refonte-recette" ]; then
+            npx playwright test tests/integration-layout.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/integration-${{ matrix.browser }} || integration_status=$?
+          fi
+          test "$browser_status" -eq 0 && test "$integration_status" -eq 0
       - name: Tests musicaux isolés (WebKit Linux et macOS natif)
-        if: matrix.browser == 'webkit' && (matrix.os == 'ubuntu-24.04' || matrix.os == 'macos-26-intel')
-        run: npx playwright test tests/music.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/music-webkit
+        if: ${{ always() && !cancelled() && matrix.browser == 'webkit' && (matrix.os == 'ubuntu-24.04' || matrix.os == 'macos-26-intel') }}
+        run: |
+          curl -fsS http://127.0.0.1:8000/ >/dev/null
+          npx playwright test tests/music.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/music-webkit
+
+      - name: Musique réelle — pause et reprise sans exception Linux
+        if: ${{ always() && !cancelled() }}
+        run: |
+          curl -fsS http://127.0.0.1:8000/ >/dev/null
+          npx playwright test tests/music-strict.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/music-strict-${{ matrix.browser }}
 
       - uses: actions/upload-artifact@v7
         if: always()
@@ -100,9 +136,17 @@ jobs:
         run: |
           git fetch origin main
           git worktree add --detach /tmp/dragonniere-main origin/main
+      - name: Isoler les deux sites comparés
+        if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+        run: |
+          printf '%s' '{"url":"http://127.0.0.1:8002","publishableKey":"test-key"}' > chat-config.json
+          printf '%s' '{"url":"http://127.0.0.1:8001","publishableKey":"test-key"}' > /tmp/dragonniere-main/chat-config.json
+          mkdir -p rest/v1 /tmp/dragonniere-main/rest/v1
+          printf '%s' '[]' > rest/v1/clan_gallery
+          cp rest/v1/clan_gallery /tmp/dragonniere-main/rest/v1/clan_gallery
       - name: Installer Chromium et Playwright
         run: |
-          npm install --no-save --package-lock=false playwright@1.56.1
+          npm install --no-save --package-lock=false playwright@1.66.1
           npx playwright install --with-deps chromium
       - name: Mesurer main et feature (desktop/mobile, chat fermé/ouvert)
         run: |

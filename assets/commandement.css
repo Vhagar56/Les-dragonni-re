@@ -1,0 +1,464 @@
+/* Centre de commandement, scope volontairement limité à ses nouveaux composants. */
+.cc-shell{--cc-bg:#101c2b;--cc-panel:#142538;--cc-border:#a9916159;--cc-text:#f4f1e8;--cc-muted:#bacbdd;--cc-gold:#e5c28a;--cc-ice:#a6d9f7;--cc-fire:#edb17b;max-width:1120px;margin:0 auto;color:var(--cc-text);font-family:inherit;text-align:left}
+.cc-shell *,#cc-player-history *{box-sizing:border-box}
+.cc-shell h2,.cc-shell h3,.cc-shell h4{margin:0;color:var(--cc-text);line-height:1.24}
+.cc-shell h2{font-family:Cinzel,Georgia,serif;font-size:clamp(25px,3vw,34px);letter-spacing:.015em}
+.cc-shell h3{font-size:clamp(18px,2.4vw,23px)}
+.cc-shell p{color:var(--cc-muted);line-height:1.55;margin:.6rem 0}
+.cc-shell button.player-link{font:inherit;font-weight:700;color:var(--cc-gold);text-decoration:underline;text-underline-offset:3px}
+.cc-shell button:focus-visible,.cc-shell select:focus-visible,.cc-shell a:focus-visible{outline:2px solid #c9e8ff;outline-offset:3px}
+.cc-shell .cc-muted,.cc-muted{font-size:.875rem;line-height:1.5;color:var(--cc-muted,#b0c5d9)}
+.cc-shell .cc-label{font-size:.875rem;color:var(--cc-gold);font-weight:600;line-height:1.35}
+.cc-panel{border:1px solid var(--cc-border);background:linear-gradient(145deg,#17283c,#0d1826);border-radius:16px;padding:clamp(16px,3vw,30px);box-shadow:0 12px 30px #04101e33;min-width:0}
+.cc-header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.cc-header .cc-label{display:block;margin-bottom:6px}
+.cc-state{font-size:.875rem;font-weight:700;color:var(--cc-ice);max-width:100%;overflow-wrap:anywhere;border-bottom:1px solid #a6d9f75e;padding:4px 0}
+#front-de-guerre{padding-block:clamp(30px,5vw,60px);background:#10263d}
+#cc-war-panel{position:relative;overflow:hidden;background:radial-gradient(ellipse at 2% 20%,#b9734433,transparent 50%),radial-gradient(ellipse at 98% 20%,#4fa5d438,transparent 50%),linear-gradient(145deg,#1d2938,#0b1524);border-top:2px solid #c8a46f}
+.cc-match{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:center;gap:8px;text-align:center;padding:12px 0 20px}
+.cc-team{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cc-team .cc-clan-name{font-family:Cinzel,Georgia,serif;font-size:clamp(16px,3vw,24px);overflow-wrap:anywhere}
+.cc-crest{width:72px;height:76px;background:linear-gradient(135deg,#d9a36a26,#0000);border-radius:18px;display:grid;place-items:center}
+.cc-team:last-child .cc-crest{background:linear-gradient(135deg,#a6d9f72e,#0000)}
+.cc-crest img{width:100%;height:100%;object-fit:contain}
+.cc-emblem{font-size:38px;color:var(--cc-ice)}
+.cc-score{font-family:Cinzel,Georgia,serif;font-size:clamp(29px,5vw,52px);font-weight:700;color:var(--cc-gold);line-height:1.15;font-variant-numeric:tabular-nums}
+.cc-team:last-child .cc-score{color:var(--cc-ice)}
+.cc-versus{color:#d7c6a9;font-family:Georgia,serif;font-size:1.15rem;font-weight:700}
+.cc-side-details{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;color:var(--cc-muted);font-size:.875rem}
+.cc-war-footer{border-top:1px solid var(--cc-border);padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cc-war-footer .cc-muted{flex:1 1 270px;margin:0}
+.cc-war-footer a{color:#f5dcad;font-size:.95rem;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#cc-war-clock{margin:0 0 12px;text-align:center;color:#fff4d9;font-weight:700}
+#cc-war-clock[hidden]{display:none}
+#cc-statistics{margin:12px auto 36px}
+.cc-dashboard{display:grid;gap:16px}
+.cc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.cc-kpis.cc-six{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cc-metric{display:flex;flex-direction:column;gap:6px;background:#ffffff06;border:1px solid #b2c7d72b;border-radius:10px;padding:14px;min-width:0}
+.cc-value{color:#f7e6be;font-size:clamp(23px,3vw,34px);font-family:Georgia,serif;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cc-metric small{font-size:.79rem}
+.cc-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--cc-muted);font-size:.875rem}
+.cc-control select{min-height:44px;color:#f5f8fc;background:#0d192a;border:1px solid #8499af;border-radius:7px;padding:8px 12px;max-width:100%;font-size:1rem}
+.cc-bars{display:flex;gap:8px;align-items:stretch;overflow-x:auto;padding:12px 2px 6px;min-height:162px;color:var(--cc-text,#e6f4ff)}
+.cc-bar-col{flex:1 0 42px;min-width:0;display:grid;grid-template-rows:24px 100px 36px;align-items:end;justify-items:center;gap:3px}
+.cc-bar-value,.cc-bar-label{font-size:.78rem;text-align:center;line-height:1.2;font-variant-numeric:tabular-nums}
+.cc-bar-value{font-weight:700;color:var(--cc-gold,#c99a45)}
+.cc-bar-track{height:100px;width:min(34px,100%);display:flex;align-items:flex-end;background:#9eb8d415;border-radius:4px;overflow:hidden}
+.cc-bar-fill{width:100%;background:linear-gradient(#aed6ee,#41779e);border-radius:4px 4px 0 0}
+.cc-bar-col:last-child .cc-bar-fill{background:linear-gradient(#f6dca3,#b07846)}
+.cc-month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.cc-month-card{min-width:0;padding:16px;background:#132437;border:1px solid #6d849b60;border-radius:12px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;overflow-wrap:anywhere}
+.cc-month-card.cc-first{background:radial-gradient(ellipse at 85% 4%,#7d552a66,transparent 55%),#1d2b37;border-color:#c5a16c;position:relative}
+.cc-month-card .player-link{font-family:Georgia,serif!important;font-size:1.2rem!important;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.cc-month-crest{width:46px;height:50px;object-fit:contain;align-self:flex-end;margin-bottom:-28px}
+.cc-month-card.cc-first .cc-label{max-width:calc(100% - 45px)}
+.cc-medal-score{font-family:Georgia,serif;color:#f1d59f;font-size:1.6rem}
+.cc-scroll{overflow:auto;max-width:100%}
+.cc-shell .cc-table{width:100%;border-collapse:collapse;min-width:650px;background:transparent;color:var(--cc-text)}
+.cc-shell .cc-table thead,.cc-shell .cc-table tbody,.cc-shell .cc-table tr{display:table-row-group;background:transparent;color:var(--cc-text)}
+.cc-shell .cc-table tr{display:table-row}
+.cc-shell .cc-table th,.cc-shell .cc-table td{display:table-cell;text-align:left;background:transparent;color:var(--cc-text);padding:11px 9px;border-bottom:1px solid #b2c7d72b;white-space:nowrap;font-size:.875rem}
+.cc-shell .cc-table td:before{display:none!important}
+.cc-shell .cc-table th{color:var(--cc-gold);font-weight:700}
+.cc-shell .cc-table .cc-score-cell{color:var(--cc-gold);font-weight:700}
+.cc-shell details{border-top:1px solid var(--cc-border);margin-top:12px;padding-top:12px}
+.cc-shell summary{color:var(--cc-gold);font-weight:700;cursor:pointer;min-height:34px}
+.cc-shell details ul{padding-left:22px;color:var(--cc-muted);line-height:1.5;font-size:.9rem}
+#cc-player-history{padding:14px 0;color:inherit;--cc-text:inherit;--cc-gold:#ad772d;--cc-muted:inherit}
+#cc-player-history h3{font-size:1rem;margin:0 0 8px}
+@media(max-width:700px){.cc-kpis,.cc-kpis.cc-six{grid-template-columns:repeat(2,minmax(0,1fr))}.cc-month-grid{grid-template-columns:1fr}.cc-month-card{padding:16px}.cc-match{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr)}.cc-crest{width:58px;height:63px}.cc-panel{padding:15px}.cc-metric{padding:12px}.cc-header{margin-bottom:10px}.cc-side-details{font-size:.8rem}.cc-table{font-size:.875rem}}
+@media(max-width:360px){.cc-match{gap:4px}.cc-metric{padding:9px}.cc-value{font-size:22px}}
+
+.cc-spotlight{display:flex;align-items:center;gap:14px;padding:14px 18px;margin-top:12px;border:1px solid #c5a16c70;border-radius:12px;background:linear-gradient(110deg,#352d28,#142638);color:#fff3d4}
+.cc-spotlight img{width:46px;height:50px;object-fit:contain}
+.cc-spotlight>div{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.cc-spotlight strong{font-family:Georgia,serif;font-size:1.2rem;color:#fae3b4;overflow-wrap:anywhere}
+.cc-spotlight a{font-size:.875rem;color:#f5dcad;font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:500px){.cc-spotlight{flex-wrap:wrap;padding:12px}.cc-spotlight a{margin-left:60px}}
+
+/* V12 — a compact, navigable Feu & Givre dashboard. */
+#classement{scroll-margin-top:120px}
+#cc-statistics{margin:0 auto 12px}
+#cc-statistics [hidden]{display:none!important}
+.cc-top{display:flex;justify-content:flex-end;margin-bottom:8px}
+.cc-top p{margin:0;text-align:right}
+.cc-tablist{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:5px;border:1px solid var(--cc-border);border-radius:12px;background:#0b1828;margin:0 0 16px}
+.cc-tablist .cc-tab{border:1px solid transparent;background:transparent;color:var(--cc-muted);font:inherit;font-weight:650;font-size:.95rem;line-height:1.3;padding:11px 6px;min-height:48px;border-radius:8px;cursor:pointer;white-space:normal}
+.cc-tablist .cc-tab[aria-selected="true"]{border-color:#d1ad75;background:linear-gradient(125deg,#704b2b66,#203849);color:#ffe8b7;box-shadow:inset 0 -3px #e1ba7c}
+.cc-tablist .cc-tab:hover{background:#ffffff0b}
+.cc-view{min-width:0;gap:14px}
+.cc-anchor{display:block;height:0;margin:0;position:absolute;pointer-events:none}
+.cc-view .cc-panel{min-width:0}
+.cc-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cc-quick{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;min-height:107px;padding:14px;border:1px solid #718da263;border-radius:11px;background:linear-gradient(140deg,#1d3043,#122030);text-decoration:none;color:#f4f1e8}
+.cc-quick:hover{border-color:#e0b87c;background:#21364a}
+.cc-quick span{color:#c1d9e8;font-size:.875rem;font-weight:700}
+.cc-quick strong{font-family:Georgia,serif;color:#f1d7a4;font-size:1.2rem;line-height:1.2;overflow-wrap:anywhere}
+.cc-quick small{color:#bdcbda;font-size:.81rem;line-height:1.4}
+.cc-quick-honor{background:linear-gradient(135deg,#4c382d,#182839);border-color:#b99660}
+.cc-single-point{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;background:#ffffff06;padding:12px 14px;border-radius:9px}
+.cc-war-list{margin-top:20px;border-top:1px solid var(--cc-border);padding-top:17px}
+.cc-war-list h4{font-size:1.05rem;margin-bottom:7px}
+.cc-war-entry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #9db8ce26}
+.cc-war-entry-meta,.cc-war-entry-score{display:flex;flex-direction:column;gap:4px;min-width:0;overflow-wrap:anywhere}
+.cc-war-entry-score{text-align:right}
+.cc-war-entry-score strong{color:var(--cc-gold)}
+.cc-control input{min-height:44px;background:#0d192a;border:1px solid #8499af;border-radius:7px;color:var(--cc-text);padding:8px 12px;font-size:1rem;min-width:0;max-width:100%}
+.cc-player-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cc-player-item{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;background:#182c3f;border:1px solid #6f899d60;border-radius:9px;color:#fae3b4;padding:13px;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.cc-player-item:hover{border-color:var(--cc-gold)}
+.cc-player-item strong{max-width:100%}
+.cc-more{grid-column:1/-1;min-height:44px;padding:8px;border:1px solid #809db0;background:#172b3e;color:#f5dcad;border-radius:8px;font:inherit;cursor:pointer}
+#cc-view-rank .toolbar{max-width:100%;margin:0 0 14px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 14px;text-align:left}
+#cc-view-rank .toolbar select{width:100%;max-width:100%;min-width:0;min-height:44px}
+#cc-view-rank .podium{margin:10px auto 16px}
+#cc-view-rank .table-wrap{max-width:100%;margin:0}
+#cc-view-rank .cc-awards-details{margin:0;padding:0;border:0}
+#cc-view-rank .cc-awards-details .cards{margin-top:12px}
+#cc-view-month #dragonnier-du-mois{scroll-margin-top:120px}
+@media(max-width:700px){
+ #classement{scroll-margin-top:90px}
+ .cc-top{justify-content:flex-start}.cc-top p{text-align:left}
+ .cc-tablist{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ .cc-tablist .cc-tab{grid-column:span 2;font-size:.84rem;padding:10px 4px;min-height:46px}
+ .cc-tablist .cc-tab:nth-last-child(-n+2){grid-column:span 3}
+ .cc-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .cc-quick{min-height:105px;padding:12px}
+ .cc-player-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cc-view-rank .toolbar{grid-template-columns:minmax(0,1fr);gap:5px}
+ .cc-war-entry{font-size:.94rem}
+}
+@media(max-width:380px){.cc-player-list{grid-template-columns:1fr}.cc-quick strong{font-size:1.04rem}.cc-quick{padding:9px}}
+
+#classement{scroll-margin-top:24px;padding-top:34px;padding-bottom:48px}
+#cc-rank-more{display:block;width:100%;margin-top:14px}
+@media(max-width:700px){#classement{scroll-margin-top:0;padding-top:28px;padding-bottom:32px}}
+
+/* V13 — the front of war follows the presentation. */
+body:not(.chat-page) main>#front-de-guerre{padding-block:26px 30px;background:linear-gradient(120deg,#172b3d,#0b1725)}
+#cc-war-panel{border-color:#bca16b;border-top:3px solid #d5ab73;box-shadow:0 12px 35px #030c1890}
+#cc-war-panel[data-war-state="inWar"]{border-top-color:#e9a160;background:radial-gradient(ellipse at 2% 20%,#b973443f,transparent 58%),radial-gradient(ellipse at 98% 20%,#4fa5d438,transparent 50%),linear-gradient(145deg,#1d2938,#0b1524)}
+#cc-war-panel[data-war-state="preparation"]{border-top-color:#a6d9f7}
+#cc-war-panel .cc-header{margin-bottom:3px}
+#cc-war-panel .cc-state{background:#10263d;border:1px solid #5989a8;border-radius:8px;padding:8px 11px}
+#cc-war-panel[data-war-state="inWar"] .cc-state{background:#582f21;color:#ffe4b9;border-color:#d59b67}
+#cc-war-panel .cc-match{padding-block:14px}
+#cc-war-panel .cc-crest{width:63px;height:68px}
+#cc-war-panel .cc-war-footer a{min-height:44px;display:inline-flex;align-items:center}
+.cc-war-entry{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding-block:14px}
+.cc-war-entry-meta strong{color:#f8e4ba;font-size:1.04rem}
+.cc-war-entry-meta .cc-war-date{color:var(--cc-muted);font-size:.875rem}
+.cc-war-entry-score .cc-result{color:var(--cc-ice);font-weight:600}
+.cc-war-entry-score .cc-result-win{color:#9edcb4}
+.cc-war-entry-score .cc-result-lose{color:#f4adad}
+#cc-war-more{display:block;width:100%;margin-top:12px}
+#cc-war-more[hidden]{display:none}
+#cc-warlog-source{margin:4px 0}
+#aide{scroll-margin-top:24px;padding-top:34px}
+.cc-help{display:grid;gap:14px}
+.cc-help-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cc-help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px}
+.cc-help-group{padding:18px}
+.cc-help-group h3{font-size:1.12rem;margin-bottom:12px;color:#edcf9f}
+.cc-help-group details{padding-top:11px;margin-top:8px}
+.cc-help-group summary{min-height:44px;line-height:1.5;color:var(--cc-text);font-size:1rem}
+.cc-help-group details[open] summary{color:var(--cc-gold)}
+.cc-help-group a,.cc-footer-help{color:#e5c28a;text-decoration:underline;text-underline-offset:3px}
+.cc-help-group details p{font-size:.94rem}
+.cc-help-contact{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cc-help-contact p{margin-bottom:0}
+.cc-help-contact .btn{min-height:44px}
+@media(max-width:850px){.cc-help-grid{grid-template-columns:1fr}}
+@media(max-width:700px){body:not(.chat-page) main>#front-de-guerre{padding-block:16px 20px}#cc-war-panel .cc-crest{width:48px;height:53px}#cc-war-panel .cc-header{gap:7px}#cc-war-panel .cc-state{font-size:.8rem}#cc-war-panel .cc-war-footer{gap:5px}.cc-help-shortcuts{grid-template-columns:1fr}.cc-help-shortcuts .cc-quick{min-height:76px}.cc-help-group{padding:16px}#aide{scroll-margin-top:0}.cc-war-entry{gap:8px}}
+
+/* V14: one compact command strip below the unchanged hero. */
+body:not(.chat-page) main>#front-de-guerre{padding-block:14px 18px}
+#front-de-guerre>.cc-shell{display:grid;grid-template-columns:minmax(0,3fr) minmax(180px,1fr);gap:12px;align-items:stretch}
+#cc-war-panel{padding:14px 18px;border-radius:12px}
+#cc-war-panel .cc-header{margin:0;align-items:center;gap:8px}
+#cc-war-panel h2{font-size:clamp(18px,2.4vw,25px)}
+#cc-war-panel .cc-state{padding:5px 8px;font-size:.81rem}
+#cc-war-panel .cc-match{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:8px;padding:8px 0}
+#cc-war-panel .cc-team{display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto auto;gap:2px 8px;text-align:left;align-items:center}
+#cc-war-panel .cc-crest{width:38px;height:40px;grid-row:1/3;grid-column:1;align-self:center;border-radius:9px}
+#cc-war-panel .cc-emblem{font-size:23px}
+#cc-war-panel .cc-clan-name{font-family:Georgia,serif;font-size:clamp(15px,2vw,20px);grid-column:2;min-width:0;overflow-wrap:anywhere}
+#cc-war-panel .cc-score{font-size:clamp(25px,3vw,34px);grid-column:2}
+#cc-war-panel .cc-side-details{grid-column:1/-1;justify-content:flex-start;font-size:.8rem;line-height:1.35;gap:3px 8px}
+#cc-war-panel .cc-versus{font-size:.87rem}
+#cc-war-clock{margin:2px 0 7px;font-size:.87rem}
+#cc-war-panel .cc-war-footer{padding-top:6px;gap:4px 10px}
+#cc-war-panel .cc-war-footer .cc-muted{font-size:.78rem;line-height:1.4;flex:1 1 190px}
+#cc-war-panel .cc-war-footer a{min-height:36px;font-size:.84rem}
+#front-de-guerre .cc-crown-card{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:5px;margin:0;padding:13px 10px;min-width:0;min-height:0;color:#fae3b4;text-decoration:none;background:radial-gradient(ellipse at 50% 40%,#865c372f,transparent 70%),linear-gradient(130deg,#282a30,#122335);border:1px solid #b99660;border-radius:12px}
+#front-de-guerre .cc-crown-card:hover{border-color:#f5dcad;background-color:#3e342c}
+.cc-crown-card .cc-label{font-size:.875rem;line-height:1.35;text-align:center}
+.cc-crown{display:block;width:52px;height:39px;position:relative;filter:drop-shadow(0 3px 5px #d49b4d55);margin:5px 0 2px}
+.cc-crown::before{content:"";position:absolute;inset:1px 0 7px;background:linear-gradient(145deg,#fff1ad 5%,#d1a256 43%,#8d5b29 70%,#f0ce84 95%);clip-path:polygon(0 17%,24% 43%,50% 0,76% 43%,100% 17%,84% 100%,16% 100%);border-radius:3px}
+.cc-crown::after{content:"";position:absolute;bottom:2px;left:8px;right:8px;height:4px;border-radius:2px;background:linear-gradient(90deg,#bd873f,#fae9a1,#bd873f)}
+.cc-crown>span{position:absolute;z-index:1;left:calc(50% - 3px);top:20px;width:6px;height:6px;background:#a5dafa;border-radius:1px;transform:rotate(45deg);box-shadow:0 0 4px #a5dafa}
+#front-de-guerre .cc-crown-card strong{font-size:1.16rem;line-height:1.2;overflow-wrap:anywhere;max-width:100%}
+#front-de-guerre .cc-crown-card #cc-spot-score{font-size:.76rem;line-height:1.25}
+@media(max-width:700px){
+ #front-de-guerre>.cc-shell{grid-template-columns:1fr;gap:8px}
+ #cc-war-panel{padding:12px}
+ #cc-war-panel .cc-match{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:5px}
+ #cc-war-panel .cc-team{grid-template-columns:1fr;justify-items:center;text-align:center;gap:3px}
+ #cc-war-panel .cc-crest{grid-column:1;grid-row:auto;width:31px;height:33px}
+ #cc-war-panel .cc-score,#cc-war-panel .cc-clan-name{grid-column:1}
+ #cc-war-panel .cc-clan-name{font-size:.95rem;min-height:2.35em;display:flex;align-items:center;justify-content:center}
+ #cc-war-panel .cc-side-details{justify-content:center;font-size:.76rem;line-height:1.3}
+ #cc-war-panel .cc-war-footer a{min-height:44px}
+ #front-de-guerre .cc-crown-card{padding:10px}
+ .cc-crown{width:42px;height:33px;margin:3px 0 1px}
+ .cc-crown>span{top:15px}
+}
+
+/* V15 — stable first paint, compact match display, actual three-step podium. */
+body:not(.chat-page) .hero .hero-crest-picture{display:block;width:clamp(116px,14vw,182px);aspect-ratio:154/167;max-width:85%;margin-inline:auto}
+body:not(.chat-page) .hero .hero-crest-picture .hero-crest{width:100%;height:100%;object-fit:contain;max-width:none;margin:0}
+html.season-hiver body:not(.chat-page) .hero .hero-crest-picture{width:clamp(170px,24vw,300px);aspect-ratio:720/658}
+@media(max-width:650px){html.season-hiver body:not(.chat-page) .hero .hero-crest-picture{width:clamp(190px,52vw,250px);max-width:calc(100vw - 48px);margin-bottom:8px}}
+body:not(.chat-page) .hero h1,body:not(.chat-page) .hero .stats{animation:none}
+body:not(.chat-page) main>#front-de-guerre{padding-block:12px;background:#101d2c}
+#front-de-guerre>.cc-shell{grid-template-columns:minmax(0,1fr) minmax(140px,190px);gap:0;align-items:center;border-block:1px solid #ac93613d;background:transparent}
+#front-de-guerre #cc-war-panel,#front-de-guerre #cc-war-panel[data-war-state]{border:0;background:transparent;box-shadow:none;border-radius:0;padding:12px 18px}
+#cc-war-panel .cc-header{gap:4px 12px;flex-wrap:wrap}
+#cc-war-panel h2{font-family:inherit;font-weight:650;font-size:1rem;letter-spacing:0;color:#e6d7bd}
+#front-de-guerre #cc-war-panel .cc-state{color:#aac9df;background:none;border:0;padding:0;font-size:.81rem;font-weight:500}
+#front-de-guerre #cc-war-panel[data-war-state="inWar"] .cc-state{color:#edb17b}
+#cc-war-panel .cc-match{grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:3px;padding:8px 0 5px}
+#cc-war-panel .cc-team{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;gap:3px 8px;min-width:0;text-align:right}
+#cc-war-panel .cc-team:last-child{grid-template-columns:auto minmax(0,1fr);text-align:left}
+#cc-war-panel .cc-team .cc-clan-name{grid-column:1;grid-row:1;font-family:inherit;font-size:clamp(.83rem,1.35vw,1.05rem);font-weight:650;line-height:1.28;min-height:0;display:block;overflow-wrap:anywhere}
+#cc-war-panel .cc-team:last-child .cc-clan-name{grid-column:2}
+#cc-war-panel .cc-team .cc-score{grid-column:2;grid-row:1/3;font-family:inherit;font-size:clamp(1.35rem,2.4vw,2rem);font-weight:700;white-space:nowrap;letter-spacing:-.03em}
+#cc-war-panel .cc-team:last-child .cc-score{grid-column:1}
+#cc-war-panel .cc-side-details{grid-column:1;grid-row:2;justify-content:flex-end;gap:2px 6px;font-size:.76rem}
+#cc-war-panel .cc-team:last-child .cc-side-details{grid-column:2;justify-content:flex-start}
+#cc-war-panel .cc-versus{color:#8498ad;font:400 .8rem/1.2 inherit;font-family:inherit;text-align:center}
+#cc-war-clock{margin:0;min-height:1.3em;font-size:.79rem;line-height:1.3;color:#b8cce1;font-weight:500}
+#cc-war-panel .cc-war-footer{border:0;padding-top:4px;gap:0 12px}
+#cc-war-panel .cc-war-footer .cc-muted{font-size:.75rem;line-height:1.35}
+#cc-war-panel .cc-war-footer a{min-height:28px;font-size:.78rem;color:#dfc795;text-decoration-thickness:1px}
+#front-de-guerre .cc-crown-card{border:0;border-left:1px solid #a68d604d;border-radius:0;background:none;padding:7px 10px;gap:3px;box-shadow:none;min-height:102px}
+#front-de-guerre .cc-crown-card:hover{background:#ffffff08}
+#front-de-guerre .cc-crown-card .cc-label{font-size:.79rem;font-weight:500;letter-spacing:.015em}
+#front-de-guerre .cc-crown-card strong{font-family:inherit;font-size:1rem}
+#front-de-guerre .cc-crown{width:34px;height:26px;margin:2px 0}
+#front-de-guerre .cc-crown::before{inset:1px 0 5px}
+#front-de-guerre .cc-crown::after{left:5px;right:5px;height:3px;bottom:1px}
+#front-de-guerre .cc-crown>span{width:4px;height:4px;left:calc(50% - 2px);top:12px}
+#classement .cc-real-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:5px;width:min(100%,630px);margin:18px auto 20px}
+#classement .cc-real-podium .podium-place{min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:0;overflow:visible;padding:0;background:none;border:0;border-radius:0;box-shadow:none;text-align:center}
+#classement .cc-real-podium .cc-podium-person{min-height:74px;padding:5px 3px 8px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;overflow-wrap:anywhere}
+#classement .cc-real-podium .player-link{font:650 clamp(.78rem,2vw,1.1rem)/1.3 inherit!important;font-family:inherit!important;font-size:clamp(.78rem,2vw,1.1rem)!important;text-align:center;max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:30px}
+#classement .cc-real-podium .cc-podium-value{display:block;font:650 clamp(.82rem,2.1vw,1.3rem)/1.25 inherit;font-family:inherit;color:#e6dcc4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#classement .cc-real-podium .cc-podium-step{--medal:#9ab3c9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;height:84px;border:1px solid var(--medal);border-radius:8px 8px 2px 2px;background:linear-gradient(145deg,#334b60,#1a293c);box-shadow:inset 0 3px 0 #ffffff13;color:var(--medal)}
+#classement .cc-real-podium .place-1 .cc-podium-step{height:126px;--medal:#e3c180;background:linear-gradient(145deg,#665131,#2b2b35)}
+#classement .cc-real-podium .place-3 .cc-podium-step{height:64px;--medal:#d4a48b;background:linear-gradient(145deg,#594232,#29283a)}
+#classement .cc-real-podium .cc-podium-number{font:700 clamp(1.6rem,4vw,2.5rem)/1 inherit;font-family:inherit;font-weight:700;font-size:clamp(1.6rem,4vw,2.5rem);line-height:1;color:var(--medal);margin:0}
+#classement .cc-real-podium .cc-podium-step small{color:var(--medal);font-size:.72rem;letter-spacing:.04em;margin:0;font-weight:600}
+#classement .cc-real-podium>p{grid-column:1/-1;text-align:center}
+@media(max-width:700px){
+ body:not(.chat-page) main>#front-de-guerre{padding-block:6px}
+ #front-de-guerre>.cc-shell{grid-template-columns:minmax(0,1fr)}
+ #front-de-guerre #cc-war-panel,#front-de-guerre #cc-war-panel[data-war-state]{padding:10px 6px}
+ #cc-war-panel .cc-match{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:4px}
+ #cc-war-panel .cc-team,#cc-war-panel .cc-team:last-child{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;text-align:center;justify-items:center;gap:2px}
+ #cc-war-panel .cc-team .cc-clan-name,#cc-war-panel .cc-team:last-child .cc-clan-name{grid-column:1;grid-row:1;min-height:2.55em;display:flex;align-items:center;text-align:center;justify-content:center;font-size:.86rem}
+ #cc-war-panel .cc-team .cc-score,#cc-war-panel .cc-team:last-child .cc-score{grid-column:1;grid-row:2;font-size:1.55rem}
+ #cc-war-panel .cc-team .cc-side-details,#cc-war-panel .cc-team:last-child .cc-side-details{grid-column:1;grid-row:3;justify-content:center;line-height:1.3;min-height:2.5em}
+ #cc-war-panel .cc-war-footer a{min-height:40px}
+ #front-de-guerre .cc-crown-card{border-left:0;border-top:1px solid #a68d604d;min-height:0;padding:8px;gap:2px}
+ #classement .cc-real-podium{gap:4px}
+ #classement .cc-real-podium .cc-podium-step{height:65px}
+ #classement .cc-real-podium .place-1 .cc-podium-step{height:104px}
+ #classement .cc-real-podium .place-3 .cc-podium-step{height:48px}
+ #classement .cc-real-podium .cc-podium-person{min-height:64px}
+}
+/* Override legacy medal cards; keep the steps as the only colored surface. */
+body:not(.chat-page) #classement .cc-real-podium article.podium-place{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+body:not(.chat-page) #classement .cc-real-podium article .cc-podium-number{color:var(--medal)}
+body:not(.chat-page) #classement .cc-real-podium article .cc-podium-step small{color:var(--medal)}
+#classement .cc-real-podium .cc-podium-value{font-weight:650;font-size:clamp(.82rem,2.1vw,1.3rem);line-height:1.25}
+@media(max-width:700px){
+ #cc-war-panel .cc-team .cc-clan-name,#cc-war-panel .cc-team:last-child .cc-clan-name{min-height:1.35em}
+ #cc-war-panel .cc-team .cc-side-details,#cc-war-panel .cc-team:last-child .cc-side-details{min-height:0}
+ #cc-war-panel .cc-match{padding-block:5px 3px}
+ #cc-war-panel .cc-war-footer{display:block;text-align:center;padding-top:3px}
+ #cc-war-panel .cc-war-footer a{min-height:30px}
+ #front-de-guerre .cc-crown-card{padding:5px;gap:0}
+ #front-de-guerre .cc-crown-card .cc-label{font-size:.76rem}
+ #front-de-guerre .cc-crown{height:23px;width:30px;margin:1px 0}
+ #front-de-guerre .cc-crown>span{top:10px}
+ #front-de-guerre .cc-crown-card #cc-spot-score{font-size:.72rem}
+ #classement .cc-real-podium .cc-podium-person{padding-inline:1px}
+ #classement .cc-real-podium .player-link{padding-inline:0!important}
+}
+
+/* V16 — monthly honor takes center stage, match below it. */
+body:not(.chat-page) main>#front-de-guerre{padding-block:15px 10px;background:radial-gradient(ellipse at 50% 1%,#342b274d,transparent 58%),#101d2c}
+#front-de-guerre>.cc-shell{grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch;border-top:0;border-bottom:1px solid #ac93613d}
+#front-de-guerre .cc-crown-card{
+ position:relative;isolation:isolate;width:min(100%,560px);margin:0 auto 10px;padding:12px 16px 14px;
+ min-height:146px;gap:4px;justify-content:center;align-items:center;
+ border:0;border-radius:12px;box-shadow:none;background:radial-gradient(ellipse at 50% 34%,#b28b4621 0%,#8d6a3110 34%,transparent 73%);
+}
+#front-de-guerre .cc-crown-card:hover{background:radial-gradient(ellipse at 50% 34%,#b28b4635 0%,#8d6a3118 42%,transparent 75%)}
+#front-de-guerre .cc-crown-card:focus-visible{outline:2px solid #e6ca94;outline-offset:3px}
+#front-de-guerre .cc-crown-card .cc-label{font-size:.875rem;line-height:1.4;font-weight:650;letter-spacing:.13em;text-transform:uppercase;color:#e3c18a}
+#front-de-guerre .cc-crown-ornament{display:flex;align-items:center;justify-content:center;gap:16px;width:min(100%,340px);margin:2px 0}
+#front-de-guerre .cc-crown-ornament:before,#front-de-guerre .cc-crown-ornament:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c2a169b8)}
+#front-de-guerre .cc-crown-ornament:after{background:linear-gradient(90deg,#c2a169b8,transparent)}
+#front-de-guerre .cc-crown{flex:0 0 57px;width:57px;height:40px;margin:0;filter:drop-shadow(0 3px 9px #ce9c4a60)}
+#front-de-guerre .cc-crown::before{
+ inset:1px 0 7px;border-radius:4px;
+ background:linear-gradient(145deg,#fff1ad 1%,#e0c47e 28%,#b88640 45%,#f4d795 57%,#98632c 83%,#e4be74 100%);
+ clip-path:polygon(0 13%,24% 38%,27% 16%,41% 32%,50% 0,59% 32%,73% 16%,76% 38%,100% 13%,84% 100%,16% 100%);
+}
+#front-de-guerre .cc-crown::after{left:10px;right:10px;bottom:2px;height:4px;background:linear-gradient(90deg,#a97739,#f7dda4,#a97739);border-radius:2px}
+#front-de-guerre .cc-crown>span{width:6px;height:6px;left:calc(50% - 3px);top:21px;box-shadow:0 0 5px #a5dafa90}
+#front-de-guerre .cc-crown-card strong{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.35rem,2.4vw,1.8rem);font-weight:700;letter-spacing:.01em;color:#fae3b4;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere}
+#front-de-guerre .cc-crown-card #cc-spot-score{font-size:.82rem;line-height:1.35;color:#aebfd1}
+#front-de-guerre #cc-war-panel,#front-de-guerre #cc-war-panel[data-war-state]{border-top:1px solid #ac93613d;width:100%;max-width:890px;margin-inline:auto;padding-top:12px}
+@media(max-width:700px){
+ body:not(.chat-page) main>#front-de-guerre{padding-block:9px 5px}
+ #front-de-guerre .cc-crown-card{min-height:130px;padding:8px 8px 10px;margin-bottom:5px;gap:3px}
+ #front-de-guerre .cc-crown-card .cc-label{font-size:.79rem;letter-spacing:.095em}
+ #front-de-guerre .cc-crown-ornament{width:min(100%,255px);gap:12px}
+ #front-de-guerre .cc-crown{flex-basis:50px;width:50px;height:36px}
+ #front-de-guerre .cc-crown>span{top:18px}
+ #front-de-guerre .cc-crown-card #cc-spot-score{font-size:.78rem}
+ #front-de-guerre #cc-war-panel,#front-de-guerre #cc-war-panel[data-war-state]{padding-top:10px}
+}
+
+.cc-honor-history{display:grid;gap:8px;margin-top:12px}.cc-honor-history button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+
+/* Accueil : reprendre la composition du site officiel. Une seule illustration,
+   pleine largeur, blason centré devant la forteresse puis accroche et titre.
+   Les couleurs et les autres éléments de la refonte sont conservés. */
+html.season-hiver body:not(.chat-page) #accueil .winter-label{position:absolute}
+html.season-hiver body:not(.chat-page) #accueil .hero-crest-picture,
+html.season-hiver body:not(.chat-page) #accueil .hero-crest{
+ background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+}
+html.season-hiver body:not(.chat-page) #accueil .hero-crest{
+ filter:drop-shadow(0 3px 4px #07111c80) drop-shadow(0 0 2px #c85b5244) drop-shadow(0 0 2px #a5e5ff33)!important;
+}
+@media(min-width:651px){
+ body:not(.chat-page) #accueil.hero{padding-top:clamp(36px,calc(100svh - 500px),min(23vw,370px))}
+ html.season-hiver body:not(.chat-page) #accueil.hero{
+  --scene-height:56.28vw;
+  --castle-top:calc(var(--scene-height) * .555);
+  padding-top:max(clamp(190px,32vw,520px),var(--castle-top));
+  background-color:#0a192a;
+  background-image:linear-gradient(to bottom,transparent 0,transparent calc(var(--scene-height) * .72),#0a192a66 calc(var(--scene-height) * .93),#0a192a var(--scene-height)),url("./feu-givre-dragonniers.webp");
+  background-size:100% 100%,100% auto;
+  background-position:center top;
+  background-repeat:no-repeat;
+ }
+ html.season-hiver body:not(.chat-page) #accueil.hero .hero-crest-picture{
+  width:clamp(170px,24vw,300px);margin:0 auto;
+ }
+ html.season-hiver body:not(.chat-page) #accueil.hero .eyebrow{margin-top:2px}
+ html.season-hiver body:not(.chat-page) #accueil.hero h1{
+  font-size:clamp(42px,5.6vw,78px);line-height:1.04;margin:2px 0 8px;
+ }
+}
+/* Header compact, without changing navigation or the existing theme. */
+@media(min-width:1100px){
+ body:not(.chat-page) header{padding:6px clamp(12px,1.5vw,25px);gap:6px}
+ body:not(.chat-page) header .logo{gap:8px}
+ body:not(.chat-page) header .logo>span{font-size:17px}
+ body:not(.chat-page) header #siteNav{gap:2px;justify-content:center}
+ body:not(.chat-page) header #siteNav a{padding:6px 5px;white-space:nowrap;min-height:36px;display:inline-flex;align-items:center;font-size:11.5px}
+
+}
+@media(max-width:650px){
+ body:not(.chat-page) #accueil.hero{padding-top:clamp(48px,min(53vw,calc(100svh - 360px)),350px)}
+ html.season-hiver body:not(.chat-page) #accueil.hero{
+  padding-top:clamp(155px,54vw,350px);
+  background-image:linear-gradient(to bottom,transparent 0,transparent 30vw,#0a192a22 40vw,#0a192aa6 50vw,#0a192a 56.28vw,#0a192a 100%),url("./feu-givre-dragonniers.webp");
+  background-size:100% 100%,100% auto;
+  background-position:center top;
+  background-repeat:no-repeat;
+ }
+ html.season-hiver body:not(.chat-page) #accueil.hero .hero-crest-picture{
+  width:clamp(170px,24vw,300px);margin:0 auto 8px;
+ }
+}
+@media(min-width:901px){
+ body:not(.chat-page) #preview-info{padding-block:4px;gap:4px}
+ body:not(.chat-page) #preview-info select,body:not(.chat-page) #preview-info #preview-reset{padding-block:4px}
+}
+
+/* V27 — finitions d'accueil : hiérarchie, espace utile et raccourcis sans doublon.
+   Aucune modification du cadrage, du blason ou du titre de la V26. */
+body:not(.chat-page) #accueil.hero{padding-bottom:26px}
+#front-de-guerre .cc-crown-card{min-height:0;padding:10px 14px 12px;gap:3px}
+#front-de-guerre .cc-crown-card #cc-spot-score{font-size:.77rem;line-height:1.35;color:#c5d5e6}
+#front-de-guerre .cc-crown-card[data-honor-state="final"] #cc-spot-score{color:#e5c48d}
+#front-de-guerre #cc-war-panel[data-war-confirmation="pending"] .cc-state{color:#e4c792}
+#front-de-guerre #cc-war-clock{margin:5px 0;color:#d4be91;font-size:.81rem}
+body:not(.chat-page) main>#home-identity,body:not(.chat-page) main>#home-quarter{padding:clamp(22px,3vw,42px) clamp(16px,5vw,68px)}
+#home-identity .heading,#home-quarter .heading{margin:0 0 18px}
+#home-identity .heading h2,#home-quarter .heading h2{font-size:clamp(24px,3vw,36px);margin:0}
+#home-identity .heading h2::after,#home-quarter .heading h2::after{margin-top:9px}
+#home-identity .home-identity-grid{max-width:1120px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+#home-identity article{min-width:0;padding:7px 22px;text-align:center;border-right:1px solid #53677d55}
+#home-identity article:last-child{border-right:0}
+#home-identity h3{margin:0 0 6px;font:700 1rem Georgia,serif;color:#f1dfb5}
+#home-identity p{font-size:.88rem;line-height:1.55;color:#bbcbdc;max-width:340px;margin:0 auto}
+#home-quarter .portal-grid{max-width:1120px;gap:10px}
+#home-quarter .portal-tile{min-width:0;gap:4px;padding:14px 15px;border-radius:10px;justify-content:center;align-items:flex-start}
+#home-quarter .portal-tile .home-symbol{font:400 25px/1 Georgia,"Segoe UI Symbol",serif;color:#e5c48d;display:block;margin-bottom:3px}
+#home-quarter .portal-tile strong{font-size:1rem}
+#home-quarter .portal-tile small{font-size:.8rem;line-height:1.35}
+#home-quarter .home-war-shortcuts{display:flex;justify-content:center;align-items:center;gap:9px 18px;flex-wrap:wrap;margin:15px auto 0;padding:0;max-width:1120px}
+#home-quarter .home-war-shortcuts a{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:#c8e5f7;min-height:40px;padding:4px 11px;text-align:center;font-size:.8rem;font-weight:650;letter-spacing:0;text-transform:none;text-decoration:none;border:1px solid #526c86;border-radius:8px;background:#183047}
+#home-quarter .home-war-shortcuts a:hover{border-color:#e5c48d;color:#f1dfb5}
+#home-quarter .home-war-shortcuts a span{font-size:1.1rem;line-height:1;color:#e5c48d}
+body:not(.chat-page) #dragon-chat-toggle .home-chat-short{display:none}
+@media(max-width:650px){
+ body:not(.chat-page) #accueil.hero{padding-bottom:22px}
+ #front-de-guerre .cc-crown-card{padding:8px 8px 10px}
+ #front-de-guerre #cc-war-clock{font-size:.78rem}
+ #home-identity .home-identity-grid{grid-template-columns:1fr}
+ #home-identity article{padding:10px 0;text-align:left;border-right:0;border-bottom:1px solid #53677d55}
+ #home-identity article:last-child{border-bottom:0}
+ #home-identity p{margin:0;max-width:none;font-size:.86rem}
+ #home-identity h3{margin-bottom:3px}
+ #home-quarter .portal-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #home-quarter .portal-tile{padding:11px 10px;gap:3px}
+ #home-quarter .portal-tile .home-symbol{font-size:22px}
+ #home-quarter .portal-tile strong{font-size:.91rem}
+ #home-quarter .portal-tile small{font-size:.76rem}
+ #home-quarter .home-war-shortcuts{gap:6px;margin-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #home-quarter .home-war-shortcuts a{padding:5px 6px;font-size:.74rem;min-height:44px}
+ body:not(.chat-page) #dragon-chat-toggle{min-width:76px;min-height:48px;padding:5px 9px 5px 6px;gap:4px;font-size:12px}
+ body:not(.chat-page) #dragon-chat-toggle img{width:28px;height:28px}
+ body:not(.chat-page) #dragon-chat-toggle .home-chat-full{display:none}
+ body:not(.chat-page) #dragon-chat-toggle .home-chat-short{display:inline}
+}
+
+/* V28 — aperçu d’effectif compact et répertoire accessible par #membres. */
+html.roster-routing body:not(.chat-page) main>#membres{display:none}
+html.roster-view body:not(.chat-page) main>section:not(#membres){display:none!important}
+html.roster-view body:not(.chat-page) main>#membres{display:block;min-height:70vh;scroll-margin-top:120px}
+body:not(.chat-page) main>#apercu-effectif{padding:14px clamp(16px,5vw,68px) 25px;background:linear-gradient(155deg,#102338,#0b1524)}
+#apercu-effectif .home-roster-summary{max-width:1120px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border:1px solid #a9916159;border-radius:12px;background:linear-gradient(145deg,#17283c,#0d1826)}
+#apercu-effectif h2{margin:0 0 7px;font:700 clamp(17px,2vw,24px)/1.2 Cinzel,Georgia,serif;color:#f1dfb5;letter-spacing:.025em}
+#apercu-effectif p{margin:0;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;color:#bbcbdc;line-height:1.5;font-size:.9rem}
+#apercu-effectif #home-roster-count{font-weight:700;color:#e5c48d}
+#apercu-effectif #home-roster-leader:not([hidden]){border-left:1px solid #526c86;padding-left:12px}
+#apercu-effectif .home-roster-action,#membres .roster-back a{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:8px 15px;border:1px solid #a99161;border-radius:8px;color:#f1dfb5;text-decoration:none;background:#183047;font-weight:700;font-size:.9rem;line-height:1.3;text-align:center}
+#apercu-effectif .home-roster-action:hover,#membres .roster-back a:hover{background:#29445b;border-color:#e5c48d}
+html.roster-view body:not(.chat-page) main>#membres{padding-top:clamp(20px,3vw,40px)}
+#membres .roster-back,#membres .toolbar,#membres .table-wrap{max-width:1000px;width:100%;margin-inline:auto}
+#membres .roster-back{margin-bottom:18px}
+#membres .heading{margin-bottom:22px}
+#membres .toolbar{margin-bottom:14px}
+#siteNav a[aria-current="page"]{color:#f1dfb5;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:650px){#apercu-effectif .home-roster-summary{padding:14px;gap:12px}#apercu-effectif .home-roster-action{width:100%}#membres .roster-back{margin-bottom:16px}html.roster-view body:not(.chat-page) main>#membres{padding-bottom:75px}}

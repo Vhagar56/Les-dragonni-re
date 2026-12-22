@@ -1,0 +1,56 @@
+name: Chat V9 cold-open smoke
+on:
+  pull_request:
+    branches: [diagnostic/chat-v8-cold-open]
+    paths:
+      - 'chat.html'
+      - 'tests/chat-v9-smoke.mjs'
+      - 'tests/build-chat-v9-preview.py'
+      - 'tests/chat-v9-preview.mjs'
+      - '.github/workflows/chat-v9-smoke.yml'
+  push:
+    branches: [diagnostic/chat-v9-modernisation, integration/v9-refonte-recette]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cold-open:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install browser
+        run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Start static server
+        run: python3 -m http.server 4173 > /tmp/chat-server.log 2>&1 &
+      - name: Run cold-open smoke test
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node tests/chat-v9-smoke.mjs
+
+      - name: Verify chat access states and first message
+        if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node tests/chat-gate-browser.mjs
+
+      - name: Build and verify offline preview
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node tests/chat-v9-preview.mjs
+
+      - name: Upload cold-open screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chat-v9-${{ matrix.browser }}-cold-open
+          path: artifacts/
+          if-no-files-found: warn

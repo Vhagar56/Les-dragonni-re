@@ -1,0 +1,50 @@
+/* Standalone member account: the floating widget stays the only conversation composer. */
+html.widget-mode #member-dashboard,html.widget-mode #member-moderation-feed{display:none!important}
+html:not(.widget-mode) #send{display:none!important}
+html:not(.widget-mode):not(.registration-mode) body.chat-page main{max-width:1000px;padding-bottom:100px}
+html:not(.widget-mode):not(.registration-mode) body.chat-page #room{padding:0;background:transparent;border:0;box-shadow:none}
+html:not(.widget-mode):not(.registration-mode) #member-dashboard{display:grid;gap:16px}
+html:not(.widget-mode) #member-dashboard .member-hero{display:flex;align-items:center;gap:20px;min-height:152px;padding:24px;border:1px solid #587b9b;border-radius:20px;background:linear-gradient(110deg,#17344eea,#142a47e6 63%,#301b32d9),url('./feu-givre-dragonniers.webp') center 43%/cover;color:#fff;box-shadow:0 12px 26px #0a162944}
+html:not(.widget-mode) #member-dashboard .member-hero img{flex:none;width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 5px 10px #08162688)}
+html:not(.widget-mode) #member-dashboard .member-hero h2{color:#f5dfa8;font-size:clamp(23px,4vw,34px);line-height:1.15;margin:0 0 8px}
+html:not(.widget-mode) #member-dashboard .member-hero p{color:#dbeaff;margin:0;font-size:16px}
+html:not(.widget-mode) #member-dashboard .member-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+html:not(.widget-mode) #member-dashboard .member-card{background:#193149;border:1px solid #52718d;border-radius:16px;padding:22px;color:#e8f2ff;margin:0;min-width:0;box-shadow:0 8px 20px #06142635}
+html:not(.widget-mode) #member-dashboard .member-card h3{margin:0 0 8px;color:#f3dfb2;font-size:21px}
+html:not(.widget-mode) #member-dashboard .member-card p{color:#c6d9ef;line-height:1.5;margin:0 0 18px;font-size:16px}
+html:not(.widget-mode) #member-dashboard #profile{display:grid;grid-template-columns:1fr;gap:9px;margin:0;padding:0;border:0;background:transparent}
+html:not(.widget-mode) #member-dashboard #profile input{font-size:16px;width:100%;min-height:46px;color:#142841;background:#f0f7ff;border:1px solid #9db9d3;box-shadow:none}
+html:not(.widget-mode) #member-dashboard #profile button{justify-self:start;min-height:44px;background:linear-gradient(145deg,#b92545,#842039);border-color:#e48a9c;color:white;padding:10px 18px}
+html:not(.widget-mode) #member-dashboard details{margin:0 0 14px;padding:14px;background:#10263b;color:#eaf3ff;border:1px solid #52718d;border-radius:10px;overflow-wrap:anywhere}
+html:not(.widget-mode) #member-dashboard summary{cursor:pointer;min-height:24px;line-height:1.4;font-weight:700;color:#eaf3ff}
+html:not(.widget-mode) #member-dashboard #logout{min-height:44px;background:transparent;border:1px solid #a6bfda;color:#eaf3ff}
+html:not(.widget-mode) #member-dashboard .member-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+html:not(.widget-mode) #member-dashboard .member-links a{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:84px;padding:14px;border:1px solid #6b8dab;border-radius:12px;background:#10283e;color:#f5e1b5;text-decoration:none}
+html:not(.widget-mode) #member-dashboard .member-links a:hover,html:not(.widget-mode) #member-dashboard .member-links a:focus-visible{background:#264863;outline:2px solid #cfe7ff;outline-offset:2px}
+html:not(.widget-mode) #member-dashboard .member-links small{color:#c6d9ef;font-size:14px}
+html:not(.widget-mode) #member-moderation-feed{background:#193149;color:#eaf3ff;border:1px solid #52718d;border-radius:12px;padding:16px;margin:16px 0}
+html:not(.widget-mode) #member-moderation-feed summary{cursor:pointer;font-weight:700;color:#f3dfb2}
+@media(max-width:650px){html:not(.widget-mode) #member-dashboard .member-grid{grid-template-columns:1fr}html:not(.widget-mode) #member-dashboard .member-hero{padding:18px;gap:14px;min-height:125px}html:not(.widget-mode) #member-dashboard .member-hero img{width:64px;height:64px}html:not(.widget-mode) #member-dashboard .member-card{padding:16px}html:not(.widget-mode) #member-dashboard .member-links{grid-template-columns:1fr}html:not(.widget-mode) #member-dashboard .member-links a{min-height:64px}}
+html:not(.widget-mode):not(.registration-mode) body.chat-page{min-height:100vh;background:radial-gradient(ellipse at 2% 2%,#274765 0,transparent 39%),radial-gradient(ellipse at 100% 20%,#412938 0,transparent 40%),#0e2034;color:#eaf3ff}
+html:not(.widget-mode):not(.registration-mode) body.chat-page main>#status{background:#152c43;color:#cfe2f5;border-color:#587b9b}
+html:not(.widget-mode):not(.registration-mode) #login,html:not(.widget-mode):not(.registration-mode) #joinRequest,html:not(.widget-mode):not(.registration-mode) #admin,html:not(.widget-mode):not(.registration-mode) #galleryAdmin{color:#152840}
+html:not(.widget-mode) #member-moderation-feed #messages{color:#152840}
+html:not(.widget-mode):not(.registration-mode) #dragon-chat-toggle:focus-visible,html:not(.widget-mode):not(.registration-mode) #dragon-chat-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* Présenter les outils personnels sans gaspiller l’espace. */
+html:not(.widget-mode):not(.registration-mode) body.chat-page main{box-sizing:border-box;padding-top:16px}
+html:not(.widget-mode):not(.registration-mode) .chat-banner{box-sizing:border-box;min-height:132px;padding:20px 24px}
+html:not(.widget-mode):not(.registration-mode) .chat-banner h1{margin-top:8px}
+html:not(.widget-mode):not(.registration-mode) .chat-banner p{margin:8px 0 0}
+
+
+html:not(.widget-mode):not(.registration-mode) main>#status{padding:8px 14px;margin:12px 0;font-size:14px}
+html:not(.widget-mode) #member-dashboard .member-hero{box-sizing:border-box;min-height:108px;padding:14px 20px;background:linear-gradient(112deg,#183b58,#182c43 65%,#402638)}
+html:not(.widget-mode) #member-dashboard .member-hero img{width:62px;height:62px}
+html:not(.widget-mode) #member-dashboard .member-hero h2{font-size:clamp(22px,3vw,30px)}
+html:not(.widget-mode) #member-dashboard .member-card{box-sizing:border-box;padding:18px}
+html:not(.widget-mode) #member-dashboard .member-card p{margin-bottom:14px}
+@media(max-width:650px){html:not(.widget-mode):not(.registration-mode) body.chat-page main{padding:12px 14px 110px}html:not(.widget-mode):not(.registration-mode) .chat-banner{min-height:115px;padding:15px 16px}html:not(.widget-mode) #member-dashboard .member-hero{min-height:90px;padding:12px 14px;gap:12px}html:not(.widget-mode) #member-dashboard .member-hero img{width:50px;height:50px}html:not(.widget-mode) #member-dashboard .member-card{padding:16px}}
+
+html.registration-mode #dragon-chat{display:none!important}
+
+#honorInbox article{border:1px solid #b996605e;border-radius:10px;padding:12px;margin:10px 0;background:#b9966010}#honorInbox article h4{margin:0 0 6px;color:#d9b675}#honorInbox article small{display:block;opacity:.85}#honorInbox article p{margin:8px 0 0;overflow-wrap:anywhere}

@@ -15,16 +15,24 @@ permissions:
 
 jobs:
   update-clan:
+    # La recette ne doit jamais pouvoir publier les données de production.
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 12
 
     steps:
       - name: Recuperer le site
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Vérifier le contrôle de publication
+        run: python -m unittest discover -s qa -p 'test_verify_published_clan.py'
 
       - name: Utiliser le proxy Clash of Clans
         run: |
@@ -38,10 +46,15 @@ jobs:
 
       - name: Enregistrer les changements
         run: |
+          git restore sync_clan.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/members.json data/wars.json data/progress.json
           if ! git diff --cached --quiet; then
             git commit -m "Mise a jour des membres et performances"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
+
+      - name: Vérifier la publication effective des données sur le site
+        run: python qa/verify_published_clan.py data --base-url https://lesdragonniere.pages.dev --timeout 180

@@ -8,6 +8,9 @@ await page.route('**/data/members.json*',route=>route.fulfill({json:{clan:{membe
 await page.goto('http://127.0.0.1:8000/');
 await expect(page.locator('#members')).toContainText('Test Dragon');
 await expect(page.locator('#ranking')).toContainText('Test Dragon');
+await expect(page.locator('#membres')).toBeHidden();
+await page.locator('#home-roster-link').click();
+await expect(page.locator('#membres')).toBeVisible();
 await page.locator('#search').fill('introuvable');
 await expect(page.locator('#members')).not.toContainText('Test Dragon');
 await page.locator('#search').fill('');
@@ -67,7 +70,9 @@ test('Inscription : le tag prérempli est vérifié automatiquement après confi
  export const getCalls=()=>calls;
  `}));
  await page.goto('http://127.0.0.1:8000/chat.html');
- await expect(page.locator('#send')).toBeVisible();
+ await expect(page.locator('#member-dashboard')).toBeVisible();
+ await expect(page.locator('#send')).toBeHidden();
+ await expect(page.locator('#dragon-chat-toggle')).toBeVisible();
  await expect(page.locator('#joinRequest')).toBeHidden();
  await expect(page.locator('#identity')).toContainText('Membre autorisé');
  expect(errors).toEqual([]);
@@ -88,7 +93,9 @@ test('Inscription : un tag reconnu est vérifié automatiquement après confirma
  `}));
  await page.goto('http://127.0.0.1:8000/chat.html');
  await expect(page.locator('#joinRequest')).toBeHidden();
- await expect(page.locator('#send')).toBeVisible();
+ await expect(page.locator('#member-dashboard')).toBeVisible();
+ await expect(page.locator('#send')).toBeHidden();
+ await expect(page.locator('#dragon-chat-toggle')).toBeVisible();
  await expect(page.locator('#signupForm')).toBeHidden();
  await expect(page.locator('#playerTag')).toHaveCount(0);
  await expect(page.locator('#joinRequestForm')).toHaveCount(0);
@@ -100,10 +107,24 @@ test('Chat : interface '+role,async({page})=>{
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const uid='11111111-1111-4111-8111-111111111111';
 await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://example.invalid',publishableKey:'test'}}));
-await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`export function createClient(){const uid='${uid}';const role='${role}';return {auth:{getUser:async()=>({data:{user:{id:uid}}})},rpc:async n=>({data:n==='is_chat_member'||(n==='is_chat_admin'&&role==='owner')||(n==='is_chat_moderator'&&role==='moderator')}),from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null}),then:(resolve)=>resolve({data:[]})};return q}}}`}));
+await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`export function createClient(){const uid='${uid}';const role='${role}';window.__roleReads=0;return {auth:{getUser:async()=>({data:{user:{id:uid}}})},rpc:async n=>({data:n==='is_chat_member'||(n==='is_chat_admin'&&role==='owner')||(n==='is_chat_moderator'&&role==='moderator')}),from:table=>{const q={select:()=>{if(table==='chat_messages')window.__roleReads++;return q},eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null}),then:(resolve)=>resolve({data:table==='chat_messages'?[{id:1,author_id:'22222222-2222-4222-8222-222222222222',body:'Message fictif à modérer',created_at:'2026-12-21T12:00:00Z'}]:[]})};return q}}}`}));
 await page.goto('http://127.0.0.1:8000/chat.html');
 await expect(page.locator('#room')).toBeVisible();
-await expect(page.locator('#send')).toBeVisible();
+await expect(page.locator('#member-dashboard')).toBeVisible();
+await expect(page.locator('#send')).toBeHidden();
+await expect(page.locator('#send button')).toBeEnabled();
+await expect(page.locator('#dragon-chat-toggle')).toBeVisible();
+if(role==='member'){
+ await expect(page.locator('#member-moderation-feed')).toBeHidden();
+ expect(await page.evaluate(()=>window.__roleReads)).toBe(0);
+}else{
+ await expect(page.locator('#member-moderation-feed')).toBeVisible();
+ await page.locator('#member-moderation-feed summary').click();
+ await expect(page.locator('#messages')).toContainText('Message fictif à modérer');
+ await expect(page.locator('#messages').getByRole('button',{name:'Supprimer'})).toBeVisible();
+ await expect(page.locator('#messages').getByRole('button',{name:'Suspendre'})).toBeVisible();
+ expect(await page.evaluate(()=>window.__roleReads)).toBeGreaterThan(0);
+}
 if(role==='member')await expect(page.locator('#admin')).toBeHidden();
 else await expect(page.locator('#admin')).toBeVisible();
 if(role==='owner')await expect(page.locator('#ownerControls')).toBeVisible();
@@ -140,7 +161,7 @@ for(const mobile of [false,true]){
 test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page})=>{
  await page.setViewportSize(mobile?{width:390,height:844}:{width:1440,height:900});
  let loads=0;
- await page.route('**/chat.html?widget=1',r=>{loads++;return r.fulfill({contentType:'text/html',body:'<!doctype html><button id="inside">Salon test</button><script>document.addEventListener("keydown",e=>{if(e.key==="Escape")parent.postMessage("dragon-chat-close",location.origin)})</script>'})});
+ await page.route('**/chat.html?widget=1',r=>{loads++;return r.fulfill({contentType:'text/html',body:'<!doctype html><button id="inside">Salon test</button><script>parent.postMessage("dragon-chat-ready",location.origin);document.addEventListener("keydown",e=>{if(e.key==="Escape")parent.postMessage("dragon-chat-close",location.origin)})</script>'})});
  await page.goto('http://127.0.0.1:8000/');
  const toggle=page.locator('#dragon-chat-toggle'),panel=page.locator('#dragon-chat-panel'),frame=page.locator('#dragon-chat-frame'),close=page.locator('#dragon-chat-close');
  await expect(panel).toBeHidden();
@@ -151,6 +172,7 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
  await expect(panel).toBeVisible();
  await expect(toggle).toHaveAttribute('aria-expanded','true');
  await expect(close).toBeFocused();
+ await expect(frame).toHaveClass(/chat-ready/);
  await expect(page.frameLocator('#dragon-chat-frame').locator('#inside')).toBeVisible();
  const frameBox=await frame.boundingBox();
  expect(frameBox.width).toBeGreaterThan(300);
@@ -171,6 +193,7 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
  await expect(toggle).toBeFocused();
  expect(await frame.getAttribute('src')).toBeNull();
  await toggle.click();
+ await expect(frame).toHaveClass(/chat-ready/);
  await expect(page.frameLocator('#dragon-chat-frame').locator('#inside')).toBeVisible();
  expect(loads).toBe(2);
  await close.click();
@@ -183,7 +206,7 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
 test('Tchat flottant : aucun chargement du salon avant ouverture',async({page})=>{
  const requests=[];
  page.on('request',r=>{if((new URL(r.url()).pathname.endsWith('/chat.html') && new URL(r.url()).searchParams.get('widget')==='1'))requests.push(r.url())});
- await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon test</p>'}));
+ await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon test</p><script>parent.postMessage("dragon-chat-ready",location.origin)</script>'}));
  await page.goto('http://127.0.0.1:8000/');
  await page.waitForLoadState('load');
  expect(requests).toEqual([]);
@@ -261,12 +284,13 @@ test('Chat : synchronise les changements de session et ferme Realtime à la déc
  await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://session-chat.invalid',publishableKey:'test'}}));
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
  let currentUser={id:'11111111-1111-4111-8111-111111111111'},authListener=null;
- window.__authMock={removed:0,subscriptions:0};
+ const signOut=async()=>{currentUser=null;authListener?.('SIGNED_OUT',null);return {error:null}};
+ window.__authMock={removed:0,subscriptions:0,signOut};
  export function createClient(){return {
   auth:{
    getUser:async()=>({data:{user:currentUser}}),
    onAuthStateChange:callback=>{authListener=callback;return {data:{subscription:{unsubscribe(){}}}}},
-   signOut:async()=>{currentUser=null;authListener?.('SIGNED_OUT',null);return {error:null}}
+   signOut
   },
   rpc:async name=>({data:name==='is_chat_member',error:null}),
   channel:()=>{const channel={on:()=>channel,subscribe:callback=>{window.__authMock.subscriptions++;callback('SUBSCRIBED');return channel}};return channel},
@@ -275,18 +299,29 @@ test('Chat : synchronise les changements de session et ferme Realtime à la déc
  }}
  `}));
  await page.goto('http://127.0.0.1:8000/chat.html');
- await expect(page.locator('#room')).toBeVisible();
- await expect.poll(()=>page.evaluate(()=>window.__authMock.subscriptions)).toBe(1);
+ await expect(page.locator('#member-dashboard')).toBeVisible();
+ await expect(page.locator('#send button')).toBeEnabled();
+ expect(await page.evaluate(()=>window.__authMock.subscriptions)).toBe(0);
+ await page.locator('#dragon-chat-toggle').click();
+ const widget=page.frameLocator('#dragon-chat-frame');
+ await expect(widget.locator('#send')).toBeVisible();
+ await expect.poll(()=>widget.locator('html').evaluate(()=>window.__authMock.subscriptions)).toBe(1);
+ await widget.locator('html').evaluate(()=>window.__authMock.signOut());
+ await expect(widget.locator('#login')).toBeVisible();
+ await expect(widget.locator('#room')).toBeHidden();
+ await expect.poll(()=>widget.locator('html').evaluate(()=>window.__authMock.removed)).toBe(1);
+ await expect(widget.locator('#realtimeStatus')).toBeHidden();
  await page.locator('#logout').click();
  await expect(page.locator('#login')).toBeVisible();
  await expect(page.locator('#room')).toBeHidden();
- await expect.poll(()=>page.evaluate(()=>window.__authMock.removed)).toBe(1);
- await expect(page.locator('#realtimeStatus')).toBeHidden();
+ await expect(page.locator('#dragon-chat-panel')).toBeHidden();
+ expect(await page.evaluate(()=>window.__authMock.subscriptions)).toBe(0);
  expect(errors).toEqual([]);
 });
 
 
 test('Chat : retire puis rétablit Realtime après changement de droits',async({page})=>{
+ test.setTimeout(60000);
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://access-chat.invalid',publishableKey:'test'}}));
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
@@ -302,16 +337,25 @@ test('Chat : retire puis rétablit Realtime après changement de droits',async({
  }}
  `}));
  await page.goto('http://127.0.0.1:8000/chat.html');
- await expect.poll(()=>page.evaluate(()=>window.__accessMock.subscriptions)).toBe(1);
- await page.evaluate(()=>window.__accessMock.setBanned(true));
- await page.locator('#refresh').click();
- await expect(page.locator('#status')).toHaveText('Compte suspendu.');
- await expect.poll(()=>page.evaluate(()=>window.__accessMock.removed)).toBe(1);
+ await expect(page.locator('#member-dashboard')).toBeVisible();
+ await expect(page.locator('#send button')).toBeEnabled();
+ expect(await page.evaluate(()=>window.__accessMock.subscriptions)).toBe(0);
+ await page.locator('#dragon-chat-toggle').click();
+ const widget=page.frameLocator('#dragon-chat-frame');
+ await expect(widget.locator('#send')).toBeVisible();
+ await expect.poll(()=>widget.locator('html').evaluate(()=>window.__accessMock.subscriptions)).toBe(1);
+ await widget.locator('html').evaluate(()=>window.__accessMock.setBanned(true));
+ await expect(widget.locator('#status')).toHaveText('Compte suspendu. Contacte les responsables du clan.',{timeout:15000});
+ await expect(widget.getByRole('heading',{name:'Compte suspendu',exact:true})).toBeVisible();
+ await expect(widget.getByRole('link',{name:'Aide & assistance',exact:true})).toBeVisible();
+ await expect(widget.locator('#messages article')).toHaveCount(0);
+ await expect.poll(()=>widget.locator('html').evaluate(()=>window.__accessMock.removed),{timeout:15000}).toBe(1);
+ await expect(widget.locator('#send')).toBeHidden();
+ await widget.locator('html').evaluate(()=>window.__accessMock.setBanned(false));
+ await expect.poll(()=>widget.locator('html').evaluate(()=>window.__accessMock.subscriptions),{timeout:15000}).toBe(2);
+ await expect(widget.locator('#send')).toBeVisible();
+ await expect(widget.getByRole('heading',{name:'La conversation commence ici',exact:true})).toBeVisible();
  await expect(page.locator('#send')).toBeHidden();
- await page.evaluate(()=>window.__accessMock.setBanned(false));
- await page.locator('#refresh').click();
- await expect.poll(()=>page.evaluate(()=>window.__accessMock.subscriptions)).toBe(2);
- await expect(page.locator('#send')).toBeVisible();
  expect(errors).toEqual([]);
 });
 
@@ -339,7 +383,7 @@ test('Tchat flottant : aucune erreur console ni requête en échec au cycle comp
   const url=new URL(request.url());
   if(url.pathname==='/chat.html'&&url.searchParams.get('widget')==='1')failedChatRequests.push({url:request.url(),error:request.failure()?.errorText});
  });
- await page.route('**/chat.html?widget=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Chat test</title><p>Salon prêt</p>'}));
+ await page.route('**/chat.html?widget=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Chat test</title><p>Salon prêt</p><script>parent.postMessage("dragon-chat-ready",location.origin)</script>'}));
  await page.goto('http://127.0.0.1:8000/');
  const toggle=page.locator('#dragon-chat-toggle'),panel=page.locator('#dragon-chat-panel'),close=page.locator('#dragon-chat-close');
  await toggle.click();
@@ -360,7 +404,7 @@ test('Tchat flottant : aucune erreur console ni requête en échec au cycle comp
 
 test('Tchat flottant : ouverture indépendante de la musique',async({page})=>{
  await page.addInitScript(()=>{window.__chatAudioPlayCalls=0;const original=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...args){if(this.id==='clan-track')window.__chatAudioPlayCalls++;return original.apply(this,args)}});
- await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon prêt</p>'}));
+ await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon prêt</p><script>parent.postMessage("dragon-chat-ready",location.origin)</script>'}));
  await page.goto('http://127.0.0.1:8000/');
  const playCallsAtLoad=await page.evaluate(()=>window.__chatAudioPlayCalls);
  await expect(page.locator('#clan-audio-toggle')).toBeVisible();
@@ -384,4 +428,93 @@ test('Inscription : le formulaire unique conserve le pseudo et le tag après con
   const source = await page.locator('#signupForm').evaluate(form => form.outerHTML);
   expect(source).toContain('signupNickname');
   expect(source).toContain('signupPlayerTag');
+});
+
+test('Tchat V8 : stabilité à froid après actualisation',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.route('**/assets/feu-givre.css',async r=>{if(r.request().frame().parentFrame())await new Promise(resolve=>setTimeout(resolve,900));await r.continue()});
+ await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://cold-chat.invalid',publishableKey:'test'}}));
+ await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
+ const uid='11111111-1111-4111-8111-111111111111';
+ export function createClient(){return {
+ auth:{getUser:async()=>({data:{user:{id:uid}}})},
+ rpc:async name=>({data:name==='is_chat_member',error:null}),
+ channel:()=>{const c={on:()=>c,subscribe:cb=>{cb('SUBSCRIBED');return c}};return c},
+ removeChannel:async()=>{},
+ from:table=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null,error:null}),then:resolve=>resolve({data:table==='chat_messages'?Array.from({length:30},(_,i)=>({id:30-i,author_id:uid,body:'Message historique '+i,created_at:'2026-12-13T12:00:00Z'})):[],error:null})};return q}
+ }}
+ `}));
+ await page.addInitScript(()=>{
+ if(window===window.top){window.__panelFrames=[];function samplePanel(){const p=document.querySelector('#dragon-chat-panel');if(p&&!p.hidden){const r=p.getBoundingClientRect();window.__panelFrames.push({x:r.x,y:r.y,w:r.width,h:r.height,scroll:window.scrollY});}requestAnimationFrame(samplePanel)}requestAnimationFrame(samplePanel);return;}
+ window.__coldFrames=[];
+ function sample(){const room=document.querySelector('#room'),feed=document.querySelector('#messages'),send=document.querySelector('#send');if(room&&feed&&send&&getComputedStyle(room).visibility==='visible'&&!room.hidden){const r=send.getBoundingClientRect();window.__coldFrames.push({y:r.y,height:r.height,scroll:feed.scrollTop,max:feed.scrollHeight-feed.clientHeight,ready:document.documentElement.classList.contains('chat-ready')});}requestAnimationFrame(sample)}
+ requestAnimationFrame(sample);
+ });
+ await page.goto('http://127.0.0.1:8000/');
+ for(let i=0;i<2;i++){
+ if(i)await page.reload();
+ await page.locator('#dragon-chat-toggle').click();
+ const chat=page.frameLocator('#dragon-chat-frame');
+ await expect(chat.locator('html')).toHaveClass(/chat-ready/);
+ await expect(chat.locator('#messages article')).toHaveCount(30);
+ await expect.poll(()=>chat.locator('body').evaluate(()=>window.__coldFrames.length)).toBeGreaterThan(5);
+ const frames=await chat.locator('body').evaluate(()=>window.__coldFrames);
+ expect(frames.every(f=>f.ready)).toBe(true);
+ expect(Math.max(...frames.map(f=>f.y))-Math.min(...frames.map(f=>f.y))).toBeLessThanOrEqual(2);
+ expect(frames.every(f=>Math.abs(f.max-f.scroll)<=2)).toBe(true);
+ const panelFrames=await page.evaluate(()=>window.__panelFrames);
+ expect(panelFrames.length).toBeGreaterThan(5);
+ for(const k of ['x','y','w','h','scroll'])expect(Math.max(...panelFrames.map(f=>f[k]))-Math.min(...panelFrames.map(f=>f[k])),k).toBeLessThanOrEqual(2);
+ }
+});
+
+for(const scenario of ['guest','config-error','session-error','messages-error']){
+test('V8 : affichage initial '+scenario,async({page})=>{
+ await page.route('**/chat-config.json',r=>scenario==='config-error'?r.fulfill({status:503,body:'Unavailable'}):r.fulfill({json:{url:'https://ready-chat.invalid',publishableKey:'test'}}));
+ await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
+ export function createClient(){return {
+ auth:{getUser:async()=>{if('${scenario}'==='session-error')throw Error('session');return {data:{user:'${scenario}'==='guest'?null:{id:'11111111-1111-4111-8111-111111111111'}}}}},
+ rpc:async name=>({data:name==='is_chat_member',error:null}),
+ channel:()=>{const c={on:()=>c,subscribe:cb=>{cb('SUBSCRIBED');return c}};return c},
+ removeChannel:async()=>{},
+ from:()=>{const q={select:()=>q,order:()=>q,limit:()=>q,then:resolve=>resolve({data:null,error:{message:'unavailable'}})};return q}
+ }}
+ `}));
+ await page.goto('http://127.0.0.1:8000/');
+ await page.locator('#dragon-chat-toggle').click();
+ const frame=page.locator('#dragon-chat-frame'),chat=page.frameLocator('#dragon-chat-frame');
+ await expect(frame).toHaveClass(/chat-ready/);
+ await expect(frame).toBeVisible();
+ if(scenario==='guest')await expect(chat.locator('#widgetLogin')).toBeVisible();
+ else await expect(chat.locator('#status')).toBeVisible();
+ await page.locator('#dragon-chat-close').click();
+ await expect(frame).not.toHaveClass(/chat-ready/);
+});
+}
+
+test('Galerie publique : lecture réelle du SDK sans session ni verrou auth',async({page})=>{
+ const pageErrors=[],authRequests=[],galleryRequests=[];
+ page.on('pageerror',error=>pageErrors.push(error.message));
+ page.on('request',req=>{if(new URL(req.url()).pathname.startsWith('/auth/v1/'))authRequests.push(req.url())});
+ await page.addInitScript(()=>{
+  window.__galleryAuthLocks=[];
+  if(navigator.locks){const request=navigator.locks.request;Object.defineProperty(navigator.locks,'request',{configurable:true,value:function(name,...args){if(String(name).includes('auth-token'))window.__galleryAuthLocks.push(String(name));return request.call(this,name,...args)}})}
+ });
+ await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'http://127.0.0.1:8000',publishableKey:'test-key'}}));
+ // Réponse locale seulement : le client Supabase importé reste réel, sans mock du SDK.
+ await page.route(url=>url.pathname==='/rest/v1/clan_gallery',r=>{
+  const request=r.request();galleryRequests.push({method:request.method(),headers:request.headers()});
+  return r.fulfill({json:[{id:'00000000-0000-4000-8000-000000000001',title:'Souvenir de recette',category:'clips',media_url:'https://example.invalid/recette.mp4',description:'Donnée fictive locale'}]});
+ });
+ await page.goto('http://127.0.0.1:8000/#galerie');
+ await expect(page.locator('#galleryItems article').getByRole('heading',{name:'Souvenir de recette'})).toBeVisible({timeout:15000});
+ await expect(page.locator('#galleryItems article a')).toHaveAttribute('href','https://example.invalid/recette.mp4');
+ await expect(page.locator('#galleryEmpty')).toBeHidden();
+ expect(galleryRequests).toHaveLength(1);
+ expect(galleryRequests[0].method).toBe('GET');
+ expect(galleryRequests[0].headers.apikey).toBe('test-key');
+ expect(galleryRequests[0].headers.authorization).toBe('Bearer test-key');
+ expect(authRequests).toEqual([]);
+ expect(await page.evaluate(()=>window.__galleryAuthLocks)).toEqual([]);
+ expect(pageErrors).toEqual([]);
 });

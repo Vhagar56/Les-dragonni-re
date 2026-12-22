@@ -21,6 +21,234 @@ def api_get(path):
     with urlopen(req, timeout=30) as response:
         return json.loads(response.read().decode("utf-8"))
 
+def war_summary(war):
+    """Expose uniquement les champs du relevé officiel, sans déduire un score absent."""
+    def side(value):
+        if not isinstance(value, dict):
+            return {}
+        result = {k: value.get(k) for k in ("name", "tag", "clanLevel", "stars", "destructionPercentage", "attacks") if value.get(k) is not None}
+        badge = (value.get("badgeUrls") or {}).get("medium")
+        if isinstance(badge, str) and badge.startswith("https://api-assets.clashofclans.com/badges/"):
+            result["badgeUrl"] = badge
+        return result
+    return {
+        **{k: war.get(k) for k in ("state", "teamSize", "attacksPerMember", "preparationStartTime", "startTime", "endTime") if war.get(k) is not None},
+        "clan": side(war.get("clan")),
+        "opponent": side(war.get("opponent")),
+    }
+
+
+def war_timestamp(value):
+    """Parse only official UTC timestamps; never match wars on approximate dates."""
+    if not isinstance(value, str):
+        return None
+    for fmt in ("%Y%m%dT%H%M%S.%fZ", "%Y%m%dT%H%M%SZ"):
+        try:
+            return datetime.strptime(value, fmt).replace(tzinfo=timezone.utc)
+        except ValueError:
+            pass
+    return None
+
+def merge_summary(old, new):
+    # Missing fields in a later snapshot must not erase a verified opponent.
+    merged = {**(old or {}), **new}
+    for side in ("clan", "opponent"):
+        merged[side] = {**((old or {}).get(side) or {}), **(new.get(side) or {})}
+    return merged
+
+def archive_fingerprint(archive, entry):
+    """Match a delayed result only if the complete recorded battle agrees."""
+    own = entry.get("clan") or {}
+    attacks = list((archive.get("attacks") or {}).values())
+    size = entry.get("teamSize")
+    if not isinstance(size, int) or size <= 0 or own.get("attacks") != len(attacks) or not attacks:
+        return False
+    # Compare one best result per opposing village (stars first, then destruction).
+    best = {}
+    for attack in attacks:
+        defender = attack.get("defender")
+        stars, destruction = attack.get("stars"), attack.get("destruction")
+        if not defender or not isinstance(stars, (int, float)) or not isinstance(destruction, (int, float)):
+            return False
+        if not 0 <= stars <= 3 or not 0 <= destruction <= 100:
+            return False
+        best[defender] = max(best.get(defender, (0, 0)), (stars, destruction))
+    if len(best) != size or sum(v[0] for v in best.values()) != own.get("stars"):
+        return False
+    official_destruction = own.get("destructionPercentage")
+    calculated_destruction = sum(v[1] for v in best.values()) / size
+    # Allow only rounding at the official hundredth of a percentage point.
+    return isinstance(official_destruction, (int, float)) and abs(calculated_destruction - official_destruction) <= 0.005000001
+
+
+def reconcile_warlog(wars, old_log, log, clan_tag):
+    """Preserve official results; enrich only one-to-one classic-war matches.
+
+    First use the recorded UTC end, or nominal start + 24 hours for older
+    archives. A few seconds of clock skew require corroborating stars and
+    attack count. An official end reported later than the nominal end can
+    match an old archive only within two hours and with a complete matching
+    fingerprint: total attacks, all opposing villages, stars and destruction.
+    These are verification rules, not a reconstruction from dates alone.
+    No attacks are invented for war-log-only results.
+    """
+    entries = {}
+    for item in [*(old_log if isinstance(old_log, list) else []), *log]:
+        if not isinstance(item, dict) or item.get("result") not in ("win", "lose", "tie"):
+            continue  # CWL results may have no classic outcome.
+        end = war_timestamp(item.get("endTime"))
+        own, other = item.get("clan") or {}, item.get("opponent") or {}
+        if end is None or own.get("tag") != clan_tag or not other.get("tag") or not other.get("name"):
+            continue
+        summary = war_summary(item)
+        # war_summary reads badgeUrls from API, but previous normalized entries already have badgeUrl.
+        for side in ("clan", "opponent"):
+            badge = (item.get(side) or {}).get("badgeUrl")
+            if isinstance(badge, str) and badge.startswith("https://api-assets.clashofclans.com/badges/"):
+                summary[side]["badgeUrl"] = badge
+        summary.update(state="warEnded", result=item["result"])
+        identity = end.isoformat()
+        entries[identity] = merge_summary(entries.get(identity), summary)
+
+    # Build both directions BEFORE modifying archives. A result cannot be
+    # assigned to multiple wars, or a war to multiple possible results.
+    matches_by_result, matches_by_archive = {}, {}
+    for identity, entry in entries.items():
+        end = war_timestamp(entry.get("endTime"))
+        for key, archive in wars.items():
+            if key.startswith("cwl:") or not isinstance(archive, dict):
+                continue
+            start = war_timestamp(key)
+            if start is None:
+                continue
+            existing = archive.get("summary") or {}
+            stored_end = war_timestamp(existing.get("endTime"))
+            expected = stored_end or (start + timedelta(hours=24))
+            if (existing.get("clan") or {}).get("tag") not in (None, clan_tag):
+                continue
+            if (existing.get("opponent") or {}).get("tag") not in (None, entry["opponent"]["tag"]):
+                continue
+            delta = (end - expected).total_seconds()
+            if delta != 0:
+                if abs(delta) <= 5:
+                    # Small timestamp skew still requires verified archived stars
+                    # and an official attack count covering the archived attacks.
+                    attacks = list((archive.get("attacks") or {}).values())
+                    totals = sum(a.get("netStars", 0) for a in attacks)
+                    if not attacks or entry["clan"].get("stars") != totals or not isinstance(entry["clan"].get("attacks"), int) or entry["clan"]["attacks"] < len(attacks):
+                        continue
+                elif stored_end is None and 0 < delta <= 2 * 3600:
+                    if not archive_fingerprint(archive, entry):
+                        continue
+                else:
+                    continue
+            matches_by_result.setdefault(identity, []).append(key)
+            matches_by_archive.setdefault(key, []).append(identity)
+
+    for identity, keys in matches_by_result.items():
+        if len(keys) != 1 or len(matches_by_archive[keys[0]]) != 1:
+            continue
+        key = keys[0]
+        entry = entries[identity]
+        entry["archiveStartTime"] = key
+        summary = dict(entry, startTime=key)
+        wars[key]["summary"] = merge_summary(wars[key].get("summary"), summary)
+        wars[key]["state"] = "warEnded"
+    return sorted(entries.values(), key=lambda item: war_timestamp(item["endTime"]), reverse=True)[:100]
+
+
+from zoneinfo import ZoneInfo
+PARIS = ZoneInfo("Europe/Paris")
+
+def month_of(dt):
+    return dt.astimezone(PARIS).strftime("%Y-%m")
+
+def previous_month(dt):
+    local = dt.astimezone(PARIS)
+    return (local.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
+
+def honor_rank(wars, month, members):
+    """Use only individual attack records of classic wars with a confirmed end in Paris."""
+    member_names = {m["tag"]: m.get("name") or m["tag"] for m in members if m.get("tag")}
+    players, included, partial = {}, 0, 0
+    for key, war in wars.items():
+        if key.startswith("cwl:") or war.get("state") != "warEnded":
+            continue
+        summary = war.get("summary") or {}
+        end = war_timestamp(summary.get("endTime"))
+        if not end or month_of(end) != month:
+            continue
+        attacks = list((war.get("attacks") or {}).values())
+        included += 1
+        official = (summary.get("clan") or {}).get("attacks")
+        if not isinstance(official, int) or official != len(attacks):
+            partial += 1
+        for a in attacks:
+            if not isinstance(a.get("stars"), (int, float)) or not a.get("tag"):
+                continue
+            tag = a["tag"]
+            row = players.setdefault(tag, dict(tag=tag, name=member_names.get(tag, a.get("name") or tag), attacks=0, stars=0, netStars=0, triples=0, destruction=0, destructionCount=0))
+            row["attacks"] += 1
+            row["stars"] += a["stars"]
+            row["netStars"] += a.get("netStars") or 0
+            row["triples"] += int(a["stars"] == 3)
+            if isinstance(a.get("destruction"), (int, float)):
+                row["destruction"] += a["destruction"]
+                row["destructionCount"] += 1
+    rows = [r for r in players.values() if r["tag"] in member_names and r["attacks"] >= 4 and r["destructionCount"] == r["attacks"]]
+    max_net = max([1]+[r["netStars"] for r in rows])
+    max_attacks = max([1]+[r["attacks"] for r in rows])
+    for r in rows:
+        r["score"] = 50*r["netStars"]/max_net + 25*r["triples"]/r["attacks"] + 15*r["destruction"]/r["attacks"]/100 + 10*r["attacks"]/max_attacks
+    rows.sort(key=lambda r: (-r["score"], -r["netStars"], -r["destruction"]/r["attacks"], r["name"].casefold(), r["tag"]))
+    last = None
+    for i, r in enumerate(rows):
+        if last and abs(r["score"]-last["score"]) <= 1e-8 and r["netStars"] == last["netStars"] and r["destruction"]/r["attacks"] == last["destruction"]/last["attacks"]:
+            r["rank"] = last["rank"]
+        else:
+            r["rank"] = i+1
+        last = r
+    return rows, included, partial, len(players)
+
+def settle_honors(previous, payload, wars, now):
+    """Archive each month once, after 20:00 Paris on the first following day.
+    If feeds are unavailable, wait for the next successful sync; never overwrite a settled title.
+    """
+    records = dict(previous.get("monthlyHonors") or {})
+    pending = dict(previous.get("monthlyHonorPending") or {})
+    local = now.astimezone(PARIS)
+    target = previous_month(now)
+    if target >= "2026-12" and target not in records and target not in pending:
+        # Prefer the last recorded roster before closing; do not use mutable public nicknames.
+        old = previous.get("updatedAt")
+        old_month = None
+        try:
+            old_month = month_of(datetime.fromisoformat(old.replace("Z","+00:00")))
+        except (AttributeError, ValueError):
+            pass
+        roster = previous.get("members") if old_month == target else payload.get("members")
+        pending[target] = {"members": [{"tag":m.get("tag"), "name":m.get("name")} for m in (roster or []) if m.get("tag")], "rosterAt":old if old_month==target else payload["updatedAt"]}
+    ready = payload.get("warStatus") == "available" and payload.get("warLogStatus") == "available"
+    for month, snapshot in list(pending.items()):
+        if month in records:
+            pending.pop(month)
+            continue
+        if month >= month_of(now) or (month == target and local.day == 1 and local.hour < 20) or not ready:
+            continue
+        # A war with end in the closed month but still reported active needs another verified update.
+        if any(not k.startswith("cwl:") and w.get("state") in ("preparation","inWar") and (end:=war_timestamp((w.get("summary") or {}).get("endTime"))) and month_of(end)==month for k,w in wars.items()):
+            continue
+        rows, count, partial, players = honor_rank(wars, month, snapshot["members"])
+        if not count or not snapshot["members"]:
+            continue  # no reliable basis for a final decision
+        official_count=sum(1 for w in payload.get("warLog",[]) if (end:=war_timestamp(w.get("endTime"))) and month_of(end)==month)
+        status="awarded" if rows else "unawarded"
+        records[month] = {"month":month,"status":status,"finalizedAt":now.isoformat(),"rosterAt":snapshot["rosterAt"],"rows":rows,"wars":count,"partialWars":partial,"officialWars":official_count,"players":players,"rule":"classic-end-paris-v1"}
+        pending.pop(month)
+    payload["monthlyHonors"] = records
+    payload["monthlyHonorPending"] = pending
+
+
 def main():
     if not API_TOKEN:
         print("ERREUR: variable COC_API_TOKEN absente.", file=sys.stderr)
@@ -73,12 +301,27 @@ def main():
         history_tmp = history_path.with_suffix(".tmp")
         history_tmp.write_text(json.dumps(history, ensure_ascii=False), encoding="utf-8")
         history_tmp.replace(history_path)
+        # Conserve le total officiel du clan et son effectif, un point par jour.
+        # Amorçage par le dernier relevé réel déjà présent, jamais par extrapolation.
+        previous = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+        previous_payload = previous
+        clan_history = dict(previous.get("clanHistory") or {})
+        def record_clan(snapshot):
+            stamp = snapshot.get("updatedAt", "")[:10]
+            values = snapshot.get("clan", {})
+            if len(stamp) == 10 and isinstance(values.get("clanPoints"), int) and isinstance(values.get("members"), int):
+                clan_history[stamp] = {"clanPoints": values["clanPoints"], "members": values["members"]}
+        record_clan(previous)
+        record_clan(payload)
+        payload["clanHistory"] = {d: clan_history[d] for d in sorted(clan_history)[-90:]}
         # Archive les attaques par guerre et ordre, sans double comptage.
         archive = OUT.parent / "wars.json"
         wars = json.loads(archive.read_text(encoding="utf-8")) if archive.exists() else {}
         try:
             war = api_get("/clans/" + tag + "/currentwar")
-            if war.get("state") in ("inWar", "warEnded") and war.get("startTime"):
+            payload["currentWar"] = war_summary(war)
+            payload["warUpdatedAt"] = payload["updatedAt"]
+            if war.get("state") in ("preparation", "inWar", "warEnded") and war.get("startTime"):
                 key = war["startTime"]
                 attacks = {}
                 for member in war.get("clan", {}).get("members", []):
@@ -90,10 +333,27 @@ def main():
                                 "destruction": attack.get("destructionPercentage", 0),
                                 "defender": attack.get("defenderTag")
                             }
-                wars[key] = {"state": war["state"], "attacks": {**wars.get(key, {}).get("attacks", {}), **attacks}}
+                wars[key] = {"state": war["state"], "summary": merge_summary(wars.get(key, {}).get("summary"), payload["currentWar"]), "attacks": {**wars.get(key, {}).get("attacks", {}), **attacks}}
+                payload["currentWar"] = wars[key]["summary"]
             payload["warStatus"] = "available"
         except (HTTPError, URLError, TimeoutError, ValueError):
             payload["warStatus"] = "unavailable"
+        # Journal officiel : indépendant de currentwar. Il complète les anciens
+        # adversaires/scores sans modifier ni inventer les attaques individuelles.
+        previous_log = previous.get("warLog") or []
+        try:
+            log_response = api_get("/clans/" + tag + "/warlog?limit=50")
+            log_items = log_response.get("items")
+            if not isinstance(log_items, list):
+                raise ValueError("Journal de guerre sans liste exploitable")
+            payload["warLog"] = reconcile_warlog(wars, previous_log, log_items, CLAN_TAG.strip().upper())
+            payload["warLogStatus"] = "available"
+            payload["warLogUpdatedAt"] = payload["updatedAt"]
+        except (HTTPError, URLError, TimeoutError, ValueError):
+            payload["warLog"] = reconcile_warlog(wars, previous_log, [], CLAN_TAG.strip().upper())
+            payload["warLogStatus"] = "unavailable"
+            if previous.get("warLogUpdatedAt"):
+                payload["warLogUpdatedAt"] = previous["warLogUpdatedAt"]
         # Ligue de guerre : archive distincte, sans écraser les guerres classiques.
         try:
             group = api_get("/clans/" + tag + "/currentwar/leaguegroup")
@@ -117,7 +377,9 @@ def main():
                         for attack in member.get("attacks", []):
                             if attack.get("order") is not None:
                                 attacks[str(attack["order"])] = {"tag": member.get("tag"), "name": member.get("name"), "stars": attack.get("stars", 0), "destruction": attack.get("destructionPercentage", 0), "defender": attack.get("defenderTag")}
-                    wars[key] = {"state": league_war["state"], "season": group.get("season"), "startTime": league_war.get("startTime"), "attacks": attacks}
+                    opponent = next((s for s in (league_war.get("clan", {}), league_war.get("opponent", {})) if s.get("tag") != CLAN_TAG.strip().upper()), {})
+                    normalized = war_summary(dict(league_war, clan=side, opponent=opponent))
+                    wars[key] = {"state": league_war["state"], "season": group.get("season"), "startTime": league_war.get("startTime"), "summary": merge_summary(wars.get(key, {}).get("summary"), normalized), "attacks": attacks}
         except (HTTPError, URLError, TimeoutError, ValueError):
             payload["cwlStatus"] = "unavailable"
         # Les étoiles brutes ne sont pas toutes des étoiles nouvelles pour le clan.
@@ -182,6 +444,7 @@ def main():
                 row = grouped.get(member["tag"])
                 if row:
                     member.setdefault("warPeriods", {})[period] = dict(row, averageStars=round(row["stars"]/row["attacks"],2), averageDestruction=round(row["destruction"]/row["attacks"],2))
+        settle_honors(previous_payload, payload, wars, datetime.fromisoformat(payload["updatedAt"]))
         OUT.parent.mkdir(parents=True, exist_ok=True)
         archive_tmp = archive.with_suffix(".tmp")
         archive_tmp.write_text(json.dumps(wars, ensure_ascii=False, indent=2), encoding="utf-8")

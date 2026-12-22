@@ -1,0 +1,58 @@
+name: Recette visuelle V9 — transitions enregistrées
+on:
+  push:
+    branches: [integration/v9-refonte-recette]
+    paths:
+      - 'qa/recette-video.mjs'
+      - '.github/workflows/recette-video.yml'
+      - 'chat.html'
+      - 'index.html'
+permissions:
+  contents: read
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install exact Playwright version and browser
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps ${{ matrix.browser }}
+          npx playwright install ffmpeg
+      - name: Capture actual widget on local homepage (mock backend only)
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          set -euo pipefail
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/recette-video-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+          node qa/recette-video.mjs
+          # Independent lossless capture on Firefox only, without video recording.
+          if [ "$BROWSER" = "firefox" ]; then EVIDENCE_MODE=png node qa/recette-video.mjs; fi
+      - name: Retain visual evidence even if an assertion fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recette-video-${{ matrix.browser }}
+          path: |
+            artifacts/recette-video/
+            /tmp/recette-video-server.log
+          retention-days: 7
+          if-no-files-found: warn
