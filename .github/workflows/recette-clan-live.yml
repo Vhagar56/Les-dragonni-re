@@ -1,0 +1,56 @@
+name: Recette du clan – données réelles (lecture seule)
+on:
+  push:
+    branches: [integration/v9-refonte-recette]
+    paths: ['.github/workflows/recette-clan-live.yml', 'sync_clan.py', 'qa/check-live-clan.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: recette-clan-live
+  cancel-in-progress: false
+
+jobs:
+  verify-live-clan:
+    if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Amorcer la recette avec les dernières données officielles
+        run: |
+          root="$RUNNER_TEMP/dragon-clan-live"
+          mkdir -p "$root/data" "$root/baseline"
+          git fetch --depth=1 origin main
+          main_commit=$(git rev-parse FETCH_HEAD)
+          printf '%s\n' "$main_commit" > "$root/baseline/main-commit.txt"
+          for name in members.json wars.json progress.json; do
+            git show "$main_commit:data/$name" > "$root/baseline/$name"
+            cp "$root/baseline/$name" "$root/data/$name"
+          done
+          cp sync_clan.py "$root/sync_clan.py"
+          # Même passerelle et mêmes secrets que la synchronisation officielle.
+          sed -i 's#https://api.clashofclans.com#https://cocproxy.royaleapi.dev#g' "$root/sync_clan.py"
+
+      - name: Interroger réellement le clan sans écrire en production
+        env:
+          COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
+          CLAN_TAG: ${{ secrets.CLAN_TAG }}
+        run: |
+          python "$RUNNER_TEMP/dragon-clan-live/sync_clan.py"
+      - name: Vérifier effectif, guerre, adversaires, archives et classements
+        run: python qa/check-live-clan.py "$RUNNER_TEMP/dragon-clan-live"
+      - name: Conserver le relevé pour la pré-recette et le diagnostic
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: recette-clan-live-data
+          path: |
+            ${{ runner.temp }}/dragon-clan-live/data/
+            ${{ runner.temp }}/dragon-clan-live/baseline/main-commit.txt
+            ${{ runner.temp }}/dragon-clan-live/report.json
+          retention-days: 3
+          if-no-files-found: warn
