@@ -470,3 +470,50 @@ test('V28 — lecture réelle, rechargement et interception des seules ressource
  });
  await verifyActualAudioReload(page);
 });
+
+test('V28 — cycle de vie du lecteur et retour depuis le cache de navigation',async({page,context})=>{
+ await isolateSignup(context);
+ await page.addInitScript(()=>{
+  // Simulation ciblée du média : les scénarios réels ci-dessus contrôlent le
+  // décodage, l'avancement et le rechargement sans aucune simulation du lecteur.
+  let playing=false;
+  const proto=HTMLMediaElement.prototype,paused=Object.getOwnPropertyDescriptor(proto,'paused');
+  const nativePlay=proto.play,nativePause=proto.pause,nativeLoad=proto.load;
+  Object.defineProperty(proto,'paused',{configurable:true,get(){return this.id==='clan-track'?!playing:paused.get.call(this)}});
+  proto.play=function(...args){
+   if(this.id!=='clan-track')return nativePlay.apply(this,args);
+   playing=true;this.dispatchEvent(new Event('play'));return Promise.resolve();
+  };
+  proto.pause=function(...args){
+   if(this.id!=='clan-track')return nativePause.apply(this,args);
+   playing=false;this.dispatchEvent(new Event('pause'));
+  };
+  proto.load=function(...args){
+   if(this.id!=='clan-track')return nativeLoad.apply(this,args);
+   playing=false;
+  };
+ });
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8000/#accueil');
+ const audio=page.locator('#clan-track'),toggle=page.locator('#clan-audio-toggle');
+ const source=await audio.getAttribute('src');expect(source).toBe('./assets/the-descent.mp3');
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ await page.locator('#home-roster-link').click();
+ await expect(audio).toHaveAttribute('src',source);
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ await page.evaluate(()=>window.dispatchEvent(new Event('beforeunload')));
+ expect(await audio.getAttribute('src')).toBeNull();
+ await expect(toggle).toHaveAttribute('aria-pressed','false');
+ await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true})));
+ await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
+ await expect(audio).toHaveAttribute('src',source);
+ await expect(toggle).toHaveAttribute('aria-pressed','true');
+ await toggle.click();
+ await expect(toggle).toHaveAttribute('aria-pressed','false');
+ await page.evaluate(()=>{
+  window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}));
+  window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));
+ });
+ await expect(toggle).toHaveAttribute('aria-pressed','false');
+ expect(errors).toEqual([]);
+});
