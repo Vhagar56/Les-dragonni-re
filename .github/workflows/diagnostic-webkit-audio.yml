@@ -1,0 +1,92 @@
+name: Diagnostic WebKit audio minimal
+on:
+  push:
+    branches: [diagnostic/webkit-audio-reload-20261222]
+    paths: ['.github/workflows/diagnostic-webkit-audio.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-26-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm install --no-save --package-lock=false playwright@1.56.1 http-server@14.1.1
+      - run: npx playwright install --with-deps webkit
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=dragon_ci rate=48000
+          pactl set-default-sink dragon_ci
+      - name: Comparer lecteur minimal et stratégies de chargement
+        run: |
+          mkdir -p /tmp/dragon-audio-probe
+          cp assets/the-descent.mp3 /tmp/dragon-audio-probe/track.mp3
+          cat > /tmp/dragon-audio-probe/index.html <<'HTML'
+          <!doctype html><meta charset="utf-8"><title>Audio probe</title>
+          <audio id="a" preload="none" loop></audio><button id="play">Play</button><button id="reload">Reload</button>
+          <script>
+          window.documentId=Math.random().toString();
+          const a=document.getElementById('a'),mode=new URLSearchParams(location.search).get('mode');
+          document.getElementById('play').onclick=async()=>{try{await a.play()}catch(e){console.log('play error',e.name)}};
+          document.getElementById('reload').onclick=()=>location.reload();
+          for(const name of ['beforeunload','pagehide','pageshow'])window.addEventListener(name,()=>console.log('event',name,a.paused,a.currentTime));
+          if(mode==='blob')fetch('/track.mp3').then(r=>r.blob()).then(b=>{a.src=URL.createObjectURL(b);window.ready=true});
+          else {if(mode!=='none')a.src='/track.mp3';window.ready=true}
+          </script>
+          HTML
+          ./node_modules/.bin/http-server /tmp/dragon-audio-probe -a 127.0.0.1 -p 8000 -c-1 >/tmp/audio-probe-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          cat > audio-probe.cjs <<'JS'
+          const {webkit}=require('playwright');
+          (async()=>{
+            const results=[];
+            for(const [mode,action] of [['none','protocol'],['direct','protocol'],['direct','native'],['direct','paused'],['blob','protocol'],['blob','native']]){
+              let browser,stage='launch';
+              const events=[];
+              try{
+                browser=await webkit.launch();
+                const page=await browser.newPage();
+                page.on('console',m=>events.push(m.text()));
+                stage='initial navigation';
+                await page.goto('http://127.0.0.1:8000/?mode='+mode,{timeout:15000});
+                await page.waitForFunction(()=>window.ready,{},{timeout:20000});
+                const id=await page.evaluate(()=>window.documentId);
+                if(mode!=='none'){
+                  stage='actual playback';
+                  await page.locator('#play').click();
+                  await page.waitForFunction(()=>!a.paused&&a.currentTime>0.1,{},{timeout:20000});
+                  if(action==='paused')await page.evaluate(()=>a.pause());
+                }
+                stage='reload';
+                if(action==='native')await page.locator('#reload').click({noWaitAfter:true,timeout:5000});
+                else await page.reload({timeout:20000});
+                await page.waitForFunction(old=>window.documentId&&window.documentId!==old,id,{timeout:20000});
+                results.push({mode,action,success:true,events});
+              }catch(e){results.push({mode,action,success:false,stage,error:String(e).slice(0,600),events})}
+              finally{if(browser)await browser.close()}
+              console.log(JSON.stringify(results.at(-1)));
+            }
+            require('fs').writeFileSync('audio-probe-results.json',JSON.stringify(results,null,2));
+            if(results.some(r=>!r.success))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node audio-probe.cjs
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: audio-probe-${{ matrix.os }}
+          path: |
+            audio-probe-results.json
+            /tmp/audio-probe-server.log
+          retention-days: 7
