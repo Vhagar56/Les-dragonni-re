@@ -47,13 +47,16 @@
       })().finally(()=>{pendingFull=null});
       return pendingFull;
     }
-    let previousWar=null;
+    let previousWar=null, pendingWar=null, warReadAt=0;
     async function loadWar(){
-      try{
+      if(pendingWar)return pendingWar;
+      if(previousWar&&now()-warReadAt<MINUTE)return previousWar;
+      pendingWar=(async()=>{try{
         const war=await remote('war');
         if(!validWar(war)||previousWar&&stamp(war.checkedAt)<stamp(previousWar.checkedAt))throw Error('Relevé guerre invalide');
-        previousWar=war;return war;
+        previousWar=war;warReadAt=now();return war;
       }catch(e){return previousWar?{...previousWar,warStatus:'unavailable'}:null}
+      })().finally(()=>{pendingWar=null});return pendingWar;
     }
     function compose(full,war){
       if(!full.live)return full;
