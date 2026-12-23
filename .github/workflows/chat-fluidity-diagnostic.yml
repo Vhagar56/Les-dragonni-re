@@ -1,0 +1,49 @@
+name: Recette isolée fluidité tchat V9
+on:
+  push:
+    branches: [diagnostic/chat-v9-fluidite-23dec]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fluidity:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-save --package-lock=false playwright@1.66.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: WebKit audio virtuel
+        if: matrix.browser == 'webkit'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=dragon_ci rate=48000
+          pactl set-default-sink dragon_ci
+      - run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/chat-fluidity-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
+      - name: Trois ouvertures et droits simulés
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node tests/check-chat-fluidity.mjs
+      - name: Non-régression tchat V9
+        if: always() && !cancelled()
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node tests/chat-v9-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-fluidite-${{ matrix.browser }}
+          path: artifacts/
+          if-no-files-found: warn
+          retention-days: 7
