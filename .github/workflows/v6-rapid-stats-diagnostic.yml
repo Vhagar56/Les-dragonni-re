@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -23,10 +23,10 @@ jobs:
       - name: Exact combined source and current genuine data fixture
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = bcf476d3ac465ebbbedb349c77b8d7c16855e2ad
-          diff -u <(printf '%s\n' '.github/workflows/v6-rapid-stats-diagnostic.yml' 'assets/commandement.js' 'assets/commandement.css' 'index.html' 'tests/check-war-coverage.cjs' 'tests/war-coverage-layout.spec.cjs' | sort) <(git diff --name-only HEAD^ HEAD | sort)
-          git diff --exit-code HEAD^ -- chat.html sync_live.py sync_schedule.py data chat-config.json backend functions assets/clan-live.js
-          git show HEAD^:assets/commandement.js > "$RUNNER_TEMP/commandement-baseline.js"
+          git merge-base --is-ancestor bcf476d3ac465ebbbedb349c77b8d7c16855e2ad HEAD
+          diff -u <(printf '%s\n' '.github/workflows/v6-rapid-stats-diagnostic.yml' 'assets/commandement.js' 'assets/commandement.css' 'index.html' 'tests/check-war-coverage.cjs' 'tests/war-coverage-layout.spec.cjs' | sort) <(git diff --name-only bcf476d3ac465ebbbedb349c77b8d7c16855e2ad HEAD | sort)
+          git diff --exit-code bcf476d3ac465ebbbedb349c77b8d7c16855e2ad -- chat.html sync_live.py sync_schedule.py data chat-config.json backend functions assets/clan-live.js
+          git show bcf476d3ac465ebbbedb349c77b8d7c16855e2ad:assets/commandement.js > "$RUNNER_TEMP/commandement-baseline.js"
           git fetch --depth=1 origin 3e86c255b86ec20a4db34619d9bdbac8cb01c838
           mkdir -p "$RUNNER_TEMP/war-stats-real-data"
           for file in members progress wars; do git show "3e86c255b86ec20a4db34619d9bdbac8cb01c838:data/$file.json" > "$RUNNER_TEMP/war-stats-real-data/$file.json"; done
