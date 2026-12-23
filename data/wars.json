@@ -1998,18 +1998,18 @@
         "name": "Dragonnière",
         "tag": "#2U02QL99C",
         "clanLevel": 7,
-        "stars": 65,
-        "destructionPercentage": 73.566666,
-        "attacks": 25,
+        "stars": 84,
+        "destructionPercentage": 93.96667,
+        "attacks": 34,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
       },
       "opponent": {
         "name": "Green Hornet",
         "tag": "#Q2JP02UQ",
         "clanLevel": 13,
-        "stars": 58,
-        "destructionPercentage": 70.53333,
-        "attacks": 23,
+        "stars": 71,
+        "destructionPercentage": 84.2,
+        "attacks": 28,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
       }
     },
@@ -2213,6 +2213,78 @@
         "destruction": 88,
         "defender": "#PLV02P8L8",
         "netStars": 2
+      },
+      "49": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#PLV02P8L8",
+        "netStars": 1
+      },
+      "62": {
+        "tag": "#R2LRJVLUC",
+        "name": "kyfran89",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9J2UJ2CG",
+        "netStars": 3
+      },
+      "61": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R928LGVJY",
+        "netStars": 2
+      },
+      "56": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GPCQQLC9L",
+        "netStars": 3
+      },
+      "59": {
+        "tag": "#R9G889PU2",
+        "name": "DragoonISAGA",
+        "stars": 1,
+        "destruction": 68,
+        "defender": "#R928LGVJY",
+        "netStars": 1
+      },
+      "60": {
+        "tag": "#R9G889PU2",
+        "name": "DragoonISAGA",
+        "stars": 0,
+        "destruction": 40,
+        "defender": "#GVR9PVQ08",
+        "netStars": 0
+      },
+      "58": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2LV928YG",
+        "netStars": 3
+      },
+      "57": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G98P9R2Y9",
+        "netStars": 3
+      },
+      "55": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GRC2LG8L9",
+        "netStars": 3
       }
     }
   }
