@@ -47,9 +47,9 @@ async function relayToLocal(request){
  const h={};
  for(const n of ['apikey','Authorization','Content-Type','Accept']){const v=request.headers.get(n);if(v)h[n]=v;}
  if(external.pathname===rpc){
-  assert.equal(request.method,'POST');assert.equal(h.apikey,cfg.SERVICE_ROLE_KEY);assert.equal(h.Authorization,'Bearer '+cfg.SERVICE_ROLE_KEY);budgetCalls++;
+  assert.equal(request.method,'POST');assert(h.apikey===cfg.SERVICE_ROLE_KEY,'incorrect local service-role API key');assert(h.Authorization==='Bearer '+cfg.SERVICE_ROLE_KEY,'incorrect local service-role authorization');budgetCalls++;
  }else{
-  assert.equal(request.method,'GET');assert.equal(h.apikey,cfg.ANON_KEY);assert.equal(h.Authorization,undefined);assert.equal(external.searchParams.get('id'),'eq.clan');
+  assert.equal(request.method,'GET');assert(h.apikey===cfg.ANON_KEY,'incorrect local public API key');assert.equal(h.Authorization,undefined);assert.equal(external.searchParams.get('id'),'eq.clan');
   assert(['war','full','fullAt:full->members->>updatedAt,warAt:war->>checkedAt'].includes(external.searchParams.get('select')));sourceReads++;
   if(sourceDown)return new Response(null,{status:503});
  }
@@ -57,6 +57,9 @@ async function relayToLocal(request){
  const real=await fetch(target,{method:request.method,headers:h,redirect:'error',signal:AbortSignal.timeout(10000),...(request.method==='POST'?{body:await request.text()}:{})});
  const body=await real.arrayBuffer();
  const response=new Response(body,{status:real.status,headers:{'Content-Type':real.headers.get('Content-Type')||'application/json'}});
+ if(!real.ok){let code='none';try{const data=JSON.parse(new TextDecoder().decode(body));if(typeof data.code==='string'&&/^[A-Z0-9]{5,12}$/.test(data.code))code=data.code;}catch{}
+  console.log('local upstream '+(external.pathname===rpc?'reservation':'public read')+': HTTP '+real.status+' / '+code);
+ }
  if(hold&&external.pathname!==rpc&&external.searchParams.get('select')==='war'){
   const gate=hold;hold=null;gate.started.resolve();await gate.resume.promise;
  }
@@ -90,9 +93,39 @@ try{
  assert(publicResult.ok&&publicResult.data.length===1&&publicResult.data[0].war.currentWar.clan.stars===1);
  const denied=await rest(path,cfg.ANON_KEY,{method:'PATCH',body:{war:war(1000,999)}});
  assert([401,403].includes(denied.status),'public write not denied '+denied.status);
- assert([401,403].includes((await rest(rpc,cfg.ANON_KEY,{method:'POST',body:{}})).status),'anonymous budget call not denied');
- assert([401,403].includes((await rest('/rest/v1/clan_kv_daily_budget',cfg.ANON_KEY)).status),'anonymous private budget query not denied');
- assert.equal(counter(),0);check('public RLS read only, reservation private, original 450 sequential SQL checks');
+ // PostgREST may hide a revoked function from the active role (404/PGRST202).
+ // Establish that the exact endpoint exists and is callable by service_role;
+ // only tolerate the narrowly known schema-cache error while startup reloads.
+ const safeCode=r=>typeof r.data?.code==='string'&&/^[A-Z0-9]{5,12}$/.test(r.data.code)?r.data.code:'none';
+ const description=r=>'HTTP '+r.status+' / '+safeCode(r);
+ assert.equal(counter(),0);
+ let serviceProbe;
+ for(let i=0;i<20;i++){
+  serviceProbe=await rest(rpc,cfg.SERVICE_ROLE_KEY,{method:'POST',body:{}});
+  if(!(serviceProbe.status===404&&safeCode(serviceProbe)==='PGRST202'))break;
+  assert.equal(counter(),0,'startup missing-RPC response changed counter');
+  await pause();
+ }
+ console.log('service_role RPC probe: '+description(serviceProbe));
+ assert(serviceProbe.status===200&&serviceProbe.data===true,'service_role reservation not exposed: '+description(serviceProbe));
+ assert.equal(counter(),1,'service_role RPC did not actually reserve');
+ const anonProbe=await rest(rpc,cfg.ANON_KEY,{method:'POST',body:{}});
+ console.log('anonymous RPC probe: '+description(anonProbe));
+ assert(!anonProbe.ok&&([401,403].includes(anonProbe.status)||(anonProbe.status===404&&safeCode(anonProbe)==='PGRST202')),
+  'anonymous budget call not denied: '+description(anonProbe));
+ assert.equal(counter(),1,'anonymous reservation changed private SQL counter');
+ const privateProbe=await rest('/rest/v1/clan_kv_daily_budget',cfg.ANON_KEY);
+ console.log('anonymous budget table probe: '+description(privateProbe));
+ assert(!privateProbe.ok&&([401,403].includes(privateProbe.status)||(privateProbe.status===404&&safeCode(privateProbe)==='PGRST205')),
+  'anonymous private budget query not denied: '+description(privateProbe));
+ // Probe service_role again after any hidden endpoint, rule out global cache miss.
+ const serviceAfter=await rest(rpc,cfg.SERVICE_ROLE_KEY,{method:'POST',body:{}});
+ assert(serviceAfter.status===200&&serviceAfter.data===true,'service_role reservation disappeared: '+description(serviceAfter));
+ assert.equal(counter(),2,'denial verification changed counter unexpectedly');
+ // Explicit fixture reset, same disposable DB only. Subsequent publication
+ // checks count actual attempts starting at zero.
+ setBudget(0);
+ check('public RLS read only, reservation private, original 450 sequential SQL checks');
  mf=runtime(true);
  await expectStatus(req('/internal/bootstrap/war',notify),401);
  await expectStatus(req('/internal/bootstrap/war',bootstrap),204);
