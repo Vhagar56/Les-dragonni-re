@@ -4,6 +4,7 @@
 // table. Registration, external clan verification, gallery, hosted settings
 // and real-device Safari are intentionally NOT certified by this test.
 import { chromium, webkit, expect } from 'playwright/test';
+import http from 'node:http';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { randomUUID, randomBytes } from 'node:crypto';
@@ -43,18 +44,23 @@ await mkdir(out, { recursive: true });
 function psql(...args) {
   execFileSync('psql', [database.href, '-X', '-v', 'ON_ERROR_STOP=1', ...args], { stdio: ['ignore', 'pipe', 'pipe'] });
 }
-async function request(endpoint, key, { token = key, method = 'GET', body } = {}) {
-  const url = new URL(endpoint, api);
-  assert.equal(url.origin, api.origin, 'Unexpected API origin');
-  const response = await fetch(url, {
-    method, redirect: 'error',
-    headers: { apikey: key, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) })
-  });
-  const raw = await response.text();
-  let data;
-  try { data = JSON.parse(raw); } catch { data = raw; }
-  return { ok: response.ok, status: response.status, data };
+// Use a fully-drained explicit HTTP request; Node 22's bundled Undici parser
+// crashed before browser startup. Browser still loads the real pinned SDK.
+function localHttp(url,method='GET',headers={},body){
+ const u=new URL(url);assert(['http://127.0.0.1:4173','http://127.0.0.1:54321'].includes(u.origin),'Refusing non-loopback HTTP');
+ return new Promise((resolve,reject)=>{
+  const req=http.request(u,{method,headers,agent:false},res=>{
+   const chunks=[];res.on('data',c=>chunks.push(c));res.on('error',reject);res.on('end',()=>resolve({status:res.statusCode,raw:Buffer.concat(chunks).toString('utf8')}));
+  });req.on('error',reject);req.setTimeout(15000,()=>req.destroy(new Error('Local HTTP timed out')));if(body!==undefined)req.write(body);req.end();
+ });
+}
+async function request(endpoint,key,{token=key,method='GET',body}={}){
+ const url=new URL(endpoint,api);assert.equal(url.origin,api.origin,'Unexpected API origin');
+ const payload=body===undefined?undefined:JSON.stringify(body);
+ const response=await localHttp(url,method,{apikey:key,Authorization:'Bearer '+token,'Content-Type':'application/json',...(payload===undefined?{}:{'Content-Length':Buffer.byteLength(payload)})},payload);
+ assert(response.status<300||response.status>=400,'Unexpected local HTTP redirect');
+ let data;try{data=JSON.parse(response.raw)}catch{data=response.raw}
+ return {ok:response.status>=200&&response.status<300,status:response.status,data};
 }
 async function account(nickname) {
   const email = 'v9-' + randomUUID() + '@example.com';
@@ -87,7 +93,7 @@ try{
  // Never copy the production config. This is the actual SDK, local API and anon key only.
  await writeFile(path.join(siteDir,'chat-config.json'),JSON.stringify({url:api.origin,publishableKey:config.ANON_KEY,widgetSnapshot:true}));
  server=spawn('python3',['-c',localServer,siteDir,csp],{stdio:'ignore'});
- for(let i=0;i<50;i++){try{if((await fetch(origin,{redirect:'error'})).ok)break}catch{}assert(i<49&&server.exitCode===null,'Local site server failed');await new Promise(r=>setTimeout(r,200))}
+ for(let i=0;i<50;i++){try{if((await localHttp(origin)).status===200)break}catch{}assert(i<49&&server.exitCode===null,'Local site server failed');await new Promise(r=>setTimeout(r,200))}
  for(const [engineName,engine] of [['chromium',chromium],['webkit',webkit]]){
   const browser=await engine.launch({headless:true});browsers.push(browser);
   for(const viewport of [{width:1440,height:960},{width:390,height:844}]){
