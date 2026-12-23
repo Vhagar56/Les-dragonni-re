@@ -35,6 +35,10 @@ jobs:
         env:
           BROWSER: ${{ matrix.browser }}
         run: node tests/check-chat-fluidity.mjs
+      - name: Recette snapshot sécurisée (drapeau de test uniquement)
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: node tests/check-chat-snapshot.mjs
       - name: Non-régression tchat V9
         if: always() && !cancelled()
         env:
@@ -47,3 +51,28 @@ jobs:
           path: artifacts/
           if-no-files-found: warn
           retention-days: 7
+
+  snapshot-sql:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-test-only
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: SQL et RLS sur base jetable, jamais Supabase distant
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec "$PG_CONTAINER" mkdir -p /sql
+          for name in chat-schema.sql verified-identities.sql moderator-registry.sql moderator-actions.sql chat-widget-snapshot-diagnostic.sql; do
+            docker cp "backend/$name" "$PG_CONTAINER:/sql/$name"
+          done
+          docker cp tests/check-chat-widget-snapshot.sql "$PG_CONTAINER:/sql/check.sql"
+          docker exec "$PG_CONTAINER" psql -U postgres -X -v ON_ERROR_STOP=1 -f /sql/check.sql
