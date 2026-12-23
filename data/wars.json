@@ -2023,6 +2023,70 @@
         "destruction": 100,
         "defender": "#R9R98QJ2R",
         "netStars": 3
+      },
+      "49": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#PLV02P8L8",
+        "netStars": 1
+      },
+      "48": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 2,
+        "destruction": 88,
+        "defender": "#PLV02P8L8",
+        "netStars": 2
+      },
+      "56": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GPCQQLC9L",
+        "netStars": 3
+      },
+      "59": {
+        "tag": "#R9G889PU2",
+        "name": "DragoonISAGA",
+        "stars": 1,
+        "destruction": 68,
+        "defender": "#R928LGVJY",
+        "netStars": 1
+      },
+      "60": {
+        "tag": "#R9G889PU2",
+        "name": "DragoonISAGA",
+        "stars": 0,
+        "destruction": 40,
+        "defender": "#GVR9PVQ08",
+        "netStars": 0
+      },
+      "58": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2LV928YG",
+        "netStars": 3
+      },
+      "57": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G98P9R2Y9",
+        "netStars": 3
+      },
+      "55": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GRC2LG8L9",
+        "netStars": 3
       }
     }
   }
