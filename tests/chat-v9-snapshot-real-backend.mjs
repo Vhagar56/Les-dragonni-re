@@ -178,7 +178,7 @@ try {
       if(u.pathname==='/rest/v1/chat_messages')messageRequests++;
       let widget=false;
       try{widget=new URL(request.frame().url()).searchParams.get('widget')==='1';}catch{}
-      apiRequests.push({path:u.pathname,method:request.method(),widget});
+      apiRequests.push({path:u.pathname,method:request.method(),widget,atMs:Date.now()});
     });
     page.on('websocket', ws => {
       const u = new URL(ws.url());
@@ -232,7 +232,9 @@ try {
     await client.page.locator('#dragon-chat-toggle').click();
     await expect(client.page.locator('#dragon-chat-frame')).toHaveClass(/chat-ready/, { timeout: 30000 });
     const dataCalls=client.apiRequests.slice(offset).filter(r=>r.widget&&(r.path.startsWith('/rest/v1/')||r.path==='/auth/v1/user'));
-    assert.deepEqual(dataCalls.map(r=>r.path),['/auth/v1/user','/rest/v1/rpc/chat_widget_snapshot'], 'Expected only auth and secured snapshot before ready');
+    const observedCalls=dataCalls.map(({path,method,atMs})=>({path,method,afterClickMs:atMs-started}));
+    console.log(client.label+' initial network calls: '+JSON.stringify(observedCalls));
+    assert.deepEqual(dataCalls.map(r=>r.method+' '+r.path),['GET /auth/v1/user','POST /rest/v1/rpc/chat_widget_snapshot'], 'Expected only auth and secured snapshot before ready');
     const openedInMs=Date.now()-started;
     assert.equal(await client.frame.locator('#messages article').count(),100,'History cap in browser');
     const latest=client.frame.locator('#messages article').last();await expect(latest).toBeVisible();
