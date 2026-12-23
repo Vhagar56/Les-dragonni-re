@@ -27,6 +27,11 @@ jobs:
           python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/member-http.log 2>&1 &
           sleep 1
           BASELINE=/tmp/member-baseline.html BROWSER=${{ matrix.browser }} node tests/member-navigation-stability.mjs
+      - run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/widget-http.log 2>&1 &
+          sleep 1
+          BROWSER=${{ matrix.browser }} node tests/check-chat-fluidity.mjs
+          BROWSER=${{ matrix.browser }} node tests/check-chat-snapshot.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

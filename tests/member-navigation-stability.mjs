@@ -8,13 +8,13 @@ const sdk=`
 const pause=x=>new Promise(r=>setTimeout(()=>r(x),120));
 export function createClient(){
  const user={id:'fictitious-member',email_confirmed_at:'confirmed'};
- let active=window.__member, listener;
+ let active=window.__member;const listeners=[];
  const q={select(){return q},eq(){return q},order(){return q},limit(){return q},maybeSingle(){return pause({data:null,error:null})},then(resolve){return pause({data:[],error:null}).then(resolve)}};
- window.__revoke=()=>{active=false;listener?.('SIGNED_OUT',null)};
+ window.__revoke=()=>{active=false;listeners.forEach(fn=>fn('SIGNED_OUT',null))};
  return {auth:{
  getUser:()=>pause(window.__fail?{data:null,error:{name:'AuthRetryableFetchError'}}:{data:{user:active?user:null},error:null}),
- onAuthStateChange:cb=>{listener=cb;return {data:{subscription:{unsubscribe(){}}}}},
- signOut:async()=>{active=false;listener?.('SIGNED_OUT',null);return {error:null}},
+ onAuthStateChange:cb=>{listeners.push(cb);return {data:{subscription:{unsubscribe(){}}}}},
+ signOut:async()=>{active=false;listeners.forEach(fn=>fn('SIGNED_OUT',null));return {error:null}},
  getSession:async()=>({data:{session:active?{user,access_token:'fictitious'}:null},error:null})
  },rpc:n=>pause({data:n==='is_chat_member'&&active,error:null}),from:()=>q}
 }
@@ -68,7 +68,7 @@ try{
       assert.equal(await page.locator('#send').isVisible(),false,'No standalone composer');
       const banners=frames.filter(f=>f.title).map(f=>JSON.stringify(f.title));assert.equal(new Set(banners).size,1,'Member header geometry stable');
       assert(frames.filter(f=>f.room).every(f=>!!f.profile),'No partially built room');
-      await page.evaluate(()=>window.__revoke());await page.waitForTimeout(500);
+      const hiddenAtRevoke=await page.evaluate(()=>{window.__revoke();return document.getElementById('room').hidden});assert(hiddenAtRevoke,'Revoked room hidden synchronously, before network');await page.waitForTimeout(500);
       assert.equal(await page.locator('#room').isVisible(),false,'Revoked account hidden');
      }else if(fail){
       assert(await page.locator('#account-retry').isVisible(),'Explicit error/retry');
