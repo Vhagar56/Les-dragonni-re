@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-23T20:36:11.538108+00:00",
+  "updatedAt": "2026-12-23T21:34:28.730791+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 45,
-    "clanPoints": 38900,
+    "members": 47,
+    "clanPoints": 39000,
     "warWins": 34,
     "warLosses": 6,
     "warTies": 3
@@ -30,7 +30,7 @@
       "trophies": 367,
       "builderBaseTrophies": 2763,
       "townHallLevel": 15,
-      "donations": 37,
+      "donations": 75,
       "donationsReceived": 0,
       "weeklyProgress": -105,
       "warStats": {
@@ -216,10 +216,10 @@
       "role": "coLeader",
       "expLevel": 124,
       "trophies": 267,
-      "builderBaseTrophies": 2706,
+      "builderBaseTrophies": 2707,
       "townHallLevel": 13,
-      "donations": 4133,
-      "donationsReceived": 699,
+      "donations": 4239,
+      "donationsReceived": 775,
       "weeklyProgress": 39,
       "warStats": {
         "attacks": 11,
@@ -256,12 +256,12 @@
       "name": "soldier",
       "role": "coLeader",
       "expLevel": 101,
-      "trophies": 216,
+      "trophies": 235,
       "builderBaseTrophies": 1201,
       "townHallLevel": 13,
-      "donations": 1320,
-      "donationsReceived": 1781,
-      "weeklyProgress": 178,
+      "donations": 1358,
+      "donationsReceived": 1822,
+      "weeklyProgress": 197,
       "warStats": {
         "attacks": 14,
         "stars": 34,
@@ -297,12 +297,12 @@
       "name": "Soldier 2",
       "role": "admin",
       "expLevel": 88,
-      "trophies": 0,
+      "trophies": 251,
       "builderBaseTrophies": 1528,
       "townHallLevel": 12,
       "donations": 1410,
       "donationsReceived": 1135,
-      "weeklyProgress": -390,
+      "weeklyProgress": -139,
       "warStats": {
         "attacks": 13,
         "stars": 35,
@@ -383,7 +383,7 @@
       "builderBaseTrophies": 1338,
       "townHallLevel": 11,
       "donations": 504,
-      "donationsReceived": 1264,
+      "donationsReceived": 1329,
       "weeklyProgress": 270,
       "warStats": {
         "attacks": 13,
@@ -917,6 +917,17 @@
       "weeklyProgress": 0
     },
     {
+      "tag": "#R8RR9RYJL",
+      "name": "BeignetAuToti",
+      "role": "member",
+      "expLevel": 63,
+      "trophies": 0,
+      "builderBaseTrophies": 1227,
+      "townHallLevel": 9,
+      "donations": 0,
+      "donationsReceived": 0
+    },
+    {
       "tag": "#R2L80PRV9",
       "name": "azerx972",
       "role": "admin",
@@ -1061,6 +1072,17 @@
           "averageDestruction": 100.0
         }
       }
+    },
+    {
+      "tag": "#GRQYL20Y9",
+      "name": "MiniNitsy",
+      "role": "member",
+      "expLevel": 46,
+      "trophies": 0,
+      "builderBaseTrophies": 760,
+      "townHallLevel": 9,
+      "donations": 0,
+      "donationsReceived": 0
     },
     {
       "tag": "#GCY8PRV8P",
@@ -1464,8 +1486,8 @@
       "members": 43
     },
     "2026-12-23": {
-      "clanPoints": 38900,
-      "members": 45
+      "clanPoints": 39000,
+      "members": 47
     }
   },
   "currentWar": {
@@ -1494,7 +1516,7 @@
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
     }
   },
-  "warUpdatedAt": "2026-12-23T20:36:11.538108+00:00",
+  "warUpdatedAt": "2026-12-23T21:34:28.730791+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2537,7 +2559,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-23T20:36:11.538108+00:00",
+  "warLogUpdatedAt": "2026-12-23T21:34:28.730791+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
