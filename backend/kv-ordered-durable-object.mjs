@@ -2,7 +2,7 @@
 // Requires SQLite-backed Durable Object binding, private bootstrap and exclusive namespace ownership.
 import {DurableObject} from 'cloudflare:workers';
 import {createOrderedKvPublisher} from './kv-ordered-writer.mjs';
-import {createBudgetReservation} from './kv-budget-adapter.mjs';
+import {createConfiguredBudgetReservation} from './kv-budget-adapter.mjs';
 export class ClanKvPublisher extends DurableObject {
  constructor(ctx,env){
   super(ctx,env);
@@ -10,7 +10,7 @@ export class ClanKvPublisher extends DurableObject {
    kind:ctx.id.name,
    storage:ctx.storage,
    kv:env.CLAN_PUBLIC_KV,
-   reserve:createBudgetReservation({supabaseUrl:env.SUPABASE_URL,serviceKey:env.SUPABASE_SERVICE_ROLE_KEY})
+   reserve:createConfiguredBudgetReservation(env)
   });
  }
  async publish(snapshot){return this.publisher.publish(snapshot);}

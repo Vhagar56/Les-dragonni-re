@@ -1,0 +1,65 @@
+name: Recette autorisation quota V9
+on:
+  push:
+    branches: [diagnostic/v9-guarded-budget-23dec]
+permissions:
+  contents: read
+jobs:
+  guarded-isolated:
+    if: github.ref == 'refs/heads/diagnostic/v9-guarded-budget-23dec'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.78.1
+      - name: Exact validated baseline and narrowly bounded diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=7a12099e320706feac51ac5e926d259c8967cf72
+          test "$(git rev-parse HEAD^)" = "$base"
+          diff -u <(printf '%s\n' .github/workflows/v9-guarded-budget-diagnostic.yml backend/kv-budget-adapter.mjs backend/kv-budget-guard.sql backend/kv-ordered-durable-object.mjs tests/kv-cutover-runtime/check-kv-guarded-real.mjs | sort) <(git diff --name-only "$base" HEAD | sort)
+          git diff --exit-code "$base" -- data chat.html index.html assets sync_clan.py chat-config.json _headers .github/workflows/main.yml backend/kv-budget.sql
+          grep -F "if: github.ref == 'refs/heads/main'" .github/workflows/main.yml
+      - name: Pinned Workerd and original adapter tests
+        run: |
+          npm ci --prefix tests/kv-cutover-runtime --ignore-scripts --no-audit --no-fund
+          node tests/check-kv-budget-adapter.mjs
+          node tests/check-kv-ordered-writer.mjs
+          node tests/kv-cutover-runtime/check-private-workerd.mjs
+      - name: Initialize fresh local Supabase only
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          command -v psql || { sudo apt-get update && sudo apt-get install -y postgresql-client; }
+          mkdir -p v9-guarded-supabase
+          cd v9-guarded-supabase
+          test ! -e supabase
+          supabase init
+          if ! supabase start >start.log 2>&1; then
+            echo 'Disposable Supabase failed to start (raw logs withheld to avoid fixture credential output).'
+            exit 1
+          fi
+          umask 077
+          supabase status -o json >status.json
+      - name: Exact genuine guarded and original RPC, concurrent HTTP, private Workerd
+        env:
+          LOCAL_SUPABASE_STATUS: ${{ runner.temp }}/v9-guarded-supabase/status.json
+        run: node tests/kv-cutover-runtime/check-kv-guarded-real.mjs
+      - name: Destroy local fixture
+        if: always()
+        working-directory: ${{ runner.temp }}
+        run: |
+          if [ -d v9-guarded-supabase/supabase ]; then
+            cd v9-guarded-supabase
+            rm -f status.json start.log
+            supabase stop --no-backup
+          fi
