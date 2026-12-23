@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T03:46:34.020038+00:00",
+  "updatedAt": "2026-12-23T04:49:30.049131+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -98,12 +98,12 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 145,
-      "trophies": 106,
+      "trophies": 114,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 479,
       "donationsReceived": 1032,
-      "weeklyProgress": 61,
+      "weeklyProgress": 69,
       "warStats": {
         "attacks": 10,
         "stars": 26,
@@ -1442,7 +1442,7 @@
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
     }
   },
-  "warUpdatedAt": "2026-12-23T03:46:34.020038+00:00",
+  "warUpdatedAt": "2026-12-23T04:49:30.049131+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2485,7 +2485,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-23T03:46:34.020038+00:00",
+  "warLogUpdatedAt": "2026-12-23T04:49:30.049131+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
