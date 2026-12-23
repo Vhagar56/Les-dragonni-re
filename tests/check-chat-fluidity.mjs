@@ -29,7 +29,7 @@ try{
       const panel=document.querySelector('#dragon-chat-panel'),frame=document.querySelector('#dragon-chat-frame'),loading=document.querySelector('#dragon-chat-loading');
       const doc=frame?.contentDocument,feed=doc?.querySelector('#messages'),send=doc?.querySelector('#send');
       const r=panel.getBoundingClientRect(),ready=frame.classList.contains('chat-ready');
-      if(!panel.hidden){window.__frames.push({t:performance.now()-start,ready,loading:!!loading&&getComputedStyle(loading).display!=='none',panel:[r.x,r.y,r.width,r.height],scroll:feed?.scrollTop,height:feed?.scrollHeight,client:feed?.clientHeight,send:send?.getBoundingClientRect().y});if(ready)readyCount++;}
+      if(!panel.hidden){window.__frames.push({t:performance.now()-start,ready,loadingVisible:!!loading&&loading.textContent.length>0&&loading.getBoundingClientRect().width>2&&loading.getBoundingClientRect().height>2&&getComputedStyle(loading).visibility!=='hidden',busy:panel.getAttribute('aria-busy'),panel:[r.x,r.y,r.width,r.height],scroll:feed?.scrollTop,height:feed?.scrollHeight,client:feed?.clientHeight,send:send?.getBoundingClientRect().y});if(ready)readyCount++;}
       if(readyCount<30&&performance.now()-start<10000)requestAnimationFrame(tick);
      }
      requestAnimationFrame(tick);
@@ -42,7 +42,7 @@ try{
     const rendered=samples.filter(s=>s.ready),r0=rendered[0];
     const maxDelta=(key)=>Math.max(0,...rendered.filter(x=>typeof x[key]==='number'&&typeof r0[key]==='number').map(x=>Math.abs(x[key]-r0[key])));
     const panelDelta=Math.max(0,...rendered.flatMap(x=>x.panel.map((v,i)=>Math.abs(v-r0.panel[i]))));
-    ensure(samples.some(s=>!s.ready&&s.loading), 'Loading placeholder absent before ready');
+    ensure(!samples.some(s=>s.loadingVisible),'Visible loading text appeared');ensure(rendered.some(s=>s.busy==='false'),'Accessible busy state did not end');
     ensure(panelDelta<=1,'Panel geometry changed: '+panelDelta);
     if(mode==='member'){
       ensure(n===30,'Missing messages: '+n);ensure(calls.filter(n=>n==='is_chat_member').length===1,'Duplicated membership check');ensure(calls.filter(n=>n==='is_chat_banned').length===1,'Duplicated ban check');ensure(await frame.locator('#send').isVisible(),'Composer invisible');ensure(maxDelta('scroll')<=1,'Visible scroll jump: '+maxDelta('scroll'));ensure(maxDelta('send')<=1,'Composer jumped');ensure(Math.abs(r0.height-r0.client-r0.scroll)<=2,'First displayed frame not at bottom');

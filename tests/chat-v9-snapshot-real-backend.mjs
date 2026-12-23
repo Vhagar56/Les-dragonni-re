@@ -291,6 +291,9 @@ try {
     if(!client.legacy)assert.deepEqual(dataCalls.map(r=>r.method+' '+r.path),['GET /auth/v1/user','POST /rest/v1/rpc/chat_widget_snapshot'], 'Expected only auth and secured snapshot before ready');
     else assert(!dataCalls.some(r=>r.path==='/rest/v1/rpc/chat_widget_snapshot'),'Legacy control unexpectedly used snapshot');
     const openedInMs=Date.now()-started;
+    assert.equal(await client.page.locator('#dragon-chat-panel').getAttribute('aria-busy'),'false','Accessible busy state not cleared');
+    assert(await client.page.locator('#dragon-chat-loading').evaluate(e=>e.getBoundingClientRect().width<=2&&e.getBoundingClientRect().height<=2),'Loading text can be visible');
+    assert(await client.page.locator('#dragon-chat-fallback').isHidden(),'Unexpected error overlay');
     assert.equal(await client.frame.locator('#messages article').count(),100,'History cap in browser');
     const latest=client.frame.locator('#messages article').last();await expect(latest).toBeVisible();
     const before=await client.frame.locator('#messages').evaluate(e=>({bottom:e.scrollHeight-e.clientHeight-e.scrollTop, top:e.scrollTop}));

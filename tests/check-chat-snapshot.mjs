@@ -29,7 +29,7 @@ try{
       const panel=document.querySelector('#dragon-chat-panel'),frame=document.querySelector('#dragon-chat-frame'),loading=document.querySelector('#dragon-chat-loading');
       const doc=frame?.contentDocument,feed=doc?.querySelector('#messages'),send=doc?.querySelector('#send');
       const r=panel.getBoundingClientRect(),ready=frame.classList.contains('chat-ready');
-      if(!panel.hidden){window.__frames.push({t:performance.now()-start,ready,loading:!!loading&&getComputedStyle(loading).display!=='none',panel:[r.x,r.y,r.width,r.height],scroll:feed?.scrollTop,height:feed?.scrollHeight,client:feed?.clientHeight,send:send?.getBoundingClientRect().y});if(ready)readyCount++;}
+      if(!panel.hidden){window.__frames.push({t:performance.now()-start,ready,loadingVisible:!!loading&&loading.textContent.length>0&&loading.getBoundingClientRect().width>2&&loading.getBoundingClientRect().height>2&&getComputedStyle(loading).visibility!=='hidden',busy:panel.getAttribute('aria-busy'),panel:[r.x,r.y,r.width,r.height],scroll:feed?.scrollTop,height:feed?.scrollHeight,client:feed?.clientHeight,send:send?.getBoundingClientRect().y});if(ready)readyCount++;}
       if(readyCount<30&&performance.now()-start<10000)requestAnimationFrame(tick);
      }
      requestAnimationFrame(tick);
@@ -42,7 +42,7 @@ try{
     const rendered=samples.filter(s=>s.ready),r0=rendered[0];
     const maxDelta=(key)=>Math.max(0,...rendered.filter(x=>typeof x[key]==='number'&&typeof r0[key]==='number').map(x=>Math.abs(x[key]-r0[key])));
     const panelDelta=Math.max(0,...rendered.flatMap(x=>x.panel.map((v,i)=>Math.abs(v-r0.panel[i]))));
-    ensure(samples.some(s=>!s.ready&&s.loading), 'Loading placeholder absent before ready');
+    ensure(!samples.some(s=>s.loadingVisible),'Visible loading text appeared');ensure(rendered.some(s=>s.busy==='false'),'Accessible busy state did not end');
     ensure(panelDelta<=1,'Panel geometry changed: '+panelDelta);
     if(mode==='member'){
       ensure(n===30,'Missing messages: '+n);ensure(calls.join(',')==='auth,chat_widget_snapshot','Expected only auth and secured snapshot: '+calls.join(','));ensure(await frame.locator('#send').isVisible(),'Composer invisible');ensure(maxDelta('scroll')<=1,'Visible scroll jump: '+maxDelta('scroll'));ensure(maxDelta('send')<=1,'Composer jumped');ensure(Math.abs(r0.height-r0.client-r0.scroll)<=2,'First displayed frame not at bottom');
@@ -85,5 +85,38 @@ try{
    await page.close();
    }
   }
+ }
+
+ // A static-document error must become an explicit, accessible retry, not
+ // an endless blank panel. This test never executes the actual backend.
+ if(engine==='chromium'){
+  const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});
+  await page.addInitScript(()=>{window.__mode='member'});
+  let block=true;
+  await page.route('**/*',route=>{
+   const url=route.request().url();
+   if(url.includes('/chat.html?widget=1')&&block)return route.abort();
+   if(url.includes('@supabase/supabase-js@')&&url.endsWith('/+esm'))return route.fulfill({status:200,contentType:'application/javascript',body:sdk});
+   if(url.endsWith('/chat-config.json'))return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({url:'https://chat-test.invalid',publishableKey:'test-only',widgetSnapshot:true})});
+   return url.startsWith(base)?route.continue():route.abort();
+  });
+  await page.goto(base,{waitUntil:'domcontentloaded'});
+  ensure(await page.locator('#dragon-chat-frame').getAttribute('src')===null,'Idle page created a live hidden frame');
+  await page.locator('#dragon-chat-toggle').click();
+  ensure(await page.locator('#dragon-chat-panel').isVisible(),'Panel hidden during opening');
+  ensure(await page.locator('#dragon-chat-panel').getAttribute('aria-busy')==='true','Opening not accessible');
+  await page.locator('#dragon-chat-fallback').waitFor({state:'visible',timeout:17000});
+  ensure(await page.locator('#dragon-chat-panel').getAttribute('aria-busy')==='false','Error stayed busy');
+  ensure(await page.locator('#dragon-chat-frame').getAttribute('src')===null,'Failed frame retained');
+  ensure(!(await page.locator('#dragon-chat-frame').getAttribute('class')||'').includes('chat-ready'),'Failed frame marked ready');
+  block=false;
+  await page.locator('#dragon-chat-retry').click();
+  await page.waitForFunction(()=>document.querySelector('#dragon-chat-frame').classList.contains('chat-ready'),{timeout:10000});
+  ensure(await page.frameLocator('#dragon-chat-frame').locator('#messages article').count()===30,'Retry conversation unavailable');
+  ensure(await page.locator('#dragon-chat-fallback').isHidden(),'Error did not clear');
+  await page.locator('#dragon-chat-close').click();
+  ensure(await page.locator('#dragon-chat-frame').getAttribute('src')===null,'Closed iframe retained authenticated document');
+  console.log('Offline document timeout, accessible recovery, retry and iframe destruction PASS');
+  await page.close();
  }
 }finally{fs.mkdirSync('artifacts',{recursive:true});fs.writeFileSync('artifacts/chat-snapshot-'+engine+'.json',JSON.stringify(results,null,2));await browser.close();}
