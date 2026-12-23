@@ -2,7 +2,7 @@ name: Qualite du site
 on:
   push:
     branches: [refonte-v2, main, feature/chat-flottant, feature/inscription-automatique-clan, integration/v9-refonte-recette, integration/v9-synchro-rapide]
-    paths: ['index.html', 'chat.html', 'assets/**', 'tests/**', 'supabase/**', '.github/workflows/quality.yml']
+    paths: ['index.html', 'chat.html', 'assets/**', 'tests/**', 'supabase/**', 'backend/**', 'sync_live.py', '.github/workflows/main.yml', '.github/workflows/quality.yml']
   pull_request:
     branches: [main]
   workflow_dispatch:
