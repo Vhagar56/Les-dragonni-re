@@ -13,7 +13,7 @@ from pathlib import Path
 WAR = "2,12,17,27,32,42,47,57 * * * *"
 FULL = {"7,22,37 * * * *"}
 BACKUP = "52 * * * *"
-BACKUP_POLICY = "hourly-transition"  # switch explicitly after real transition proof
+BACKUP_POLICY = "quota-conserving"  # switch explicitly after real transition proof
 POLICIES = {"hourly-transition", "quota-conserving"}
 TRANSITION_MAX_PAGES_ATTEMPTS = 2
 ROOT = Path(__file__).parent

@@ -514,3 +514,10 @@ html.roster-view body:not(.chat-page) main>#membres{padding-top:clamp(20px,3vw,4
  #front-de-guerre #cc-war-panel .cc-header>div{grid-column:1;grid-row:1}
  #front-de-guerre #cc-war-panel .cc-header .cc-state{grid-column:1;grid-row:2;justify-self:center}
 }
+
+/* Totaux officiels et archives: deux ensembles indépendants, même thème. */
+.cc-war-stat-group{margin-top:16px;min-width:0}
+.cc-war-stat-group h4{font-size:1.04rem;color:var(--cc-gold);margin:0 0 4px;line-height:1.35}
+.cc-war-stat-group>p{margin:.35rem 0;color:var(--cc-muted)}
+.cc-war-detail-group{border-top:1px solid var(--cc-border);padding-top:18px;margin-top:20px}
+.cc-war-detail-group h4{color:var(--cc-ice)}

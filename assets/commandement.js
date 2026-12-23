@@ -8,8 +8,8 @@
     return m ? Date.parse(m[1]+'-'+m[2]+'-'+m[3]+'T'+m[4]+':'+m[5]+':'+m[6]+'Z') : NaN;
   };
   // Un état en direct exige un relevé de guerre officiel suffisamment récent et un horaire valide.
-  function warPresentation(war,status,observed,now=Date.now()){
-    if(status!=='available'||!Number.isFinite(observed)||observed>now+120000||now-observed>90*60000)return 'unconfirmed';
+  function warPresentation(war,status,observed,now=Date.now(),maxAge=90*60000){
+    if(status!=='available'||!Number.isFinite(observed)||observed>now+120000||now-observed>maxAge)return 'unconfirmed';
     const start=parseWarDate(war?.startTime),end=parseWarDate(war?.endTime);
     if(war?.state==='preparation'&&start>now)return 'upcoming';
     if(war?.state==='inWar'&&start<=now&&end>now)return 'live';
@@ -35,6 +35,56 @@
       }
     }
     return {count,total,players:[...players.values()]};
+  }
+  // Collective official results and attack archives are separate populations.
+  // Never add archived net stars to a final score or count a current war as completed.
+  const nonNegativeInt=v=>Number.isInteger(v)&&v>=0?v:null;
+  function officialWarSummary(data,accept=()=>true){
+    const tag=data?.clan?.tag,observed=Date.parse(data?.updatedAt),current=data?.currentWar;
+    const available=Array.isArray(data?.warLog)&&(data.warLogStatus==='available'||data.warLog.length>0)&&!!tag&&Number.isFinite(observed);
+    const entries=new Map(),ambiguous=new Set();
+    if(available)for(const w of data.warLog){
+      const end=parseWarDate(w?.endTime);
+      if(!w||w.state!=='warEnded'||!['win','lose','tie'].includes(w.result)||w.clan?.tag!==tag||!w.opponent?.tag||!Number.isFinite(end)||end>observed)continue;
+      if(['preparation','inWar'].includes(current?.state)&&(w.archiveStartTime&&w.archiveStartTime===current.startTime||Number.isFinite(parseWarDate(current.endTime))&&end===parseWarDate(current.endTime)))continue;
+      // The collector normalizes to one entry per end date; defend against duplicate or contradictory copies.
+      if(ambiguous.has(end))continue;
+      const attacks=nonNegativeInt(w.clan.attacks),stars=nonNegativeInt(w.clan.stars);
+      const old=entries.get(end);
+      if(old){
+        if(old.result!==w.result||old.opponent.tag!==w.opponent.tag||(old.clan.attacks!==null&&attacks!==null&&old.clan.attacks!==attacks)||(old.clan.stars!==null&&stars!==null&&old.clan.stars!==stars)||(old.archiveStartTime&&w.archiveStartTime&&old.archiveStartTime!==w.archiveStartTime)){
+          entries.delete(end);ambiguous.add(end);continue;
+        }
+        entries.set(end,{...old,archiveStartTime:old.archiveStartTime||w.archiveStartTime,clan:{...old.clan,attacks:old.clan.attacks??attacks,stars:old.clan.stars??stars}});
+      }else entries.set(end,{...w,clan:{...w.clan,attacks,stars}});
+    }
+    const rows=[...entries.entries()].filter(([,w])=>accept(w.endTime)).sort((a,b)=>b[0]-a[0]).map(([,w])=>w);
+    const total={wars:rows.length,wins:0,losses:0,ties:0,attacks:0,stars:0,attacksKnown:0,starsKnown:0};
+    for(const w of rows){
+      total[{win:'wins',lose:'losses',tie:'ties'}[w.result]]++;
+      if(w.clan.attacks!==null){total.attacks+=w.clan.attacks;total.attacksKnown++}
+      if(w.clan.stars!==null){total.stars+=w.clan.stars;total.starsKnown++}
+    }
+    const counts=[data?.clan?.warWins,data?.clan?.warLosses,data?.clan?.warTies].map(nonNegativeInt);
+    return {available,total,entries:rows,ambiguous:ambiguous.size,globalCounts:counts.every(v=>v!==null)?counts:null,
+      first:rows.length?parseWarDate(rows.at(-1).endTime):null,last:rows.length?parseWarDate(rows[0].endTime):null};
+  }
+  function warResultCounters(official,filter){
+    const lifetime=filter==='all'&&official.globalCounts!==null;
+    const [wins,losses,ties]=lifetime?official.globalCounts:[official.total.wins,official.total.losses,official.total.ties];
+    const wars=wins+losses+ties,available=lifetime||official.available;
+    return {lifetime,available,wars,wins,losses,ties,rate:wars?100*wins/wars:null};
+  }
+  function detailedWarSummary(wars,accept=()=>true){
+    const rows=warEntries(wars).filter(([k,w])=>accept(k)&&w.state!=='preparation');
+    let active=0,netKnown=0,emptyWars=0;
+    for(const [,w] of rows){
+      if(w.state==='inWar')active++;
+      const attacks=Object.values(w.attacks||{}).filter(a=>a?.tag&&num(a.stars)!==null);
+      if(!attacks.length)emptyWars++;
+      netKnown+=attacks.filter(a=>num(a.netStars)!==null).length;
+    }
+    return {...summarize(wars,accept),active,netKnown,emptyWars,first:rows.length?parseWarDate(rows.at(-1)[0]):null,last:rows.length?parseWarDate(rows[0][0]):null};
   }
   function monthly(wars,month,members,accept=null){
     const current=new Set(members.map(m=>m.tag)); 
@@ -72,7 +122,7 @@
     }
     return [...dates.values()].sort((a,b)=>a.date.localeCompare(b.date)).map(d=>({...d,value:d.total/d.count}));
   }
-  const api={num,nfmt,parseWarDate,warPresentation,warEntries,summarize,monthly,monthlyHonors,officialHonors,activeHonor,parisMonth,historySeries};
+  const api={num,nfmt,parseWarDate,warPresentation,warEntries,summarize,officialWarSummary,warResultCounters,detailedWarSummary,monthly,monthlyHonors,officialHonors,activeHonor,parisMonth,historySeries};
   if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
   root.DragonCommand=api;
   if(!root.document)return;
@@ -134,7 +184,7 @@
       set('cc-war-state',timing.state==='inWar'?'Résultat à confirmer':'Début à confirmer');
       t.textContent=timing.state==='inWar'?'Fin prévue atteinte · résultat officiel attendu.':'Horaire de début atteint · nouveau relevé attendu.';return;
     }
-    const presentation=warPresentation(data.currentWar,data.warStatus,Date.parse(data.warUpdatedAt||data.updatedAt));
+    const presentation=warPresentation(data.currentWar,data.warStatus,Date.parse(data.warUpdatedAt||data.updatedAt),Date.now(),data.__fastSync?15*60000:90*60000);
     const panel=$('cc-war-panel'),state=$('cc-war-state');
     panel.dataset.warPresentation=presentation;
     const label={upcoming:'À venir',live:'En live',unconfirmed:'À confirmer'}[presentation];
@@ -180,16 +230,42 @@
     const last=series.at(-1);
     set('cc-history-note',last?'Dernier jour : '+last.count+' membre(s) relevé(s). Trophées individuels classés : remise à zéro hebdomadaire, pas une progression cumulée. Les jours absents ne sont pas inventés.':'Historique absent ou indisponible. Aucun chiffre estimé.');
     const filter=$('cc-war-period').value,stamp=Date.parse(data.updatedAt),range=filter==='all'?Infinity:Number(filter)*86400000;
-    const accept=key=>filter==='all'||(Number.isFinite(stamp)&&stamp-parseWarDate(key)>=0&&stamp-parseWarDate(key)<=range);const s=summarize(wars,accept);renderWarList(accept);
-    const t=s.total;
+    const accept=key=>{const time=parseWarDate(key);return Number.isFinite(time)&&(filter==='all'?!Number.isFinite(stamp)||time<=stamp:Number.isFinite(stamp)&&stamp-time>=0&&stamp-time<=range)};
+    const day=value=>Number.isFinite(value)?new Date(value).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Paris'}):'—';
+    const officialWars=officialWarSummary(data,accept),allOfficial=officialWarSummary(data),ot=officialWars.total,ct=allOfficial.globalCounts;
+    const supplied=(value,known)=>officialWars.available&&known?nfmt(value):'—';
+    const knownNote=(known,total)=>known===total?'Au journal officiel':known+' / '+total+' résultats renseignés';
+    const results=warResultCounters(officialWars,filter),resultScope=results.lifetime?'Depuis la création':'Résultats du journal sur la période';
+    const resultValue=v=>results.available?nfmt(v):'—';
+    $('cc-war-official-kpis').replaceChildren(
+      metric('Guerres terminées',resultValue(results.wars),resultScope),
+      metric('Victoires',resultValue(results.wins),results.rate===null?resultScope:nfmt(results.rate,1)+' % · '+(results.lifetime?'depuis la création':'période du journal')),
+      metric('Défaites',resultValue(results.losses),resultScope),
+      metric('Égalités',resultValue(results.ties),resultScope),
+      metric('Attaques du clan',supplied(ot.attacks,ot.attacksKnown),knownNote(ot.attacksKnown,ot.wars)),
+      metric('Étoiles finales',supplied(ot.stars,ot.starsKnown),knownNote(ot.starsKnown,ot.wars)));
+    let officialNote=officialWars.entries.length?'Journal officiel : '+day(officialWars.first)+' – '+day(officialWars.last)+' (dates de fin)':'Aucun résultat officiel sur la période';
+    if(ct&&allOfficial.available){
+      const total=ct.reduce((n,v)=>n+v,0),complete=allOfficial.total.wars===total&&allOfficial.total.wins===ct[0]&&allOfficial.total.losses===ct[1]&&allOfficial.total.ties===ct[2];
+      officialNote+=complete?' · '+nfmt(total)+' / '+nfmt(total)+' guerres':' · Journal incomplet : '+nfmt(allOfficial.total.wars)+' / '+nfmt(total)+' guerres';
+    }
+    if(!officialWars.available)officialNote+=' · Journal indisponible';
+    else if(data.warLogStatus!=='available')officialNote+=' · Relevé non actualisé';
+    if(officialWars.ambiguous)officialNote+=' · '+officialWars.ambiguous+' résultat(s) ambigu(s) exclu(s)';
+    if(ot.attacksKnown<ot.wars||ot.starsKnown<ot.wars)officialNote+=' · Totaux partiels';
+    set('cc-war-official-note',officialNote+'.');
+    const detail=detailedWarSummary(wars,accept),t=detail.total;renderWarList(accept,officialWars,allOfficial);
     $('cc-war-kpis').replaceChildren(
-      metric('Guerres archivées',wars?nfmt(s.count):'—','Par date de début'),
-      metric('Attaques',wars?nfmt(t.attacks):'—','Toutes les attaques archivées'),
-      metric('Étoiles rapportées',wars?nfmt(t.netStars):'—','Étoiles supplémentaires'),
-      metric('Trois étoiles',wars?nfmt(t.triples):'—','Attaques parfaites'),
-      metric('Étoiles / attaque',t.attacks?nfmt(t.stars/t.attacks,2):'—','Moyenne'),
-      metric('Destruction',t.destructionCount?nfmt(t.destruction/t.destructionCount,1)+' %':'—','Moyenne par attaque'));
-    set('cc-war-period-note','Les indicateurs comptent seulement les attaques archivées. Les résultats du journal officiel sans détail d’attaque sont visibles ci-dessous, sans modifier les statistiques individuelles.');
+      metric('Guerres archivées',wars?nfmt(detail.count):'—',detail.active?detail.active+' en cours · par date de début':'Par date de début'),
+      metric('Attaques détaillées',wars?nfmt(t.attacks):'—','Attaques enregistrées'),
+      metric('Étoiles nettes',detail.netKnown?nfmt(t.netStars):'—',detail.netKnown<t.attacks?detail.netKnown+' / '+t.attacks+' attaques renseignées':'Étoiles supplémentaires'),
+      metric('Trois étoiles',t.attacks?nfmt(t.triples):'—','Attaques parfaites'),
+      metric('Étoiles / attaque',t.attacks?nfmt(t.stars/t.attacks,2):'—','Moyenne des attaques détaillées'),
+      metric('Destruction',t.destructionCount?nfmt(t.destruction/t.destructionCount,1)+' %':'—',t.destructionCount<t.attacks?t.destructionCount+' / '+t.attacks+' attaques renseignées':'Moyenne par attaque'));
+    let detailNote=detail.count?'Archives : '+day(detail.first)+' – '+day(detail.last)+' (dates de début)':'Aucune archive détaillée sur la période';
+    if(detail.active)detailNote+=' · '+detail.active+' guerre'+(detail.active===1?'':'s')+' en cours';
+    if(detail.emptyWars)detailNote+=' · '+detail.emptyWars+' archive(s) sans attaque renseignée';
+    set('cc-war-period-note',detailNote+'.');
     const opts=[...new Set([currentMonth,...warEntries(wars).map(([,w])=>honorMonth(w)).filter(Boolean),...honors.map(([month])=>month)])].filter(Boolean).sort().reverse();
     const month=$('cc-month'),chosen=monthChoice||currentMonth;
     if(!opts.includes(chosen))opts.unshift(chosen);month.replaceChildren(...opts.map(x=>new Option(monthLabel(x)+(honors.some(([key])=>key===x)?' · définitif':''),x)));
@@ -231,9 +307,10 @@
   }
   async function load(details){
     data=details;const seq=++serial;
+    if(details.__liveSnapshot){history=details.__liveSnapshot.progress;wars=details.__liveSnapshot.wars;}else{
     const stamp=Date.now();const [h,w]=await Promise.allSettled(['progress','wars'].map(f=>fetch('./data/'+f+'.json?ts='+stamp,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Indisponible');return r.json()})));
-    if(seq!==serial)return;history=h.status==='fulfilled'?h.value:null;wars=w.status==='fulfilled'?w.value:null;
-    set('cc-source','Relevé : '+new Date(data.updatedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris'})+' · '+(Date.now()-Date.parse(data.updatedAt)>5400000?'Données anciennes':'Source synchronisée')+(history&&wars?'':' · Historique partiellement indisponible'));
+    if(seq!==serial)return;history=h.status==='fulfilled'?h.value:null;wars=w.status==='fulfilled'?w.value:null;}
+    set('cc-source','Relevé : '+new Date(data.updatedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris'})+' · '+(Date.now()-Date.parse(data.updatedAt)>(data.__fastSync?30*60000:5400000)?'Données anciennes':'Source synchronisée')+(history&&wars?'':' · Historique partiellement indisponible'));
     renderWar();renderStats();renderPlayerList();
   }
   // V12: a single accessible statistics view, with stable links and keyboard navigation.
@@ -288,37 +365,37 @@
   }
   $('cc-player-search')?.addEventListener('input',()=>{playerLimit=12;renderPlayerList()});
   let warListLimit=8;
-  function renderWarList(accept){
+  function renderWarList(accept,official=officialWarSummary(data,accept),allOfficial=officialWarSummary(data)){
     const list=$('cc-war-list');list.replaceChildren();
-    const archived=warEntries(wars).filter(([k,w])=>accept(k)&&w.state!=='preparation'&&!(data.currentWar?.state==='inWar'&&k===data.currentWar?.startTime));
-    const entries=archived.map(([key,w])=>({key,when:parseWarDate(key),summary:w.summary||{},state:w.state,attacks:summarize({[key]:w}).total,archived:true}));
-    for(const log of (data.warLog||[])){
-      if(!log||!log.endTime||log.archiveStartTime&&Object.hasOwn(wars||{},log.archiveStartTime))continue;
-      if(accept(log.endTime))entries.push({key:log.endTime,when:parseWarDate(log.endTime),summary:log,state:'warEnded',archived:false});
+    // List the official results by end date once. Archive links enrich a result
+    // without replacing its official score, regardless of the archive start date.
+    const linked=new Set(allOfficial.entries.map(w=>w.archiveStartTime).filter(Boolean));
+    const completedArchives=warEntries(wars).filter(([k,w])=>accept(k)&&!['preparation','inWar'].includes(w.state)&&!linked.has(k));
+    const extra=$('cc-unmatched'),extraList=$('cc-unmatched-list');extraList.replaceChildren();extra.hidden=!completedArchives.length;
+    for(const [key,w] of completedArchives){
+      const row=el('div','cc-war-entry'),meta=el('div','cc-war-entry-meta'),score=el('div','cc-war-entry-score'),t=summarize({[key]:w}).total;
+      meta.append(el('strong','',w.summary?.opponent?.name||'Adversaire non renseigné'),el('span','cc-war-date','Début le '+dateFmt(key)));
+      score.append(el('strong','',nfmt(t.netStars)+' étoiles nettes archivées'),el('span','cc-muted',nfmt(t.attacks)+' attaques archivées'));row.append(meta,score);extraList.append(row);
     }
-    entries.sort((a,b)=>b.when-a.when);
-    const named=entries.filter(item=>item.summary.opponent?.name),unmatched=entries.filter(item=>!item.summary.opponent?.name);
-    const extra=$('cc-unmatched'),extraList=$('cc-unmatched-list');extraList.replaceChildren();extra.hidden=!named.length||!unmatched.length;
-    if(named.length)for(const item of unmatched){const row=el('div','cc-war-entry');row.append(el('span','cc-muted','Début le '+dateFmt(item.when)),el('strong','',nfmt(item.attacks?.netStars)+' étoiles nettes archivées'));extraList.append(row);}
-    const visible=named.length?named:entries;
-    const availability=data.warLogStatus==='available'?'Journal officiel synchronisé':data.warLogStatus==='unavailable'?'Journal officiel indisponible au dernier relevé':'Journal officiel non encore collecté';
-    set('cc-warlog-source',availability+' · '+visible.length+' affrontement'+(visible.length===1?'':'s')+' sur la période.'+(named.length&&unmatched.length?' '+unmatched.length+' archive(s) d’attaques à part.':''));
-    const more=$('cc-war-more');more.hidden=visible.length<=warListLimit;more.textContent='Afficher les '+Math.min(8,Math.max(0,visible.length-warListLimit))+' suivants';
-    if(!entries.length){list.append(el('p','cc-muted','Aucun affrontement enregistré sur cette période.'));return;}
-    for(const item of visible.slice(0,warListLimit)){
-      const w=item.summary,own=w.clan||{},other=w.opponent||{},b=el('div','cc-war-entry'),meta=el('div','cc-war-entry-meta');
-      meta.append(el('strong','',other.name||'Adversaire non renseigné'),el('span','cc-war-date',(item.archived?'Début le ':'Fin le ')+dateFmt(item.when)));
+    const entries=official.entries,availability=data.warLogStatus==='available'?'Journal officiel synchronisé':data.warLogStatus==='unavailable'?'Dernier journal officiel conservé ou indisponible':'Journal officiel non encore collecté';
+    set('cc-warlog-source',availability+' · '+entries.length+' guerre(s) terminée(s) sur la période.'+(completedArchives.length?' '+completedArchives.length+' archive(s) d’attaques à part.':''));
+    const more=$('cc-war-more');more.hidden=entries.length<=warListLimit;more.textContent='Afficher les '+Math.min(8,Math.max(0,entries.length-warListLimit))+' suivants';
+    if(!entries.length){list.append(el('p','cc-muted','Aucun résultat officiel enregistré sur cette période.'));return;}
+    for(const w of entries.slice(0,warListLimit)){
+      const own=w.clan||{},other=w.opponent||{},b=el('div','cc-war-entry'),meta=el('div','cc-war-entry-meta');
+      meta.append(el('strong','',other.name||'Adversaire non renseigné'),el('span','cc-war-date','Fin le '+dateFmt(w.endTime)));
       if(other.tag)meta.append(el('span','cc-muted',other.tag));
       const score=el('div','cc-war-entry-score');
       if(num(own.stars)!==null&&num(other.stars)!==null){score.append(el('strong','',nfmt(own.stars)+' – '+nfmt(other.stars)+' ★'));if(num(own.destructionPercentage)!==null&&num(other.destructionPercentage)!==null)score.append(el('span','cc-muted',nfmt(own.destructionPercentage,1)+' % – '+nfmt(other.destructionPercentage,1)+' %'));}
-      else if(item.archived){score.append(el('strong','',nfmt(item.attacks.netStars)+' étoiles nettes'),el('span','cc-muted','Score adverse non enregistré'));}
       else score.append(el('strong','','Score non renseigné'));
-      if(['win','lose','tie'].includes(w.result)){score.append(el('span','cc-result cc-result-'+w.result,{win:'Victoire',lose:'Défaite',tie:'Égalité'}[w.result]));}
-      else if(item.archived)score.append(el('span','cc-muted',nfmt(item.attacks.attacks)+' attaques archivées'));
-      if(!item.archived)score.append(el('span','cc-muted','Journal officiel · sans détail des attaques'));
+      score.append(el('span','cc-result cc-result-'+w.result,{win:'Victoire',lose:'Défaite',tie:'Égalité'}[w.result]));
+      const archived=w.archiveStartTime&&wars?.[w.archiveStartTime];
+      const details=archived?summarize({[w.archiveStartTime]:archived}).total.attacks:0;
+      if(details)score.append(el('span','cc-muted',nfmt(details)+' attaques détaillées dans les archives'));
+      else score.append(el('span','cc-muted','Journal officiel · sans détail des attaques'));
       b.append(meta,score);list.append(b);
     }
-    more.onclick=()=>{warListLimit+=8;renderWarList(accept)};
+    more.onclick=()=>{warListLimit+=8;renderWarList(accept,official,allOfficial)};
   }
   document.addEventListener('dragon-clan-data',e=>{load(e.detail);});
   document.addEventListener('dragon-clan-error',()=>{++serial;timing=null;set('cc-source','Synchronisation indisponible · derniers chiffres affichés non actualisés');set('cc-war-state','Synchronisation indisponible');$('cc-war-panel').dataset.warPresentation='unavailable';$('cc-war-state').removeAttribute('title');updateClock()});

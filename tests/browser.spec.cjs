@@ -160,8 +160,8 @@ await button.click();await nav.locator('a[href="#membres"]').click();await expec
 for(const mobile of [false,true]){
 test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page})=>{
  await page.setViewportSize(mobile?{width:390,height:844}:{width:1440,height:900});
- let loads=0;
- await page.route('**/chat.html?widget=1',r=>{loads++;return r.fulfill({contentType:'text/html',body:'<!doctype html><button id="inside">Salon test</button><script>parent.postMessage("dragon-chat-ready",location.origin);document.addEventListener("keydown",e=>{if(e.key==="Escape")parent.postMessage("dragon-chat-close",location.origin)})</script>'})});
+ let loads=0,prefetches=0;
+ await page.route('**/chat.html?widget=1',r=>{if(r.request().isNavigationRequest()&&r.request().resourceType()==='document')loads++;else prefetches++;return r.fulfill({contentType:'text/html',body:'<!doctype html><button id="inside">Salon test</button><script>parent.postMessage("dragon-chat-ready",location.origin);document.addEventListener("keydown",e=>{if(e.key==="Escape")parent.postMessage("dragon-chat-close",location.origin)})</script>'})});
  await page.goto('http://127.0.0.1:8000/');
  const toggle=page.locator('#dragon-chat-toggle'),panel=page.locator('#dragon-chat-panel'),frame=page.locator('#dragon-chat-frame'),close=page.locator('#dragon-chat-close');
  await expect(panel).toBeHidden();
@@ -196,6 +196,7 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
  await expect(frame).toHaveClass(/chat-ready/);
  await expect(page.frameLocator('#dragon-chat-frame').locator('#inside')).toBeVisible();
  expect(loads).toBe(2);
+ expect(prefetches,'au plus un préchargement HTTP statique').toBeLessThanOrEqual(1);
  await close.click();
  await expect(panel).toBeHidden();
  expect(await frame.getAttribute('src')).toBeNull();
@@ -203,16 +204,32 @@ test('Tchat flottant : cycle de vie '+(mobile?'mobile':'ordinateur'),async({page
 });
 }
 
-test('Tchat flottant : aucun chargement du salon avant ouverture',async({page})=>{
- const requests=[];
- page.on('request',r=>{if((new URL(r.url()).pathname.endsWith('/chat.html') && new URL(r.url()).searchParams.get('widget')==='1'))requests.push(r.url())});
+test('Tchat flottant : aucun document ni requête privée avant ouverture',async({page})=>{
+ const requests=[],prefetches=[],privateRequests=[],socketRequests=[];
+ page.on('websocket',ws=>{if(/\/realtime\/v1\//i.test(new URL(ws.url()).pathname))socketRequests.push(ws.url())});
+ page.on('request',r=>{
+  const u=new URL(r.url());
+  if(u.pathname.endsWith('/chat.html')&&u.searchParams.get('widget')==='1'){
+   if(r.isNavigationRequest()&&r.resourceType()==='document')requests.push(r.url());
+   else prefetches.push(r.url());
+  }
+  if(/\/auth\/v1\/|\/rest\/v1\/(?:chat_|rpc\/(?:chat_widget_snapshot|is_chat_))/i.test(u.pathname)||/\/realtime\/v1\//i.test(u.pathname))privateRequests.push(r.url());
+ });
  await page.route('**/chat.html?widget=1',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><p>Salon test</p><script>parent.postMessage("dragon-chat-ready",location.origin)</script>'}));
  await page.goto('http://127.0.0.1:8000/');
  await page.waitForLoadState('load');
+ const frame=page.locator('#dragon-chat-frame'),toggle=page.locator('#dragon-chat-toggle');
+ await toggle.focus(); // may issue one optional same-origin static prefetch, never load a document
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+ expect(await frame.getAttribute('src')).toBeNull();
  expect(requests).toEqual([]);
- await page.locator('#dragon-chat-toggle').click();
+ expect(privateRequests,'aucune session ni conversation avant ouverture').toEqual([]);
+ expect(socketRequests,'aucune socket de conversation avant ouverture').toEqual([]);
+ expect(prefetches.length,'préchargement HTTP facultatif et borné').toBeLessThanOrEqual(1);
+ await toggle.click();
  await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon test');
  expect(requests.filter(u=>u.includes('chat.html?widget=1'))).toHaveLength(1);
+ expect(prefetches.length).toBeLessThanOrEqual(1);
  await page.locator('#dragon-chat-close').click();
  await expect(page.locator('#dragon-chat-panel')).toBeHidden();
  expect(await page.locator('#dragon-chat-frame').getAttribute('src')).toBeNull();
@@ -287,16 +304,18 @@ test('Chat : synchronise les changements de session et ferme Realtime à la déc
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
  let currentUser={id:'11111111-1111-4111-8111-111111111111'},authListener=null;
  const signOut=async()=>{currentUser=null;authListener?.('SIGNED_OUT',null);return {error:null}};
- window.__authMock={removed:0,subscriptions:0,signOut};
+ window.__authMock={removed:0,subscriptions:0,authCalls:0,authReady:false,signOut};
  export function createClient(){return {
   auth:{
    getUser:async()=>({data:{user:currentUser}}),
+   getSession:async()=>({data:{session:currentUser?{user:currentUser,access_token:'fixture-session-token'}:null},error:null}),
    onAuthStateChange:callback=>{authListener=callback;return {data:{subscription:{unsubscribe(){}}}}},
    signOut
   },
   rpc:async name=>({data:name==='is_chat_member',error:null}),
-  channel:()=>{const channel={on:()=>channel,subscribe:callback=>{window.__authMock.subscriptions++;callback('SUBSCRIBED');return channel}};return channel},
-  removeChannel:async()=>{window.__authMock.removed++},
+  realtime:{setAuth:async token=>{if(!currentUser||token!=='fixture-session-token')throw Error('wrong fixture session');window.__authMock.authReady=true;window.__authMock.authCalls++}},
+  channel:()=>{if(!currentUser||!window.__authMock.authReady)throw Error('channel before authenticated session');const channel={on:()=>channel,subscribe:callback=>{window.__authMock.subscriptions++;callback('SUBSCRIBED');return channel}};return channel},
+  removeChannel:async()=>{window.__authMock.removed++;window.__authMock.authReady=false},
   from:table=>{const query={select:()=>query,eq:()=>query,order:()=>query,limit:()=>query,maybeSingle:async()=>({data:null,error:null}),then:resolve=>resolve({data:[],error:null})};return query}
  }}
  `}));
@@ -308,10 +327,12 @@ test('Chat : synchronise les changements de session et ferme Realtime à la déc
  const widget=page.frameLocator('#dragon-chat-frame');
  await expect(widget.locator('#send')).toBeVisible();
  await expect.poll(()=>widget.locator('html').evaluate(()=>window.__authMock.subscriptions)).toBe(1);
+ expect(await widget.locator('html').evaluate(()=>window.__authMock.authCalls)).toBe(1);
  await widget.locator('html').evaluate(()=>window.__authMock.signOut());
  await expect(widget.locator('#login')).toBeVisible();
  await expect(widget.locator('#room')).toBeHidden();
  await expect.poll(()=>widget.locator('html').evaluate(()=>window.__authMock.removed)).toBe(1);
+ expect(await widget.locator('html').evaluate(()=>({subscriptions:window.__authMock.subscriptions,authReady:window.__authMock.authReady}))).toEqual({subscriptions:1,authReady:false});
  await expect(widget.locator('#realtimeStatus')).toBeHidden();
  await page.locator('#logout').click();
  await expect(page.locator('#login')).toBeVisible();
@@ -329,12 +350,13 @@ test('Chat : retire puis rétablit Realtime après changement de droits',async({
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
  let banned=false;
  const uid='11111111-1111-4111-8111-111111111111';
- window.__accessMock={subscriptions:0,removed:0,setBanned:value=>{banned=value}};
+ window.__accessMock={subscriptions:0,removed:0,authCalls:0,authReady:false,setBanned:value=>{banned=value}};
  export function createClient(){return {
-  auth:{getUser:async()=>({data:{user:{id:uid}}})},
+  auth:{getUser:async()=>({data:{user:{id:uid}}}),getSession:async()=>({data:{session:{user:{id:uid},access_token:'fixture-access-token'}},error:null})},
   rpc:async name=>({data:name==='is_chat_member'?true:name==='is_chat_banned'?banned:false,error:null}),
-  channel:()=>{const channel={on:()=>channel,subscribe:callback=>{window.__accessMock.subscriptions++;callback('SUBSCRIBED');return channel}};return channel},
-  removeChannel:async()=>{window.__accessMock.removed++},
+  realtime:{setAuth:async token=>{if(banned||token!=='fixture-access-token')throw Error('wrong or revoked fixture session');window.__accessMock.authReady=true;window.__accessMock.authCalls++}},
+  channel:()=>{if(banned||!window.__accessMock.authReady)throw Error('channel before authenticated member');const channel={on:()=>channel,subscribe:callback=>{window.__accessMock.subscriptions++;callback('SUBSCRIBED');return channel}};return channel},
+  removeChannel:async()=>{window.__accessMock.removed++;window.__accessMock.authReady=false},
   from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null,error:null}),then:resolve=>resolve({data:[],error:null})};return q}
  }}
  `}));
@@ -346,15 +368,18 @@ test('Chat : retire puis rétablit Realtime après changement de droits',async({
  const widget=page.frameLocator('#dragon-chat-frame');
  await expect(widget.locator('#send')).toBeVisible();
  await expect.poll(()=>widget.locator('html').evaluate(()=>window.__accessMock.subscriptions)).toBe(1);
+ expect(await widget.locator('html').evaluate(()=>window.__accessMock.authCalls)).toBe(1);
  await widget.locator('html').evaluate(()=>window.__accessMock.setBanned(true));
  await expect(widget.locator('#status')).toHaveText('Compte suspendu. Contacte les responsables du clan.',{timeout:15000});
  await expect(widget.getByRole('heading',{name:'Compte suspendu',exact:true})).toBeVisible();
  await expect(widget.getByRole('link',{name:'Aide & assistance',exact:true})).toBeVisible();
  await expect(widget.locator('#messages article')).toHaveCount(0);
  await expect.poll(()=>widget.locator('html').evaluate(()=>window.__accessMock.removed),{timeout:15000}).toBe(1);
+ expect(await widget.locator('html').evaluate(()=>({subscriptions:window.__accessMock.subscriptions,authReady:window.__accessMock.authReady}))).toEqual({subscriptions:1,authReady:false});
  await expect(widget.locator('#send')).toBeHidden();
  await widget.locator('html').evaluate(()=>window.__accessMock.setBanned(false));
  await expect.poll(()=>widget.locator('html').evaluate(()=>window.__accessMock.subscriptions),{timeout:15000}).toBe(2);
+ expect(await widget.locator('html').evaluate(()=>window.__accessMock.authCalls)).toBe(2);
  await expect(widget.locator('#send')).toBeVisible();
  await expect(widget.getByRole('heading',{name:'La conversation commence ici',exact:true})).toBeVisible();
  await expect(page.locator('#send')).toBeHidden();
@@ -363,11 +388,11 @@ test('Chat : retire puis rétablit Realtime après changement de droits',async({
 
 
 test('Tchat flottant : aucune erreur console ni requête en échec au cycle complet',async({page})=>{
- const consoleErrors=[],pageErrors=[],failedChatRequests=[],chatHttpErrors=[],widgetNavigations=[],galleryRequests=[];
+ const consoleErrors=[],pageErrors=[],failedChatRequests=[],chatHttpErrors=[],widgetNavigations=[],widgetPrefetches=[],galleryRequests=[];
  const chatUrl='http://127.0.0.1:8000/chat.html?widget=1';
  page.on('request',request=>{
   const url=new URL(request.url());
-  if(url.pathname==='/chat.html'&&url.searchParams.get('widget')==='1')widgetNavigations.push(request.url());
+  if(url.pathname==='/chat.html'&&url.searchParams.get('widget')==='1'){if(request.isNavigationRequest()&&request.resourceType()==='document')widgetNavigations.push(request.url());else widgetPrefetches.push(request.url());}
   else if(url.pathname.startsWith('/npm/'))galleryRequests.push(request.url());
  });
  page.on('response',response=>{
@@ -383,7 +408,7 @@ test('Tchat flottant : aucune erreur console ni requête en échec au cycle comp
  page.on('pageerror',error=>pageErrors.push(error.message));
  page.on('requestfailed',request=>{
   const url=new URL(request.url());
-  if(url.pathname==='/chat.html'&&url.searchParams.get('widget')==='1')failedChatRequests.push({url:request.url(),error:request.failure()?.errorText});
+  if(url.pathname==='/chat.html'&&url.searchParams.get('widget')==='1'&&request.isNavigationRequest()&&request.resourceType()==='document')failedChatRequests.push({url:request.url(),error:request.failure()?.errorText});
  });
  await page.route('**/chat.html?widget=1',route=>route.fulfill({contentType:'text/html',body:'<!doctype html><title>Chat test</title><p>Salon prêt</p><script>parent.postMessage("dragon-chat-ready",location.origin)</script>'}));
  await page.goto('http://127.0.0.1:8000/');
@@ -397,12 +422,42 @@ test('Tchat flottant : aucune erreur console ni requête en échec au cycle comp
  await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
  await close.click();
  await expect(panel).toBeHidden();
- expect(widgetNavigations,'deux navigations explicites du widget, distinctes des ressources de galerie').toHaveLength(2);
+ expect(widgetNavigations,'deux documents explicites du widget, indépendants du préchargement statique').toHaveLength(2);
+ expect(widgetPrefetches.length,'au plus un préchargement HTTP').toBeLessThanOrEqual(1);
  expect({consoleErrors,chatHttpErrors},'aucune erreur console ou HTTP dans le document du widget').toEqual({consoleErrors:[],chatHttpErrors:[]});
  expect(pageErrors,'aucune exception JavaScript sur la page hôte').toEqual([]);
  expect(failedChatRequests,'aucune navigation du widget échouée').toEqual([]);
 });
 
+
+test('Tchat flottant : délai expiré puis réessai explicite sans conserver le document',async({page})=>{
+ await page.clock.install();
+ let docs=0;
+ await page.route('**/chat.html?widget=1',route=>{
+  const request=route.request(),navigation=request.isNavigationRequest()&&request.resourceType()==='document';
+  if(navigation)docs++;
+  const ready=navigation&&docs===2;
+  return route.fulfill({contentType:'text/html',body:'<!doctype html><p>'+ (ready?'Salon prêt':'Salon sans réponse') +'</p>'+(ready?'<script>parent.postMessage("dragon-chat-ready",location.origin)</script>':'')});
+ });
+ await page.goto('http://127.0.0.1:8000/');
+ const frame=page.locator('#dragon-chat-frame'),panel=page.locator('#dragon-chat-panel'),fallback=page.locator('#dragon-chat-fallback');
+ expect(await frame.getAttribute('src')).toBeNull();
+ await page.locator('#dragon-chat-toggle').click();
+ await expect(panel).toBeVisible();
+ await expect.poll(()=>docs).toBe(1);
+ await page.clock.fastForward(12500);
+ await expect(fallback).toBeVisible();
+ await expect(panel).toHaveAttribute('aria-busy','false');
+ expect(await frame.getAttribute('src')).toBeNull();
+ await page.locator('#dragon-chat-retry').click();
+ await expect(frame).toHaveClass(/chat-ready/);
+ await expect(fallback).toBeHidden();
+ await expect(page.frameLocator('#dragon-chat-frame').locator('p')).toHaveText('Salon prêt');
+ expect(docs).toBe(2);
+ await page.locator('#dragon-chat-close').click();
+ await expect(panel).toBeHidden();
+ expect(await frame.getAttribute('src')).toBeNull();
+});
 
 test('Tchat flottant : ouverture indépendante de la musique',async({page})=>{
  await page.addInitScript(()=>{window.__chatAudioPlayCalls=0;const original=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(...args){if(this.id==='clan-track')window.__chatAudioPlayCalls++;return original.apply(this,args)}});

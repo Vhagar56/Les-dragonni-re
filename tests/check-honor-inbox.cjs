@@ -7,7 +7,7 @@ const makeNode=()=>({hidden:false,children:[],textContent:'',replaceChildren(){t
 async function run(tag,archive,allowed=true,identityId='test',verified=true){
  const nodes={},node=id=>nodes[id]??=makeNode();
  let filters=[];const q={select(fields){assert.match(fields,/verified_at/);return q},eq(key,value){filters.push([key,value]);return q},async maybeSingle(){assert.deepEqual(filters,[['user_id','test'],['status','accepted']]);return {data:{user_id:identityId,player_tag:tag,status:'accepted',verified_at:verified?'2026-12-31T12:00:00Z':null},error:null}}};
- const ctx={$:node,widgetMode:false,user:{id:'test'},db:{from(table){assert.equal(table,'chat_access_requests');return q}},fetch:async()=>({ok:true,json:async()=>({monthlyHonors:archive})}),document:{createElement:makeNode},Date:class extends Date{static now(){return Date.parse('2027-01-02T00:00:00Z')}}};
+ const ctx={$:node,widgetMode:false,user:{id:'test'},db:{from(table){assert.equal(table,'chat_access_requests');return q}},window:{DragonLive:{loadFull:async()=>({members:{monthlyHonors:archive}})}},document:{createElement:makeNode},Date:class extends Date{static now(){return Date.parse('2027-01-02T00:00:00Z')}}};
  vm.createContext(ctx);
  await vm.runInContext(code+'\nloadHonorInbox('+allowed+')',ctx);
  // Repeated refresh must not duplicate the entry.

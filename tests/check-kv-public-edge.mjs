@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {servePublicSnapshot} from '../backend/kv-public-edge.mjs';
+const now=Date.parse('2026-12-23T12:00:00Z');
+let reads=0;
+const store=new Map();
+const cache={match:async k=>store.get(k.url)?.clone(),put:async(k,v)=>store.set(k.url,v.clone())};
+const kv={get:async()=>{reads++;return JSON.stringify({updated_at:new Date(now-300000).toISOString(),payload:{stars:3}})}};
+const req=(suffix='',method='GET')=>new Request('https://example.invalid/api/clan-live/war'+suffix,{method});
+assert.equal((await servePublicSnapshot(req(),{kv,cache,now})).status,200);
+assert.equal((await servePublicSnapshot(req('?random=1'),{kv,cache,now})).status,200);
+assert.equal(reads,1);
+assert.equal((await servePublicSnapshot(req('', 'POST'),{kv,cache,now})).status,404);
+assert.equal((await servePublicSnapshot(req(),{kv,cache,now:now+600001})).status,503);
+assert.equal(reads,2);
+assert.equal((await servePublicSnapshot(req(),{kv:{get:async()=>{throw Error('quota')}},cache,now:now+600001})).status,503);
+console.log('Edge cache checks passed');
