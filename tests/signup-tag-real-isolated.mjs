@@ -79,7 +79,7 @@ async function account(nickname,tag) {
 
 const browsers=[],contexts=[];let server,edgeProcess,rosterServer;let liveMode='fresh',fallbackMode='fresh';let listed=['#2PYLQG','#2PYLQC','#2PYLQJ','#2PYLQY','#2PYLQR','#2PYLQV','#2PYLQ2','#2PYLQ8','#2PYLQ9','#2PYLQ0'];
 function roster(mode){
- const stamp=new Date(Date.now()-(mode==='stale'?5*3600000:1000)).toISOString();
+ const stamp=new Date(Date.now()-(mode==='stale'?5*3600000:mode==='future'?-3600000:1000)).toISOString();
  const members=listed.map((tag,i)=>({tag,name:'Joueur fictif '+(i+1)}));
  return {updatedAt:stamp,clan:{tag:'#2U02QL99C',members:mode==='partial'?members.length+1:members.length},members}
 }
@@ -120,7 +120,7 @@ try{
  const a=await account('Compte tag invalide','#ABC123');
  await expectCode(a,'register','#ABC123','invalid_tag');assert.equal(await own(a),null);
  await expectCode(a,'correct_tag','#2PYLQG','accepted');assert.equal(await member(a),true);assert.equal((await own(a)).player_tag,'#2PYLQG');
- const metadata=await request('/auth/v1/user',config.ANON_KEY,{token:a.token});assert.equal(metadata.data.user_metadata.player_tag,'#2PYLQG');
+ const metadata=await request('/auth/v1/user',config.ANON_KEY,{token:a.token});assert.equal(metadata.data.user_metadata.player_tag,'#2PYLQG');assert.equal(metadata.data.user_metadata.nickname,a.nickname);
  await expectCode(a,'correct_tag','#2PYLQC','identity_locked');
  const b=await account('Compte en attente','#PYLQRR');await expectCode(b,'register','#PYLQRR','pending');const old=await own(b);assert.equal(old.player_tag,'#PYLQRR');
  await expectCode(b,'correct_tag','#INVALID','invalid_tag');assert.deepEqual(await own(b),old);
@@ -135,12 +135,17 @@ try{
  const refused=await account('Compte refusé','#PYLQRY');psql('-c',"insert into public.chat_access_requests(user_id,nickname,player_tag,status,manual_override) values ('"+refused.id+"','Refus fictif','#PYLQRY','refused',true)");await expectCode(refused,'correct_tag','#2PYLQJ','manual_review');
  const manual=await account('Compte manuel','#PYLQRJ');psql('-c',"insert into public.chat_access_requests(user_id,nickname,player_tag,status,manual_override) values ('"+manual.id+"','Manuel fictif','#PYLQRJ','pending',true)");await expectCode(manual,'correct_tag','#2PYLQJ','manual_review');
  const verified=await account('Compte vérifié','#BAD');psql('-c',"insert into public.chat_verified_names(user_id,nickname) values ('"+verified.id+"','Vhagar')");await expectCode(verified,'correct_tag','#2PYLQJ','identity_locked');
+ const history=await account('Historique bloqué','#PYLQRY');psql('-c',"insert into public.chat_access_requests(user_id,nickname,player_tag,status) values ('"+history.id+"','Historique fictif','#PYLQRY','pending')");const hr=await own(history);
+ const reconciliationArgs=(acc,row,name)=>({p_user:acc.id,p_action:'reconcile',p_tag:row.player_tag,p_nickname:acc.nickname,p_official_name:name,p_in_clan:true,p_metadata_tag:null,p_expected_tag:row.player_tag,p_expected_status:row.status,p_expected_updated:row.updated_at,p_expected_left:row.left_at});
+ const historyResult=await request('/rest/v1/rpc/clan_membership_apply_guarded',config.SERVICE_ROLE_KEY,{method:'POST',body:reconciliationArgs(history,hr,'Nom refusé')});assert(historyResult.ok&&historyResult.data==='tag_refused');assert.equal(await member(history),false);
+ const auto=await account('Ancien nom déclaré','#PYLQRV');await expectCode(auto,'register','#PYLQRV','pending');const ar=await own(auto);const autoResult=await request('/rest/v1/rpc/clan_membership_apply_guarded',config.SERVICE_ROLE_KEY,{method:'POST',body:reconciliationArgs(auto,ar,'Nom officiel fictif')});assert(autoResult.ok&&autoResult.data==='activated');assert.equal(await member(auto),true);const official=await request('/rest/v1/chat_access_requests?select=nickname&user_id=eq.'+auto.id,config.ANON_KEY,{token:auto.token});assert.equal(official.data[0].nickname,'Nom officiel fictif');
  const blocked=await account('Compte tag refusé','#BAD');await expectCode(blocked,'correct_tag','#PYLQRY','tag_refused');assert.equal(await own(blocked),null);
  const unseen=await request('/rest/v1/chat_access_requests?select=user_id&user_id=eq.'+a.id,config.ANON_KEY,{token:dup.token});assert(unseen.ok&&unseen.data.length===0,'other request leaked');
  const c1=await account('Course un','#BAD'),c2=await account('Course deux','#BAD');const race=await Promise.all([edgeCall(c1.token,{action:'correct_tag',playerTag:'#2PYLQJ'}),edgeCall(c2.token,{action:'correct_tag',playerTag:'#2PYLQJ'})]);assert.deepEqual(race.map(r=>r.status).sort(),['accepted','tag_already_used']);assert.notEqual(await member(c1),await member(c2));
  const broken=await account('Compte source','#BAD');
  liveMode='partial';fallbackMode='stale';await expectCode(broken,'correct_tag','#2PYLQY','roster_unavailable');assert.equal(await own(broken),null);
  liveMode='mismatch';fallbackMode='down';await expectCode(broken,'correct_tag','#2PYLQY','roster_unavailable');
+ liveMode='future';fallbackMode='stale';await expectCode(broken,'correct_tag','#2PYLQY','roster_unavailable');const staleSweep=await edgeCall(config.SERVICE_ROLE_KEY,{action:'reconcile'});assert.equal(staleSweep.status,'roster_unavailable');assert.equal(await member(a),true);assert.equal(await member(b),true);
  liveMode='timeout';fallbackMode='fresh';await expectCode(broken,'correct_tag','#2PYLQY','accepted');assert.equal(await member(broken),true);
  liveMode='fresh';fallbackMode='fresh';
  assert.equal((await edgeCall(config.ANON_KEY,{action:'correct_tag',playerTag:'#2PYLQR'})).http,401);
@@ -151,7 +156,7 @@ try{
  for(const [engineName,engine,tag,width] of [['chromium',chromium,'#2PYLQR',1440],['webkit',webkit,'#2PYLQV',390]]){
   const u=await account('Joueur recette '+engineName,'#ABC123'),browser=await engine.launch({headless:true});browsers.push(browser);
   const context=await browser.newContext({viewport:{width,height:844},serviceWorkers:'block'});contexts.push(context);
-  let signupCalls=0,correctionCalls=0;
+  let signupCalls=0,correctionCalls=0,holdCorrection=null;
   await context.route('**/*',async route=>{
    const url=new URL(route.request().url()),req=route.request();
    if(url.origin===api.origin&&url.pathname==='/functions/v1/clan-membership'){
@@ -160,6 +165,7 @@ try{
     const token=(req.headers()['authorization']||'').replace(/^Bearer\s+/i,'');
     assert(token&&token!==config.SERVICE_ROLE_KEY,'Browser invocation used wrong key');
     const payload=JSON.stringify(input);const result=await localHttp('http://127.0.0.1:8788/','POST',{Authorization:'Bearer '+token,'Content-Type':'application/json','Content-Length':Buffer.byteLength(payload)},payload);
+    if(input.action==='correct_tag'&&holdCorrection){const held=holdCorrection;holdCorrection=null;held.started();await held.release;}
     return route.fulfill({status:result.status,headers:{'content-type':'application/json','access-control-allow-origin':'*'},body:result.raw});
    }
    if(url.origin===api.origin&&url.pathname==='/auth/v1/signup')signupCalls++;
@@ -179,7 +185,7 @@ try{
   await page.locator('#correctPlayerTag').fill(tag.toLowerCase());await expect(page.locator('#correctPlayerTag')).toHaveValue(tag.slice(1));await page.locator('#correctTagForm button').click();
   await expect(page.locator('#joinRequest')).toBeHidden({timeout:30000});await expect(page.locator('#room')).toBeVisible();assert.equal(await member(u),true);assert.equal((await own(u)).player_tag,tag);assert.equal(correctionCalls,1);assert.equal(signupCalls,0);await expect(page.locator('#nickname')).toHaveValue('Joueur fictif '+(listed.indexOf(tag)+1));await expect(page.locator('#saveNickname')).toBeHidden();
   await page.locator('.chat-banner a').click();if(await page.locator('#navToggle').isVisible())await page.locator('#navToggle').click();await page.locator('#siteNav a[href="./chat.html#inscription"]').click();await expect(page.locator('#room')).toBeVisible();await expect(page.locator('#correctTagForm')).toBeHidden();assert(await page.evaluate(()=>scrollY===0&&document.documentElement.scrollWidth<=innerWidth+1));await page.reload();await expect(page.locator('#room')).toBeVisible();
-  await page.locator('#logout').click();await expect(page.locator('#room')).toBeHidden();await expect(page.locator('#loginForm')).toBeVisible();await expect(page.locator('#correctTagForm')).toBeHidden();
+  await page.locator('#logout').click();await expect(page.locator('#room')).toBeHidden();await expect(page.locator('#signupForm')).toBeVisible();await expect(page.locator('#correctTagForm')).toBeHidden();await page.locator('.registration-member-link a').click();await expect(page.locator('#loginForm')).toBeVisible();
   report.checks.push({engineName,width,realLogin:true,actualCorrection:true,sameAccount:true,noSignup:true});
   if(engineName==='chromium'){
    const email='signup-'+randomUUID()+'@example.com',password=randomBytes(24).toString('hex'),nickname='Recette vrai formulaire';
@@ -193,6 +199,14 @@ try{
    await expect(page.locator('#room')).toBeVisible({timeout:30000});await expect(page.locator('#correctTagForm')).toBeVisible();await expect(page.locator('#nickname')).toHaveValue(nickname);await expect(page.locator('#joinRequestStatus')).toContainText('liste synchronisée');
    await page.locator('#correctPlayerTag').fill('#2PYLQ2');await page.locator('#correctTagForm button').click();await expect(page.locator('#joinRequest')).toBeHidden({timeout:30000});await expect(page.locator('#room')).toBeVisible();
    const signed=await request('/auth/v1/token?grant_type=password',config.ANON_KEY,{method:'POST',body:{email,password}});assert(signed.ok);const same={id:created.id,token:signed.data.access_token};assert.equal(await member(same),true);assert.equal((await own(same)).player_tag,'#2PYLQ2');assert.equal(signupCalls,1);report.checks.push({actualSignup:true,confirmedSameAccount:true,pendingThenAccepted:true});
+   // A delayed response belongs only to the account that submitted it. Sign out and sign in to a distinct account before delivering it.
+   await page.locator('#logout').click();await expect(page.locator('#loginForm')).toBeVisible();
+   const late=await account('Ancien compte retardé','#BAD'),other=await account('Nouveau compte distinct','#BAD');
+   const login=async who=>{await page.locator('#email').fill(who.email);await page.locator('#password').fill(who.password);await page.locator('#loginForm button:not([type])').first().click();await expect(page.locator('#room')).toBeVisible({timeout:30000});await expect(page.locator('#correctTagForm')).toBeVisible();};
+   await login(late);let started,release;const begun=new Promise(r=>started=r),released=new Promise(r=>release=r);holdCorrection={started,release:released};
+   await page.locator('#correctPlayerTag').fill('#2PYLQ8');await page.locator('#correctTagForm button').click();await Promise.race([begun,new Promise((_,reject)=>setTimeout(()=>reject(Error('Held response never arrived')),30000).unref())]);
+   await page.locator('#logout').click();await expect(page.locator('#loginForm')).toBeVisible();await login(other);const delayed=page.waitForResponse(r=>r.url().includes('/functions/v1/clan-membership')&&r.request().method()==='POST'&&r.request().postDataJSON().action==='correct_tag');release();await delayed;
+   await expect(page.locator('#nickname')).toHaveValue(other.nickname);await expect(page.locator('#joinRequestStatus')).toContainText('invalide');assert.equal(await member(other),false);assert.equal(await own(other),null);assert.equal(await member(late),true);report.checks.push({lateResponseNoCrossAccount:true});
   }
   await context.close();await browser.close();
  }

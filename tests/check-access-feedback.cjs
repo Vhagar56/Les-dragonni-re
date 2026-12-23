@@ -12,6 +12,10 @@ const asError=code=>({context:{clone(){return this},async json(){return {status:
   ['invalid_nickname',false,/pseudo enregistré/],
   ['invalid_tag',false,/tag joueur enregistré/],
   ['manual_review',false,/décision manuelle/],
+  ['banned',false,/suspendu/],
+  ['identity_locked',false,/déjà vérifiée/],
+  ['correction_not_allowed',false,/pas autorisée/],
+  ['request_changed',false,/a changé/],
   ['tag_refused',false,/refus/],
   ['tag_already_used',false,/déjà associé/],
   ['roster_unavailable',true,/liste officielle/],
@@ -25,6 +29,8 @@ const asError=code=>({context:{clone(){return this},async json(){return {status:
   const r=await check(null,error);assert.equal(r.state,'unavailable');assert.equal(r.retry,true);
  }
  assert.match(html,/!membership.error&&!b.error&&b.data!==true&&membership.data!==true/);
- assert.match(html,/if\(!user\|\|user.id!==uid\)return;renderJoinFeedback/);
+ assert.match(html,/if\(!user\|\|user.id!==uid\|\|epoch!==accountViewEpoch\)return;renderJoinFeedback/);
+ assert.match(html,/session\.user\?\.id!==uid\|\|user\?\.id!==uid\|\|epoch!==accountViewEpoch/);
+ assert.match(html,/Authorization:'Bearer '\+session\.access_token/);
  console.log('15 scénarios diagnostic accès OK : aucun accès accordé sur erreur, aucun détail serveur exposé');
 })().catch(e=>{console.error(e);process.exit(1)});

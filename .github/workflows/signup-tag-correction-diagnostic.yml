@@ -20,10 +20,13 @@ jobs:
         with:
           deno-version: v2.4.5
       - name: Static controls
-        run: node tests/check-clan-membership.cjs
+        run: |
+          node tests/check-clan-membership.cjs
+          node tests/check-access-feedback.cjs
+          node tests/check-member-dashboard.cjs
       - name: Install browser tests
         run: |
-          npm install --no-save --package-lock=false playwright@1.58.2
+          npm install --no-save --package-lock=false playwright@1.58.2 @playwright/test@1.58.2 http-server@14.1.1
           npx playwright install --with-deps chromium webkit
       - name: Start disposable local Supabase - never link project
         run: |
@@ -38,6 +41,14 @@ jobs:
           TEST_SITE_DIR: ${{ runner.temp }}/member-v6-site
           TEST_COMMIT: ${{ github.sha }}
         run: node tests/signup-tag-real-isolated.mjs
+      - name: Regression ciblée inscription et tchat V5 (source isolée)
+        run: |
+          printf '%s' '{"url":"http://127.0.0.1:8000","publishableKey":"test-key","widgetSnapshot":true}' > chat-config.json
+          mkdir -p rest/v1
+          printf '%s' '[]' > rest/v1/clan_gallery
+          ./node_modules/.bin/http-server . -a 127.0.0.1 -p 8000 -c-1 > /tmp/tag-browser.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
+          npx playwright test tests/browser.spec.cjs --browser=chromium --grep 'Inscription|Chat :|Tchat' --workers=1 --reporter=line
       - uses: actions/upload-artifact@v4
         if: always()
         with:

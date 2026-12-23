@@ -28,7 +28,8 @@ begin
  if p_action='reconcile' then
    if not has_existing or existing.status not in ('pending','accepted') or p_tag is distinct from existing.player_tag then return 'request_changed'; end if;
    if p_in_clan then
-     update public.chat_access_requests set status='accepted',left_at=null,verified_at=now_at,updated_at=now_at where user_id=p_user;
+     if exists(select 1 from public.chat_access_requests where player_tag=p_tag and status='refused') then return 'tag_refused'; end if;
+     update public.chat_access_requests set status='accepted',nickname=case when p_official_name is not null and char_length(btrim(p_official_name)) between 2 and 24 then btrim(p_official_name) else existing.nickname end,left_at=null,verified_at=now_at,updated_at=now_at where user_id=p_user;
      insert into public.chat_members(user_id) values(p_user) on conflict(user_id) do nothing;
      if p_official_name is not null and char_length(btrim(p_official_name)) between 2 and 24 then
        insert into public.chat_profiles(user_id,nickname) values(p_user,btrim(p_official_name)) on conflict do nothing;
