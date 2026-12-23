@@ -4,7 +4,7 @@
   'use strict';
   const MINUTE=60000,OBJECT=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
   const stamp=v=>typeof v==='string'?Date.parse(v):NaN;
-  function createReader({fetcher,now=()=>Date.now(),timeout=2000}){
+  function createReader({fetcher,now=()=>Date.now(),timeout=2000,edge=false}){
     let configPromise,fastExpected=false,previousFull=null,fullReadAt=0,pendingFull=null;
     const validDate=(v)=>Number.isFinite(stamp(v))&&stamp(v)<=now()+2*MINUTE;
     const validMembers=m=>OBJECT(m)&&OBJECT(m.clan)&&Array.isArray(m.members)&&validDate(m.updatedAt);
@@ -24,6 +24,8 @@
       return configPromise;
     }
     async function remote(column){
+      if(edge){fastExpected=true;const snapshot=await json('./api/clan-live/'+column);if(!OBJECT(snapshot)||!validDate(snapshot.updated_at)||!OBJECT(snapshot.payload))throw Error('Cache public invalide');return snapshot.payload;}
+
       const c=await config();if(!c)throw Error('Canal direct non configuré');const rows=await json(c.url+'/rest/v1/clan_public_live?id=eq.clan&select='+column,{headers:{apikey:c.publishableKey,Accept:'application/json'}});
       if(!Array.isArray(rows)||rows.length!==1)throw Error('Relevé direct absent');
       return rows[0][column];
@@ -86,5 +88,5 @@
     return {read,loadFull,compose};
   }
   if(typeof module!=='undefined'&&module.exports){module.exports={createReader};return}
-  root.DragonLive=createReader({fetcher:(...args)=>root.fetch(...args)});
+  root.DragonLive=createReader({fetcher:(...args)=>root.fetch(...args),edge:true});
 })(typeof window==='undefined'?globalThis:window);
