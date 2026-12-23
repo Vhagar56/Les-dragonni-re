@@ -1943,6 +1943,22 @@
         "destruction": 100,
         "defender": "#R88822V9Y",
         "netStars": 3
+      },
+      "31": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 0,
+        "destruction": 33,
+        "defender": "#R9R98QJ2R",
+        "netStars": 0
+      },
+      "32": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 0,
+        "destruction": 46,
+        "defender": "#R0LP0C2CL",
+        "netStars": 0
       }
     }
   }
