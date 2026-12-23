@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T10:45:26.890523+00:00",
+  "updatedAt": "2026-12-23T11:39:31.658131+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -23,30 +23,30 @@
       "donationsReceived": 0,
       "weeklyProgress": -105,
       "warStats": {
-        "attacks": 6,
-        "stars": 18,
-        "triples": 6,
-        "destruction": 600,
-        "netStars": 16,
+        "attacks": 7,
+        "stars": 21,
+        "triples": 7,
+        "destruction": 700,
+        "netStars": 19,
         "averageStars": 3.0,
         "averageDestruction": 100.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
+          "attacks": 3,
+          "stars": 9,
+          "netStars": 9,
+          "triples": 3,
+          "destruction": 300,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 6,
-          "stars": 18,
-          "netStars": 16,
-          "triples": 6,
-          "destruction": 600,
+          "attacks": 7,
+          "stars": 21,
+          "netStars": 19,
+          "triples": 7,
+          "destruction": 700,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
@@ -138,7 +138,7 @@
       "tag": "#GCU0LJ8VR",
       "name": "LIEUTNANT IAP",
       "role": "admin",
-      "expLevel": 94,
+      "expLevel": 95,
       "trophies": 0,
       "builderBaseTrophies": 1067,
       "townHallLevel": 14,
@@ -571,32 +571,32 @@
       "donationsReceived": 430,
       "weeklyProgress": 121,
       "warStats": {
-        "attacks": 10,
-        "stars": 26,
+        "attacks": 11,
+        "stars": 28,
         "triples": 8,
-        "destruction": 920,
-        "netStars": 25,
-        "averageStars": 2.6,
-        "averageDestruction": 92.0
+        "destruction": 996,
+        "netStars": 27,
+        "averageStars": 2.55,
+        "averageDestruction": 90.55
       },
       "warPeriods": {
         "week": {
-          "attacks": 6,
-          "stars": 17,
-          "netStars": 16,
+          "attacks": 7,
+          "stars": 19,
+          "netStars": 18,
           "triples": 5,
-          "destruction": 593,
-          "averageStars": 2.83,
-          "averageDestruction": 98.83
+          "destruction": 669,
+          "averageStars": 2.71,
+          "averageDestruction": 95.57
         },
         "month": {
-          "attacks": 10,
-          "stars": 26,
-          "netStars": 25,
+          "attacks": 11,
+          "stars": 28,
+          "netStars": 27,
           "triples": 8,
-          "destruction": 920,
-          "averageStars": 2.6,
-          "averageDestruction": 92.0
+          "destruction": 996,
+          "averageStars": 2.55,
+          "averageDestruction": 90.55
         }
       }
     },
@@ -670,7 +670,7 @@
       "role": "admin",
       "expLevel": 74,
       "trophies": 268,
-      "builderBaseTrophies": 1870,
+      "builderBaseTrophies": 1861,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
@@ -949,40 +949,40 @@
       "tag": "#R8QUPYQUR",
       "name": "Kiillyy",
       "role": "admin",
-      "expLevel": 46,
+      "expLevel": 47,
       "trophies": 183,
-      "builderBaseTrophies": 0,
+      "builderBaseTrophies": 164,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 207,
       "weeklyProgress": 173,
       "warStats": {
-        "attacks": 8,
-        "stars": 20,
+        "attacks": 9,
+        "stars": 22,
         "triples": 6,
-        "destruction": 691,
-        "netStars": 16,
-        "averageStars": 2.5,
-        "averageDestruction": 86.38
+        "destruction": 768,
+        "netStars": 18,
+        "averageStars": 2.44,
+        "averageDestruction": 85.33
       },
       "warPeriods": {
         "week": {
-          "attacks": 6,
-          "stars": 14,
-          "netStars": 10,
+          "attacks": 7,
+          "stars": 16,
+          "netStars": 12,
           "triples": 4,
-          "destruction": 491,
-          "averageStars": 2.33,
-          "averageDestruction": 81.83
+          "destruction": 568,
+          "averageStars": 2.29,
+          "averageDestruction": 81.14
         },
         "month": {
-          "attacks": 8,
-          "stars": 20,
-          "netStars": 16,
+          "attacks": 9,
+          "stars": 22,
+          "netStars": 18,
           "triples": 6,
-          "destruction": 691,
-          "averageStars": 2.5,
-          "averageDestruction": 86.38
+          "destruction": 768,
+          "averageStars": 2.44,
+          "averageDestruction": 85.33
         }
       }
     },
@@ -1427,22 +1427,22 @@
       "name": "Dragonnière",
       "tag": "#2U02QL99C",
       "clanLevel": 7,
-      "stars": 20,
-      "destructionPercentage": 22.2,
-      "attacks": 7,
+      "stars": 27,
+      "destructionPercentage": 30.633333,
+      "attacks": 10,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
     },
     "opponent": {
       "name": "Green Hornet",
       "tag": "#Q2JP02UQ",
       "clanLevel": 13,
-      "stars": 22,
-      "destructionPercentage": 26.533333,
-      "attacks": 8,
+      "stars": 31,
+      "destructionPercentage": 38.666668,
+      "attacks": 12,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
     }
   },
-  "warUpdatedAt": "2026-12-23T10:45:26.890523+00:00",
+  "warUpdatedAt": "2026-12-23T11:39:31.658131+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2485,7 +2485,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-23T10:45:26.890523+00:00",
+  "warLogUpdatedAt": "2026-12-23T11:39:31.658131+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
