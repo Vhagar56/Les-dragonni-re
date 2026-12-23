@@ -1879,6 +1879,38 @@
         "destruction": 66,
         "defender": "#GUJ9QGPU8",
         "netStars": 2
+      },
+      "18": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QJGRJ09YV",
+        "netStars": 3
+      },
+      "21": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 2,
+        "destruction": 77,
+        "defender": "#GVR9PVQ08",
+        "netStars": 2
+      },
+      "15": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RPCPR9PPG",
+        "netStars": 3
+      },
+      "19": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 2,
+        "destruction": 76,
+        "defender": "#GU0PRYVJ0",
+        "netStars": 2
       }
     }
   }
