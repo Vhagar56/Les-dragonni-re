@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-23T16:29:48.358908+00:00",
+  "updatedAt": "2026-12-23T17:29:04.505520+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 43,
-    "clanPoints": 34600,
+    "members": 44,
+    "clanPoints": 35900,
     "warWins": 34,
     "warLosses": 6,
     "warTies": 3
@@ -17,7 +17,7 @@
       "role": "admin",
       "expLevel": 177,
       "trophies": 367,
-      "builderBaseTrophies": 2780,
+      "builderBaseTrophies": 2779,
       "townHallLevel": 15,
       "donations": 2,
       "donationsReceived": 0,
@@ -227,6 +227,18 @@
           "averageDestruction": 94.0
         }
       }
+    },
+    {
+      "tag": "#G2YPLJRR0",
+      "name": "islark",
+      "role": "member",
+      "expLevel": 148,
+      "trophies": 235,
+      "builderBaseTrophies": 1330,
+      "townHallLevel": 14,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": 21
     },
     {
       "tag": "#RPQYPQ220",
@@ -492,7 +504,7 @@
       "role": "admin",
       "expLevel": 100,
       "trophies": 40,
-      "builderBaseTrophies": 2478,
+      "builderBaseTrophies": 2472,
       "townHallLevel": 12,
       "donations": 576,
       "donationsReceived": 668,
@@ -911,7 +923,7 @@
       "role": "admin",
       "expLevel": 71,
       "trophies": 269,
-      "builderBaseTrophies": 2164,
+      "builderBaseTrophies": 2170,
       "townHallLevel": 10,
       "donations": 104,
       "donationsReceived": 31,
@@ -1068,7 +1080,7 @@
       "role": "admin",
       "expLevel": 39,
       "trophies": 214,
-      "builderBaseTrophies": 153,
+      "builderBaseTrophies": 156,
       "townHallLevel": 8,
       "donations": 26,
       "donationsReceived": 0,
