@@ -47,13 +47,14 @@ test('Inscription : aucun second formulaire ne redemande le tag',async({page})=>
  await page.route('**/chat-config.json',r=>r.fulfill({json:{url:'https://signup-auto.invalid',publishableKey:'test'}}));
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
  const user={id:'11111111-1111-4111-8111-111111111111',email_confirmed_at:new Date().toISOString(),user_metadata:{nickname:'Dragon Test',player_tag:'#2U02QL99C'}};
- export function createClient(){return {auth:{getUser:async()=>({data:{user}})},rpc:async name=>({data:name==='is_chat_member'?false:false,error:null}),functions:{invoke:async()=>({data:{status:'pending',message:'Demande enregistrée.'},error:null})},from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null,error:null}),then:resolve=>resolve({data:[],error:null})};return q}}}
+ export function createClient(){return {auth:{getUser:async()=>({data:{user}}),getSession:async()=>({data:{session:{user,access_token:'fixture-signup-token'}},error:null})},rpc:async name=>({data:name==='is_chat_member'?false:false,error:null}),functions:{invoke:async()=>({data:{status:'pending',message:'Demande enregistrée.'},error:null})},from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null,error:null}),then:resolve=>resolve({data:[],error:null})};return q}}}
  `}));
  await page.goto('http://127.0.0.1:8000/chat.html');
  await expect(page.locator('#joinRequest')).toBeVisible();
  await expect(page.locator('#playerTag')).toHaveCount(0);
  await expect(page.locator('#joinNickname')).toHaveCount(0);
  await expect(page.locator('#retryTagCheck')).toBeVisible();
+ await expect(page.locator('#correctTagForm')).toBeVisible();
 });
 test('Inscription : le tag prérempli est vérifié automatiquement après confirmation e-mail',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -62,9 +63,9 @@ test('Inscription : le tag prérempli est vérifié automatiquement après confi
  let member=false, calls=0;
  const user={id:'11111111-1111-4111-8111-111111111111',email_confirmed_at:new Date().toISOString(),user_metadata:{nickname:'Dragon Test',player_tag:'#2U02QL99C'}};
  export function createClient(){return {
-  auth:{getUser:async()=>({data:{user}})},
+  auth:{getUser:async()=>({data:{user}}),getSession:async()=>({data:{session:{user,access_token:'fixture-signup-token'}},error:null})},
   rpc:async name=>({data:name==='is_chat_member'?member:false,error:null}),
-  functions:{invoke:async(name,args)=>{calls++;if(name!=='clan-membership'||args.body.action!=='register'||args.body.nickname!=='Dragon Test'||args.body.playerTag!=='#2U02QL99C')throw Error('données d’inscription incorrectes');member=true;return {data:{status:'accepted',message:'Tag reconnu ! Ton accès membre est activé.'},error:null}}},
+  functions:{invoke:async(name,args)=>{calls++;if(name!=='clan-membership'||args.body.action!=='register'||args.body.nickname!=='Dragon Test'||args.body.playerTag!=='#2U02QL99C'||args.headers.Authorization!=='Bearer fixture-signup-token')throw Error('données d’inscription incorrectes');member=true;return {data:{status:'accepted',message:'Tag reconnu ! Ton accès membre est activé.'},error:null}}},
   from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null,error:null}),then:resolve=>resolve({data:[],error:null})};return q}
  }}
  export const getCalls=()=>calls;
@@ -84,9 +85,9 @@ test('Inscription : un tag reconnu est vérifié automatiquement après confirma
  let member=false,calls=0;
  const user={id:'11111111-1111-4111-8111-111111111111',email_confirmed_at:new Date().toISOString(),user_metadata:{nickname:'Dragon Test',player_tag:'#2U02QL99C'}};
  export function createClient(){return {
-  auth:{getUser:async()=>({data:{user}})},
+  auth:{getUser:async()=>({data:{user}}),getSession:async()=>({data:{session:{user,access_token:'fixture-signup-token'}},error:null})},
   rpc:async name=>({data:name==='is_chat_member'?member:false,error:null}),
-  functions:{invoke:async(name,args)=>{calls++;if(name!=='clan-membership'||args.body.action!=='register'||args.body.nickname!=='Dragon Test'||args.body.playerTag!=='#2U02QL99C')throw Error('données d’inscription incorrectes');member=true;return {data:{status:'accepted',message:'Tag reconnu ! Ton accès membre est activé.'},error:null}}},
+  functions:{invoke:async(name,args)=>{calls++;if(name!=='clan-membership'||args.body.action!=='register'||args.body.nickname!=='Dragon Test'||args.body.playerTag!=='#2U02QL99C'||args.headers.Authorization!=='Bearer fixture-signup-token')throw Error('données d’inscription incorrectes');member=true;return {data:{status:'accepted',message:'Tag reconnu ! Ton accès membre est activé.'},error:null}}},
   from:()=>{const q={select:()=>q,eq:()=>q,order:()=>q,limit:()=>q,maybeSingle:async()=>({data:null,error:null}),then:resolve=>resolve({data:[],error:null})};return q}
  }}
  export const getCalls=()=>calls;
