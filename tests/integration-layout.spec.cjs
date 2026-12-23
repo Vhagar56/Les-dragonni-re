@@ -394,6 +394,8 @@ for(const [width,height] of [[320,740],[390,844],[1440,960]]){
   await expect(page.locator('#membres')).toBeHidden();
   await expect(page.locator('#recrutement')).toBeVisible();
   expect(await page.locator('#home-roster-link').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBeTruthy();
+  expect(await page.locator('#home-roster-count').evaluate(e=>getComputedStyle(e).fontSize===getComputedStyle(e.parentElement).fontSize)).toBeTruthy();
+  expect(await page.locator('#home-roster-link').evaluate(e=>e.clientHeight)).toBeLessThan(140);
   await page.locator('#home-roster-link').click();
   await expect(page).toHaveURL(/#membres$/);
   await expect(page.locator('#membres')).toBeVisible();
