@@ -3,11 +3,12 @@ import fs from 'node:fs';
 const engine=process.env.BROWSER||'chromium',browser=await ({chromium,firefox,webkit})[engine].launch({headless:true});
 const base='http://127.0.0.1:4173',results=[];
 const sdk=`const d=x=>new Promise(r=>setTimeout(()=>r(x),120));const rows=Array.from({length:30},(_,i)=>({id:i+1,author_id:i%2?'member':'other',body:'Message de recette '+i+' '+('texte '.repeat(i%4)),created_at:'2026-12-23T12:00:00Z'})).reverse();
-export function createClient(){window.__calls=[];const log=n=>window.__calls.push(n);return{auth:{getUser:()=>{log('auth');return d({data:{user:window.__mode==='visitor'?null:{id:'member',email_confirmed_at:'confirmed'}},error:null})},onAuthStateChange:()=>({})},rpc:n=>{log(n);return d({data:n==='is_chat_member'?window.__mode!=='blocked':n==='is_chat_banned'&&window.__mode==='banned',error:window.__mode==='error'&&n==='is_chat_member'?{message:'isolated test'}:null})},channel:()=>({on:()=>({subscribe:()=>({})})}),removeChannel:async()=>{},from:t=>({select:()=>{log(t);return t==='chat_messages'?{order:()=>({limit:()=>d({data:[...rows],error:null})})}:d({data:[],error:null})}})}}`;
+export function createClient(){window.__calls=[];window.__callTiming=[];const log=n=>{window.__calls.push(n);window.__callTiming.push({n,ms:performance.now()})};return{auth:{getUser:()=>{log('auth');return d({data:{user:window.__mode==='visitor'?null:{id:'member',email_confirmed_at:'confirmed'}},error:null})},onAuthStateChange:()=>({})},rpc:n=>{log(n);return d({data:n==='is_chat_member'?window.__mode!=='blocked':n==='is_chat_banned'&&window.__mode==='banned',error:window.__mode==='error'&&n==='is_chat_member'?{message:'isolated test'}:null})},channel:()=>({on:()=>({subscribe:()=>({})})}),removeChannel:async()=>{},from:t=>({select:()=>{log(t);return t==='chat_messages'?{order:()=>({limit:()=>d({data:[...rows],error:null})})}:d({data:[],error:null})}})}}`;
 const ensure=(value,message)=>{if(!value)throw Error(message)};
 try{
  for(const [width,height] of [[390,844],[1440,900]]){
   for(const mode of ['member','visitor','blocked','banned','error']){
+   for(let attempt=0;attempt<(engine==='webkit'&&width===390&&mode==='member'?3:1);attempt++){
    const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1});
    await page.addInitScript(mode=>{window.__mode=mode},mode);
    await page.route('**/*',route=>{
@@ -23,7 +24,7 @@ try{
     await page.locator('#dragon-chat-toggle').waitFor();
     await page.evaluate(()=>{
      window.__frames=[];
-     let start=performance.now(),readyCount=0;
+     let start=performance.now(),readyCount=0;window.__clickAt=null;document.addEventListener('click',e=>{if(e.target.closest('#dragon-chat-toggle'))window.__clickAt=performance.now()-start},{capture:true,once:true});
      function tick(){
       const panel=document.querySelector('#dragon-chat-panel'),frame=document.querySelector('#dragon-chat-frame'),loading=document.querySelector('#dragon-chat-loading');
       const doc=frame?.contentDocument,feed=doc?.querySelector('#messages'),send=doc?.querySelector('#send');
@@ -49,11 +50,13 @@ try{
       ensure(n===0&&!calls.includes('chat_messages'),'Private messages requested before authorization');
       ensure(!(await frame.locator('#send').isVisible()),'Composer shown to unauthorized account');
     }
-    const result={engine,width,mode,trial,readyMs,calls,n,panelDelta,scrollDelta:maxDelta('scroll'),composerDelta:maxDelta('send')};
+    const clickAt=await page.evaluate(()=>window.__clickAt);const child=await frame.locator('body').evaluate(()=>({callTiming:window.__callTiming,nav:performance.getEntriesByType('navigation').map(x=>({domInteractive:x.domInteractive,domContentLoadedEventEnd:x.domContentLoadedEventEnd,loadEventEnd:x.loadEventEnd,transferSize:x.transferSize}))}));
+    const result={engine,width,mode,attempt:attempt+1,trial,readyMs,clickAt,readyAfterClickMs:Math.round(r0.t-clickAt),child,calls,n,panelDelta,scrollDelta:maxDelta('scroll'),composerDelta:maxDelta('send')};
     results.push(result);console.log(JSON.stringify(result));
     await page.locator('#dragon-chat-close').click();ensure(await page.locator('#dragon-chat-panel').isHidden(),'Close failed');
    }
    await page.close();
+   }
   }
  }
 }finally{fs.mkdirSync('artifacts',{recursive:true});fs.writeFileSync('artifacts/chat-fluidite-'+engine+'.json',JSON.stringify(results,null,2));await browser.close();}
