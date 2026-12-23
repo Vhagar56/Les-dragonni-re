@@ -377,17 +377,25 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
 });
 
 for(const [width,height] of [[320,740],[390,844],[1440,960]]){
- test('V28 — effectif compact, rubrique guerriers et retour — '+width+' px',async({page,context})=>{
+ test('Effectif intégré au quartier général, rubrique guerriers et retour — '+width+' px',async({page,context},info)=>{
   await isolateSignup(context);
   await page.setViewportSize({width,height});
   await page.emulateMedia({reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:8000/#accueil');
-  await expect(page.locator('#home-roster-count')).toHaveText(roster.members.length+' guerriers synchronisés');
-  await expect(page.locator('#apercu-effectif')).toBeVisible();
+  await expect(page.locator('#home-quarter #home-roster-link #home-roster-count')).toHaveText(roster.members.length+' guerriers');
+  await expect(page.locator('main>section#apercu-effectif')).toHaveCount(0);
+  await expect(page.locator('#home-quarter #apercu-effectif')).toBeVisible();
+  await expect(page.locator('#home-quarter .portal-tile')).toHaveCount(4);
+  const leader=roster.members.find(m=>m.role==='leader'&&m.name);
+  await expect(page.locator('#recrutement #home-roster-leader')).toHaveText(leader?'Chef : '+leader.name:'Chef : —');
+  await expect(page.locator('#footer-clan-leader')).toHaveText(leader?'Chef : '+leader.name:'Chef : —');
+  await page.locator('#home-quarter').screenshot({path:info.outputPath('quartier-general-effectif-'+width+'.png')});
   await expect(page.locator('#membres')).toBeHidden();
   await expect(page.locator('#recrutement')).toBeVisible();
-  expect(await page.locator('#apercu-effectif').evaluate(e=>e.clientHeight)).toBeLessThan(260);
+  expect(await page.locator('#home-roster-link').evaluate(e=>e.scrollWidth<=e.clientWidth+1)).toBeTruthy();
+  expect(await page.locator('#home-roster-count').evaluate(e=>getComputedStyle(e).fontSize===getComputedStyle(e.parentElement).fontSize)).toBeTruthy();
+  expect(await page.locator('#home-roster-link').evaluate(e=>e.clientHeight)).toBeLessThan(140);
   await page.locator('#home-roster-link').click();
   await expect(page).toHaveURL(/#membres$/);
   await expect(page.locator('#membres')).toBeVisible();
@@ -402,7 +410,7 @@ for(const [width,height] of [[320,740],[390,844],[1440,960]]){
   await expect(page.locator('#playerDialog')).toBeVisible();
   await page.locator('#playerDialog form button').click();
   await page.locator('#membres .roster-back a').click();
-  await expect(page).toHaveURL(/#apercu-effectif$/);
+  await expect(page).toHaveURL(/#home-quarter$/);
   await expect(page.locator('#membres')).toBeHidden();
   await expect(page.locator('#accueil')).toBeVisible();
   await page.goBack();
@@ -420,6 +428,40 @@ for(const [width,height] of [[320,740],[390,844],[1440,960]]){
   expect(errors).toEqual([]);
  });
 }
+
+
+test('Quartier général : effectif et chef actualisés automatiquement, sans données inventées',async({page,context})=>{
+ test.setTimeout(60000);
+ await isolateSignup(context);
+ await page.setViewportSize({width:390,height:844});
+ const fixture=structuredClone(roster);
+ const initialLeader=fixture.members.find(m=>m.role==='leader'&&m.name);
+ const nextLeader=fixture.members.find(m=>m.role!=='leader'&&m.name);
+ const removed=fixture.members.find(m=>m!==nextLeader&&m!==initialLeader);
+ let unavailable=false;
+ await page.route('**/data/members.json*',r=>unavailable?r.fulfill({status:503,body:'Indisponible en recette'}):r.fulfill({json:fixture}));
+ await page.clock.install({time:new Date(fixture.updatedAt)});
+ await page.goto('http://127.0.0.1:8000/#home-quarter');
+ const count=page.locator('#home-roster-count'),leader=page.locator('#home-roster-leader');
+ await expect(count).toHaveText(fixture.members.length+' guerriers');
+ await expect(leader).toHaveText(initialLeader?'Chef : '+initialLeader.name:'Chef : —');
+ if(initialLeader)initialLeader.role='member';
+ nextLeader.role='leader';
+ fixture.members=fixture.members.filter(m=>m!==removed);
+ fixture.clan.members=fixture.members.length;
+ await page.clock.fastForward(300001);
+ await expect(count).toHaveText(fixture.members.length+' guerriers');
+ await expect(leader).toHaveText('Chef : '+nextLeader.name);
+ await expect(page.locator('#footer-clan-leader')).toHaveText('Chef : '+nextLeader.name);
+ unavailable=true;
+ await page.clock.fastForward(300001);
+ await expect(count).toHaveText('Effectif indisponible');
+ await expect(leader).toHaveText('Chef : —');
+ unavailable=false;
+ await page.clock.fastForward(300001);
+ await expect(count).toHaveText(fixture.members.length+' guerriers');
+ await expect(leader).toHaveText('Chef : '+nextLeader.name);
+});
 
 test('V28 — accès direct et rechargement de la rubrique en lecture audio bloquée',async({page,context})=>{
  await isolateSignup(context);

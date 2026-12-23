@@ -67,3 +67,11 @@ console.log('Tableau de guerre : statut confirmé, fraîcheur, échéance et sup
 
 assert(home.includes('<h2 id="cc-war-title">Front de guerre</h2>'));
 console.log('Titre permanent Front de guerre : OK');
+
+assert(!html.includes('<section id="apercu-effectif"'));
+assert(!html.includes('NOTRE EFFECTIF'));
+assert.equal((html.match(/id="home-roster-link"/g)||[]).length,1);
+assert.equal((html.match(/id="home-roster-count"/g)||[]).length,1);
+assert(html.includes('class="portal-grid" id="apercu-effectif"'));
+assert(html.includes('<div class="roster-back"><a href="#home-quarter">'));
+console.log('Effectif intégré : accès unique, ancre historique conservée, retour quartier général OK');
