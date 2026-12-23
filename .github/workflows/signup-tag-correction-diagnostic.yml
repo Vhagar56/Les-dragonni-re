@@ -1,0 +1,50 @@
+name: Recette correction de tag - Auth SQL Edge isolés
+on:
+  push:
+    branches: ['diagnostic/signup-tag-correction-24dec']
+permissions:
+  contents: read
+jobs:
+  tag-real-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.78.1
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.4.5
+      - name: Static controls
+        run: node tests/check-clan-membership.cjs
+      - name: Install browser tests
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium webkit
+      - name: Start disposable local Supabase - never link project
+        run: |
+          mkdir -p "$RUNNER_TEMP/member-v6-supabase"
+          cd "$RUNNER_TEMP/member-v6-supabase"
+          supabase init
+          supabase start >start.log 2>&1 || { tail -60 start.log; exit 1; }
+          supabase status -o json >status.json
+      - name: Actual signup and secure same-account correction
+        env:
+          LOCAL_SUPABASE_STATUS: ${{ runner.temp }}/member-v6-supabase/status.json
+          TEST_SITE_DIR: ${{ runner.temp }}/member-v6-site
+          TEST_COMMIT: ${{ github.sha }}
+        run: node tests/signup-tag-real-isolated.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: signup-tag-correction-evidence
+          path: artifacts/tag-correction
+      - name: Stop and destroy local stack
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/member-v6-supabase"
+          supabase stop --no-backup >/dev/null 2>&1 || true
