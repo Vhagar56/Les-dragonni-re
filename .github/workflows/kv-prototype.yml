@@ -35,3 +35,15 @@ jobs:
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role;'
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f backend/kv-budget.sql
           psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f tests/check-kv-budget.sql
+      - name: Concurrent reservations at daily limit
+        run: |
+          set -eu
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c "insert into public.clan_kv_daily_budget values ((now() at time zone 'UTC')::date,440)"
+          mkdir -p /tmp/kv-results
+          for i in $(seq 1 20); do
+            (psql -h localhost -U postgres -v ON_ERROR_STOP=1 -Atq -c 'set role service_role; select public.reserve_clan_kv_write();' > "/tmp/kv-results/$i") &
+          done
+          wait
+          test "$(grep -hxc t /tmp/kv-results/* | awk '{s+=$1} END{print s}')" = 10
+          test "$(grep -hxc f /tmp/kv-results/* | awk '{s+=$1} END{print s}')" = 10
+          test "$(psql -h localhost -U postgres -Atq -c 'select attempts from public.clan_kv_daily_budget')" = 450
