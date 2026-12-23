@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T04:03:20.416701+00:00",
+  "updatedAt": "2026-12-23T05:03:56.258791+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -98,12 +98,12 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 145,
-      "trophies": 106,
+      "trophies": 114,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 479,
       "donationsReceived": 1032,
-      "weeklyProgress": 61,
+      "weeklyProgress": 69,
       "warStats": {
         "attacks": 10,
         "stars": 26,
@@ -356,12 +356,12 @@
       "name": "Soldier 3",
       "role": "admin",
       "expLevel": 80,
-      "trophies": 255,
+      "trophies": 270,
       "builderBaseTrophies": 1338,
       "townHallLevel": 11,
       "donations": 473,
       "donationsReceived": 1229,
-      "weeklyProgress": 255,
+      "weeklyProgress": 270,
       "warStats": {
         "attacks": 11,
         "stars": 26,
