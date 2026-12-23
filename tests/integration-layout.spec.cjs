@@ -281,10 +281,12 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
  await isolateSignup(context);
  await page.setViewportSize({width:390,height:844});
  const player=roster.members[0];
- const fixture={...structuredClone(roster),updatedAt:'2026-12-22T11:00:00Z',warUpdatedAt:'2026-12-22T11:00:00Z',warStatus:'available',monthlyHonors:{},
+ const fixture={...structuredClone(roster),updatedAt:'2026-12-22T11:55:00Z',warUpdatedAt:'2026-12-22T11:55:00Z',warStatus:'available',monthlyHonors:{},
   currentWar:{state:'inWar',teamSize:10,attacksPerMember:2,startTime:'20261222T010000.000Z',endTime:'20261223T010000.000Z',
    clan:{name:'Dragonnière',stars:23,destructionPercentage:91,attacks:16},opponent:{name:'Adversaire fictif',stars:20,destructionPercentage:88,attacks:15}}};
  const fakeWars={'20261210T010000.000Z':{state:'warEnded',summary:{endTime:'20261211T010000.000Z'},attacks:Object.fromEntries([1,2,3,4].map(i=>[i,{tag:player.tag,name:player.name,stars:3,netStars:2,destruction:100}]))}};
+ await page.route('**/api/clan-live/full',r=>r.fulfill({json:{updated_at:fixture.updatedAt,payload:{members:fixture,wars:fakeWars,progress:{}}}}));
+ await page.route('**/api/clan-live/war',r=>r.fulfill({status:503}));
  await page.route('**/data/members.json*',r=>r.fulfill({json:fixture}));
  await page.route('**/data/wars.json*',r=>r.fulfill({json:fakeWars}));
  await page.clock.setFixedTime(new Date('2026-12-22T12:00:00Z'));
@@ -365,12 +367,14 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
  // Un mois suivant sans titre ne remplace jamais le dernier champion élu.
  fixture.updatedAt='2027-02-02T11:00:00Z';
  fixture.monthlyHonors['2027-01']={month:'2027-01',status:'unawarded',finalizedAt:'2027-02-01T19:00:00Z',rows:[]};
+ await page.clock.setFixedTime(new Date('2027-02-02T12:00:00Z'));
  await page.reload();
  await expect(page.locator('#cc-spot-name')).toHaveText(player.name);
  await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-month','2026-12');
  const nextPlayer=roster.members[1];
  fixture.updatedAt='2027-03-02T11:00:00Z';
  fixture.monthlyHonors['2027-02']={...fixture.monthlyHonors['2026-12'],month:'2027-02',finalizedAt:'2027-03-01T19:00:00Z',rows:[{...fixture.monthlyHonors['2026-12'].rows[0],tag:nextPlayer.tag,name:nextPlayer.name}]};
+ await page.clock.setFixedTime(new Date('2027-03-02T12:00:00Z'));
  await page.reload();
  await expect(page.locator('#cc-spot-name')).toHaveText(nextPlayer.name);
  await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-month','2027-02');
@@ -626,3 +630,4 @@ test('V28 — cycle de vie du lecteur et retour depuis le cache de navigation',a
  await expect(toggle).toHaveAttribute('aria-pressed','false');
  expect(errors).toEqual([]);
 });
+

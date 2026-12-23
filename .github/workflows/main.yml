@@ -1,10 +1,20 @@
-
-name: Mise a jour du clan 
+name: Mise a jour du clan
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    # Each recovery of currentwar is five minutes apart in the planned schedule.
+    # No top-of-hour trigger; full sync every 15 min, including four backups/day.
+    - cron: "2,12,17,27,32,42,47,57 * * * *"
+    - cron: "7,22,37 * * * *"
+    - cron: "52 1-5,7-11,13-17,19-23 * * *"
+    - cron: "52 0,6,12,18 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Relevé complet, guerre uniquement, ou relevé complet + sauvegarde Git"
+        type: choice
+        options: [full, war, backup]
+        default: full
 
 concurrency:
   group: clan-sync-${{ github.ref }}
@@ -15,46 +25,50 @@ permissions:
 
 jobs:
   update-clan:
-    # La recette ne doit jamais pouvoir publier les données de production.
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
-
     steps:
-      - name: Recuperer le site
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: main
-
-      - name: Installer Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Vérifier le contrôle de publication
-        run: python -m unittest discover -s qa -p 'test_verify_published_clan.py'
-
-      - name: Utiliser le proxy Clash of Clans
+      - name: Déterminer le type de relevé
+        id: mode
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          REQUESTED: ${{ inputs.mode }}
         run: |
-          sed -i 's#https://api.clashofclans.com#https://cocproxy.royaleapi.dev#g' sync_clan.py
-
-      - name: Actualiser les membres
-        run: python sync_clan.py
+          mode=$(python sync_schedule.py "$SCHEDULE" "${REQUESTED:-full}")
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+      - name: Contrôler les protections et la publication
+        run: |
+          python -m unittest discover -s tests -p test_live_sync.py
+          python -m unittest discover -s tests -p test_sync_schedule.py
+          python -m unittest discover -s qa -p test_verify_published_clan.py
+      - name: Utiliser la passerelle Clash of Clans existante
+        run: sed -i 's#https://api.clashofclans.com#https://cocproxy.royaleapi.dev#g' sync_clan.py
+      - name: Actualiser les données publiques sans redéployer le site
         env:
           COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
           CLAN_TAG: ${{ secrets.CLAN_TAG }}
-
-      - name: Enregistrer les changements
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MODE: ${{ steps.mode.outputs.mode }}
+        run: python sync_live.py "$MODE"
+      - name: Sauvegarder les données dans Git (quatre fois par jour)
+        if: steps.mode.outputs.mode == 'backup'
         run: |
           git restore sync_clan.py
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/members.json data/wars.json data/progress.json
           if ! git diff --cached --quiet; then
-            git commit -m "Mise a jour des membres et performances"
+            git commit -m "Sauvegarde des données du clan"
             git pull --rebase origin main
             git push origin HEAD:main
           fi
-
-      - name: Vérifier la publication effective des données sur le site
+      - name: Vérifier la sauvegarde publique de secours
+        if: steps.mode.outputs.mode == 'backup'
         run: python qa/verify_published_clan.py data --base-url https://lesdragonniere.pages.dev --timeout 180

@@ -1,0 +1,106 @@
+name: Recette bascule privée V9
+on:
+  push:
+    branches: [diagnostic/v9-synchro-bascule-23dec]
+permissions:
+  contents: read
+jobs:
+  isolated-cutover:
+    if: github.ref == 'refs/heads/diagnostic/v9-synchro-bascule-23dec'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.78.1
+      - name: Confirm exact base, immutable public data and tchat
+        run: |
+          set -euo pipefail
+          base=0681eaef249bb33f344e1fc1245a29e3cc094f7f
+          test "$(git rev-parse HEAD^)" = "$base"
+          git diff --exit-code "$base" -- data chat.html sync_clan.py chat-config.json _headers .github/workflows/quality.yml
+          grep -F "if: github.ref == 'refs/heads/main'" .github/workflows/main.yml
+          if grep -Eq 'CF_KV_TOKEN|CLAN_KV_ENABLED|publish-confirmed-kv' sync_live.py .github/workflows/main.yml; then exit 1; fi
+      - name: Collector, schedule, rollback, original browser model
+        env:
+          CLAN_TAG: '#TEST'
+          COC_API_TOKEN: synthetic-test
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_live_sync.py
+          python -m unittest discover -s tests -p test_sync_schedule.py
+          python -m unittest discover -s qa -p test_verify_published_clan.py
+          node tests/check-site.cjs
+          node tests/check-honor-inbox.cjs
+          node tests/check-live-sync.cjs
+          node tests/check-kv-public-edge.mjs
+          node tests/check-kv-public-reader.mjs
+          node tests/check-kv-budget-adapter.mjs
+          node tests/check-pages-live-route.mjs
+          node tests/check-kv-ordered-writer.mjs
+          node tests/check-kv-ordered-worker-entry.mjs
+          node tests/check-kv-private-handler.mjs
+      - name: Exact pinned local Workerd and SQLite
+        run: |
+          npm ci --prefix tests/kv-cutover-runtime --ignore-scripts --no-audit --no-fund
+          node tests/kv-cutover-runtime/check-kv-ordered-workerd.mjs
+          node tests/kv-cutover-runtime/check-private-workerd.mjs
+      - name: Build exact Pages output and isolated browser
+        run: |
+          set -euo pipefail
+          sh build-pages.sh
+          cmp _routes.json dist/_routes.json
+          cmp data/members.json dist/data/members.json
+          cmp data/wars.json dist/data/wars.json
+          cmp data/progress.json dist/data/progress.json
+          cmp chat.html dist/chat.html
+          test -f dist/index.html
+          test ! -e dist/backend
+          test ! -e dist/test_support
+          test ! -e dist/.github
+          npm install --no-save --package-lock=false --no-audit --no-fund @playwright/test@1.66.1
+          npx playwright install --with-deps chromium
+          python -m http.server 8000 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/cutover-preview.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:8000/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          npx playwright test tests/sync-cutover-layout.spec.cjs --browser=chromium --workers=1 --reporter=line
+          npx playwright test tests/integration-layout.spec.cjs --grep 'Accueil : guerre active|Effectif intégré' --browser=chromium --workers=1 --reporter=line
+      - name: Start fresh local Supabase (never link any remote project)
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          command -v psql || { sudo apt-get update && sudo apt-get install -y postgresql-client; }
+          mkdir -p v9-cutover-supabase
+          cd v9-cutover-supabase
+          test ! -e supabase
+          supabase init
+          supabase start >start.log 2>&1 || { tail -60 start.log; exit 1; }
+          umask 077
+          supabase status -o json >status.json
+      - name: Real disposable RLS, SQL budget and private Workerd, original reader
+        env:
+          LOCAL_SUPABASE_STATUS: ${{ runner.temp }}/v9-cutover-supabase/status.json
+        run: node tests/kv-cutover-runtime/check-kv-real-backend.mjs
+      - name: Destroy local fixture
+        if: always()
+        working-directory: ${{ runner.temp }}
+        run: |
+          if [ -d v9-cutover-supabase/supabase ]; then
+            cd v9-cutover-supabase
+            rm -f status.json
+            supabase stop --no-backup
+          fi
