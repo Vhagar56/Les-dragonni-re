@@ -185,22 +185,24 @@ function renderRanking(list){
  const more=document.getElementById("cc-rank-more");more.hidden=sorted.length<=rankingLimit;more.textContent="Afficher les "+Math.min(12,Math.max(0,sorted.length-rankingLimit))+" suivants";document.getElementById("cc-rank-count").textContent=sorted.length+" joueur(s) classé(s)"+(sorted.length>rankingLimit?" · "+rankingLimit+" affichés":"");
 }
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let clanLoadSerial=0;
 async function loadClan(){
+ const seq=++clanLoadSerial;
  try{
-  const r=await fetch("./data/members.json?ts="+Date.now(),{cache:"no-store"});
-  if(!r.ok)throw new Error("Fichier de données introuvable");
-  const data=await r.json();allMembers=Array.isArray(data.members)?data.members.filter(m=>m&&typeof m==="object"):[];
+  const snapshot=await window.DragonLive.read();if(seq!==clanLoadSerial)return;
+  const data=snapshot.members;allMembers=Array.isArray(data.members)?data.members.filter(m=>m&&typeof m==="object"):[];
   document.getElementById("memberCount").textContent=data.clan?.members??allMembers.length;
   document.getElementById("clanPoints").textContent=data.clan?.clanPoints==null?"—":fmt(data.clan.clanPoints);
   document.getElementById("level").textContent=data.clan?.clanLevel??"—";
-  const updated=document.getElementById("updated"),stamp=Date.parse(data.updatedAt),age=Date.now()-stamp;updated.textContent=Number.isFinite(stamp)?"Données mises à jour : "+new Date(stamp).toLocaleString("fr-FR")+(age>90*60000?" · Actualisation en retard":""):"Date de synchronisation inconnue";updated.dataset.freshness=!Number.isFinite(stamp)||age>90*60000?"delayed":"current";
+  const updated=document.getElementById("updated"),stamp=Date.parse(data.updatedAt),age=Date.now()-stamp;updated.textContent=Number.isFinite(stamp)?"Données mises à jour : "+new Date(stamp).toLocaleString("fr-FR")+(age>(snapshot.live||snapshot.fastExpected?30:90)*60000?" · Actualisation en retard":"")+(snapshot.fastExpected&&!snapshot.live?" · Relevé de secours":""):"Date de synchronisation inconnue";updated.dataset.freshness=!Number.isFinite(stamp)||age>(snapshot.live||snapshot.fastExpected?30:90)*60000?"delayed":"current";
   document.getElementById("memberStatus").textContent=allMembers.length+" membre"+(allMembers.length===1?"":"s")+" synchronisé"+(allMembers.length===1?"":"s");
   const count=allMembers.length,leader=allMembers.find(m=>m.role==="leader"&&m.name);
   document.getElementById("home-roster-count").textContent=count+" guerrier"+(count===1?"":"s");
   for(const id of ["home-roster-leader","footer-clan-leader"])document.getElementById(id).textContent=leader?"Chef : "+leader.name:"Chef : —";
   const q=document.getElementById("search").value.toLowerCase();renderMembers(allMembers.filter(m=>String(m.name||"").toLowerCase().includes(q)));renderRanking(allMembers);
-  document.dispatchEvent(new CustomEvent("dragon-clan-data",{detail:data}));
+  document.dispatchEvent(new CustomEvent("dragon-clan-data",{detail:snapshot.live?{...data,__fastSync:true,__liveSnapshot:{wars:snapshot.wars,progress:snapshot.progress}}:snapshot.fastExpected?{...data,__fastSync:true}:data}));
  }catch(e){
+  if(seq!==clanLoadSerial)return;
   document.dispatchEvent(new Event("dragon-clan-error"));
   document.getElementById("updated").dataset.freshness="delayed";
   document.getElementById("updated").textContent="Données momentanément indisponibles.";
@@ -217,7 +219,7 @@ document.getElementById("period").addEventListener("change",()=>{rankingLimit=12
 document.getElementById("metric").addEventListener("change",()=>{rankingLimit=12;renderRanking(allMembers)});
 document.getElementById("cc-rank-more").addEventListener("click",()=>{const previous=rankingLimit;rankingLimit+=12;renderRanking(allMembers);document.querySelectorAll("#ranking [data-player]")[previous]?.focus()});
 
-</script><script src="./assets/commandement.js"></script><script>
+</script><script src="./assets/clan-live.js"></script><script src="./assets/commandement.js"></script><script>
 loadClan();
 setInterval(()=>{if(!document.hidden)loadClan()},300000);
 </script><script>

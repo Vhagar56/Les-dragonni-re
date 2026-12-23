@@ -7,7 +7,7 @@ for(const id of ['members','ranking','search','updated'])assert(ids.includes(id)
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
 assert(scripts.length>0);
 scripts.forEach((m,i)=>new vm.Script(m[1],{filename:'inline-'+i+'.js'}));
-assert(html.includes('./data/members.json'),'Source des données absente');
+assert(html.includes('./assets/clan-live.js')&&fs.readFileSync('assets/clan-live.js','utf8').includes('./data/members.json'),'Source et secours des données absents');
 assert(html.includes('prefers-reduced-motion'),'Préférence de mouvement absente');
 console.log('Structure, ancres et syntaxe JavaScript : OK');
 

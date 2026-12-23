@@ -8,8 +8,8 @@
     return m ? Date.parse(m[1]+'-'+m[2]+'-'+m[3]+'T'+m[4]+':'+m[5]+':'+m[6]+'Z') : NaN;
   };
   // Un état en direct exige un relevé de guerre officiel suffisamment récent et un horaire valide.
-  function warPresentation(war,status,observed,now=Date.now()){
-    if(status!=='available'||!Number.isFinite(observed)||observed>now+120000||now-observed>90*60000)return 'unconfirmed';
+  function warPresentation(war,status,observed,now=Date.now(),maxAge=90*60000){
+    if(status!=='available'||!Number.isFinite(observed)||observed>now+120000||now-observed>maxAge)return 'unconfirmed';
     const start=parseWarDate(war?.startTime),end=parseWarDate(war?.endTime);
     if(war?.state==='preparation'&&start>now)return 'upcoming';
     if(war?.state==='inWar'&&start<=now&&end>now)return 'live';
@@ -134,7 +134,7 @@
       set('cc-war-state',timing.state==='inWar'?'Résultat à confirmer':'Début à confirmer');
       t.textContent=timing.state==='inWar'?'Fin prévue atteinte · résultat officiel attendu.':'Horaire de début atteint · nouveau relevé attendu.';return;
     }
-    const presentation=warPresentation(data.currentWar,data.warStatus,Date.parse(data.warUpdatedAt||data.updatedAt));
+    const presentation=warPresentation(data.currentWar,data.warStatus,Date.parse(data.warUpdatedAt||data.updatedAt),Date.now(),data.__fastSync?15*60000:90*60000);
     const panel=$('cc-war-panel'),state=$('cc-war-state');
     panel.dataset.warPresentation=presentation;
     const label={upcoming:'À venir',live:'En live',unconfirmed:'À confirmer'}[presentation];
@@ -231,9 +231,10 @@
   }
   async function load(details){
     data=details;const seq=++serial;
+    if(details.__liveSnapshot){history=details.__liveSnapshot.progress;wars=details.__liveSnapshot.wars;}else{
     const stamp=Date.now();const [h,w]=await Promise.allSettled(['progress','wars'].map(f=>fetch('./data/'+f+'.json?ts='+stamp,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Indisponible');return r.json()})));
-    if(seq!==serial)return;history=h.status==='fulfilled'?h.value:null;wars=w.status==='fulfilled'?w.value:null;
-    set('cc-source','Relevé : '+new Date(data.updatedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris'})+' · '+(Date.now()-Date.parse(data.updatedAt)>5400000?'Données anciennes':'Source synchronisée')+(history&&wars?'':' · Historique partiellement indisponible'));
+    if(seq!==serial)return;history=h.status==='fulfilled'?h.value:null;wars=w.status==='fulfilled'?w.value:null;}
+    set('cc-source','Relevé : '+new Date(data.updatedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris'})+' · '+(Date.now()-Date.parse(data.updatedAt)>(data.__fastSync?30*60000:5400000)?'Données anciennes':'Source synchronisée')+(history&&wars?'':' · Historique partiellement indisponible'));
     renderWar();renderStats();renderPlayerList();
   }
   // V12: a single accessible statistics view, with stable links and keyboard navigation.

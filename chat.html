@@ -276,7 +276,7 @@ html.widget-mode[data-chat-state="blocked"] #room,html.widget-mode[data-chat-sta
 html.widget-mode[data-chat-state="empty"] #room{flex:0 0 auto!important}
 html.widget-mode[data-chat-state="empty"] #messages{display:none!important}
 @media(max-height:300px){html.widget-mode body #widgetLogin,html.widget-mode #chat-gate:not([hidden]){justify-content:flex-start;padding:12px 10px;gap:8px}html.widget-mode .chat-gate-mark{display:none}}
-</style><script type="module">
+</style><script src="./assets/clan-live.js"></script><script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
 const $=id=>document.getElementById(id);
 const widgetMode=new URLSearchParams(location.search).get('widget')==='1'&&window.parent!==window;
@@ -369,8 +369,7 @@ async function loadHonorInbox(allowed){
   if(error)throw error;
   const tag=identity?.user_id===uid&&identity.status==='accepted'&&Number.isFinite(Date.parse(identity.verified_at))?String(identity.player_tag||'').trim().replace(/^#/,'').toUpperCase():'';
   if(!tag){host.textContent='Les messages de distinction sont disponibles après vérification de ton tag joueur.';return;}
-  const response=await fetch('./data/members.json',{cache:'no-store'});if(!response.ok)throw Error('Relevé inaccessible');
-  const snapshot=await response.json();if(!user||user.id!==uid||honorInboxUser!==uid)return;
+  const snapshot=(await window.DragonLive.loadFull()).members;if(!user||user.id!==uid||honorInboxUser!==uid)return;
   const messages=Object.entries(snapshot.monthlyHonors||{}).filter(([month,a])=>/^\d{4}-\d{2}$/.test(month)&&a?.month===month&&a.status==='awarded'&&Array.isArray(a.rows)&&Number.isFinite(Date.parse(a.finalizedAt))&&Date.parse(a.finalizedAt)<=Date.now()&&a.rows.some(p=>p.rank===1&&String(p.tag||'').trim().replace(/^#/,'').toUpperCase()===tag)).sort((a,b)=>b[0].localeCompare(a[0]));
   host.replaceChildren();
   if(!messages.length){host.textContent='Aucun message personnel pour le moment.';return;}
