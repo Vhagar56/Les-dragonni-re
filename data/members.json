@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T15:30:02.215970+00:00",
+  "updatedAt": "2026-12-23T16:29:48.358908+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -193,7 +193,7 @@
       "role": "coLeader",
       "expLevel": 124,
       "trophies": 267,
-      "builderBaseTrophies": 2669,
+      "builderBaseTrophies": 2706,
       "townHallLevel": 13,
       "donations": 3968,
       "donationsReceived": 699,
@@ -560,6 +560,17 @@
       }
     },
     {
+      "tag": "#GLRRLJ2C0",
+      "name": "timeo",
+      "role": "member",
+      "expLevel": 83,
+      "trophies": 135,
+      "builderBaseTrophies": 1148,
+      "townHallLevel": 11,
+      "donations": 97,
+      "donationsReceived": 0
+    },
+    {
       "tag": "#GLQRU0JPV",
       "name": "Caraxès",
       "role": "admin",
@@ -599,17 +610,6 @@
           "averageDestruction": 90.55
         }
       }
-    },
-    {
-      "tag": "#GLRRLJ2C0",
-      "name": "timeo",
-      "role": "member",
-      "expLevel": 83,
-      "trophies": 107,
-      "builderBaseTrophies": 1148,
-      "townHallLevel": 11,
-      "donations": 97,
-      "donationsReceived": 0
     },
     {
       "tag": "#R8RGQJVPP",
@@ -909,7 +909,7 @@
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "admin",
-      "expLevel": 70,
+      "expLevel": 71,
       "trophies": 269,
       "builderBaseTrophies": 2164,
       "townHallLevel": 10,
