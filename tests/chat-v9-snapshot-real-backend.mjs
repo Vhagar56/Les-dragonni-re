@@ -115,7 +115,7 @@ try {
     "insert into public.chat_profiles(user_id,nickname) values ('" + alice.id + "','Membre Test A'),('" + bob.id + "','Membre Test B');" +
     "insert into public.chat_bans(user_id) values ('" + banned.id + "');");
   psql('-c', "insert into public.chat_verified_names(user_id,nickname) values ('"+bob.id+"','Soldier');"+
-      "insert into public.chat_messages(author_id,body,created_at) select case when n%2=0 then '"+bob.id+"'::uuid else '"+alice.id+"'::uuid end, 'Fictif recette '+n, now()-interval '2 hours'+n*interval '1 second' from generate_series(1,105)n;");
+      "insert into public.chat_messages(author_id,body,created_at) select case when n%2=0 then '"+bob.id+"'::uuid else '"+alice.id+"'::uuid end, 'Fictif recette '||n, now()-interval '2 hours'+n*interval '1 second' from generate_series(1,105)n;");
   report.checks.localAuth = '4 fictitious accounts, real password grants';
   const initial=await snapshot(alice);
   assert(initial.ok && initial.data.userId===alice.id && initial.data.member===true && initial.data.banned===false,'Member RPC failed');
