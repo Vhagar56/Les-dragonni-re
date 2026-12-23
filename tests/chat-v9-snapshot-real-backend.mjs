@@ -146,14 +146,47 @@ try {
   // package CDN. The server CSP independently restricts native WebSockets.
   // Avoid Playwright's WebSocket forwarding proxy during WebKit reloads;
   // passively observe actual native frames instead.
-  async function openClient(engine, viewport, user, label) {
+  async function openClient(engine, viewport, user, label, legacy=false) {
     const browser = await engine.launch({ headless: true });
     browsers.push(browser);
     const context = await browser.newContext({ viewport, serviceWorkers: 'block' });
     contexts.push(context);
-    const frames = [];
+    const frames = [], protocolEvents=[];
+    // Passive native message listener independent of Playwright's transport observer.
+    // The test uses only loopback sockets and fictitious messages. No raw frames,
+    // access tokens, join responses, or credentials are recorded.
+    await context.addInitScript(()=>{
+      window.__v9WsEvidence=[];
+      const Native=window.WebSocket;
+      window.WebSocket=new Proxy(Native,{construct(target,args,newTarget){
+        const socket=Reflect.construct(target,args,newTarget);
+        try{
+          const endpoint=new URL(String(args[0]),location.href);
+          if(endpoint.origin==='ws://127.0.0.1:54321'&&endpoint.pathname.startsWith('/realtime/v1/')){
+            const add=e=>{window.__v9WsEvidence.push(e);if(window.__v9WsEvidence.length>100)window.__v9WsEvidence.shift()};
+            socket.addEventListener('open',()=>add({event:'socket-open',at:Date.now()}));
+            socket.addEventListener('close',e=>add({event:'socket-close',code:e.code,at:Date.now()}));
+            socket.addEventListener('error',()=>add({event:'socket-error',at:Date.now()}));
+            socket.addEventListener('message',async e=>{
+              try{
+                const raw=typeof e.data==='string'?e.data:e.data instanceof Blob?await e.data.text():new TextDecoder().decode(e.data);
+                const value=JSON.parse(raw),payload=Array.isArray(value)?value[4]:value.payload;
+                const event=Array.isArray(value)?value[3]:value.event;
+                const record=event==='postgres_changes'?payload?.data?.record:null;
+                const body=typeof record?.body==='string'&&record.body.startsWith('V9 test ')?record.body:null;
+                add({event:typeof event==='string'?event:'unknown',hasRecord:!!record,body,at:Date.now()});
+              }catch{add({event:'unparsed-message',at:Date.now()})}
+            });
+          }
+        }catch{}
+        return socket;
+      }});
+    });
     await context.route('**/*', route => {
       const u = new URL(route.request().url());
+      if(legacy&&u.origin===origin&&u.pathname.endsWith('/chat-config.json')){
+        return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({url:api.origin,publishableKey:config.ANON_KEY,widgetSnapshot:false})});
+      }
       const allowed = u.origin === origin || u.origin === api.origin ||
         (u.origin === 'https://cdn.jsdelivr.net' && u.pathname.startsWith('/npm/') && route.request().method() === 'GET');
       return allowed ? route.continue() : route.abort('blockedbyclient');
@@ -187,11 +220,15 @@ try {
         return;
       }
       realtimeSockets++;
+      ws.on('close',()=>protocolEvents.push({event:'socket-close',at:Date.now()}));
+      ws.on('socketerror',()=>protocolEvents.push({event:'socket-error',at:Date.now()}));
       ws.on('framereceived', ({ payload: message }) => {
         try {
           const value = JSON.parse(message.toString());
           const payload = Array.isArray(value) ? value[4] : value.payload;
           const event = Array.isArray(value) ? value[3] : value.event;
+          protocolEvents.push({event:typeof event==='string'?event:'unknown',hasRecord:!!payload?.data?.record,at:Date.now()});
+          if(protocolEvents.length>100)protocolEvents.shift();
           if (event === 'postgres_changes' && typeof payload?.data?.record?.body === 'string') {
             frames.push({ body: payload.data.record.body, at: Date.now() });
           }
@@ -219,9 +256,9 @@ try {
     report.checks[label+' member dashboard has no conversation traffic']=true;
     // Test both real launch locations: desktop home and mobile member dashboard.
     if(viewport.width>650)verifyPolicy(await page.goto(origin + '/', { waitUntil: 'domcontentloaded' }));
-    const client = { page, frames, label, user, frame: page.frameLocator('#dragon-chat-frame'),
+    const client = { page, frames, protocolEvents, label, user, legacy, frame: page.frameLocator('#dragon-chat-frame'),
       apiRequests, verifyPolicy, assertIsolated: () => assert(!unexpectedSocket, 'Unexpected WebSocket origin'),
-      diagnostics: () => ({ pending: [...pending.values()], failedRequests: [...failedRequests] })
+      diagnostics: () => ({ pending: [...pending.values()], failedRequests: [...failedRequests], realtimeSockets, protocolEvents:[...protocolEvents] })
     };
     await openWidget(client);
     return client;
@@ -234,7 +271,8 @@ try {
     const dataCalls=client.apiRequests.slice(offset).filter(r=>r.widget&&(r.path.startsWith('/rest/v1/')||r.path==='/auth/v1/user'));
     const observedCalls=dataCalls.map(({path,method,atMs})=>({path,method,afterClickMs:atMs-started}));
     console.log(client.label+' initial network calls: '+JSON.stringify(observedCalls));
-    assert.deepEqual(dataCalls.map(r=>r.method+' '+r.path),['GET /auth/v1/user','POST /rest/v1/rpc/chat_widget_snapshot'], 'Expected only auth and secured snapshot before ready');
+    if(!client.legacy)assert.deepEqual(dataCalls.map(r=>r.method+' '+r.path),['GET /auth/v1/user','POST /rest/v1/rpc/chat_widget_snapshot'], 'Expected only auth and secured snapshot before ready');
+    else assert(!dataCalls.some(r=>r.path==='/rest/v1/rpc/chat_widget_snapshot'),'Legacy control unexpectedly used snapshot');
     const openedInMs=Date.now()-started;
     assert.equal(await client.frame.locator('#messages article').count(),100,'History cap in browser');
     const latest=client.frame.locator('#messages article').last();await expect(latest).toBeVisible();
@@ -254,30 +292,73 @@ try {
     await expect(message.locator('p')).toHaveText(body);
     await expect(message).toHaveAttribute('data-own', String(own));
   }
+  async function nativeEvents(client){
+    return client.frame.locator('body').evaluate(()=>window.__v9WsEvidence||[]).catch(()=>[]);
+  }
   async function exchange(sender, receiver, suffix) {
     const body = 'V9 test ' + suffix + ' ' + randomUUID().slice(0, 8);
     await sender.frame.locator('#body').fill(body);
     const start = Date.now();
-    await sender.frame.locator('#send button').click();
-    // Require an actual INSERT event on the receiver's WebSocket, not just
-    // "SUBSCRIBED" or the widget's independent 10-second polling mechanism.
-    await expect.poll(() => receiver.frames.some(f => f.body === body), { timeout: 20000 }).toBe(true);
-    await assertMessage(receiver, body, false);
-    await assertMessage(sender, body, true);
-    await expect(sender.frame.locator('#body')).toHaveValue('');
-    const dbRows = await rows(receiver.user);
-    assert(dbRows.ok && dbRows.data.filter(row => row.body === body && row.author_id === sender.user.id).length === 1,
-      'Missing or duplicate real Postgres row');
-    sender.assertIsolated();
-    receiver.assertIsolated();
-    report.messages.push({ from: sender.label, to: receiver.label, body,
-      websocketMs: receiver.frames.find(f => f.body === body).at - start, observedInUiMs: Date.now() - start, count: 1 });
-    return body;
+    let httpStatus=null, dbMatches=null, proof=null;
+    try{
+      const responsePromise=sender.page.waitForResponse(r=>new URL(r.url()).origin===api.origin&&new URL(r.url()).pathname==='/rest/v1/chat_messages'&&r.request().method()==='POST',{timeout:10000});
+      await sender.frame.locator('#send button').click();
+      const response=await responsePromise;
+      httpStatus=response.status();
+      assert(response.ok(),'Real message insert HTTP '+httpStatus);
+      const dbRows=await rows(receiver.user);
+      dbMatches=dbRows.ok?dbRows.data.filter(row=>row.body===body&&row.author_id===sender.user.id).length:null;
+      assert.equal(dbMatches,1,'Missing or duplicate real Postgres row authorized for receiver');
+      // Both observers verify actual native network frames, not polling or DOM.
+      await expect.poll(async()=>{
+        const playwrightFrame=receiver.frames.find(f=>f.body===body);
+        const nativeFrame=(await nativeEvents(receiver)).find(f=>f.event==='postgres_changes'&&f.body===body);
+        if(nativeFrame||playwrightFrame){proof={observer:nativeFrame&&playwrightFrame?'both':nativeFrame?'native':'playwright',at:(nativeFrame||playwrightFrame).at};return true}
+        return false;
+      },{timeout:20000}).toBe(true);
+      await assertMessage(receiver,body,false);
+      await assertMessage(sender,body,true);
+      await expect(sender.frame.locator('#body')).toHaveValue('');
+      sender.assertIsolated();
+      receiver.assertIsolated();
+      report.messages.push({from:sender.label,to:receiver.label,body,httpStatus,dbMatches,
+        websocketMs:proof.at-start,observer:proof.observer,observedInUiMs:Date.now()-start,count:1});
+      console.log('Exchange verified '+JSON.stringify(report.messages.at(-1)));
+      return body;
+    }catch(error){
+      const dbRows=await rows(receiver.user).catch(()=>null);
+      const diagnosis={sender:sender.label,receiver:receiver.label,httpStatus,dbMatches,
+        finalDbMatches:dbRows?.ok?dbRows.data.filter(row=>row.body===body&&row.author_id===sender.user.id).length:null,
+        senderUi:await sender.frame.locator('#messages article').filter({hasText:body}).count().catch(()=>null),
+        receiverUi:await receiver.frame.locator('#messages article').filter({hasText:body}).count().catch(()=>null),
+        senderNative:await nativeEvents(sender),receiverNative:await nativeEvents(receiver),
+        senderDiagnostics:sender.diagnostics(),receiverDiagnostics:receiver.diagnostics(),
+        senderCalls:sender.apiRequests.filter(r=>r.widget&&r.atMs>=start),
+        receiverCalls:receiver.apiRequests.filter(r=>r.widget&&r.atMs>=start)};
+      report.checks[sender.label+' exchange failure']=diagnosis;
+      console.error('Exchange diagnostics '+JSON.stringify(diagnosis));
+      throw error;
+    }
   }
   const desktop = await openClient(chromium, { width: 1440, height: 900 }, alice, 'Chromium desktop');
   const mobile = await openClient(webkit, { width: 390, height: 844 }, bob, 'WebKit mobile viewport');
-  const first = await exchange(desktop, mobile, 'A vers B');
-  const second = await exchange(mobile, desktop, 'B vers A');
+  let first,second;
+  try{
+    first=await exchange(desktop,mobile,'A vers B');
+    second=await exchange(mobile,desktop,'B vers A');
+  }catch(snapshotError){
+    // Control the same two entry points, fixture, browsers, and stack with
+    // the feature flag disabled. This does NOT convert a candidate fail to pass.
+    for(const c of contexts)await c.close().catch(()=>{});
+    try{
+      const legacyDesktop=await openClient(chromium,{width:1440,height:900},alice,'Legacy Chromium',true);
+      const legacyMobile=await openClient(webkit,{width:390,height:844},bob,'Legacy WebKit mobile viewport',true);
+      await exchange(legacyDesktop,legacyMobile,'legacy A vers B');
+      await exchange(legacyMobile,legacyDesktop,'legacy B vers A');
+      report.checks.legacyControl='passed';
+    }catch(e){report.checks.legacyControl='failed: '+e.name;console.error('Legacy control failed: '+e.message)}
+    throw snapshotError;
+  }
   await assertNoReadOrWrite(undefined, 'anonymous');
   await assertNoReadOrWrite(outsider, 'non-member');
   await assertNoReadOrWrite(banned, 'suspended member');
