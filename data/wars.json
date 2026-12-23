@@ -1998,9 +1998,9 @@
         "name": "Dragonnière",
         "tag": "#2U02QL99C",
         "clanLevel": 7,
-        "stars": 17,
-        "destructionPercentage": 18.866667,
-        "attacks": 6,
+        "stars": 20,
+        "destructionPercentage": 22.2,
+        "attacks": 7,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
       },
       "opponent": {
@@ -2061,6 +2061,14 @@
         "destruction": 66,
         "defender": "#GUJ9QGPU8",
         "netStars": 2
+      },
+      "15": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RPCPR9PPG",
+        "netStars": 3
       }
     }
   }
