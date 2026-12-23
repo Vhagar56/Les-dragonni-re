@@ -1,7 +1,7 @@
 name: Qualite du site
 on:
   push:
-    branches: [refonte-v2, main, feature/chat-flottant, feature/inscription-automatique-clan, integration/v9-refonte-recette]
+    branches: [refonte-v2, main, feature/chat-flottant, feature/inscription-automatique-clan, integration/v9-refonte-recette, integration/v9-synchro-rapide]
     paths: ['index.html', 'chat.html', 'assets/**', 'tests/**', 'supabase/**', '.github/workflows/quality.yml']
   pull_request:
     branches: [main]
@@ -40,7 +40,7 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - name: Configuration de test sans Supabase distant
-        if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+        if: (github.ref == 'refs/heads/integration/v9-refonte-recette' || github.ref == 'refs/heads/integration/v9-synchro-rapide')
         run: |
           printf '%s' '{"url":"http://127.0.0.1:8000","publishableKey":"test-key"}' > chat-config.json
           mkdir -p rest/v1
@@ -49,7 +49,7 @@ jobs:
       - run: node tests/check-clan-membership.cjs
       - run: python3 -m unittest discover -s tests -p test_sync.py
       - name: Vérifications du candidat intégré
-        if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+        if: (github.ref == 'refs/heads/integration/v9-refonte-recette' || github.ref == 'refs/heads/integration/v9-synchro-rapide')
         run: |
           node tests/check-commandement.cjs ..
           node tests/check-member-dashboard.cjs
@@ -57,6 +57,7 @@ jobs:
           node tests/check-honor-inbox.cjs
           node tests/check-chat-gate.cjs
           python3 -m unittest discover -s tests -p 'test_*.py'
+          node tests/check-live-sync.cjs
 
       - run: npm install --no-save --package-lock=false @playwright/test@1.66.1
       - run: npx playwright install --with-deps ${{ matrix.browser }}
@@ -97,7 +98,7 @@ jobs:
           browser_status=0
           integration_status=0
           npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/${{ matrix.browser }} || browser_status=$?
-          if [ "${GITHUB_REF}" = "refs/heads/integration/v9-refonte-recette" ]; then
+          if [ "${GITHUB_REF}" = "refs/heads/integration/v9-refonte-recette" ] || [ "${GITHUB_REF}" = "refs/heads/integration/v9-synchro-rapide" ]; then
             npx playwright test tests/integration-layout.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/integration-${{ matrix.browser }} || integration_status=$?
           fi
           test "$browser_status" -eq 0 && test "$integration_status" -eq 0
@@ -137,7 +138,7 @@ jobs:
           git fetch origin main
           git worktree add --detach /tmp/dragonniere-main origin/main
       - name: Isoler les deux sites comparés
-        if: github.ref == 'refs/heads/integration/v9-refonte-recette'
+        if: (github.ref == 'refs/heads/integration/v9-refonte-recette' || github.ref == 'refs/heads/integration/v9-synchro-rapide')
         run: |
           printf '%s' '{"url":"http://127.0.0.1:8002","publishableKey":"test-key"}' > chat-config.json
           printf '%s' '{"url":"http://127.0.0.1:8001","publishableKey":"test-key"}' > /tmp/dragonniere-main/chat-config.json
@@ -161,3 +162,31 @@ jobs:
           name: performance-main-vs-inscription
           path: /tmp/performance-comparison.json
           retention-days: 14
+
+  clan-live-security:
+    name: Recette isolée de la source publique et permissions SQL
+    if: github.ref == 'refs/heads/integration/v9-synchro-rapide' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: local-test-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -p test_live_sync.py
+      - run: node tests/check-live-sync.cjs
+      - name: Tester les privilèges sur une base jetable, jamais Supabase réel
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker cp backend/clan-public-live.sql "$PG_CONTAINER:/tmp/clan-public-live.sql"
+          docker cp tests/check-clan-public-rls.sql "$PG_CONTAINER:/tmp/check-clan-public-rls.sql"
+          docker exec "$PG_CONTAINER" psql -U postgres -f /tmp/check-clan-public-rls.sql
