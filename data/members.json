@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T08:36:06.265200+00:00",
+  "updatedAt": "2026-12-23T09:33:00.976044+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -236,36 +236,36 @@
       "trophies": 0,
       "builderBaseTrophies": 1201,
       "townHallLevel": 13,
-      "donations": 1319,
+      "donations": 1320,
       "donationsReceived": 1616,
       "weeklyProgress": -38,
       "warStats": {
-        "attacks": 12,
-        "stars": 29,
-        "triples": 6,
-        "destruction": 985,
-        "netStars": 23,
-        "averageStars": 2.42,
-        "averageDestruction": 82.08
+        "attacks": 13,
+        "stars": 32,
+        "triples": 7,
+        "destruction": 1085,
+        "netStars": 26,
+        "averageStars": 2.46,
+        "averageDestruction": 83.46
       },
       "warPeriods": {
         "week": {
-          "attacks": 6,
-          "stars": 15,
-          "netStars": 13,
-          "triples": 3,
-          "destruction": 522,
-          "averageStars": 2.5,
-          "averageDestruction": 87.0
+          "attacks": 7,
+          "stars": 18,
+          "netStars": 16,
+          "triples": 4,
+          "destruction": 622,
+          "averageStars": 2.57,
+          "averageDestruction": 88.86
         },
         "month": {
-          "attacks": 12,
-          "stars": 29,
-          "netStars": 23,
-          "triples": 6,
-          "destruction": 985,
-          "averageStars": 2.42,
-          "averageDestruction": 82.08
+          "attacks": 13,
+          "stars": 32,
+          "netStars": 26,
+          "triples": 7,
+          "destruction": 1085,
+          "averageStars": 2.46,
+          "averageDestruction": 83.46
         }
       }
     },
@@ -278,35 +278,35 @@
       "builderBaseTrophies": 1528,
       "townHallLevel": 12,
       "donations": 1410,
-      "donationsReceived": 1133,
+      "donationsReceived": 1134,
       "weeklyProgress": -390,
       "warStats": {
-        "attacks": 11,
-        "stars": 29,
-        "triples": 8,
-        "destruction": 1012,
-        "netStars": 22,
-        "averageStars": 2.64,
-        "averageDestruction": 92.0
+        "attacks": 12,
+        "stars": 32,
+        "triples": 9,
+        "destruction": 1112,
+        "netStars": 25,
+        "averageStars": 2.67,
+        "averageDestruction": 92.67
       },
       "warPeriods": {
         "week": {
-          "attacks": 6,
-          "stars": 16,
-          "netStars": 13,
-          "triples": 5,
-          "destruction": 555,
-          "averageStars": 2.67,
-          "averageDestruction": 92.5
+          "attacks": 7,
+          "stars": 19,
+          "netStars": 16,
+          "triples": 6,
+          "destruction": 655,
+          "averageStars": 2.71,
+          "averageDestruction": 93.57
         },
         "month": {
-          "attacks": 11,
-          "stars": 29,
-          "netStars": 22,
-          "triples": 8,
-          "destruction": 1012,
-          "averageStars": 2.64,
-          "averageDestruction": 92.0
+          "attacks": 12,
+          "stars": 32,
+          "netStars": 25,
+          "triples": 9,
+          "destruction": 1112,
+          "averageStars": 2.67,
+          "averageDestruction": 92.67
         }
       }
     },
@@ -605,7 +605,7 @@
       "name": "timeo",
       "role": "member",
       "expLevel": 83,
-      "trophies": 83,
+      "trophies": 94,
       "builderBaseTrophies": 1148,
       "townHallLevel": 11,
       "donations": 97,
