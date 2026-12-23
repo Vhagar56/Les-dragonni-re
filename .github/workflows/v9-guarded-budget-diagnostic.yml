@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -25,7 +25,8 @@ jobs:
         run: |
           set -euo pipefail
           base=7a12099e320706feac51ac5e926d259c8967cf72
-          test "$(git rev-parse HEAD^)" = "$base"
+          git merge-base --is-ancestor "$base" HEAD
+          test "$(git rev-parse HEAD^)" = "13ebcacfb09f955dd9bd0fdfbfa6929b40d17daf"
           diff -u <(printf '%s\n' .github/workflows/v9-guarded-budget-diagnostic.yml backend/kv-budget-adapter.mjs backend/kv-budget-guard.sql backend/kv-ordered-durable-object.mjs tests/kv-cutover-runtime/check-kv-guarded-real.mjs | sort) <(git diff --name-only "$base" HEAD | sort)
           git diff --exit-code "$base" -- data chat.html index.html assets sync_clan.py chat-config.json _headers .github/workflows/main.yml backend/kv-budget.sql
           grep -F "if: github.ref == 'refs/heads/main'" .github/workflows/main.yml

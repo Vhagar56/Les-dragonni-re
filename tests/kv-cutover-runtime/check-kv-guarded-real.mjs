@@ -12,7 +12,13 @@ const api=new URL(cfg.API_URL),db=new URL(cfg.DB_URL);
 assert.equal(api.origin,'http://127.0.0.1:54321');assert.equal(api.href,api.origin+'/');
 assert.equal(db.protocol,'postgresql:');assert.equal(db.hostname,'127.0.0.1');assert.equal(db.port,'54322');assert.equal(db.pathname,'/postgres');
 assert(cfg.ANON_KEY&&cfg.SERVICE_ROLE_KEY&&cfg.JWT_SECRET,'disposable fixture status missing required keys');
-const psql=(...args)=>{try{return execFileSync('psql',[db.href,'-X','-v','ON_ERROR_STOP=1',...args],{stdio:['ignore','pipe','pipe']}).toString().trim();}catch{throw Error('local SQL command failed; credentials/payload suppressed');}};
+const psql=(...args)=>{try{return execFileSync('psql',[db.href,'-X','-v','ON_ERROR_STOP=1','-v','VERBOSITY=verbose',...args],{stdio:['ignore','pipe','pipe']}).toString().trim();}catch(e){
+ const stderr=typeof e.stderr==='string'?e.stderr:e.stderr?.toString()||'';
+ const state=stderr.match(/ERROR:\s+([A-Z0-9]{5}):/)?.[1]||'unknown';
+ const filename=args[0]==='-f'&&/^(backend|tests)\/[a-z0-9-]+\.sql$/.test(args[1])?args[1]:'fixture check';
+ const categories={'42501':'insufficient privilege','42601':'SQL syntax','42710':'duplicate object','0LP01':'invalid grant operation','0L000':'invalid grantor','42883':'undefined function','3F000':'invalid schema','42P01':'undefined table','22023':'invalid parameter','55000':'object not in prerequisite state'};
+ throw Error('local SQL failed at '+filename+' / SQLSTATE '+state+' / '+(categories[state]||'other diagnostic category')+'; payload suppressed');
+}};
 const counter=()=>Number(psql('-Atq','-c',"select attempts from public.clan_kv_daily_budget where day=(now() at time zone 'UTC')::date;")||0);
 const setBudget=n=>{assert(Number.isInteger(n)&&n>=0&&n<=450);psql('-c',"insert into public.clan_kv_daily_budget(day,attempts) values ((now() at time zone 'UTC')::date,"+n+") on conflict(day) do update set attempts=excluded.attempts;");};
 const key=()=>randomBytes(32).toString('hex'),token=key(),rotated=key(),wrong=key();
