@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T02:47:37.591411+00:00",
+  "updatedAt": "2026-12-23T03:46:34.020038+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -1442,7 +1442,7 @@
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
     }
   },
-  "warUpdatedAt": "2026-12-23T02:47:37.591411+00:00",
+  "warUpdatedAt": "2026-12-23T03:46:34.020038+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2485,7 +2485,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-23T02:47:37.591411+00:00",
+  "warLogUpdatedAt": "2026-12-23T03:46:34.020038+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
