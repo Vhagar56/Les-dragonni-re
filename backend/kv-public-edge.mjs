@@ -23,7 +23,8 @@ export async function servePublicSnapshot(request,{kv,cache,now=Date.now(),waitU
   const ttl=Math.max(0,Math.min(60,Math.floor((maxAge-(now-Date.parse(body.updated_at)))/1000)));
   const result=new Response(JSON.stringify(body),{headers:{'Content-Type':'application/json','Cache-Control':'public, max-age='+ttl+', s-maxage='+ttl}});
   if(ttl>0){
-    const task=Promise.resolve().then(()=>cache.put(key,result.clone())).catch(()=>{});
+    const copy=result.clone();
+    const task=Promise.resolve().then(()=>cache.put(key,copy)).catch(()=>{});
     if(waitUntil)waitUntil(task);else await task;
   }
   return result;
