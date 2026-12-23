@@ -1,0 +1,59 @@
+name: Recette distinction statistiques officielles et archives
+on:
+  push:
+    branches: ['diagnostic/v6-rapid-stats-clarity-23dec']
+permissions:
+  contents: read
+jobs:
+  visual-stats:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact combined source and current genuine data fixture
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = bcf476d3ac465ebbbedb349c77b8d7c16855e2ad
+          diff -u <(printf '%s\n' '.github/workflows/v6-rapid-stats-diagnostic.yml' 'assets/commandement.js' 'assets/commandement.css' 'index.html' 'tests/check-war-coverage.cjs' 'tests/war-coverage-layout.spec.cjs' | sort) <(git diff --name-only HEAD^ HEAD | sort)
+          git diff --exit-code HEAD^ -- chat.html sync_live.py sync_schedule.py data chat-config.json backend functions assets/clan-live.js
+          git show HEAD^:assets/commandement.js > "$RUNNER_TEMP/commandement-baseline.js"
+          git fetch --depth=1 origin 3e86c255b86ec20a4db34619d9bdbac8cb01c838
+          mkdir -p "$RUNNER_TEMP/war-stats-real-data"
+          for file in members progress wars; do git show "3e86c255b86ec20a4db34619d9bdbac8cb01c838:data/$file.json" > "$RUNNER_TEMP/war-stats-real-data/$file.json"; done
+          test "$(git hash-object "$RUNNER_TEMP/war-stats-real-data/members.json")" = 9c4761173de772a32cf7b2e43c2248543df32d50
+          test "$(git hash-object "$RUNNER_TEMP/war-stats-real-data/wars.json")" = 9cf30fee39dc2d4a097f50cfdb7669eec63ebd27
+      - name: Actual numbers, period, dedup and exact monthly source and outcome
+        env:
+          STATS_FIXTURE: ${{ runner.temp }}/war-stats-real-data
+          STATS_BASELINE: ${{ runner.temp }}/commandement-baseline.js
+        run: |
+          node tests/check-war-coverage.cjs
+          node tests/check-commandement.cjs ..
+          node tests/check-live-sync.cjs
+      - run: |
+          npm install --no-save --package-lock=false @playwright/test@1.58.2
+          npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Desktop/mobile visual tests on source, no Pages build
+        env:
+          STATS_FIXTURE: ${{ runner.temp }}/war-stats-real-data
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > "$RUNNER_TEMP/stats-preview.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          sleep 1
+          npx playwright test tests/war-coverage-layout.spec.cjs --browser=${{ matrix.browser }} --workers=1 --reporter=line
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: war-coverage-visual-${{ matrix.browser }}
+          path: test-results
