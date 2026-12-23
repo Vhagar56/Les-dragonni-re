@@ -1998,18 +1998,18 @@
         "name": "Dragonnière",
         "tag": "#2U02QL99C",
         "clanLevel": 7,
-        "stars": 27,
-        "destructionPercentage": 30.633333,
-        "attacks": 10,
+        "stars": 39,
+        "destructionPercentage": 45.066666,
+        "attacks": 15,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
       },
       "opponent": {
         "name": "Green Hornet",
         "tag": "#Q2JP02UQ",
         "clanLevel": 13,
-        "stars": 31,
-        "destructionPercentage": 38.666668,
-        "attacks": 12,
+        "stars": 41,
+        "destructionPercentage": 51.566666,
+        "attacks": 16,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
       }
     },
@@ -2093,6 +2093,46 @@
         "destruction": 76,
         "defender": "#GU0PRYVJ0",
         "netStars": 2
+      },
+      "23": {
+        "tag": "#LP2VRVUYC",
+        "name": "Rama",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#P2Q0RVLYG",
+        "netStars": 3
+      },
+      "26": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GCPRP82P9",
+        "netStars": 3
+      },
+      "24": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R080PPVVP",
+        "netStars": 3
+      },
+      "31": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 0,
+        "destruction": 33,
+        "defender": "#R9R98QJ2R",
+        "netStars": 0
+      },
+      "25": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R88822V9Y",
+        "netStars": 3
       }
     }
   }
