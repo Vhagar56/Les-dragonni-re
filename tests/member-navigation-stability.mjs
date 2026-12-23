@@ -25,7 +25,7 @@ const browser=await ({chromium,webkit})[browserName].launch({headless:true});
 try{
  for(const [width,height] of [[1440,960],[390,844]]){
   for(const [variant,html] of [['baseline',before],['candidate',source]]){
-   for(const [kind,member,fail] of [['member',false,false],['signup',false,false],['member',true,false],['signup',true,false],['signup',false,true]]){
+   for(const [kind,member,fail] of [['member',false,false],['signup',false,false],['member',true,false],['signup',true,false],['signup',false,true],['member',false,true]]){
     const context=await browser.newContext({viewport:{width,height},reducedMotion:'no-preference'});
     await context.route('**/*',async r=>{
      const u=new URL(r.request().url());
@@ -37,7 +37,7 @@ try{
     });
     const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e.message)));
     await page.addInitScript(({member,fail})=>{
-     window.__member=member;window.__fail=fail;if(member)localStorage.setItem('sb-fictitious-auth-token','test-hint-no-credentials');
+     window.__member=member;window.__fail=fail&&!sessionStorage.getItem('member-retry-ready');if(member)localStorage.setItem('sb-fictitious-auth-token','test-hint-no-credentials');
      window.__frames=[];window.__shifts=[];
      try{new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.__shifts.push({t:Math.round(e.startTime),value:e.value})}).observe({type:'layout-shift',buffered:true})}catch{}
      const b=s=>{const el=document.querySelector(s);if(!el||!el.getClientRects().length)return null;const r=el.getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)]};
@@ -73,6 +73,13 @@ try{
      }else if(fail){
       assert(await page.locator('#account-retry').isVisible(),'Explicit error/retry');
       assert.equal(await page.locator('#room').isVisible(),false);
+      await page.evaluate(()=>sessionStorage.setItem('member-retry-ready','1'));
+      const retryURL=page.url();
+      await Promise.all([page.waitForNavigation({waitUntil:'domcontentloaded'}),page.locator('#account-retry').click()]);
+      assert.equal(page.url(),retryURL,'Retry must retain route/hash');
+      await page.waitForFunction(()=>!document.getElementById('login').hidden&&!document.getElementById('login').inert,{timeout:10000});
+      assert.equal(await page.locator('#account-retry').isVisible(),false,'Retry error cleared');
+      assert.equal(await page.locator('#room').isVisible(),false,'Retry guest did not disclose account');
      }else{
       const selector=kind==='signup'?'registration':'title';
       const visible=frames.filter(f=>f[selector]);assert(visible.length>1,'Route shell visible');
