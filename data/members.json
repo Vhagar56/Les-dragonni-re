@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-23T16:44:40.442893+00:00",
+  "updatedAt": "2026-12-23T17:41:47.552779+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 43,
-    "clanPoints": 34600,
+    "members": 44,
+    "clanPoints": 35900,
     "warWins": 34,
     "warLosses": 6,
     "warTies": 3
@@ -17,7 +17,7 @@
       "role": "admin",
       "expLevel": 177,
       "trophies": 367,
-      "builderBaseTrophies": 2780,
+      "builderBaseTrophies": 2779,
       "townHallLevel": 15,
       "donations": 2,
       "donationsReceived": 0,
@@ -64,32 +64,32 @@
       "donationsReceived": 758,
       "weeklyProgress": -33,
       "warStats": {
-        "attacks": 10,
-        "stars": 26,
+        "attacks": 11,
+        "stars": 28,
         "triples": 8,
-        "destruction": 964,
-        "netStars": 24,
-        "averageStars": 2.6,
-        "averageDestruction": 96.4
+        "destruction": 1052,
+        "netStars": 26,
+        "averageStars": 2.55,
+        "averageDestruction": 95.64
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 10,
-          "netStars": 10,
+          "attacks": 5,
+          "stars": 12,
+          "netStars": 12,
           "triples": 3,
-          "destruction": 388,
-          "averageStars": 2.5,
-          "averageDestruction": 97.0
+          "destruction": 476,
+          "averageStars": 2.4,
+          "averageDestruction": 95.2
         },
         "month": {
-          "attacks": 10,
-          "stars": 26,
-          "netStars": 24,
+          "attacks": 11,
+          "stars": 28,
+          "netStars": 26,
           "triples": 8,
-          "destruction": 964,
-          "averageStars": 2.6,
-          "averageDestruction": 96.4
+          "destruction": 1052,
+          "averageStars": 2.55,
+          "averageDestruction": 95.64
         }
       }
     },
@@ -186,6 +186,18 @@
       "donations": 0,
       "donationsReceived": 42,
       "weeklyProgress": 0
+    },
+    {
+      "tag": "#G2YPLJRR0",
+      "name": "islark",
+      "role": "member",
+      "expLevel": 148,
+      "trophies": 305,
+      "builderBaseTrophies": 1330,
+      "townHallLevel": 14,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": 91
     },
     {
       "tag": "#GLG8PUGYG",
@@ -492,7 +504,7 @@
       "role": "admin",
       "expLevel": 100,
       "trophies": 40,
-      "builderBaseTrophies": 2478,
+      "builderBaseTrophies": 2472,
       "townHallLevel": 12,
       "donations": 576,
       "donationsReceived": 668,
@@ -1068,7 +1080,7 @@
       "role": "admin",
       "expLevel": 39,
       "trophies": 214,
-      "builderBaseTrophies": 153,
+      "builderBaseTrophies": 156,
       "townHallLevel": 8,
       "donations": 26,
       "donationsReceived": 0,
@@ -1412,8 +1424,8 @@
       "members": 43
     },
     "2026-12-23": {
-      "clanPoints": 34600,
-      "members": 43
+      "clanPoints": 35900,
+      "members": 44
     }
   },
   "currentWar": {
@@ -1427,22 +1439,22 @@
       "name": "Dragonnière",
       "tag": "#2U02QL99C",
       "clanLevel": 7,
-      "stars": 63,
-      "destructionPercentage": 70.63333,
-      "attacks": 24,
+      "stars": 65,
+      "destructionPercentage": 73.566666,
+      "attacks": 25,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
     },
     "opponent": {
       "name": "Green Hornet",
       "tag": "#Q2JP02UQ",
       "clanLevel": 13,
-      "stars": 55,
-      "destructionPercentage": 67.2,
-      "attacks": 22,
+      "stars": 58,
+      "destructionPercentage": 70.53333,
+      "attacks": 23,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
     }
   },
-  "warUpdatedAt": "2026-12-23T16:44:40.442893+00:00",
+  "warUpdatedAt": "2026-12-23T17:41:47.552779+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2485,7 +2497,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-23T16:44:40.442893+00:00",
+  "warLogUpdatedAt": "2026-12-23T17:41:47.552779+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}

@@ -1998,18 +1998,18 @@
         "name": "Dragonnière",
         "tag": "#2U02QL99C",
         "clanLevel": 7,
-        "stars": 63,
-        "destructionPercentage": 70.63333,
-        "attacks": 24,
+        "stars": 65,
+        "destructionPercentage": 73.566666,
+        "attacks": 25,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
       },
       "opponent": {
         "name": "Green Hornet",
         "tag": "#Q2JP02UQ",
         "clanLevel": 13,
-        "stars": 55,
-        "destructionPercentage": 67.2,
-        "attacks": 22,
+        "stars": 58,
+        "destructionPercentage": 70.53333,
+        "attacks": 23,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
       }
     },
@@ -2205,6 +2205,14 @@
         "destruction": 100,
         "defender": "#R9R98QJ2R",
         "netStars": 3
+      },
+      "48": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 2,
+        "destruction": 88,
+        "defender": "#PLV02P8L8",
+        "netStars": 2
       }
     }
   }
