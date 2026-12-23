@@ -17,6 +17,7 @@ jobs:
       - run: node tests/check-kv-public-reader.mjs
       - run: node tests/check-kv-public-writer.mjs
       - run: node tests/check-kv-budget-adapter.mjs
+      - run: node tests/check-kv-public-edge.mjs
   budget:
     runs-on: ubuntu-latest
     timeout-minutes: 5
