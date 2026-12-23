@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T14:50:23.891593+00:00",
+  "updatedAt": "2026-12-23T15:44:37.727916+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -560,6 +560,17 @@
       }
     },
     {
+      "tag": "#GLRRLJ2C0",
+      "name": "timeo",
+      "role": "member",
+      "expLevel": 83,
+      "trophies": 135,
+      "builderBaseTrophies": 1148,
+      "townHallLevel": 11,
+      "donations": 97,
+      "donationsReceived": 0
+    },
+    {
       "tag": "#GLQRU0JPV",
       "name": "Caraxès",
       "role": "admin",
@@ -599,17 +610,6 @@
           "averageDestruction": 90.55
         }
       }
-    },
-    {
-      "tag": "#GLRRLJ2C0",
-      "name": "timeo",
-      "role": "member",
-      "expLevel": 83,
-      "trophies": 107,
-      "builderBaseTrophies": 1148,
-      "townHallLevel": 11,
-      "donations": 97,
-      "donationsReceived": 0
     },
     {
       "tag": "#R8RGQJVPP",
@@ -670,7 +670,7 @@
       "role": "admin",
       "expLevel": 74,
       "trophies": 268,
-      "builderBaseTrophies": 1861,
+      "builderBaseTrophies": 1928,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
@@ -909,7 +909,7 @@
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "admin",
-      "expLevel": 70,
+      "expLevel": 71,
       "trophies": 269,
       "builderBaseTrophies": 2164,
       "townHallLevel": 10,
@@ -1074,30 +1074,30 @@
       "donationsReceived": 0,
       "weeklyProgress": -66,
       "warStats": {
-        "attacks": 8,
-        "stars": 24,
-        "triples": 8,
-        "destruction": 800,
-        "netStars": 24,
+        "attacks": 9,
+        "stars": 27,
+        "triples": 9,
+        "destruction": 900,
+        "netStars": 27,
         "averageStars": 3.0,
         "averageDestruction": 100.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 12,
-          "netStars": 12,
-          "triples": 4,
-          "destruction": 400,
+          "attacks": 5,
+          "stars": 15,
+          "netStars": 15,
+          "triples": 5,
+          "destruction": 500,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 8,
-          "stars": 24,
-          "netStars": 24,
-          "triples": 8,
-          "destruction": 800,
+          "attacks": 9,
+          "stars": 27,
+          "netStars": 27,
+          "triples": 9,
+          "destruction": 900,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
@@ -1231,12 +1231,12 @@
       "name": "noam",
       "role": "member",
       "expLevel": 38,
-      "trophies": 15,
-      "builderBaseTrophies": 466,
+      "trophies": 65,
+      "builderBaseTrophies": 467,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
-      "weeklyProgress": 15,
+      "weeklyProgress": 65,
       "warStats": {
         "attacks": 7,
         "stars": 7,
@@ -1427,9 +1427,9 @@
       "name": "Dragonnière",
       "tag": "#2U02QL99C",
       "clanLevel": 7,
-      "stars": 60,
-      "destructionPercentage": 68.4,
-      "attacks": 23,
+      "stars": 63,
+      "destructionPercentage": 70.63333,
+      "attacks": 24,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
     },
     "opponent": {
@@ -1442,7 +1442,7 @@
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
     }
   },
-  "warUpdatedAt": "2026-12-23T14:50:23.891593+00:00",
+  "warUpdatedAt": "2026-12-23T15:44:37.727916+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2485,7 +2485,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-23T14:50:23.891593+00:00",
+  "warLogUpdatedAt": "2026-12-23T15:44:37.727916+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}

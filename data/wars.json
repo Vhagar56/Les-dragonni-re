@@ -1998,9 +1998,9 @@
         "name": "Dragonnière",
         "tag": "#2U02QL99C",
         "clanLevel": 7,
-        "stars": 60,
-        "destructionPercentage": 68.4,
-        "attacks": 23,
+        "stars": 63,
+        "destructionPercentage": 70.63333,
+        "attacks": 24,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
       },
       "opponent": {
@@ -2196,6 +2196,14 @@
         "stars": 3,
         "destruction": 100,
         "defender": "#QRQU2VV0Q",
+        "netStars": 3
+      },
+      "43": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9R98QJ2R",
         "netStars": 3
       }
     }
