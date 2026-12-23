@@ -14,6 +14,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify Pages build output
+        run: |
+          sh build-pages.sh
+          cmp _routes.json dist/_routes.json
+          test -f dist/index.html
+          test -f dist/data/members.json
+          test ! -e dist/backend
       - run: node tests/check-kv-public-reader.mjs
       - run: node tests/check-kv-public-writer.mjs
       - run: node tests/check-kv-budget-adapter.mjs
