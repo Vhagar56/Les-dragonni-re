@@ -8,6 +8,7 @@ import copy
 import json
 import os
 import sys
+import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -113,6 +114,10 @@ class Store:
         actual = self.read(",".join(row), public=True)
         if actual != row:
             raise RuntimeError("Relevé écrit mais lecture publique non confirmée")
+        if os.environ.get("CLAN_KV_ENABLED") == "true":
+            subprocess.run(["node", str(ROOT / "backend/publish-confirmed-kv.mjs")],
+                           input=json.dumps(actual, ensure_ascii=False), text=True,
+                           check=True, timeout=90)
 
 
 def net_stars(entry):
