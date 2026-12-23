@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T15:44:37.727916+00:00",
+  "updatedAt": "2026-12-23T16:44:40.442893+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -193,7 +193,7 @@
       "role": "coLeader",
       "expLevel": 124,
       "trophies": 267,
-      "builderBaseTrophies": 2669,
+      "builderBaseTrophies": 2706,
       "townHallLevel": 13,
       "donations": 3968,
       "donationsReceived": 699,
@@ -911,7 +911,7 @@
       "role": "admin",
       "expLevel": 71,
       "trophies": 269,
-      "builderBaseTrophies": 2164,
+      "builderBaseTrophies": 2170,
       "townHallLevel": 10,
       "donations": 104,
       "donationsReceived": 31,
@@ -1436,13 +1436,13 @@
       "name": "Green Hornet",
       "tag": "#Q2JP02UQ",
       "clanLevel": 13,
-      "stars": 47,
-      "destructionPercentage": 58.233334,
-      "attacks": 19,
+      "stars": 55,
+      "destructionPercentage": 67.2,
+      "attacks": 22,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
     }
   },
-  "warUpdatedAt": "2026-12-23T15:44:37.727916+00:00",
+  "warUpdatedAt": "2026-12-23T16:44:40.442893+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2485,7 +2485,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-23T15:44:37.727916+00:00",
+  "warLogUpdatedAt": "2026-12-23T16:44:40.442893+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
