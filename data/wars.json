@@ -1998,9 +1998,9 @@
         "name": "Dragonnière",
         "tag": "#2U02QL99C",
         "clanLevel": 7,
-        "stars": 39,
-        "destructionPercentage": 46.6,
-        "attacks": 16,
+        "stars": 60,
+        "destructionPercentage": 68.4,
+        "attacks": 23,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
       },
       "opponent": {
@@ -2141,6 +2141,62 @@
         "destruction": 46,
         "defender": "#R0LP0C2CL",
         "netStars": 0
+      },
+      "39": {
+        "tag": "#QPGUUVGL2",
+        "name": "DragoonTen",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8QQ8U0JQ",
+        "netStars": 3
+      },
+      "37": {
+        "tag": "#R2LRJVLUC",
+        "name": "kyfran89",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GUU9VP00Q",
+        "netStars": 3
+      },
+      "38": {
+        "tag": "#QGRGUQP8Q",
+        "name": "DragoonEleven",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R82LLU82Q",
+        "netStars": 3
+      },
+      "41": {
+        "tag": "#QLQ90JURJ",
+        "name": "DragoonEight",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R89GQG2GY",
+        "netStars": 3
+      },
+      "42": {
+        "tag": "#QLQ90JURJ",
+        "name": "DragoonEight",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R0LP0C2CL",
+        "netStars": 3
+      },
+      "40": {
+        "tag": "#Q929VU0GV",
+        "name": "DragoonNine",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G2UV0GQLL",
+        "netStars": 3
+      },
+      "36": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QRQU2VV0Q",
+        "netStars": 3
       }
     }
   }
