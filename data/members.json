@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T04:49:30.049131+00:00",
+  "updatedAt": "2026-12-23T05:45:39.791527+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -356,12 +356,12 @@
       "name": "Soldier 3",
       "role": "admin",
       "expLevel": 80,
-      "trophies": 255,
+      "trophies": 270,
       "builderBaseTrophies": 1338,
       "townHallLevel": 11,
       "donations": 473,
       "donationsReceived": 1229,
-      "weeklyProgress": 255,
+      "weeklyProgress": 270,
       "warStats": {
         "attacks": 11,
         "stars": 26,
@@ -410,7 +410,7 @@
       "role": "admin",
       "expLevel": 98,
       "trophies": 0,
-      "builderBaseTrophies": 2480,
+      "builderBaseTrophies": 2438,
       "townHallLevel": 11,
       "donations": 1143,
       "donationsReceived": 1306,
@@ -1442,7 +1442,7 @@
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
     }
   },
-  "warUpdatedAt": "2026-12-23T04:49:30.049131+00:00",
+  "warUpdatedAt": "2026-12-23T05:45:39.791527+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2485,7 +2485,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-23T04:49:30.049131+00:00",
+  "warLogUpdatedAt": "2026-12-23T05:45:39.791527+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
