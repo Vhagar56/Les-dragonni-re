@@ -1,0 +1,103 @@
+name: Recette complète V6 fixtures widget
+on:
+  push:
+    branches: [diagnostic/v6-widget-fixtures-23dec]
+permissions:
+  contents: read
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/diagnostic/v6-widget-fixtures-23dec'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            browser: chromium
+          - os: ubuntu-24.04
+            browser: firefox
+          - os: ubuntu-24.04
+            browser: webkit
+          - os: macos-26-intel
+            browser: webkit
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm exact combined candidate and fixture-only patch
+        run: |
+          set -euo pipefail
+          base=6ad635b0063518755df5498973e865c3c1efcc83
+          test "$(git rev-parse HEAD^)" = "$base"
+          diff -u <(printf '%s\n' .github/workflows/v6-widget-fixtures-diagnostic.yml tests/browser.spec.cjs | sort) <(git diff --name-only "$base" HEAD | sort)
+          git diff --exit-code "$base" -- index.html chat.html assets backend data chat-config.json sync_clan.py sync_live.py sync_schedule.py .github/workflows/main.yml
+          printf '%s' '{"url":"http://127.0.0.1:8000","publishableKey":"test-key"}' > chat-config.json
+          mkdir -p rest/v1
+          printf '%s' '[]' > rest/v1/clan_gallery
+      - name: Original quality units
+        env:
+          CLAN_TAG: '#TEST'
+          COC_API_TOKEN: synthetic-test
+        run: |
+          node tests/check-site.cjs
+          node tests/check-clan-membership.cjs
+          node tests/check-honor-inbox.cjs
+          node tests/check-chat-gate.cjs
+          python3 -m unittest discover -s tests -p test_sync.py
+          python3 -m unittest discover -s tests -p test_sync_schedule.py
+          python3 -m unittest discover -s tests -p test_commit_backup.py
+      - run: npm install --no-save --package-lock=false --no-audit --no-fund @playwright/test@1.66.1 http-server@14.1.1
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Configure audio virtuel (WebKit Linux)
+        if: matrix.os == 'ubuntu-24.04' && matrix.browser == 'webkit'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pulseaudio pulseaudio-utils
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=dragon_ci rate=48000
+          pactl set-default-sink dragon_ci
+      - name: Broad browser suite and partial audio serving
+        run: |
+          set -euo pipefail
+          cat > playwright.config.cjs <<'EOF'
+          module.exports={use:{screenshot:'only-on-failure', video:'retain-on-failure'}};
+          EOF
+          ./node_modules/.bin/http-server . -a 127.0.0.1 -p 8000 -c-1 > /tmp/site-server.log 2>&1 &
+          SERVER_PID=$!
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/ >/dev/null; then break; fi
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then cat /tmp/site-server.log; exit 1; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:8000/ >/dev/null
+          range_status=$(curl -fsS -H 'Range: bytes=0-31' -D /tmp/audio-range-headers -o /tmp/audio-range-sample -w '%{http_code}' http://127.0.0.1:8000/assets/the-descent.mp3)
+          test "$range_status" = 206
+          test "$(wc -c </tmp/audio-range-sample | tr -d '[:space:]')" = 32
+          grep -i '^content-range: bytes 0-31/' /tmp/audio-range-headers
+          npx playwright test tests/browser.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/browser-${{ matrix.browser }}
+      - name: Music real audio WebKit Linux/macOS
+        if: ${{ always() && !cancelled() && matrix.browser == 'webkit' }}
+        run: |
+          curl -fsS http://127.0.0.1:8000/ >/dev/null
+          npx playwright test tests/music.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/music-webkit
+      - name: Music strict pause and resume
+        if: ${{ always() && !cancelled() }}
+        run: |
+          curl -fsS http://127.0.0.1:8000/ >/dev/null
+          npx playwright test tests/music-strict.spec.cjs --browser=${{ matrix.browser }} --trace=retain-on-failure --output=test-results/music-strict-${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostics-${{ matrix.os }}-${{ matrix.browser }}
+          path: |
+            test-results/
+            /tmp/site-server.log
+          retention-days: 7
