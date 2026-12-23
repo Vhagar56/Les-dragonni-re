@@ -1998,9 +1998,9 @@
         "name": "Dragonnière",
         "tag": "#2U02QL99C",
         "clanLevel": 7,
-        "stars": 89,
-        "destructionPercentage": 98.76667,
-        "attacks": 39,
+        "stars": 90,
+        "destructionPercentage": 100.0,
+        "attacks": 40,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
       },
       "opponent": {
@@ -2325,6 +2325,14 @@
         "destruction": 63,
         "defender": "#Y20LLUC89",
         "netStars": 0
+      },
+      "68": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#Y20LLUC89",
+        "netStars": 1
       }
     }
   }
