@@ -302,29 +302,55 @@ $('chat-gate-retry').onclick=()=>location.reload();
 function widgetError(message){status(message);if(widgetMode){$('status').classList.add('widget-error');if(!canReadChat||!$('messages').children.length)renderChatGate('unavailable');markWidgetReady()}}
 let db, user, admin=false, moderator=false, timer, loading=false, realtimeChannel=null, canReadChat=false, autoJoinAttemptedFor=null, widgetSnapshotEnabled=false;
 function realtimeStatus(message){const el=$('realtimeStatus');if(!el)return;el.textContent=message;el.hidden=!message}
+let realtimeStartEpoch=0,realtimeStarting=false;
 function stopRealtime(){
+ realtimeStartEpoch++;realtimeStarting=false;
  realtimeStatus('');
  if(!realtimeChannel||!db)return;
  const channel=realtimeChannel;realtimeChannel=null;
  db.removeChannel(channel).catch(()=>{});
 }
-function startRealtime(){
- if(!db||!user||!canReadChat||realtimeChannel)return;
- if(typeof db.channel!=='function'){
+async function startRealtime(){
+ if(!db||!user||!canReadChat||realtimeChannel||realtimeStarting)return;
+ if(typeof db.channel!=='function'||typeof db.realtime?.setAuth!=='function'||typeof db.auth?.getSession!=='function'){
   realtimeStatus('Temps réel indisponible ; actualisation automatique toutes les 10 secondes.');
   return;
  }
- realtimeChannel=db.channel('chat-messages-live')
-  .on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},payload=>{
-   if(user&&payload?.new?.id)load();
-  })
-  .subscribe((state,error)=>{
+ const currentUser=user.id,epoch=++realtimeStartEpoch;
+ realtimeStarting=true;
+ const stillCurrent=()=>epoch===realtimeStartEpoch&&user?.id===currentUser&&canReadChat;
+ try{
+  // getUser() and the authorized message read already verified identity.
+  // Read only the matching local session. Authenticate the socket BEFORE
+  // subscribe(), because the pinned SDK otherwise sets its token after join.
+  const {data,error}=await db.auth.getSession();
+  const session=data?.session;
+  if(!stillCurrent())return;
+  if(error||session?.user?.id!==currentUser||!session?.access_token)throw Error('Realtime session mismatch');
+  await db.realtime.setAuth(session.access_token);
+  if(!stillCurrent())return;
+  const channel=db.channel('chat-messages-live');
+  realtimeChannel=channel;
+  channel.on('postgres_changes',{event:'INSERT',schema:'public',table:'chat_messages'},payload=>{
+   // Realtime is a notification, never the source of trusted message content.
+   // Preserve the record-id check and use only the authorized read to render.
+   if(stillCurrent()&&realtimeChannel===channel&&payload?.new?.id)load();
+  }).subscribe((state,error)=>{
+   if(!stillCurrent()||realtimeChannel!==channel)return;
    if(state==='SUBSCRIBED')realtimeStatus('Réception des messages en temps réel active.');
    else if(state==='CHANNEL_ERROR'||state==='TIMED_OUT'){
     realtimeStatus('Temps réel indisponible ; actualisation automatique toutes les 10 secondes.');
     console.warn('Chat Realtime indisponible; actualisation périodique conservée.',state,error||'');
    }
   });
+ }catch{
+  if(stillCurrent()){
+   stopRealtime();
+   realtimeStatus('Temps réel indisponible ; actualisation automatique toutes les 10 secondes.');
+  }
+ }finally{
+  if(epoch===realtimeStartEpoch)realtimeStarting=false;
+ }
 }
 async function loadAccessRequests(){if(!admin||widgetMode)return;const host=$('accessRequests');if(!host)return;const {data,error}=await db.from('chat_access_requests').select('user_id,nickname,player_tag,created_at').eq('status','pending').order('created_at',{ascending:true});if(error){host.textContent='Demandes indisponibles.';return;}host.replaceChildren();if(!data?.length){host.textContent='Aucune demande en attente.';return;}for(const item of data){const row=document.createElement('article'),label=document.createElement('p');label.textContent=item.nickname+' · '+item.player_tag+' · '+item.user_id;row.append(label);for(const [caption,decision] of [['Accepter',true],['Refuser',false]]){const button=document.createElement('button');button.type='button';button.textContent=caption;button.onclick=async()=>{if(!confirm(caption+' cette demande ?'))return;button.disabled=true;const decisionStatus=decision?'accepted':'refused';const {error:decisionError}=await db.from('chat_access_requests').update({status:decisionStatus,manual_override:true,verified_at:decision?new Date().toISOString():null,left_at:null}).eq('user_id',item.user_id);if(decision&&!decisionError){const {error:memberError}=await db.from('chat_members').upsert({user_id:item.user_id},{onConflict:'user_id'});if(memberError)status('Accès non activé : '+memberError.message);else{await db.from('chat_profiles').insert({user_id:item.user_id,nickname:item.nickname});status('Demande acceptée.');}}else status(decisionError?'Décision refusée.':'Demande refusée.');await loadAccessRequests();await load();};row.append(button);}host.append(row);}}
 let widgetReadyScheduled=false;

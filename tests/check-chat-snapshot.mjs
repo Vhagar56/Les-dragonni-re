@@ -3,7 +3,7 @@ import fs from 'node:fs';
 const engine=process.env.BROWSER||'chromium',browser=await ({chromium,firefox,webkit})[engine].launch({headless:true});
 const base='http://127.0.0.1:4173',results=[];
 const sdk=`const d=x=>new Promise(r=>setTimeout(()=>r(x),120));const rows=Array.from({length:30},(_,i)=>({id:i+1,author_id:i%2?'member':'other',body:'Message de recette '+i+' '+('texte '.repeat(i%4)),created_at:'2026-12-23T12:00:00Z'})).reverse();
-export function createClient(){window.__calls=[];window.__callTiming=[];const log=n=>{window.__calls.push(n);window.__callTiming.push({n,ms:performance.now()})};return{auth:{getUser:()=>{log('auth');return d({data:{user:window.__mode==='visitor'?null:{id:'member',email_confirmed_at:'confirmed'}},error:null})},onAuthStateChange:fn=>{window.__authEvent=fn;if(window.__mode!=='visitor'){setTimeout(()=>fn('SIGNED_IN',{user:{id:'member'}}),10);setTimeout(()=>fn('SIGNED_IN',{user:{id:'member'}}),35)}return{}}},rpc:n=>{log(n);if(n==='chat_widget_snapshot'){const denied=window.__mode==='blocked'||window.__mode==='banned'||window.__mode==='error'||window.__mode==='invalid';return d({data:{userId:window.__mode==='invalid'?'wrong-user':'member',member:window.__mode!=='blocked',banned:window.__mode==='banned',messages:denied?[]:[...rows].map(x=>({...x,nickname:'Membre fictif',verifiedNickname:null}))},error:window.__mode==='error'?{message:'isolated test'}:null})}return d({data:false,error:null})},channel:()=>({on:()=>({subscribe:()=>({})})}),removeChannel:async()=>{},from:t=>({select:()=>{log(t);return t==='chat_messages'?{order:()=>({limit:()=>d({data:[...rows],error:null})})}:d({data:[],error:null})}})}}`;
+export function createClient(){window.__calls=[];window.__callTiming=[];const log=n=>{window.__calls.push(n);window.__callTiming.push({n,ms:performance.now()})};return{realtime:{setAuth:async token=>{if(token!=='fixture-user-token')throw Error('bad test token');window.__realtimeAuth=(window.__realtimeAuth||0)+1}},auth:{getSession:()=>d({data:{session:window.__mode==='visitor'?null:{user:{id:'member'},access_token:'fixture-user-token'}},error:null}),getUser:()=>{log('auth');return d({data:{user:window.__mode==='visitor'?null:{id:'member',email_confirmed_at:'confirmed'}},error:null})},onAuthStateChange:fn=>{window.__authEvent=fn;if(window.__mode!=='visitor'){setTimeout(()=>fn('SIGNED_IN',{user:{id:'member'}}),10);setTimeout(()=>fn('SIGNED_IN',{user:{id:'member'}}),35)}return{}}},rpc:n=>{log(n);if(n==='chat_widget_snapshot'){const denied=window.__mode==='blocked'||window.__mode==='banned'||window.__mode==='error'||window.__mode==='invalid';return d({data:{userId:window.__mode==='invalid'?'wrong-user':'member',member:window.__mode!=='blocked',banned:window.__mode==='banned',messages:denied?[]:[...rows].map(x=>({...x,nickname:'Membre fictif',verifiedNickname:null}))},error:window.__mode==='error'?{message:'isolated test'}:null})}return d({data:false,error:null})},channel:()=>({on:()=>({subscribe:()=>{window.__realtimeJoins=(window.__realtimeJoins||0)+1;return{}}})}),removeChannel:async()=>{},from:t=>({select:()=>{log(t);return t==='chat_messages'?{order:()=>({limit:()=>d({data:[...rows],error:null})})}:d({data:[],error:null})}})}}`;
 const ensure=(value,message)=>{if(!value)throw Error(message)};
 try{
  for(const [width,height] of [[390,844],[1440,900]]){
@@ -54,6 +54,8 @@ try{
     const result={engine,width,mode,attempt:attempt+1,trial,readyMs,clickAt,readyAfterClickMs:Math.round(r0.t-clickAt),child,calls,n,panelDelta,scrollDelta:maxDelta('scroll'),composerDelta:maxDelta('send')};
     results.push(result);console.log(JSON.stringify(result));
     if(mode==='member'&&width===1440&&trial==='initiale'){
+      // Wait until initial authenticated socket creation completed, then sign out.
+      await page.waitForFunction(()=>document.querySelector('#dragon-chat-frame').contentWindow.__realtimeJoins===1);
       await frame.locator('body').evaluate(()=>{window.__mode='visitor';window.__authEvent('SIGNED_OUT',null)});
       await page.waitForFunction(()=>{const d=document.querySelector('#dragon-chat-frame').contentDocument;return d.querySelector('#login').hidden===false&&d.querySelector('#messages').children.length===0});
       ensure(!(await frame.locator('#send').isVisible()),'Sign-out leaked composer');
@@ -62,6 +64,20 @@ try{
       const eventCalls=await frame.locator('body').evaluate(()=>window.__calls);
       ensure(eventCalls.join(',')==='auth,chat_widget_snapshot,auth,auth,chat_widget_snapshot','Sign-out/re-sign-in skipped auth or duplicated calls: '+eventCalls.join(','));
       ensure(await frame.locator('#send').isVisible(),'Composer did not recover after sign-in');
+      await page.waitForFunction(()=>document.querySelector('#dragon-chat-frame').contentWindow.__realtimeJoins===2);
+      const authenticatedJoins=await frame.locator('body').evaluate(()=>({auth:window.__realtimeAuth,joins:window.__realtimeJoins}));
+      ensure(authenticatedJoins.auth===2&&authenticatedJoins.joins===2,'Socket was not authenticated before each allowed join');
+      // Deliberately sign in then revoke before delayed local session completes.
+      await frame.locator('body').evaluate(()=>{window.__mode='visitor';window.__authEvent('SIGNED_OUT',null)});
+      await page.waitForFunction(()=>document.querySelector('#dragon-chat-frame').contentDocument.querySelector('#login').hidden===false);
+      await frame.locator('body').evaluate(()=>{window.__mode='member';window.__authEvent('SIGNED_IN',{user:{id:'member'}})});
+      await page.waitForFunction(()=>document.querySelector('#dragon-chat-frame').contentDocument.querySelector('#messages').children.length===30);
+      await frame.locator('body').evaluate(()=>{window.__mode='visitor';window.__authEvent('SIGNED_OUT',null)});
+      await page.waitForFunction(()=>document.querySelector('#dragon-chat-frame').contentDocument.querySelector('#login').hidden===false);
+      await page.waitForTimeout(300);
+      const afterRace=await frame.locator('body').evaluate(()=>({auth:window.__realtimeAuth,joins:window.__realtimeJoins}));
+      ensure(afterRace.auth===2&&afterRace.joins===2,'Pending realtime join survived sign-out');
+      ensure(!(await frame.locator('#send').isVisible()),'Sign-out race leaked composer');
       console.log('Auth events: duplicate SIGNED_IN coalesced, SIGNED_OUT cleared conversation, re-sign-in verified');
     }
     await page.locator('#dragon-chat-close').click();ensure(await page.locator('#dragon-chat-panel').isHidden(),'Close failed');

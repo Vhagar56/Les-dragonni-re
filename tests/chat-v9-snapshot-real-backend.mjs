@@ -155,7 +155,7 @@ try {
     // Passive native message listener independent of Playwright's transport observer.
     // The test uses only loopback sockets and fictitious messages. No raw frames,
     // access tokens, join responses, or credentials are recorded.
-    await context.addInitScript(()=>{
+    await context.addInitScript(expectedUser=>{
       window.__v9WsEvidence=[];
       const Native=window.WebSocket;
       window.WebSocket=new Proxy(Native,{construct(target,args,newTarget){
@@ -164,6 +164,22 @@ try {
           const endpoint=new URL(String(args[0]),location.href);
           if(endpoint.origin==='ws://127.0.0.1:54321'&&endpoint.pathname.startsWith('/realtime/v1/')){
             const add=e=>{window.__v9WsEvidence.push(e);if(window.__v9WsEvidence.length>100)window.__v9WsEvidence.shift()};
+            // Observe role and identity match only, never store the JWT.
+            const send=socket.send.bind(socket);
+            socket.send=function(frame){
+              try{
+                const parsed=JSON.parse(frame);
+                const event=Array.isArray(parsed)?parsed[3]:parsed.event;
+                const payload=Array.isArray(parsed)?parsed[4]:parsed.payload;
+                if(event==='phx_join'){
+                  const token=payload?.access_token;
+                  let claims=null;
+                  if(typeof token==='string')claims=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));
+                  add({event:'join-auth',tokenPresent:!!token,roleIsAuthenticated:claims?.role==='authenticated',subjectMatches:claims?.sub===expectedUser,at:Date.now()});
+                }
+              }catch{add({event:'join-auth-unparsed',at:Date.now()})}
+              return send(frame);
+            };
             socket.addEventListener('open',()=>add({event:'socket-open',at:Date.now()}));
             socket.addEventListener('close',e=>add({event:'socket-close',code:e.code,at:Date.now()}));
             socket.addEventListener('error',()=>add({event:'socket-error',at:Date.now()}));
@@ -174,14 +190,15 @@ try {
                 const event=Array.isArray(value)?value[3]:value.event;
                 const record=event==='postgres_changes'?payload?.data?.record:null;
                 const body=typeof record?.body==='string'&&record.body.startsWith('V9 test ')?record.body:null;
-                add({event:typeof event==='string'?event:'unknown',hasRecord:!!record,body,at:Date.now()});
+                const errorCodes=Array.isArray(payload?.data?.errors)?payload.data.errors.map(x=>typeof x==='string'?x.match(/\b[45]\d\d\b/)?.[0]||'other':'other'):[];
+                add({event:typeof event==='string'?event:'unknown',hasRecord:!!record,recordHasId:!!record?.id,recordKeyCount:record&&typeof record==='object'?Object.keys(record).length:0,errorCodes,body,at:Date.now()});
               }catch{add({event:'unparsed-message',at:Date.now()})}
             });
           }
         }catch{}
         return socket;
       }});
-    });
+    },user.id);
     await context.route('**/*', route => {
       const u = new URL(route.request().url());
       if(legacy&&u.origin===origin&&u.pathname.endsWith('/chat-config.json')){
@@ -284,6 +301,9 @@ try {
     report.checks[client.label+' opens'].push({openedInMs,dataCalls,scrollDelta:Math.abs(after.top-before.top)});
     await expect(client.frame.locator('#send button')).toBeEnabled({ timeout: 15000 });
     await expect(client.frame.locator('#realtimeStatus')).toHaveText('Réception des messages en temps réel active.', { timeout: 30000 });
+    const joins=(await nativeEvents(client)).filter(e=>e.event==='join-auth');
+    assert(joins.length>0&&joins.every(e=>e.tokenPresent&&e.roleIsAuthenticated&&e.subjectMatches),'Realtime attempted join without verified matching JWT');
+    report.checks[client.label+' join authentication']=joins.map(({tokenPresent,roleIsAuthenticated,subjectMatches})=>({tokenPresent,roleIsAuthenticated,subjectMatches}));
     report.checks[client.label + ' last open ms'] = Date.now() - started;
   }
   async function assertMessage(client, body, own) {
@@ -317,12 +337,15 @@ try {
         return false;
       },{timeout:20000}).toBe(true);
       await assertMessage(receiver,body,false);
+      const receiverUiMs=Date.now()-start;
+      assert(receiverUiMs<=2000,'Recipient did not render in under two seconds; periodic polling cannot pass');
+      assert(proof.at>=start&&proof.at-start<=2000,'Actual WebSocket change arrived late');
       await assertMessage(sender,body,true);
       await expect(sender.frame.locator('#body')).toHaveValue('');
       sender.assertIsolated();
       receiver.assertIsolated();
       report.messages.push({from:sender.label,to:receiver.label,body,httpStatus,dbMatches,
-        websocketMs:proof.at-start,observer:proof.observer,observedInUiMs:Date.now()-start,count:1});
+        websocketMs:proof.at-start,observer:proof.observer,observedInUiMs:receiverUiMs,count:1});
       console.log('Exchange verified '+JSON.stringify(report.messages.at(-1)));
       return body;
     }catch(error){
@@ -397,6 +420,17 @@ try {
   psql('-c',"delete from public.chat_members where user_id='"+alice.id+"';");
   await assertSnapshotDenied(alice,'revoked member');
   await assertNoReadOrWrite(alice,'revoked member');
+  // Verify a previously open, now-revoked receiver neither displays nor gets
+  // private message content on its socket; the normal periodic rights check
+  // must clear its previously authorized feed and remove the composer.
+  const revokedMessage='V9 test after revocation '+randomUUID().slice(0,8);
+  const postRevoked=await request('/rest/v1/chat_messages',config.ANON_KEY,{token:bob.token,method:'POST',body:{body:revokedMessage}});
+  assert(postRevoked.ok,'Authorized member send after revocation failed');
+  await expect(desktop.frame.locator('#send')).toBeHidden({timeout:15000});
+  assert.equal(await desktop.frame.locator('#messages article').count(),0,'Revoked feed was not cleared');
+  assert(!desktop.frames.some(f=>f.body===revokedMessage),'Revoked client received private socket content');
+  assert(!(await nativeEvents(desktop)).some(e=>e.body===revokedMessage),'Revoked client received native private socket content');
+  report.checks.revokedWidget='cleared, composer hidden, no new private socket message';
   report.result = 'passed';
   console.log('Real local Auth, bidirectional Realtime, persistence and RLS checks passed.');
 } catch (error) {
