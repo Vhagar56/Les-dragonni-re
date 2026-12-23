@@ -1,0 +1,45 @@
+name: Recette V6 Auth reel - isolee
+on:
+  push:
+    branches: ['diagnostic/member-navigation-real-auth-23dec']
+permissions:
+  contents: read
+jobs:
+  member-real-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.78.1
+      - name: Install browser tests
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium webkit
+      - name: Start disposable local Supabase - never link project
+        run: |
+          mkdir -p "$RUNNER_TEMP/member-v6-supabase"
+          cd "$RUNNER_TEMP/member-v6-supabase"
+          supabase init
+          supabase start >start.log 2>&1 || { tail -60 start.log; exit 1; }
+          supabase status -o json >status.json
+      - name: Actual V6 UI sign-in and navigation
+        env:
+          LOCAL_SUPABASE_STATUS: ${{ runner.temp }}/member-v6-supabase/status.json
+          TEST_SITE_DIR: ${{ runner.temp }}/member-v6-site
+          TEST_COMMIT: ${{ github.sha }}
+        run: node tests/member-navigation-real-auth.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: member-v6-real-navigation-evidence
+          path: artifacts/member-real-navigation
+      - name: Stop and destroy local stack
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/member-v6-supabase"
+          supabase stop --no-backup >/dev/null 2>&1 || true
