@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {publishConfirmed} from '../backend/publish-confirmed-kv.mjs';
+const now=Date.parse('2026-12-23T12:00:00Z'), stamp=new Date(now).toISOString();
+const values=new Map();
+const kv={get:async k=>values.get(k),put:async(k,v)=>values.set(k,v)};
+const row={full:{members:{updatedAt:stamp},wars:{},progress:{}},war:{checkedAt:stamp,delta:{}}};
+let r=await publishConfirmed(row,{kv,reserve:async()=>true,now});
+assert.equal(r.full.status,'published');assert.equal(r.war.status,'published');
+const before=values.get('war');
+r=await publishConfirmed({war:{checkedAt:new Date(now+1000).toISOString(),delta:{new:{}}}},{kv,reserve:async()=>false,now:now+1000});
+assert.equal(r.war.status,'budget');assert.equal(values.get('war'),before);
+await assert.rejects(publishConfirmed({private:{}},{kv,reserve:async()=>true,now}));
+console.log('Confirmed publication and budget refusal: OK');
