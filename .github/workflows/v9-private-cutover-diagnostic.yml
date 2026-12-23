@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -27,7 +27,8 @@ jobs:
         run: |
           set -euo pipefail
           base=0681eaef249bb33f344e1fc1245a29e3cc094f7f
-          test "$(git rev-parse HEAD^)" = "$base"
+          git merge-base --is-ancestor "$base" HEAD
+          test "$(git rev-parse HEAD^)" = "0f04d60ca6460b84424441d794b83a036c415328"
           git diff --exit-code "$base" -- data chat.html sync_clan.py chat-config.json _headers .github/workflows/quality.yml
           grep -F "if: github.ref == 'refs/heads/main'" .github/workflows/main.yml
           if grep -Eq 'CF_KV_TOKEN|CLAN_KV_ENABLED|publish-confirmed-kv' sync_live.py .github/workflows/main.yml; then exit 1; fi
