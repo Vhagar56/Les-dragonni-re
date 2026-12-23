@@ -30,6 +30,51 @@ jobs:
       - run: node tests/check-publish-confirmed-kv.mjs
       - run: node tests/check-live-sync.cjs
       - run: node --experimental-default-type=module tests/check-pages-live-route.mjs
+      - name: Exercise Cloudflare Pages locally (synthetic KV only)
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+          CI: 'true'
+        run: |
+          set -eu
+          npm install --prefix "$RUNNER_TEMP/wrangler-test" --no-audit --no-fund wrangler@4.50.0
+          W="$RUNNER_TEMP/wrangler-test/node_modules/.bin/wrangler"
+          state="$RUNNER_TEMP/dragonniere-kv-local"
+          cat > wrangler.toml <<'EOF'
+          name = "dragonniere-isolated-test"
+          pages_build_output_dir = "./dist"
+          compatibility_date = "2025-11-01"
+          [[kv_namespaces]]
+          binding = "CLAN_PUBLIC_KV"
+          id = "00000000000000000000000000000001"
+          EOF
+          fresh=$(node -e 'console.log(JSON.stringify({updated_at:new Date().toISOString(),payload:{synthetic:true}}))')
+          stale=$(node -e 'console.log(JSON.stringify({updated_at:new Date(Date.now()-3600000).toISOString(),payload:{synthetic:true}}))')
+          "$W" kv key put war "$fresh" --binding CLAN_PUBLIC_KV --local --persist-to "$state"
+          "$W" kv key put full "$stale" --binding CLAN_PUBLIC_KV --local --persist-to "$state"
+          "$W" pages dev dist --ip 127.0.0.1 --port 8788 --persist-to "$state" > "$RUNNER_TEMP/pages-runtime.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat "$RUNNER_TEMP/pages-runtime.log"' EXIT
+          for i in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:8788/ -o /dev/null; then break; fi
+            sleep 1
+          done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const origin='http://127.0.0.1:8788';
+          const war=await fetch(origin+'/api/clan-live/war');
+          assert.equal(war.status,200);
+          assert.equal((await war.json()).payload.synthetic,true);
+          assert.match(war.headers.get('cache-control'), /max-age=\d+/);
+          const full=await fetch(origin+'/api/clan-live/full');
+          assert.equal(full.status,503);
+          assert.equal(full.headers.get('cache-control'),'no-store');
+          assert.equal((await full.json()).fallback,true);
+          assert.equal((await fetch(origin+'/api/clan-live/private')).status,404);
+          assert.equal((await fetch(origin+'/api/clan-live/war',{method:'POST'})).status,404);
+          assert.ok((await fetch(origin+'/data/members.json')).ok);
+          assert.equal((await fetch(origin+'/')).status,200);
+          console.log('Local Pages runtime, fresh/stale snapshots and static fallback passed.');
+          JS
   budget:
     runs-on: ubuntu-latest
     timeout-minutes: 5
