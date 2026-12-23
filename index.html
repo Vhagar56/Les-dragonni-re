@@ -70,8 +70,8 @@ footer{text-align:center;padding:30px;background:#08080b;border-top:1px solid #f
 </section>
 <section class="portal home-finish" id="home-quarter" aria-label="Accès rapides">
  <div class="heading"><h2>TON QUARTIER GÉNÉRAL</h2></div>
- <div class="portal-grid">
-  <a class="portal-tile" href="#membres"><span class="home-symbol" aria-hidden="true">⚔︎</span><strong>Nos guerriers</strong><small>Effectif, villages et profils</small></a>
+ <div class="portal-grid" id="apercu-effectif">
+  <a class="portal-tile" id="home-roster-link" href="#membres"><span class="home-symbol" aria-hidden="true">⚔︎</span><strong>Nos guerriers</strong><small><span id="home-roster-count">Effectif en attente</span> · Villages et profils</small></a>
   <a class="portal-tile" href="#classement"><span class="home-symbol" aria-hidden="true">▥</span><strong>Statistiques</strong><small>Classements et performances</small></a>
   <a class="portal-tile" href="#recrutement"><span class="home-symbol" aria-hidden="true">✦</span><strong>Recrutement</strong><small>Combats à nos côtés</small></a>
   <a class="portal-tile" href="./chat.html"><span class="home-symbol" aria-hidden="true">⛨</span><strong>Espace membre</strong><small>Profil et services du clan</small></a>
@@ -81,16 +81,10 @@ footer{text-align:center;padding:30px;background:#08080b;border-top:1px solid #f
   <a href="#cc-classements" data-battle-metric="cwlStars">Ligues de guerre (CWL) <span aria-hidden="true">›</span></a>
  </nav>
 </section>
-<section id="apercu-effectif" class="home-finish" aria-labelledby="effectif-title">
- <div class="home-roster-summary">
-  <div class="home-roster-copy"><h2 id="effectif-title">NOTRE EFFECTIF</h2><p><strong id="home-roster-count">Effectif en cours de chargement</strong><span id="home-roster-leader" hidden></span></p></div>
-  <a class="home-roster-action" id="home-roster-link" href="#membres">Découvrir nos guerriers</a>
- </div>
-</section>
-<section class="dark" id="membres" aria-labelledby="roster-title"><div class="roster-back"><a href="#apercu-effectif">Retour à l’accueil</a></div><div class="heading"><small>La famille</small><h2 id="roster-title" tabindex="-1">NOS GUERRIERS</h2><p>Liste synchronisée automatiquement depuis Clash of Clans.</p></div>
+<section class="dark" id="membres" aria-labelledby="roster-title"><div class="roster-back"><a href="#home-quarter">Retour à l’accueil</a></div><div class="heading"><small>La famille</small><h2 id="roster-title" tabindex="-1">NOS GUERRIERS</h2><p>Liste synchronisée automatiquement depuis Clash of Clans.</p></div>
 <div class="toolbar"><span id="memberStatus" role="status">Chargement des membres…</span><input id="search" placeholder="Rechercher un joueur…" aria-label="Rechercher un joueur"></div>
 <div class="table-wrap"><table><thead><tr><th>Joueur</th><th>Rôle</th><th>HDV</th><th>Trophées</th><th>Dons</th></tr></thead><tbody id="members"><tr><td colspan="5">Chargement…</td></tr></tbody></table></div></section>
-<section id="recrutement"><div class="heading"><small>Rejoindre la légende</small><h2>RECRUTEMENT</h2><p>Tu veux combattre à nos côtés ? La porte est ouverte !</p></div><div class="clan-identity"><strong>Les Dragonnière</strong><span>Chef : Dragooneleven</span><a class="btn secondary-cta" href="https://link.clashofclans.com/fr?action=OpenClanProfile&amp;tag=2U02QL99C" target="_blank" rel="noopener">Voir le clan dans Clash of Clans</a></div><div class="cards">
+<section id="recrutement"><div class="heading"><small>Rejoindre la légende</small><h2>RECRUTEMENT</h2><p>Tu veux combattre à nos côtés ? La porte est ouverte !</p></div><div class="clan-identity"><strong>Les Dragonnière</strong><span id="home-roster-leader">Chef : —</span><a class="btn secondary-cta" href="https://link.clashofclans.com/fr?action=OpenClanProfile&amp;tag=2U02QL99C" target="_blank" rel="noopener">Voir le clan dans Clash of Clans</a></div><div class="cards">
 <div class="card"><h3>🏰 Village actif</h3><p>Des joueurs qui prennent le temps de faire progresser leur village.</p></div><div class="card"><h3>🤝 Esprit d'équipe</h3><p>Respect, entraide et bonne humeur sont essentiels.</p></div><div class="card"><h3>🔥 Motivation</h3><p>Envie de participer aux activités et de progresser ensemble.</p></div></div><p style="text-align:center;margin-top:28px"><a class="btn" href="https://discord.gg/HRrpQcQvS" target="_blank" rel="noopener">Candidater sur Discord</a></p></section>
 <section class="dark" id="reglement"><div class="heading"><small>Nos valeurs</small><h2>LE RÈGLEMENT</h2></div><div class="rules">
 <div class="rule"><b>01</b><p><strong>Respect :</strong> respecter chaque membre. Aucun comportement insultant ou toxique.</p></div>
@@ -149,7 +143,7 @@ footer{text-align:center;padding:30px;background:#08080b;border-top:1px solid #f
  <article class="cc-panel cc-help-contact"><div><h3>Besoin d’un coup de main ?</h3><p>Contacte les responsables du clan sur Discord. Indique ton pseudo et le problème rencontré.</p></div><a class="btn" href="#discord">Accéder à Discord</a></article>
 </div></section>
 <section class="join" id="discord"><div class="eyebrow">L'aventure commence ici</div><h2>REJOINS LES DRAGONNIÈRE</h2><p>Tu as l'âme d'un guerrier ? Viens discuter avec nous et préparer tes prochaines batailles.</p><a class="btn" href="https://discord.gg/HRrpQcQvS" target="_blank" rel="noopener">REJOINDRE LE DISCORD ↗</a><a class="btn secondary-cta" href="./chat.html#inscription">CRÉER MON COMPTE DRAGONNIÈRE</a><p>Les inscriptions sont ouvertes aux joueurs du clan : ton tag est vérifié automatiquement.</p></section>
-</main><footer><strong>🐉 LES DRAGONNIÈRE</strong><br>Chef : Dragooneleven<br>Site communautaire non officiel, non affilié à Supercell.<br><a class="cc-footer-help" href="#aide">Aide &amp; assistance</a><br><details style="font-size:.75em"><summary>Crédits musicaux</summary>The Descent — Kevin MacLeod (<a href="https://incompetech.com/">Incompetech</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Lecture en boucle.</details></footer>
+</main><footer><strong>🐉 LES DRAGONNIÈRE</strong><br><span id="footer-clan-leader">Chef : —</span><br>Site communautaire non officiel, non affilié à Supercell.<br><a class="cc-footer-help" href="#aide">Aide &amp; assistance</a><br><details style="font-size:.75em"><summary>Crédits musicaux</summary>The Descent — Kevin MacLeod (<a href="https://incompetech.com/">Incompetech</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Lecture en boucle.</details></footer>
 <script>
 (()=>{
  const html=document.documentElement,nav=document.querySelector('#siteNav a[href="#membres"]');
@@ -201,9 +195,9 @@ async function loadClan(){
   document.getElementById("level").textContent=data.clan?.clanLevel??"—";
   const updated=document.getElementById("updated"),stamp=Date.parse(data.updatedAt),age=Date.now()-stamp;updated.textContent=Number.isFinite(stamp)?"Données mises à jour : "+new Date(stamp).toLocaleString("fr-FR")+(age>90*60000?" · Actualisation en retard":""):"Date de synchronisation inconnue";updated.dataset.freshness=!Number.isFinite(stamp)||age>90*60000?"delayed":"current";
   document.getElementById("memberStatus").textContent=allMembers.length+" membre"+(allMembers.length===1?"":"s")+" synchronisé"+(allMembers.length===1?"":"s");
-  const count=allMembers.length,leader=allMembers.find(m=>m.role==="leader"&&m.name),lead=document.getElementById("home-roster-leader");
-  document.getElementById("home-roster-count").textContent=count+" guerrier"+(count===1?"":"s")+" synchronisé"+(count===1?"":"s");
-  lead.textContent=leader?"Chef : "+leader.name:"";lead.hidden=!leader;
+  const count=allMembers.length,leader=allMembers.find(m=>m.role==="leader"&&m.name);
+  document.getElementById("home-roster-count").textContent=count+" guerrier"+(count===1?"":"s");
+  for(const id of ["home-roster-leader","footer-clan-leader"])document.getElementById(id).textContent=leader?"Chef : "+leader.name:"Chef : —";
   const q=document.getElementById("search").value.toLowerCase();renderMembers(allMembers.filter(m=>String(m.name||"").toLowerCase().includes(q)));renderRanking(allMembers);
   document.dispatchEvent(new CustomEvent("dragon-clan-data",{detail:data}));
  }catch(e){
@@ -211,7 +205,8 @@ async function loadClan(){
   document.getElementById("updated").dataset.freshness="delayed";
   document.getElementById("updated").textContent="Données momentanément indisponibles.";
   document.getElementById("memberStatus").textContent="Impossible de charger les données actuellement";
-  document.getElementById("home-roster-count").textContent="Effectif temporairement indisponible";document.getElementById("home-roster-leader").hidden=true;
+  document.getElementById("home-roster-count").textContent="Effectif indisponible";
+  for(const id of ["home-roster-leader","footer-clan-leader"])document.getElementById(id).textContent="Chef : —";
   document.getElementById("members").innerHTML='<tr><td colspan="5">Impossible de charger les membres. Réessaie plus tard.</td></tr>';
   document.getElementById("ranking").innerHTML='<tr><td colspan="4">Classement en attente de synchronisation.</td></tr>';
  }
