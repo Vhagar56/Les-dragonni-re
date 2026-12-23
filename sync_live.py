@@ -115,9 +115,14 @@ class Store:
         if actual != row:
             raise RuntimeError("Relevé écrit mais lecture publique non confirmée")
         if os.environ.get("CLAN_KV_ENABLED") == "true":
-            subprocess.run(["node", str(ROOT / "backend/publish-confirmed-kv.mjs")],
-                           input=json.dumps(actual, ensure_ascii=False), text=True,
-                           check=True, timeout=90)
+            try:
+                subprocess.run(["node", str(ROOT / "backend/publish-confirmed-kv.mjs")],
+                               input=json.dumps(actual, ensure_ascii=False), text=True,
+                               check=True, timeout=90)
+            except (subprocess.SubprocessError, OSError):
+                # Supabase is already confirmed; preserve the Git backup path.
+                # No immediate retry, no raw error or credentials in logs.
+                print("::warning::Cache Cloudflare non confirmé ; sauvegarde du relevé maintenue.", file=sys.stderr)
 
 
 def net_stars(entry):
