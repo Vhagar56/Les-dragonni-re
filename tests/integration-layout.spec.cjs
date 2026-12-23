@@ -365,12 +365,14 @@ test('Accueil : guerre active, horaire échu et remise mensuelle définitive res
  // Un mois suivant sans titre ne remplace jamais le dernier champion élu.
  fixture.updatedAt='2027-02-02T11:00:00Z';
  fixture.monthlyHonors['2027-01']={month:'2027-01',status:'unawarded',finalizedAt:'2027-02-01T19:00:00Z',rows:[]};
+ await page.clock.setFixedTime(new Date('2027-02-02T12:00:00Z'));
  await page.reload();
  await expect(page.locator('#cc-spot-name')).toHaveText(player.name);
  await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-month','2026-12');
  const nextPlayer=roster.members[1];
  fixture.updatedAt='2027-03-02T11:00:00Z';
  fixture.monthlyHonors['2027-02']={...fixture.monthlyHonors['2026-12'],month:'2027-02',finalizedAt:'2027-03-01T19:00:00Z',rows:[{...fixture.monthlyHonors['2026-12'].rows[0],tag:nextPlayer.tag,name:nextPlayer.name}]};
+ await page.clock.setFixedTime(new Date('2027-03-02T12:00:00Z'));
  await page.reload();
  await expect(page.locator('#cc-spot-name')).toHaveText(nextPlayer.name);
  await expect(page.locator('.cc-crown-card')).toHaveAttribute('data-honor-month','2027-02');
