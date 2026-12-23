@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-          fetch-depth: 2
+          fetch-depth: 3
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -27,8 +27,9 @@ jobs:
         run: |
           set -euo pipefail
           base=4043653dfc3aa3182658e8bd99ccfecaa22a5d93
-          test "$(git rev-parse HEAD^)" = "$base"
-          diff -u <(printf '%s\n' '.github/workflows/main.yml' '.github/workflows/v9-v5-transition-diagnostic.yml' '_routes.json' 'assets/clan-live.js' 'assets/commandement.js' 'backend/clan-public-live.sql' 'backend/kv-budget-adapter.mjs' 'backend/kv-budget-guard.sql' 'backend/kv-budget.sql' 'backend/kv-ordered-durable-object.mjs' 'backend/kv-ordered-notification-handler.mjs' 'backend/kv-ordered-reconciliation.mjs' 'backend/kv-ordered-worker.mjs' 'backend/kv-ordered-writer.mjs' 'backend/kv-private-handler.mjs' 'backend/kv-private-worker.mjs' 'backend/kv-public-edge.mjs' 'backend/kv-public-reader.mjs' 'backend/kv-webhook-ordered.mjs' 'build-pages.sh' 'chat.html' 'docs/v9-bascule-privee-recette.md' 'functions/api/clan-live/[kind].js' 'index.html' 'sync_live.py' 'sync_schedule.py' 'test_support/original-kv-public-writer.mjs' 'tests/check-honor-inbox.cjs' 'tests/check-kv-budget-adapter.mjs' 'tests/check-kv-budget.sql' 'tests/check-kv-ordered-worker-entry.mjs' 'tests/check-kv-ordered-writer.mjs' 'tests/check-kv-private-handler.mjs' 'tests/check-kv-public-edge.mjs' 'tests/check-kv-public-reader.mjs' 'tests/check-live-sync.cjs' 'tests/check-member-dashboard.cjs' 'tests/check-pages-live-route.mjs' 'tests/check-site.cjs' 'tests/integration-layout.spec.cjs' 'tests/kv-cutover-runtime/check-kv-guarded-real.mjs' 'tests/kv-cutover-runtime/check-kv-ordered-workerd.mjs' 'tests/kv-cutover-runtime/check-kv-real-backend.mjs' 'tests/kv-cutover-runtime/check-private-workerd.mjs' 'tests/kv-cutover-runtime/package-lock.json' 'tests/kv-cutover-runtime/package.json' 'tests/sync-cutover-layout.spec.cjs' 'tests/test_live_sync.py' 'tests/test_sync_schedule.py' | sort) <(git diff --name-only "$base" HEAD | sort)
+          git merge-base --is-ancestor "$base" HEAD
+          test "$(git rev-parse HEAD^)" = "ff77f5db22300e47f07652768f640e2f5a0409b6"
+          diff -u <(printf '%s\n' '.github/workflows/main.yml' '.github/workflows/v9-v5-transition-diagnostic.yml' '_routes.json' 'assets/clan-live.js' 'assets/commandement.js' 'backend/clan-public-live.sql' 'backend/kv-budget-adapter.mjs' 'backend/kv-budget-guard.sql' 'backend/kv-budget.sql' 'backend/kv-ordered-durable-object.mjs' 'backend/kv-ordered-notification-handler.mjs' 'backend/kv-ordered-reconciliation.mjs' 'backend/kv-ordered-worker.mjs' 'backend/kv-ordered-writer.mjs' 'backend/kv-private-handler.mjs' 'backend/kv-private-worker.mjs' 'backend/kv-public-edge.mjs' 'backend/kv-public-reader.mjs' 'backend/kv-webhook-ordered.mjs' 'build-pages.sh' 'chat.html' 'docs/v9-bascule-privee-recette.md' 'functions/api/clan-live/[kind].js' 'index.html' 'qa/commit_backup.sh' 'sync_live.py' 'sync_schedule.py' 'test_support/original-kv-public-writer.mjs' 'tests/browser.spec.cjs' 'tests/check-honor-inbox.cjs' 'tests/check-kv-budget-adapter.mjs' 'tests/check-kv-budget.sql' 'tests/check-kv-ordered-worker-entry.mjs' 'tests/check-kv-ordered-writer.mjs' 'tests/check-kv-private-handler.mjs' 'tests/check-kv-public-edge.mjs' 'tests/check-kv-public-reader.mjs' 'tests/check-live-sync.cjs' 'tests/check-member-dashboard.cjs' 'tests/check-pages-live-route.mjs' 'tests/check-site.cjs' 'tests/integration-layout.spec.cjs' 'tests/kv-cutover-runtime/check-kv-guarded-real.mjs' 'tests/kv-cutover-runtime/check-kv-ordered-workerd.mjs' 'tests/kv-cutover-runtime/check-kv-real-backend.mjs' 'tests/kv-cutover-runtime/check-private-workerd.mjs' 'tests/kv-cutover-runtime/package-lock.json' 'tests/kv-cutover-runtime/package.json' 'tests/sync-cutover-layout.spec.cjs' 'tests/test_commit_backup.py' 'tests/test_live_sync.py' 'tests/test_sync_schedule.py' | sort) <(git diff --name-only "$base" HEAD | sort)
           git diff --exit-code "$base" -- data chat-config.json sync_clan.py _headers .github/workflows/quality.yml
           grep -F "if: github.ref == 'refs/heads/main'" .github/workflows/main.yml
           if grep -Eq 'CF_KV_TOKEN|CLAN_KV_ENABLED|publish-confirmed-kv' sync_live.py .github/workflows/main.yml; then exit 1; fi
@@ -46,6 +47,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m unittest discover -s tests -p test_sync_schedule.py
+          python -m unittest discover -s tests -p test_commit_backup.py
           python -m unittest discover -s tests -p test_live_sync.py
           python -m unittest discover -s qa -p test_verify_published_clan.py
           node tests/check-site.cjs
@@ -87,6 +89,23 @@ jobs:
             if curl -fsS http://127.0.0.1:8000/ -o /dev/null; then break; fi
             sleep 1
           done
+          # Prove the old simulated browser test fails identically on untouched V5,
+          # then restore the combined tree and run only the corrected test fixture.
+          base=4043653dfc3aa3182658e8bd99ccfecaa22a5d93
+          git show "$base:index.html" >dist/index.html
+          git show "$base:chat.html" >dist/chat.html
+          git show "$base:assets/commandement.js" >dist/assets/commandement.js
+          git show "$base:tests/browser.spec.cjs" >tests/v5-baseline-realtime.spec.cjs
+          if npx playwright test tests/v5-baseline-realtime.spec.cjs --grep 'Chat : envoi et réception dans la bulle intégrée' --browser=chromium --workers=1 --reporter=line >"$RUNNER_TEMP/untouched-v5-browser.log" 2>&1; then
+            echo "Original baseline fixture unexpectedly passed"; exit 1
+          fi
+          grep -F 'Expected: 1' "$RUNNER_TEMP/untouched-v5-browser.log"
+          grep -F 'Received: 0' "$RUNNER_TEMP/untouched-v5-browser.log"
+          grep -F 'expect(sendDiagnostics.subscriptions).toBe(1)' "$RUNNER_TEMP/untouched-v5-browser.log"
+          echo "Untouched V5 baseline reproduces original missing subscription fixture"
+          rm tests/v5-baseline-realtime.spec.cjs
+          sh build-pages.sh
+          cmp chat.html dist/chat.html
           npx playwright test tests/sync-cutover-layout.spec.cjs --browser=chromium --workers=1 --reporter=line
           npx playwright test tests/integration-layout.spec.cjs --grep 'Accueil : guerre active|Effectif intégré' --browser=chromium --workers=1 --reporter=line
           npx playwright test tests/browser.spec.cjs --grep 'Tchat V8 : stabilité à froid après actualisation|Chat : envoi et réception dans la bulle intégrée' --browser=chromium --workers=1 --reporter=line

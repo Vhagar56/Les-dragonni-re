@@ -224,9 +224,10 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm',r=>r.fulfill({contentType:'application/javascript',body:`
  const uid='11111111-1111-4111-8111-111111111111';let messages=[],listener=null,subscriptionState=null;window.__chatMock={inserts:0,reads:0,subscriptions:0,removed:0,rpcCalls:[],emit:body=>{const message={id:messages.length+1,author_id:'22222222-2222-4222-8222-222222222222',body,created_at:new Date().toISOString()};messages.push(message);listener?.({new:message})},setSubscriptionState:state=>subscriptionState?.(state,new Error('test'))};
  export function createClient(){return {
- auth:{getUser:async()=>({data:{user:{id:uid}}})},
+ auth:{getUser:async()=>({data:{user:{id:uid}}}),getSession:async()=>({data:{session:{user:{id:uid},access_token:'fixture-access-token'}},error:null})},
+ realtime:{setAuth:async token=>{if(token!=='fixture-access-token')throw Error('wrong fixture auth');window.__chatMock.authReady=true}},
  rpc:async name=>{window.__chatMock.rpcCalls.push(name);return {data:name==='is_chat_member',error:null}},
- channel:()=>{const ch={on:(event,filter,callback)=>{listener=callback;return ch},subscribe:callback=>{window.__chatMock.subscriptions++;subscriptionState=callback;callback('SUBSCRIBED');return ch}};return ch},
+ channel:()=>{if(!window.__chatMock.authReady)throw Error('channel before setAuth');const ch={on:(event,filter,callback)=>{listener=callback;return ch},subscribe:callback=>{window.__chatMock.subscriptions++;subscriptionState=callback;callback('SUBSCRIBED');return ch}};return ch},
  removeChannel:async()=>{window.__chatMock.removed++},
  from:table=>{let inserted=null,filters=[];
  const q={
@@ -265,6 +266,7 @@ test('Chat : envoi et réception dans la bulle intégrée (service simulé)',asy
  expect(jsErrors,'aucune erreur JavaScript après le clic').toEqual([]);
  expect(sendDiagnostics.inserts).toBe(1);
  expect(sendDiagnostics.reads).toBeGreaterThan(1);
+ expect(sendDiagnostics.authReady,'socket authenticated before subscription').toBe(true);
  expect(sendDiagnostics.subscriptions).toBe(1);
  expect(sendDiagnostics.rpcCalls).not.toContain('is_chat_admin');
  expect(sendDiagnostics.rpcCalls).not.toContain('is_chat_moderator');

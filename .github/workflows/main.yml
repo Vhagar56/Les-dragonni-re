@@ -3,7 +3,7 @@ name: Mise a jour du clan
 on:
   schedule:
     # Each recovery of currentwar is five minutes apart in the planned schedule.
-    # TEMP initial cutover: keep hourly independent static backups until live verified.
+    # One schedule supports bounded hourly transition and final 4 Git backups/day.
     - cron: "2,12,17,27,32,42,47,57 * * * *"
     - cron: "7,22,37 * * * *"
     - cron: "52 * * * *"
@@ -40,8 +40,7 @@ jobs:
           SCHEDULE: ${{ github.event.schedule }}
           REQUESTED: ${{ inputs.mode }}
         run: |
-          mode=$(python sync_schedule.py "$SCHEDULE" "${REQUESTED:-full}")
-          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          python sync_schedule.py "$SCHEDULE" "${REQUESTED:-full}" >> "$GITHUB_OUTPUT"
       - name: Contrôler les protections et la publication
         run: |
           python -m unittest discover -s tests -p test_live_sync.py
@@ -56,18 +55,14 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           MODE: ${{ steps.mode.outputs.mode }}
         run: python sync_live.py "$MODE"
-      - name: Sauvegarder les données dans Git (horaire temporaire)
+      - name: Sauvegarder les données dans Git
         if: steps.mode.outputs.mode == 'backup'
-        run: |
-          git restore sync_clan.py
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/members.json data/wars.json data/progress.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Sauvegarde des données du clan"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+        env:
+          PAGES_PUBLISH: ${{ steps.mode.outputs.pages_publish }}
+          DAILY_SLOT: ${{ steps.mode.outputs.daily_slot }}
+          TRANSITION_ATTEMPTS: ${{ steps.mode.outputs.transition_attempts }}
+          MARKER_VALID: ${{ steps.mode.outputs.marker_valid }}
+        run: sh qa/commit_backup.sh
       - name: Vérifier la sauvegarde publique de secours
-        if: steps.mode.outputs.mode == 'backup'
+        if: steps.mode.outputs.mode == 'backup' && steps.mode.outputs.pages_publish == 'true'
         run: python qa/verify_published_clan.py data --base-url https://lesdragonniere.pages.dev --timeout 180
