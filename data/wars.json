@@ -1828,5 +1828,34 @@
         "netStars": 0
       }
     }
+  },
+  "20261223T074257.000Z": {
+    "state": "inWar",
+    "attacks": {
+      "3": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R0UUUJJPP",
+        "netStars": 3
+      },
+      "2": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9CJ2V8L9",
+        "netStars": 3
+      },
+      "1": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LV9G9V0LG",
+        "netStars": 3
+      }
+    }
   }
 }
