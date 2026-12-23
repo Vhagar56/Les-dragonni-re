@@ -1,8 +1,17 @@
 -- PROPOSAL: isolated tests only. Never apply until authorized and reviewed.
 -- Provisioning leaves no token and the new route denied until an explicit digest insert.
 begin;
+-- Supabase postgres issue #2348: GRANT ... TO CURRENT_USER can crash the
+-- backend. Require the exact trusted deployment role and use an explicit name.
+do $preflight$
+begin
+  if current_user <> 'postgres' then
+    raise exception 'guard migration requires postgres deployment role' using errcode='42501';
+  end if;
+end;
+$preflight$;
 create role clan_budget_guard_owner nologin noinherit nocreatedb nocreaterole noreplication nobypassrls;
-grant clan_budget_guard_owner to current_user;
+grant clan_budget_guard_owner to postgres;
 create schema clan_budget_private;
 revoke all on schema clan_budget_private from public, anon, authenticated, service_role;
 grant usage on schema clan_budget_private to anon, clan_budget_guard_owner;

@@ -93,6 +93,10 @@ function runtime(boot,secret=token){
 const wake=async()=>{const stub=await mf.getWorker();await stub.scheduled({cron:'* * * * *',scheduledTime:Date.now()});};
 const val=async kind=>JSON.parse(await (await mf.getKVNamespace('CLAN_PUBLIC_KV')).get(kind));
 try{
+ assert.equal(psql('-Atq','-c','select current_user;'),'postgres');
+ const pgVersion=psql('-Atq','-c',"select current_setting('server_version_num');");
+ assert(/^[0-9]{6}$/.test(pgVersion),'unexpected fixture PostgreSQL version');
+ console.log('Disposable PostgreSQL version '+pgVersion+' / explicit postgres role preflight confirmed');
  for(const f of ['clan-public-live.sql','kv-budget.sql','kv-budget-guard.sql'])psql('-f','backend/'+f);
  psql('-f','tests/check-kv-budget.sql');
  psql('-c',"notify pgrst,'reload schema';");
