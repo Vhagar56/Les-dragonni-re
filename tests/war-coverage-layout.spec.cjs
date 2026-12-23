@@ -32,10 +32,11 @@ for(const width of [390,1440])test('Résultats V6 par période et archives sépa
  await expect(metrics('#cc-war-kpis')).toHaveText(values([7,265,551,193,src.nfmt(674/265,2),src.nfmt(23818/265,1)+' %']));
  await expect(page.locator('#cc-war-official-note')).toContainText('43 / 43');
  await expect(page.locator('#cc-war-official-kpis')).toContainText('79,1 % · depuis la création');
- await expect(page.locator('#cc-war-official-note')).toContainText('compteurs officiels depuis la création');
- await expect(page.locator('#cc-war-official-note')).toContainText('La guerre en cours est exclue');
+ await expect(page.locator('#cc-war-official-kpis')).toContainText('Depuis la création');
+ await expect(page.locator('#cc-war-official-note')).toContainText('dates de fin');
+ await expect(page.locator('#cc-war-official-note')).not.toContainText('incomplet');
  await expect(page.locator('#cc-war-period-note')).toContainText('10 décembre 2026');
- await expect(page.locator('#cc-war-period-note')).toContainText('Inclut 1 guerre');
+ await expect(page.locator('#cc-war-period-note')).toContainText('1 guerre en cours');
  await expect(page.locator('#cc-warlog-source')).toContainText('43 guerre(s) terminée(s)');
  await expect(page.locator('#cc-war-list .cc-war-entry').first()).toContainText(data.warLog[0].opponent.name);
  await expect(page.locator('#cc-war-list')).not.toContainText(data.currentWar.opponent.name);
@@ -59,7 +60,7 @@ for(const width of [390,1440])test('Résultats V6 par période et archives sépa
  servedData={...data,warLog:data.warLog.slice(0,20)};
  await page.reload();await page.locator('#cc-tab-war').click();
  const truncated=servedData.warLog;await expect(metrics('#cc-war-official-kpis')).toHaveText(values([43,34,6,3,truncated.reduce((n,w)=>n+w.clan.attacks,0),truncated.reduce((n,w)=>n+w.clan.stars,0)]));
- await expect(page.locator('#cc-war-official-note')).toContainText('20 résultats recensés ; 43 guerres signalées');
+ await expect(page.locator('#cc-war-official-note')).toContainText('Journal incomplet : 20 / 43 guerres');
  await expect(page.locator('#cc-war-official-kpis')).toContainText('79,1 % · depuis la création');
  await page.locator('#cc-war-period').selectOption('7');const within=truncated.filter(w=>Date.parse(data.updatedAt)-src.parseWarDate(w.endTime)<=7*86400000);
  await expect(metrics('#cc-war-official-kpis')).toHaveText(values([within.length,within.filter(w=>w.result==='win').length,within.filter(w=>w.result==='lose').length,within.filter(w=>w.result==='tie').length,within.reduce((n,w)=>n+w.clan.attacks,0),within.reduce((n,w)=>n+w.clan.stars,0)]));

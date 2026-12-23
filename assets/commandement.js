@@ -244,16 +244,16 @@
       metric('Égalités',resultValue(results.ties),resultScope),
       metric('Attaques du clan',supplied(ot.attacks,ot.attacksKnown),knownNote(ot.attacksKnown,ot.wars)),
       metric('Étoiles finales',supplied(ot.stars,ot.starsKnown),knownNote(ot.starsKnown,ot.wars)));
-    let officialNote=officialWars.available?(data.warLogStatus==='available'?'Journal officiel synchronisé. ':'Dernier journal officiel conservé, non actualisé. '):'Journal officiel indisponible. ';
-    if(results.lifetime)officialNote+='Résultats : compteurs officiels depuis la création. Attaques et étoiles finales du journal uniquement. ';
-    officialNote+=officialWars.entries.length?'Du '+day(officialWars.first)+' au '+day(officialWars.last)+'. ':'Aucun résultat officiel disponible sur la période. ';
+    let officialNote=officialWars.entries.length?'Journal officiel : '+day(officialWars.first)+' – '+day(officialWars.last)+' (dates de fin)':'Aucun résultat officiel sur la période';
     if(ct&&allOfficial.available){
       const total=ct.reduce((n,v)=>n+v,0),complete=allOfficial.total.wars===total&&allOfficial.total.wins===ct[0]&&allOfficial.total.losses===ct[1]&&allOfficial.total.ties===ct[2];
-      officialNote+=complete?'Couverture du journal : '+nfmt(total)+' / '+nfmt(total)+' guerres selon les compteurs officiels. ':'Couverture du journal : '+nfmt(allOfficial.total.wars)+' résultats recensés ; '+nfmt(total)+' guerres signalées. ';
+      officialNote+=complete?' · '+nfmt(total)+' / '+nfmt(total)+' guerres':' · Journal incomplet : '+nfmt(allOfficial.total.wars)+' / '+nfmt(total)+' guerres';
     }
-    if(officialWars.ambiguous)officialNote+=officialWars.ambiguous+' résultat(s) ambigu(s) dans le journal, non compté(s). ';
-    if(ot.attacksKnown<ot.wars||ot.starsKnown<ot.wars)officialNote+='Les totaux incomplets ne sont pas estimés. ';
-    set('cc-war-official-note',officialNote+'Période par date de fin. La guerre en cours est exclue.');
+    if(!officialWars.available)officialNote+=' · Journal indisponible';
+    else if(data.warLogStatus!=='available')officialNote+=' · Relevé non actualisé';
+    if(officialWars.ambiguous)officialNote+=' · '+officialWars.ambiguous+' résultat(s) ambigu(s) exclu(s)';
+    if(ot.attacksKnown<ot.wars||ot.starsKnown<ot.wars)officialNote+=' · Totaux partiels';
+    set('cc-war-official-note',officialNote+'.');
     const detail=detailedWarSummary(wars,accept),t=detail.total;renderWarList(accept,officialWars,allOfficial);
     $('cc-war-kpis').replaceChildren(
       metric('Guerres archivées',wars?nfmt(detail.count):'—',detail.active?detail.active+' en cours · par date de début':'Par date de début'),
@@ -262,10 +262,10 @@
       metric('Trois étoiles',t.attacks?nfmt(t.triples):'—','Attaques parfaites'),
       metric('Étoiles / attaque',t.attacks?nfmt(t.stars/t.attacks,2):'—','Moyenne des attaques détaillées'),
       metric('Destruction',t.destructionCount?nfmt(t.destruction/t.destructionCount,1)+' %':'—',t.destructionCount<t.attacks?t.destructionCount+' / '+t.attacks+' attaques renseignées':'Moyenne par attaque'));
-    let detailNote=detail.count?'Archives disponibles du '+day(detail.first)+' au '+day(detail.last)+' (dates de début). ':'Aucune archive détaillée disponible sur cette période. ';
-    if(detail.active)detailNote+='Inclut '+detail.active+' guerre'+(detail.active===1?'':'s')+' en cours. ';
-    if(detail.emptyWars)detailNote+=detail.emptyWars+' archive(s) sans attaque renseignée. ';
-    set('cc-war-period-note',detailNote+'Ces totaux ne s’additionnent pas aux résultats officiels. Les classements individuels et le Dragonnier du mois restent calculés sur les archives.');
+    let detailNote=detail.count?'Archives : '+day(detail.first)+' – '+day(detail.last)+' (dates de début)':'Aucune archive détaillée sur la période';
+    if(detail.active)detailNote+=' · '+detail.active+' guerre'+(detail.active===1?'':'s')+' en cours';
+    if(detail.emptyWars)detailNote+=' · '+detail.emptyWars+' archive(s) sans attaque renseignée';
+    set('cc-war-period-note',detailNote+'.');
     const opts=[...new Set([currentMonth,...warEntries(wars).map(([,w])=>honorMonth(w)).filter(Boolean),...honors.map(([month])=>month)])].filter(Boolean).sort().reverse();
     const month=$('cc-month'),chosen=monthChoice||currentMonth;
     if(!opts.includes(chosen))opts.unshift(chosen);month.replaceChildren(...opts.map(x=>new Option(monthLabel(x)+(honors.some(([key])=>key===x)?' · définitif':''),x)));
