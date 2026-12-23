@@ -1,0 +1,62 @@
+name: KV V9 — Supabase et Workerd locaux
+on:
+  push:
+    branches: [diagnostic/kv-order-real-backend-23dec]
+permissions:
+  contents: read
+jobs:
+  isolated-order:
+    if: github.ref == 'refs/heads/diagnostic/kv-order-real-backend-23dec'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.78.1
+      - name: Pinned Workerd test dependency and baseline checks
+        run: |
+          npm ci --prefix tests/kv-order-runtime --ignore-scripts --no-audit --no-fund
+          command -v psql || { sudo apt-get update && sudo apt-get install -y postgresql-client; }
+          node tests/check-kv-public-writer.mjs
+          node tests/check-kv-public-edge.mjs
+          node tests/check-kv-public-reader.mjs
+          node tests/check-live-sync.cjs
+          node tests/check-kv-ordered-writer.mjs
+          node tests/check-kv-ordered-worker-entry.mjs
+          node tests/kv-order-runtime/check-kv-ordered-workerd.mjs
+      - name: Start fresh local Supabase (no remote project)
+        working-directory: ${{ runner.temp }}
+        run: |
+          set -euo pipefail
+          mkdir -p v9-kv-order-supabase
+          cd v9-kv-order-supabase
+          test ! -e supabase
+          supabase --version
+          supabase init --help >/dev/null
+          supabase start --help >/dev/null
+          supabase status --help >/dev/null
+          supabase init
+          # Never copy remote config or migration history. No project link,
+          # repository secrets or production configuration.
+          supabase start >start.log 2>&1 || { tail -60 start.log; exit 1; }
+          umask 077
+          supabase status -o json >status.json
+      - name: Real public RLS, SQL budget RPC, ordered Workerd and reader
+        env:
+          LOCAL_SUPABASE_STATUS: ${{ runner.temp }}/v9-kv-order-supabase/status.json
+        run: node tests/kv-order-runtime/check-kv-real-backend.mjs
+      - name: Destroy local fixture
+        if: always()
+        working-directory: ${{ runner.temp }}
+        run: |
+          if [ -d v9-kv-order-supabase/supabase ]; then
+            cd v9-kv-order-supabase
+            rm -f status.json
+            supabase stop --no-backup
+          fi
