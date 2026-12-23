@@ -2015,6 +2015,14 @@
         "destruction": 100,
         "defender": "#QRQU2VV0Q",
         "netStars": 3
+      },
+      "43": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9R98QJ2R",
+        "netStars": 3
       }
     }
   }
