@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {readPublicSnapshot} from '../backend/kv-public-reader.mjs';
+const now = Date.parse('2026-12-23T12:00:00Z');
+const kv = (age,payload={stars:3}) => ({get:async()=>JSON.stringify({updated_at:new Date(now-age).toISOString(),payload})});
+assert.equal((await readPublicSnapshot('war',kv(300000),now)).status,200);
+assert.equal((await readPublicSnapshot('war',kv(900001),now)).status,503);
+assert.equal((await readPublicSnapshot('full',kv(1800001),now)).status,503);
+assert.equal((await readPublicSnapshot('war',kv(-120000),now)).status,503);
+assert.equal((await readPublicSnapshot('war',{get:async()=>{throw Error('quota')}},now)).status,503);
+assert.equal((await readPublicSnapshot('war',{get:async()=>null},now)).status,503);
+assert.equal((await readPublicSnapshot('war',{get:async()=>'{bad'},now)).status,503);
+assert.equal((await readPublicSnapshot('private',kv(0),now)).status,404);
+console.log('8 KV reader checks passed');
