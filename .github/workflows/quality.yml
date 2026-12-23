@@ -30,7 +30,7 @@ jobs:
             browser: firefox
           - os: ubuntu-24.04
             browser: webkit
-          - os: macos-26
+          - os: macos-15
             browser: webkit
     runs-on: ${{ matrix.os }}
     steps:
@@ -103,7 +103,7 @@ jobs:
           fi
           test "$browser_status" -eq 0 && test "$integration_status" -eq 0
       - name: Tests musicaux isolés (WebKit Linux et macOS natif)
-        if: ${{ always() && !cancelled() && matrix.browser == 'webkit' && (matrix.os == 'ubuntu-24.04' || matrix.os == 'macos-26') }}
+        if: ${{ always() && !cancelled() && matrix.browser == 'webkit' && (matrix.os == 'ubuntu-24.04' || matrix.os == 'macos-15') }}
         run: |
           curl -fsS http://127.0.0.1:8000/ >/dev/null
           npx playwright test tests/music.spec.cjs --browser=webkit --trace=retain-on-failure --output=test-results/music-webkit
