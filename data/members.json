@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T05:45:39.791527+00:00",
+  "updatedAt": "2026-12-23T06:55:52.431249+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -752,7 +752,7 @@
       "role": "admin",
       "expLevel": 77,
       "trophies": 0,
-      "builderBaseTrophies": 1959,
+      "builderBaseTrophies": 1992,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
@@ -950,7 +950,7 @@
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "admin",
-      "expLevel": 69,
+      "expLevel": 70,
       "trophies": 29,
       "builderBaseTrophies": 2273,
       "townHallLevel": 10,
@@ -1442,7 +1442,7 @@
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
     }
   },
-  "warUpdatedAt": "2026-12-23T05:45:39.791527+00:00",
+  "warUpdatedAt": "2026-12-23T06:55:52.431249+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2485,7 +2485,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-23T05:45:39.791527+00:00",
+  "warLogUpdatedAt": "2026-12-23T06:55:52.431249+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
