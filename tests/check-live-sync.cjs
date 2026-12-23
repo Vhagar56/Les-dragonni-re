@@ -26,5 +26,15 @@ const fetcher=async url=>{
  const fresh=createReader({fetcher,now:()=>now});v=await fresh.read();assert.equal(v.live,false);assert.equal(v.fastExpected,true);assert.equal(v.members.members.length,42);
  failure=false;now+=5*60000;warRow={...warRow,checkedAt:iso(now),warUpdatedAt:iso(now),currentWar:{state:'inWar',clan:{stars:9}}};v=await reader.read();assert.equal(v.members.currentWar.clan.stars,9);
  assert.equal(warPresentation({state:'inWar',startTime:'20261223T070000.000Z',endTime:'20261224T070000.000Z'},'available',now-16*60000,now,15*60000),'unconfirmed');
+ let edgeCalls=0, fallbackCalls=0;
+ for(const status of [429,503,0]){
+   const edgeReader=createReader({edge:true,now:()=>now,fetcher:async url=>{
+     if(url.startsWith('./api/clan-live/')){edgeCalls++;if(!status)throw Error('offline');return {ok:false,status};}
+     if(url.startsWith('./data/members.json')){fallbackCalls++;return ok(full(t0,43).members);}
+     throw Error('Unexpected request: '+url);
+   }});
+   const result=await edgeReader.read();assert.equal(result.live,false);assert.equal(result.fastExpected,true);assert.equal(result.members.members.length,43);
+ }
+ assert.equal(edgeCalls,6);assert.equal(fallbackCalls,3);
  console.log('Relevés atomiques, actualisation guerre, version complète, absence de régression et secours : OK');
 })().catch(err=>{console.error(err);process.exit(1)});
