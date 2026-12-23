@@ -16,3 +16,22 @@ jobs:
           node-version: '22'
       - run: node tests/check-kv-public-reader.mjs
       - run: node tests/check-kv-public-writer.mjs
+  budget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: test-only
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGPASSWORD: test-only
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role;'
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f backend/kv-budget.sql
+          psql -h localhost -U postgres -v ON_ERROR_STOP=1 -f tests/check-kv-budget.sql
