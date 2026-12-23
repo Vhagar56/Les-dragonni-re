@@ -3,7 +3,7 @@
 begin;
 create table if not exists public.clan_public_live (
   id text primary key check (id = 'clan'),
-  full jsonb not null check (jsonb_typeof(full) = 'object'),
+  "full" jsonb not null check (jsonb_typeof("full") = 'object'),
   war jsonb not null check (jsonb_typeof(war) = 'object')
 );
 alter table public.clan_public_live enable row level security;
