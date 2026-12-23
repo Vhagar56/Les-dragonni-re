@@ -1998,18 +1998,18 @@
         "name": "Dragonnière",
         "tag": "#2U02QL99C",
         "clanLevel": 7,
-        "stars": 3,
-        "destructionPercentage": 3.3333333,
-        "attacks": 1,
+        "stars": 17,
+        "destructionPercentage": 18.866667,
+        "attacks": 6,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
       },
       "opponent": {
         "name": "Green Hornet",
         "tag": "#Q2JP02UQ",
         "clanLevel": 13,
-        "stars": 0,
-        "destructionPercentage": 0.0,
-        "attacks": 0,
+        "stars": 22,
+        "destructionPercentage": 26.533333,
+        "attacks": 8,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
       }
     },
@@ -2021,6 +2021,46 @@
         "destruction": 100,
         "defender": "#LV9G9V0LG",
         "netStars": 3
+      },
+      "4": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LPQUGYLQR",
+        "netStars": 3
+      },
+      "3": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R0UUUJJPP",
+        "netStars": 3
+      },
+      "2": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9CJ2V8L9",
+        "netStars": 3
+      },
+      "5": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GJJPCUQLP",
+        "netStars": 3
+      },
+      "14": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 2,
+        "destruction": 66,
+        "defender": "#GUJ9QGPU8",
+        "netStars": 2
       }
     }
   }
