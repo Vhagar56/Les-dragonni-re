@@ -104,4 +104,19 @@ class LiveSync(unittest.TestCase):
         self.assertEqual(set(db.writes[0][0]),{"war"})
         self.assertEqual(db.row["full"],full())
 
+    def test_confirmed_store_survives_cache_failure(self):
+        row={"war":live.war_from_full(full())}
+        store=object.__new__(live.Store)
+        with patch.object(store,"request") as request, patch.object(store,"read",return_value=row), patch.dict(live.os.environ,{"CLAN_KV_ENABLED":"true"}), patch.object(live.subprocess,"run",side_effect=live.subprocess.TimeoutExpired("node",90)) as publish:
+            store.publish(row)
+            request.assert_called_once()
+            publish.assert_called_once()
+
+    def test_unconfirmed_store_never_publishes_cache(self):
+        row={"war":live.war_from_full(full())}
+        store=object.__new__(live.Store)
+        with patch.object(store,"request"), patch.object(store,"read",return_value=None), patch.dict(live.os.environ,{"CLAN_KV_ENABLED":"true"}), patch.object(live.subprocess,"run") as publish:
+            with self.assertRaises(RuntimeError):store.publish(row)
+            publish.assert_not_called()
+
 if __name__=="__main__":unittest.main()
