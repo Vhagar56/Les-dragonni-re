@@ -35,6 +35,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Déterminer le type de relevé
         id: mode
         env:
@@ -59,6 +62,10 @@ jobs:
           COC_API_TOKEN: ${{ secrets.COC_API_TOKEN }}
           CLAN_TAG: ${{ secrets.CLAN_TAG }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          CLAN_KV_ENABLED: ${{ vars.CLAN_KV_ENABLED }}
+          CF_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+          CF_KV_NAMESPACE_ID: ${{ vars.CF_KV_NAMESPACE_ID }}
+          CF_KV_TOKEN: ${{ secrets.CF_KV_TOKEN }}
           MODE: ${{ steps.mode.outputs.mode }}
         run: python sync_live.py "$MODE"
       - name: Sauvegarder les données dans Git (quatre fois par jour)
