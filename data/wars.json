@@ -1986,9 +1986,9 @@
     }
   },
   "20261223T074257.000Z": {
-    "state": "preparation",
+    "state": "inWar",
     "summary": {
-      "state": "preparation",
+      "state": "inWar",
       "teamSize": 30,
       "attacksPerMember": 2,
       "preparationStartTime": "20261222T084257.000Z",
@@ -1998,9 +1998,9 @@
         "name": "Dragonnière",
         "tag": "#2U02QL99C",
         "clanLevel": 7,
-        "stars": 0,
-        "destructionPercentage": 0.0,
-        "attacks": 0,
+        "stars": 3,
+        "destructionPercentage": 3.3333333,
+        "attacks": 1,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
       },
       "opponent": {
@@ -2013,6 +2013,15 @@
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
       }
     },
-    "attacks": {}
+    "attacks": {
+      "1": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LV9G9V0LG",
+        "netStars": 3
+      }
+    }
   }
 }

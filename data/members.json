@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T06:55:52.431249+00:00",
+  "updatedAt": "2026-12-23T08:02:12.356428+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -408,7 +408,7 @@
       "tag": "#R2LRJVLUC",
       "name": "kyfran89",
       "role": "admin",
-      "expLevel": 98,
+      "expLevel": 99,
       "trophies": 0,
       "builderBaseTrophies": 2438,
       "townHallLevel": 11,
@@ -752,7 +752,7 @@
       "role": "admin",
       "expLevel": 77,
       "trophies": 0,
-      "builderBaseTrophies": 1992,
+      "builderBaseTrophies": 2091,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
@@ -906,6 +906,46 @@
       "weeklyProgress": 0
     },
     {
+      "tag": "#GUV08QJP9",
+      "name": "Chooki",
+      "role": "admin",
+      "expLevel": 70,
+      "trophies": 269,
+      "builderBaseTrophies": 2273,
+      "townHallLevel": 10,
+      "donations": 74,
+      "donationsReceived": 31,
+      "warStats": {
+        "attacks": 4,
+        "stars": 12,
+        "triples": 4,
+        "destruction": 400,
+        "netStars": 12,
+        "averageStars": 3.0,
+        "averageDestruction": 100.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 4,
+          "stars": 12,
+          "netStars": 12,
+          "triples": 4,
+          "destruction": 400,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 4,
+          "stars": 12,
+          "netStars": 12,
+          "triples": 4,
+          "destruction": 400,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        }
+      }
+    },
+    {
       "tag": "#R8QUPYQUR",
       "name": "Kiillyy",
       "role": "admin",
@@ -943,46 +983,6 @@
           "destruction": 691,
           "averageStars": 2.5,
           "averageDestruction": 86.38
-        }
-      }
-    },
-    {
-      "tag": "#GUV08QJP9",
-      "name": "Chooki",
-      "role": "admin",
-      "expLevel": 70,
-      "trophies": 29,
-      "builderBaseTrophies": 2273,
-      "townHallLevel": 10,
-      "donations": 74,
-      "donationsReceived": 31,
-      "warStats": {
-        "attacks": 3,
-        "stars": 9,
-        "triples": 3,
-        "destruction": 300,
-        "netStars": 9,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 3,
-          "stars": 9,
-          "netStars": 9,
-          "triples": 3,
-          "destruction": 300,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 3,
-          "stars": 9,
-          "netStars": 9,
-          "triples": 3,
-          "destruction": 300,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
         }
       }
     },
@@ -1417,7 +1417,7 @@
     }
   },
   "currentWar": {
-    "state": "preparation",
+    "state": "inWar",
     "teamSize": 30,
     "attacksPerMember": 2,
     "preparationStartTime": "20261222T084257.000Z",
@@ -1427,9 +1427,9 @@
       "name": "Dragonnière",
       "tag": "#2U02QL99C",
       "clanLevel": 7,
-      "stars": 0,
-      "destructionPercentage": 0.0,
-      "attacks": 0,
+      "stars": 3,
+      "destructionPercentage": 3.3333333,
+      "attacks": 1,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
     },
     "opponent": {
@@ -1442,7 +1442,7 @@
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
     }
   },
-  "warUpdatedAt": "2026-12-23T06:55:52.431249+00:00",
+  "warUpdatedAt": "2026-12-23T08:02:12.356428+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2485,7 +2485,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-23T06:55:52.431249+00:00",
+  "warLogUpdatedAt": "2026-12-23T08:02:12.356428+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
