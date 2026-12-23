@@ -1998,9 +1998,9 @@
         "name": "Dragonnière",
         "tag": "#2U02QL99C",
         "clanLevel": 7,
-        "stars": 84,
-        "destructionPercentage": 93.96667,
-        "attacks": 34,
+        "stars": 89,
+        "destructionPercentage": 98.76667,
+        "attacks": 39,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
       },
       "opponent": {
@@ -2285,6 +2285,46 @@
         "destruction": 100,
         "defender": "#GRC2LG8L9",
         "netStars": 3
+      },
+      "65": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GU0PRYVJ0",
+        "netStars": 1
+      },
+      "66": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 2,
+        "destruction": 60,
+        "defender": "#Y20LLUC89",
+        "netStars": 2
+      },
+      "63": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GVR9PVQ08",
+        "netStars": 1
+      },
+      "64": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GUJ9QGPU8",
+        "netStars": 1
+      },
+      "67": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 2,
+        "destruction": 63,
+        "defender": "#Y20LLUC89",
+        "netStars": 0
       }
     }
   }
