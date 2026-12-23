@@ -20,6 +20,8 @@ jobs:
       - run: node tests/check-kv-public-edge.mjs
       - run: node tests/check-kv-rest-adapter.mjs
       - run: node tests/check-kv-integration.mjs
+      - run: node tests/check-publish-confirmed-kv.mjs
+      - run: node tests/check-live-sync.cjs
   budget:
     runs-on: ubuntu-latest
     timeout-minutes: 5
