@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   navigation:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -22,7 +22,7 @@ jobs:
           npm install --no-save playwright@1.58.2
           npx playwright install --with-deps ${{ matrix.browser }}
       - run: |
-          git show HEAD^:chat.html > /tmp/member-baseline.html
+          git show 4043653dfc3aa3182658e8bd99ccfecaa22a5d93:chat.html > /tmp/member-baseline.html
           mkdir -p artifacts
           python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/member-http.log 2>&1 &
           sleep 1
