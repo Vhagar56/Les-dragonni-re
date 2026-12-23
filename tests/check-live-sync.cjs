@@ -19,6 +19,7 @@ const fetcher=async url=>{
 (async()=>{
  const reader=createReader({fetcher,now:()=>now});
  let v=await reader.read();assert.equal(v.members.members.length,43);assert.equal(v.members.currentWar.clan.stars,3);assert.equal(fullCalls,1);assert.equal(warCalls,1);assert.equal(Object.keys(v.wars.old.attacks).length,2);
+ const concurrent=await Promise.all([reader.read(),reader.read(),reader.read()]);assert.equal(warCalls,1);assert.equal(fullCalls,1);assert.ok(concurrent.every(x=>x.members.currentWar.clan.stars===3));
  now+=5*60000;warRow={...warRow,checkedAt:iso(now),warUpdatedAt:iso(now),currentWar:{state:'inWar',clan:{stars:6}}};v=await reader.read();assert.equal(v.members.currentWar.clan.stars,6);assert.equal(fullCalls,1);
  now+=5*60000;remoteFull=full(now,44);warRow={...warRow,fullUpdatedAt:iso(now),checkedAt:iso(now),warUpdatedAt:iso(now)};v=await reader.read();assert.equal(v.members.members.length,44);assert.equal(fullCalls,2);
  failure=true;now+=5*60000;v=await reader.read();assert.equal(v.members.members.length,44);assert.equal(v.members.warStatus,'unavailable');assert.equal(staticCalls,0);
