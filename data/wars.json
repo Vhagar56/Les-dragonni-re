@@ -1999,17 +1999,17 @@
         "tag": "#2U02QL99C",
         "clanLevel": 7,
         "stars": 39,
-        "destructionPercentage": 45.066666,
-        "attacks": 15,
+        "destructionPercentage": 46.6,
+        "attacks": 16,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
       },
       "opponent": {
         "name": "Green Hornet",
         "tag": "#Q2JP02UQ",
         "clanLevel": 13,
-        "stars": 41,
-        "destructionPercentage": 51.566666,
-        "attacks": 16,
+        "stars": 47,
+        "destructionPercentage": 58.233334,
+        "attacks": 19,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png"
       }
     },
@@ -2133,6 +2133,14 @@
         "destruction": 100,
         "defender": "#R88822V9Y",
         "netStars": 3
+      },
+      "32": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 0,
+        "destruction": 46,
+        "defender": "#R0LP0C2CL",
+        "netStars": 0
       }
     }
   }
