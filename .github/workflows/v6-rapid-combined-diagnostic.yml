@@ -1,0 +1,119 @@
+name: Recette combinee V6 et actualisation rapide (isolee)
+on:
+  push:
+    branches: ['diagnostic/v6-rapid-combined-23dec']
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Exact V6 plus two authorized honor-reader lines only
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 5d1f800f787ce9511832994704c3195495f8cdf3
+          diff -u <(printf '%s\n' '.github/workflows/v6-rapid-combined-diagnostic.yml' 'chat.html' 'tests/member-navigation-combined-real.mjs' 'tests/check-chat-fluidity.mjs' 'tests/check-chat-snapshot.mjs' | sort) <(git diff --name-only HEAD^ HEAD | sort)
+          git diff --exit-code HEAD^ -- index.html data assets chat-config.json sync_live.py sync_schedule.py .github/workflows/main.yml backend functions _routes.json
+          python - <<'PY'
+          import hashlib,pathlib
+          s=pathlib.Path("chat.html").read_bytes()
+          s=s.replace(b'</script><script src="./assets/clan-live.js"></script><script type="module">',b'</script><script type="module">')
+          s=s.replace(b"  const snapshot=(await window.DragonLive.loadFull()).members;if(!user||user.id!==uid||honorInboxUser!==uid)return;","  const response=await fetch('./data/members.json',{cache:'no-store'});if(!response.ok)throw Error('Relevé inaccessible');\n  const snapshot=await response.json();if(!user||user.id!==uid||honorInboxUser!==uid)return;".encode())
+          blob=hashlib.sha1(b"blob "+str(len(s)).encode()+b"\x00"+s).hexdigest()
+          assert blob=="aca7e8e6dd9b5abd464b3efa18982146875770b8",blob
+          PY
+      - name: Rapid-reader, honor, account and V5 controls
+        run: |
+          node tests/check-site.cjs
+          node tests/check-honor-inbox.cjs
+          node tests/check-live-sync.cjs
+          node tests/check-member-dashboard.cjs
+          node tests/check-pages-live-route.mjs
+          node tests/check-kv-public-reader.mjs
+          node tests/check-kv-public-edge.mjs
+          node tests/check-kv-budget-adapter.mjs
+          sh build-pages.sh
+          cmp chat.html dist/chat.html
+          cmp assets/clan-live.js dist/assets/clan-live.js
+          cmp data/members.json dist/data/members.json
+          cmp data/wars.json dist/data/wars.json
+          cmp data/progress.json dist/data/progress.json
+          test ! -e dist/backend
+          test ! -e dist/test_support
+          test ! -e dist/.github
+      - name: Install browser tests
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2 @playwright/test@1.58.2
+          npx playwright install --with-deps chromium webkit
+      - name: Combined rapid interface and old V5 widget regression
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/combined-8000.log" 2>&1 &
+          p1=$!
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/combined-4173.log" 2>&1 &
+          p2=$!
+          trap 'kill "$p1" "$p2" 2>/dev/null || true' EXIT
+          sleep 1
+          npx playwright test tests/sync-cutover-layout.spec.cjs --browser=chromium --workers=1 --reporter=line
+          npx playwright test tests/integration-layout.spec.cjs --grep 'Accueil : guerre active|Effectif intégré' --browser=chromium --workers=1 --reporter=line
+          for engine in chromium webkit; do
+            BROWSER="$engine" node tests/check-chat-fluidity.mjs
+            BROWSER="$engine" node tests/check-chat-snapshot.mjs
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-v5-reader-evidence
+          path: artifacts
+  real-member:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.78.1
+      - name: Install browser tests
+        run: |
+          npm install --no-save --package-lock=false playwright@1.58.2
+          npx playwright install --with-deps chromium webkit
+      - name: Start disposable local Supabase - never link project
+        run: |
+          mkdir -p "$RUNNER_TEMP/combined-v6-supabase"
+          cd "$RUNNER_TEMP/combined-v6-supabase"
+          supabase init
+          if ! supabase start >start.log 2>&1; then echo 'Local setup failed'; exit 1; fi
+          umask 077
+          supabase status -o json >status.json
+      - name: Actual V6 UI sign-in and rapid-reader active/fallback
+        env:
+          LOCAL_SUPABASE_STATUS: ${{ runner.temp }}/combined-v6-supabase/status.json
+          TEST_SITE_DIR: ${{ runner.temp }}/combined-v6-site
+          TEST_COMMIT: ${{ github.sha }}
+        run: node tests/member-navigation-combined-real.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-member-real-evidence
+          path: artifacts/member-real-navigation
+      - name: Stop and destroy local stack
+        if: always()
+        run: |
+          if [ -d "$RUNNER_TEMP/combined-v6-supabase" ]; then
+            cd "$RUNNER_TEMP/combined-v6-supabase"
+            rm -f status.json start.log
+            supabase stop --no-backup >/dev/null 2>&1 || true
+          fi
