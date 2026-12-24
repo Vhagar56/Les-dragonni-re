@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T05:59:58.445574+00:00",
+  "updatedAt": "2026-12-24T07:00:34.692341+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -16,7 +16,7 @@
       "name": "TASHIGI",
       "role": "member",
       "expLevel": 197,
-      "trophies": 220,
+      "trophies": 233,
       "builderBaseTrophies": 666,
       "townHallLevel": 17,
       "donations": 0,
@@ -945,7 +945,7 @@
       "role": "admin",
       "expLevel": 71,
       "trophies": 269,
-      "builderBaseTrophies": 2170,
+      "builderBaseTrophies": 2183,
       "townHallLevel": 10,
       "donations": 104,
       "donationsReceived": 31,
