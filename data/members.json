@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T23:22:12.818624+00:00",
+  "updatedAt": "2026-12-24T00:17:28.608655+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -73,7 +73,7 @@
       "townHallLevel": 16,
       "donations": 1154,
       "donationsReceived": 758,
-      "weeklyProgress": -33,
+      "weeklyProgress": -44,
       "warStats": {
         "attacks": 12,
         "stars": 31,
@@ -114,7 +114,7 @@
       "townHallLevel": 14,
       "donations": 479,
       "donationsReceived": 1080,
-      "weeklyProgress": 69,
+      "weeklyProgress": 25,
       "warStats": {
         "attacks": 12,
         "stars": 31,
@@ -220,7 +220,7 @@
       "townHallLevel": 13,
       "donations": 4239,
       "donationsReceived": 775,
-      "weeklyProgress": 39,
+      "weeklyProgress": 15,
       "warStats": {
         "attacks": 11,
         "stars": 29,
@@ -261,7 +261,7 @@
       "townHallLevel": 13,
       "donations": 1358,
       "donationsReceived": 1822,
-      "weeklyProgress": 197,
+      "weeklyProgress": 187,
       "warStats": {
         "attacks": 14,
         "stars": 34,
@@ -473,12 +473,12 @@
       "name": "Princessedel56",
       "role": "coLeader",
       "expLevel": 90,
-      "trophies": 64,
+      "trophies": 169,
       "builderBaseTrophies": 1507,
       "townHallLevel": 12,
       "donations": 146,
       "donationsReceived": 271,
-      "weeklyProgress": -43,
+      "weeklyProgress": 62,
       "warStats": {
         "attacks": 13,
         "stars": 34,
@@ -551,7 +551,7 @@
       "townHallLevel": 11,
       "donations": 98,
       "donationsReceived": 571,
-      "weeklyProgress": -66,
+      "weeklyProgress": -76,
       "warStats": {
         "attacks": 6,
         "stars": 14,
@@ -949,6 +949,7 @@
       "townHallLevel": 10,
       "donations": 104,
       "donationsReceived": 31,
+      "weeklyProgress": 1,
       "warStats": {
         "attacks": 5,
         "stars": 15,
@@ -1228,7 +1229,7 @@
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 210,
-      "weeklyProgress": 0,
+      "weeklyProgress": -26,
       "warStats": {
         "attacks": 11,
         "stars": 28,
