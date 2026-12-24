@@ -1830,7 +1830,7 @@
     }
   },
   "20261223T074257.000Z": {
-    "state": "inWar",
+    "state": "warEnded",
     "attacks": {
       "3": {
         "tag": "#R8RGQJVPP",
@@ -2174,6 +2174,14 @@
         "stars": 3,
         "destruction": 100,
         "defender": "#GCPRP82P9",
+        "netStars": 0
+      },
+      "76": {
+        "tag": "#LP2VRVUYC",
+        "name": "Rama",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GJJPCUQLP",
         "netStars": 0
       }
     }

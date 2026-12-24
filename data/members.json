@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-24T07:24:49.526706+00:00",
+  "updatedAt": "2026-12-24T08:30:45.817819+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
     "members": 47,
     "clanPoints": 39000,
-    "warWins": 34,
+    "warWins": 35,
     "warLosses": 6,
     "warTies": 3
   },
@@ -345,30 +345,30 @@
       "donationsReceived": 0,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 3,
-        "stars": 9,
-        "triples": 3,
-        "destruction": 300,
+        "attacks": 4,
+        "stars": 12,
+        "triples": 4,
+        "destruction": 400,
         "netStars": 6,
         "averageStars": 3.0,
         "averageDestruction": 100.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 3,
-          "stars": 9,
+          "attacks": 4,
+          "stars": 12,
           "netStars": 6,
-          "triples": 3,
-          "destruction": 300,
+          "triples": 4,
+          "destruction": 400,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 3,
-          "stars": 9,
+          "attacks": 4,
+          "stars": 12,
           "netStars": 6,
-          "triples": 3,
-          "destruction": 300,
+          "triples": 4,
+          "destruction": 400,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
@@ -473,12 +473,12 @@
       "name": "Princessedel56",
       "role": "coLeader",
       "expLevel": 90,
-      "trophies": 169,
+      "trophies": 182,
       "builderBaseTrophies": 1507,
       "townHallLevel": 12,
       "donations": 146,
       "donationsReceived": 271,
-      "weeklyProgress": 62,
+      "weeklyProgress": 75,
       "warStats": {
         "attacks": 13,
         "stars": 34,
