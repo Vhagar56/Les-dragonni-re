@@ -1,27 +1,16 @@
 {
-  "updatedAt": "2026-12-24T13:30:30.450475+00:00",
+  "updatedAt": "2026-12-24T13:43:25.264851+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 47,
-    "clanPoints": 39000,
+    "members": 46,
+    "clanPoints": 36000,
     "warWins": 35,
     "warLosses": 6,
     "warTies": 3
   },
   "members": [
-    {
-      "tag": "#G899PYR8C",
-      "name": "TASHIGI",
-      "role": "member",
-      "expLevel": 197,
-      "trophies": 233,
-      "builderBaseTrophies": 666,
-      "townHallLevel": 17,
-      "donations": 0,
-      "donationsReceived": 0
-    },
     {
       "tag": "#9RP0PQYRY",
       "name": "ACE",
@@ -943,7 +932,7 @@
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "admin",
-      "expLevel": 71,
+      "expLevel": 72,
       "trophies": 269,
       "builderBaseTrophies": 2213,
       "townHallLevel": 10,
