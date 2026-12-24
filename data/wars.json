@@ -1992,7 +1992,7 @@
         "tag": "#2U02QL99C",
         "name": "Dragonnière",
         "stars": 90,
-        "attacks": 41,
+        "attacks": 43,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
         "clanLevel": 7,
         "destructionPercentage": 100.0
@@ -2002,11 +2002,11 @@
       "opponent": {
         "tag": "#Q2JP02UQ",
         "name": "Green Hornet",
-        "stars": 71,
-        "attacks": 28,
+        "stars": 76,
+        "attacks": 30,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png",
         "clanLevel": 13,
-        "destructionPercentage": 84.2
+        "destructionPercentage": 87.933334
       },
       "teamSize": 30,
       "startTime": "20261223T074257.000Z",
@@ -2340,6 +2340,22 @@
         "stars": 2,
         "destruction": 91,
         "defender": "#G98P9R2Y9",
+        "netStars": 0
+      },
+      "70": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 2,
+        "destruction": 97,
+        "defender": "#QRQU2VV0Q",
+        "netStars": 0
+      },
+      "71": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GCPRP82P9",
         "netStars": 0
       }
     }

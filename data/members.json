@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T22:24:41.798398+00:00",
+  "updatedAt": "2026-12-24T00:59:08.492191+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -30,7 +30,7 @@
       "trophies": 367,
       "builderBaseTrophies": 2763,
       "townHallLevel": 15,
-      "donations": 75,
+      "donations": 123,
       "donationsReceived": 0,
       "weeklyProgress": -105,
       "warStats": {
@@ -73,7 +73,7 @@
       "townHallLevel": 16,
       "donations": 1154,
       "donationsReceived": 758,
-      "weeklyProgress": -33,
+      "weeklyProgress": -44,
       "warStats": {
         "attacks": 12,
         "stars": 31,
@@ -108,40 +108,40 @@
       "tag": "#Q2UQ9R8L0",
       "name": "supreme23",
       "role": "admin",
-      "expLevel": 145,
+      "expLevel": 146,
       "trophies": 114,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 479,
-      "donationsReceived": 1032,
-      "weeklyProgress": 69,
+      "donationsReceived": 1080,
+      "weeklyProgress": 25,
       "warStats": {
-        "attacks": 10,
-        "stars": 26,
-        "triples": 6,
-        "destruction": 917,
+        "attacks": 12,
+        "stars": 31,
+        "triples": 7,
+        "destruction": 1114,
         "netStars": 15,
-        "averageStars": 2.6,
-        "averageDestruction": 91.7
+        "averageStars": 2.58,
+        "averageDestruction": 92.83
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 12,
+          "attacks": 6,
+          "stars": 17,
           "netStars": 4,
-          "triples": 4,
-          "destruction": 400,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "triples": 5,
+          "destruction": 597,
+          "averageStars": 2.83,
+          "averageDestruction": 99.5
         },
         "month": {
-          "attacks": 10,
-          "stars": 26,
+          "attacks": 12,
+          "stars": 31,
           "netStars": 15,
-          "triples": 6,
-          "destruction": 917,
-          "averageStars": 2.6,
-          "averageDestruction": 91.7
+          "triples": 7,
+          "destruction": 1114,
+          "averageStars": 2.58,
+          "averageDestruction": 92.83
         }
       }
     },
@@ -220,7 +220,7 @@
       "townHallLevel": 13,
       "donations": 4239,
       "donationsReceived": 775,
-      "weeklyProgress": 39,
+      "weeklyProgress": 15,
       "warStats": {
         "attacks": 11,
         "stars": 29,
@@ -261,7 +261,7 @@
       "townHallLevel": 13,
       "donations": 1358,
       "donationsReceived": 1822,
-      "weeklyProgress": 197,
+      "weeklyProgress": 187,
       "warStats": {
         "attacks": 14,
         "stars": 34,
@@ -473,12 +473,12 @@
       "name": "Princessedel56",
       "role": "coLeader",
       "expLevel": 90,
-      "trophies": 64,
+      "trophies": 169,
       "builderBaseTrophies": 1507,
       "townHallLevel": 12,
       "donations": 146,
       "donationsReceived": 271,
-      "weeklyProgress": -43,
+      "weeklyProgress": 62,
       "warStats": {
         "attacks": 13,
         "stars": 34,
@@ -514,12 +514,12 @@
       "name": "karpachov",
       "role": "admin",
       "expLevel": 100,
-      "trophies": 40,
+      "trophies": 67,
       "builderBaseTrophies": 2472,
       "townHallLevel": 12,
       "donations": 641,
       "donationsReceived": 668,
-      "weeklyProgress": 40,
+      "weeklyProgress": 67,
       "warStats": {
         "attacks": 1,
         "stars": 3,
@@ -551,7 +551,7 @@
       "townHallLevel": 11,
       "donations": 98,
       "donationsReceived": 571,
-      "weeklyProgress": -66,
+      "weeklyProgress": -76,
       "warStats": {
         "attacks": 6,
         "stars": 14,
@@ -949,6 +949,7 @@
       "townHallLevel": 10,
       "donations": 104,
       "donationsReceived": 31,
+      "weeklyProgress": 1,
       "warStats": {
         "attacks": 5,
         "stars": 15,
@@ -1228,7 +1229,7 @@
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 210,
-      "weeklyProgress": 0,
+      "weeklyProgress": -26,
       "warStats": {
         "attacks": 11,
         "stars": 28,
@@ -1486,6 +1487,10 @@
       "clanPoints": 34600
     },
     "2026-12-23": {
+      "members": 47,
+      "clanPoints": 39000
+    },
+    "2026-12-24": {
       "clanPoints": 39000,
       "members": 47
     }
@@ -1495,7 +1500,7 @@
       "tag": "#2U02QL99C",
       "name": "Dragonnière",
       "stars": 90,
-      "attacks": 41,
+      "attacks": 43,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
       "clanLevel": 7,
       "destructionPercentage": 100.0
@@ -1505,18 +1510,18 @@
     "opponent": {
       "tag": "#Q2JP02UQ",
       "name": "Green Hornet",
-      "stars": 71,
-      "attacks": 28,
+      "stars": 76,
+      "attacks": 30,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/D0pxHgxDcJ89VRAqnzR_9topbwwFPWayG8YfWG_N9aw.png",
       "clanLevel": 13,
-      "destructionPercentage": 84.2
+      "destructionPercentage": 87.933334
     },
     "teamSize": 30,
     "startTime": "20261223T074257.000Z",
     "attacksPerMember": 2,
     "preparationStartTime": "20261222T084257.000Z"
   },
-  "warUpdatedAt": "2026-12-23T22:24:41.798398+00:00",
+  "warUpdatedAt": "2026-12-24T00:59:08.492191+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2559,7 +2564,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-23T22:24:41.798398+00:00",
+  "warLogUpdatedAt": "2026-12-24T00:59:08.492191+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
