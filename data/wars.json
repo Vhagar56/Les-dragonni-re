@@ -1986,18 +1986,19 @@
     }
   },
   "20261223T074257.000Z": {
-    "state": "inWar",
+    "state": "warEnded",
     "summary": {
       "clan": {
         "tag": "#2U02QL99C",
         "name": "Dragonnière",
         "stars": 90,
-        "attacks": 43,
+        "attacks": 44,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
         "clanLevel": 7,
         "destructionPercentage": 100.0
       },
-      "state": "inWar",
+      "state": "warEnded",
+      "result": "win",
       "endTime": "20261224T074257.000Z",
       "opponent": {
         "tag": "#Q2JP02UQ",
@@ -2010,6 +2011,7 @@
       },
       "teamSize": 30,
       "startTime": "20261223T074257.000Z",
+      "archiveStartTime": "20261223T074257.000Z",
       "attacksPerMember": 2,
       "preparationStartTime": "20261222T084257.000Z"
     },
@@ -2356,6 +2358,14 @@
         "stars": 3,
         "destruction": 100,
         "defender": "#GCPRP82P9",
+        "netStars": 0
+      },
+      "76": {
+        "tag": "#LP2VRVUYC",
+        "name": "Rama",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GJJPCUQLP",
         "netStars": 0
       }
     }
