@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:21:15.186185+00:00",
+  "updatedAt": "2026-12-25T13:30:29.469056+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -17,7 +17,7 @@
       "role": "admin",
       "expLevel": 178,
       "trophies": 412,
-      "builderBaseTrophies": 2787,
+      "builderBaseTrophies": 2826,
       "townHallLevel": 15,
       "donations": 123,
       "donationsReceived": 0,
@@ -285,7 +285,7 @@
       "tag": "#GRL0U8GUJ",
       "name": "Soldier 2",
       "role": "admin",
-      "expLevel": 88,
+      "expLevel": 89,
       "trophies": 251,
       "builderBaseTrophies": 1528,
       "townHallLevel": 12,
@@ -1264,7 +1264,7 @@
       "role": "member",
       "expLevel": 40,
       "trophies": 65,
-      "builderBaseTrophies": 619,
+      "builderBaseTrophies": 623,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
