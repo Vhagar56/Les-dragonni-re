@@ -2185,5 +2185,42 @@
         "netStars": 0
       }
     }
+  },
+  "20261225T163229.000Z": {
+    "state": "inWar",
+    "attacks": {
+      "1": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#PC9PUG8YL",
+        "netStars": 3
+      },
+      "4": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GRQUJ0JL0",
+        "netStars": 3
+      },
+      "3": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R88Y2YVC0",
+        "netStars": 3
+      },
+      "2": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8YGCUQ9J",
+        "netStars": 3
+      }
+    }
   }
 }
