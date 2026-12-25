@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T07:04:37.744471+00:00",
+  "updatedAt": "2026-12-25T12:52:27.521947+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -16,12 +16,12 @@
       "name": "ACE",
       "role": "admin",
       "expLevel": 178,
-      "trophies": 395,
+      "trophies": 412,
       "builderBaseTrophies": 2787,
       "townHallLevel": 15,
       "donations": 123,
       "donationsReceived": 0,
-      "weeklyProgress": -106,
+      "weeklyProgress": -89,
       "warStats": {
         "attacks": 8,
         "stars": 24,
@@ -57,12 +57,12 @@
       "name": "zoran",
       "role": "admin",
       "expLevel": 209,
-      "trophies": 314,
+      "trophies": 328,
       "builderBaseTrophies": 3094,
       "townHallLevel": 16,
       "donations": 1186,
       "donationsReceived": 758,
-      "weeklyProgress": 256,
+      "weeklyProgress": 270,
       "warStats": {
         "attacks": 12,
         "stars": 31,
@@ -101,8 +101,8 @@
       "trophies": 183,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
-      "donations": 569,
-      "donationsReceived": 1219,
+      "donations": 609,
+      "donationsReceived": 1264,
       "weeklyProgress": 74,
       "warStats": {
         "attacks": 12,
@@ -192,12 +192,12 @@
       "name": "islark",
       "role": "member",
       "expLevel": 148,
-      "trophies": 319,
+      "trophies": 342,
       "builderBaseTrophies": 1330,
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 105
+      "weeklyProgress": 128
     },
     {
       "tag": "#GLG8PUGYG",
@@ -244,12 +244,12 @@
       "tag": "#RPQYPQ220",
       "name": "soldier",
       "role": "coLeader",
-      "expLevel": 101,
+      "expLevel": 102,
       "trophies": 275,
       "builderBaseTrophies": 1327,
       "townHallLevel": 13,
       "donations": 1358,
-      "donationsReceived": 1862,
+      "donationsReceived": 1902,
       "weeklyProgress": 157,
       "warStats": {
         "attacks": 14,
@@ -285,7 +285,7 @@
       "tag": "#GRL0U8GUJ",
       "name": "Soldier 2",
       "role": "admin",
-      "expLevel": 88,
+      "expLevel": 89,
       "trophies": 251,
       "builderBaseTrophies": 1528,
       "townHallLevel": 12,
@@ -328,7 +328,7 @@
       "role": "coLeader",
       "expLevel": 121,
       "trophies": 0,
-      "builderBaseTrophies": 2065,
+      "builderBaseTrophies": 1777,
       "townHallLevel": 14,
       "donations": 102,
       "donationsReceived": 0,
@@ -405,28 +405,16 @@
       }
     },
     {
-      "tag": "#GQVUPGPY",
-      "name": "tof",
-      "role": "coLeader",
-      "expLevel": 125,
-      "trophies": 0,
-      "builderBaseTrophies": 2118,
-      "townHallLevel": 13,
-      "donations": 0,
-      "donationsReceived": 154,
-      "weeklyProgress": 0
-    },
-    {
       "tag": "#R2LRJVLUC",
       "name": "kyfran89",
       "role": "admin",
       "expLevel": 99,
-      "trophies": 0,
+      "trophies": 71,
       "builderBaseTrophies": 2359,
       "townHallLevel": 11,
       "donations": 1150,
       "donationsReceived": 1306,
-      "weeklyProgress": -115,
+      "weeklyProgress": -44,
       "warStats": {
         "attacks": 6,
         "stars": 18,
@@ -456,6 +444,18 @@
           "averageDestruction": 100.0
         }
       }
+    },
+    {
+      "tag": "#GQVUPGPY",
+      "name": "tof",
+      "role": "coLeader",
+      "expLevel": 125,
+      "trophies": 0,
+      "builderBaseTrophies": 2118,
+      "townHallLevel": 13,
+      "donations": 0,
+      "donationsReceived": 154,
+      "weeklyProgress": 0
     },
     {
       "tag": "#QLYQ2J9YU",
@@ -543,7 +543,7 @@
       "tag": "#GLRRLJ2C0",
       "name": "timeo",
       "role": "member",
-      "expLevel": 83,
+      "expLevel": 84,
       "trophies": 164,
       "builderBaseTrophies": 1147,
       "townHallLevel": 11,
@@ -732,7 +732,7 @@
       "role": "admin",
       "expLevel": 77,
       "trophies": 0,
-      "builderBaseTrophies": 2091,
+      "builderBaseTrophies": 2084,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
@@ -787,7 +787,7 @@
       "trophies": 218,
       "builderBaseTrophies": 2119,
       "townHallLevel": 10,
-      "donations": 500,
+      "donations": 545,
       "donationsReceived": 353,
       "weeklyProgress": -64,
       "warStats": {
@@ -900,9 +900,9 @@
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "admin",
-      "expLevel": 72,
+      "expLevel": 73,
       "trophies": 269,
-      "builderBaseTrophies": 2213,
+      "builderBaseTrophies": 2166,
       "townHallLevel": 10,
       "donations": 104,
       "donationsReceived": 31,
@@ -1098,7 +1098,7 @@
       "tag": "#R89QJQ8PJ",
       "name": "Luffy",
       "role": "admin",
-      "expLevel": 39,
+      "expLevel": 40,
       "trophies": 242,
       "builderBaseTrophies": 156,
       "townHallLevel": 8,
@@ -1262,9 +1262,9 @@
       "tag": "#RYLUYRY8V",
       "name": "noam",
       "role": "member",
-      "expLevel": 39,
+      "expLevel": 40,
       "trophies": 65,
-      "builderBaseTrophies": 586,
+      "builderBaseTrophies": 619,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
@@ -1482,7 +1482,7 @@
     "attacksPerMember": 2,
     "preparationStartTime": "20261224T173229.000Z"
   },
-  "warUpdatedAt": "2026-12-25T07:04:37.744471+00:00",
+  "warUpdatedAt": "2026-12-25T12:52:27.521947+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2550,7 +2550,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-25T07:04:37.744471+00:00",
+  "warLogUpdatedAt": "2026-12-25T12:52:27.521947+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
