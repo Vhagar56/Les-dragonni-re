@@ -2220,6 +2220,78 @@
         "destruction": 100,
         "defender": "#R8YGCUQ9J",
         "netStars": 3
+      },
+      "6": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GVR228YQ8",
+        "netStars": 3
+      },
+      "7": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LLCURYPC2",
+        "netStars": 3
+      },
+      "9": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R0UQ2GQ22",
+        "netStars": 3
+      },
+      "8": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R99GQU8YG",
+        "netStars": 3
+      },
+      "5": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#Q92GQVGQQ",
+        "netStars": 3
+      },
+      "10": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RY9JVQJVC",
+        "netStars": 3
+      },
+      "13": {
+        "tag": "#R9G889PU2",
+        "name": "DragoonISAGA",
+        "stars": 1,
+        "destruction": 79,
+        "defender": "#R9GYV9RG8",
+        "netStars": 1
+      },
+      "15": {
+        "tag": "#R9G889PU2",
+        "name": "DragoonISAGA",
+        "stars": 1,
+        "destruction": 60,
+        "defender": "#R8UYJGPYG",
+        "netStars": 1
+      },
+      "14": {
+        "tag": "#GCUG9V2RY",
+        "name": "karpachov",
+        "stars": 1,
+        "destruction": 96,
+        "defender": "#G99GY0UJQ",
+        "netStars": 1
       }
     }
   }
