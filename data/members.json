@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T11:24:24.218466+00:00",
+  "updatedAt": "2026-12-25T12:21:15.186185+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -101,8 +101,8 @@
       "trophies": 183,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
-      "donations": 569,
-      "donationsReceived": 1219,
+      "donations": 609,
+      "donationsReceived": 1264,
       "weeklyProgress": 74,
       "warStats": {
         "attacks": 12,
@@ -249,7 +249,7 @@
       "builderBaseTrophies": 1327,
       "townHallLevel": 13,
       "donations": 1358,
-      "donationsReceived": 1862,
+      "donationsReceived": 1902,
       "weeklyProgress": 157,
       "warStats": {
         "attacks": 14,
@@ -543,7 +543,7 @@
       "tag": "#GLRRLJ2C0",
       "name": "timeo",
       "role": "member",
-      "expLevel": 83,
+      "expLevel": 84,
       "trophies": 164,
       "builderBaseTrophies": 1147,
       "townHallLevel": 11,
@@ -787,7 +787,7 @@
       "trophies": 218,
       "builderBaseTrophies": 2119,
       "townHallLevel": 10,
-      "donations": 500,
+      "donations": 545,
       "donationsReceived": 353,
       "weeklyProgress": -64,
       "warStats": {
@@ -1262,9 +1262,9 @@
       "tag": "#RYLUYRY8V",
       "name": "noam",
       "role": "member",
-      "expLevel": 39,
+      "expLevel": 40,
       "trophies": 65,
-      "builderBaseTrophies": 624,
+      "builderBaseTrophies": 619,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
