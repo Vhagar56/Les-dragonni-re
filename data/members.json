@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T23:23:25.210459+00:00",
+  "updatedAt": "2026-12-25T00:19:13.838238+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -21,7 +21,7 @@
       "townHallLevel": 15,
       "donations": 123,
       "donationsReceived": 0,
-      "weeklyProgress": -77,
+      "weeklyProgress": -106,
       "warStats": {
         "attacks": 8,
         "stars": 24,
@@ -62,7 +62,7 @@
       "townHallLevel": 16,
       "donations": 1186,
       "donationsReceived": 758,
-      "weeklyProgress": 256,
+      "weeklyProgress": 242,
       "warStats": {
         "attacks": 12,
         "stars": 31,
@@ -103,7 +103,7 @@
       "townHallLevel": 14,
       "donations": 569,
       "donationsReceived": 1219,
-      "weeklyProgress": 94,
+      "weeklyProgress": 74,
       "warStats": {
         "attacks": 12,
         "stars": 31,
@@ -250,7 +250,7 @@
       "townHallLevel": 13,
       "donations": 1358,
       "donationsReceived": 1862,
-      "weeklyProgress": 227,
+      "weeklyProgress": 157,
       "warStats": {
         "attacks": 14,
         "stars": 34,
@@ -426,7 +426,7 @@
       "townHallLevel": 11,
       "donations": 1150,
       "donationsReceived": 1306,
-      "weeklyProgress": -11,
+      "weeklyProgress": -115,
       "warStats": {
         "attacks": 6,
         "stars": 18,
@@ -499,7 +499,7 @@
       "townHallLevel": 12,
       "donations": 146,
       "donationsReceived": 271,
-      "weeklyProgress": 75,
+      "weeklyProgress": -147,
       "warStats": {
         "attacks": 13,
         "stars": 34,
@@ -540,7 +540,7 @@
       "townHallLevel": 11,
       "donations": 98,
       "donationsReceived": 571,
-      "weeklyProgress": -76,
+      "weeklyProgress": -116,
       "warStats": {
         "attacks": 6,
         "stars": 14,
@@ -1218,7 +1218,7 @@
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 210,
-      "weeklyProgress": -26,
+      "weeklyProgress": -257,
       "warStats": {
         "attacks": 11,
         "stars": 28,
