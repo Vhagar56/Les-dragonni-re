@@ -2316,6 +2316,30 @@
         "destruction": 100,
         "defender": "#R8UYJGPYG",
         "netStars": 2
+      },
+      "22": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9GYV9RG8",
+        "netStars": 2
+      },
+      "23": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R98QGP0C8",
+        "netStars": 3
+      },
+      "21": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GRRPUR0RV",
+        "netStars": 3
       }
     }
   }
