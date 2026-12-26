@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-25T23:17:37.514034+00:00",
+  "updatedAt": "2026-12-26T00:15:04.942750+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 47,
+    "members": 48,
     "clanPoints": 35400,
     "warWins": 35,
     "warLosses": 6,
@@ -21,7 +21,7 @@
       "townHallLevel": 15,
       "donations": 245,
       "donationsReceived": 0,
-      "weeklyProgress": -89,
+      "weeklyProgress": -115,
       "warStats": {
         "attacks": 8,
         "stars": 24,
@@ -62,7 +62,7 @@
       "townHallLevel": 16,
       "donations": 1186,
       "donationsReceived": 758,
-      "weeklyProgress": 270,
+      "weeklyProgress": 261,
       "warStats": {
         "attacks": 12,
         "stars": 31,
@@ -373,7 +373,7 @@
       "townHallLevel": 11,
       "donations": 504,
       "donationsReceived": 1389,
-      "weeklyProgress": 279,
+      "weeklyProgress": 191,
       "warStats": {
         "attacks": 14,
         "stars": 35,
@@ -414,7 +414,7 @@
       "townHallLevel": 11,
       "donations": 1152,
       "donationsReceived": 1306,
-      "weeklyProgress": 17,
+      "weeklyProgress": -23,
       "warStats": {
         "attacks": 7,
         "stars": 21,
@@ -503,12 +503,12 @@
       "name": "Drakkaris",
       "role": "member",
       "expLevel": 89,
-      "trophies": 120,
+      "trophies": 132,
       "builderBaseTrophies": 2216,
       "townHallLevel": 11,
       "donations": 98,
       "donationsReceived": 571,
-      "weeklyProgress": -114,
+      "weeklyProgress": -102,
       "warStats": {
         "attacks": 6,
         "stars": 14,
@@ -560,7 +560,7 @@
       "townHallLevel": 10,
       "donations": 64,
       "donationsReceived": 430,
-      "weeklyProgress": 121,
+      "weeklyProgress": -22,
       "warStats": {
         "attacks": 13,
         "stars": 34,
@@ -601,7 +601,7 @@
       "townHallLevel": 10,
       "donations": 58,
       "donationsReceived": 1256,
-      "weeklyProgress": 0,
+      "weeklyProgress": -40,
       "warStats": {
         "attacks": 12,
         "stars": 34,
@@ -947,7 +947,7 @@
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 207,
-      "weeklyProgress": 181,
+      "weeklyProgress": -43,
       "warStats": {
         "attacks": 12,
         "stars": 31,
@@ -1050,6 +1050,17 @@
       "trophies": 0,
       "builderBaseTrophies": 816,
       "townHallLevel": 9,
+      "donations": 0,
+      "donationsReceived": 0
+    },
+    {
+      "tag": "#Q9UJY92C9",
+      "name": "titan fore",
+      "role": "member",
+      "expLevel": 57,
+      "trophies": 0,
+      "builderBaseTrophies": 1291,
+      "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0
     },
@@ -1290,7 +1301,7 @@
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
-      "weeklyProgress": 65,
+      "weeklyProgress": -45,
       "warStats": {
         "attacks": 7,
         "stars": 7,
