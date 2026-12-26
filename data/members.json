@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T13:00:51.547642+00:00",
+  "updatedAt": "2026-12-26T13:53:01.327181+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -102,35 +102,35 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 639,
-      "donationsReceived": 1453,
+      "donationsReceived": 1499,
       "weeklyProgress": 133,
       "warStats": {
-        "attacks": 13,
-        "stars": 34,
-        "triples": 8,
-        "destruction": 1214,
-        "netStars": 18,
-        "averageStars": 2.62,
-        "averageDestruction": 93.38
+        "attacks": 14,
+        "stars": 37,
+        "triples": 9,
+        "destruction": 1314,
+        "netStars": 19,
+        "averageStars": 2.64,
+        "averageDestruction": 93.86
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 14,
-          "netStars": 5,
-          "triples": 4,
-          "destruction": 497,
-          "averageStars": 2.8,
-          "averageDestruction": 99.4
+          "attacks": 6,
+          "stars": 17,
+          "netStars": 6,
+          "triples": 5,
+          "destruction": 597,
+          "averageStars": 2.83,
+          "averageDestruction": 99.5
         },
         "month": {
-          "attacks": 13,
-          "stars": 34,
-          "netStars": 18,
-          "triples": 8,
-          "destruction": 1214,
-          "averageStars": 2.62,
-          "averageDestruction": 93.38
+          "attacks": 14,
+          "stars": 37,
+          "netStars": 19,
+          "triples": 9,
+          "destruction": 1314,
+          "averageStars": 2.64,
+          "averageDestruction": 93.86
         }
       }
     },
@@ -207,7 +207,7 @@
       "trophies": 267,
       "builderBaseTrophies": 2762,
       "townHallLevel": 13,
-      "donations": 4422,
+      "donations": 4468,
       "donationsReceived": 775,
       "weeklyProgress": 15,
       "warStats": {
@@ -650,7 +650,7 @@
       "role": "admin",
       "expLevel": 75,
       "trophies": 268,
-      "builderBaseTrophies": 1957,
+      "builderBaseTrophies": 1919,
       "townHallLevel": 10,
       "donations": 45,
       "donationsReceived": 0,
