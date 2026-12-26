@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:14:06.448551+00:00",
+  "updatedAt": "2026-12-26T11:50:41.613657+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -469,32 +469,32 @@
       "donationsReceived": 271,
       "weeklyProgress": -147,
       "warStats": {
-        "attacks": 14,
-        "stars": 37,
+        "attacks": 15,
+        "stars": 39,
         "triples": 11,
-        "destruction": 1275,
+        "destruction": 1333,
         "netStars": 30,
-        "averageStars": 2.64,
-        "averageDestruction": 91.07
+        "averageStars": 2.6,
+        "averageDestruction": 88.87
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 14,
+          "attacks": 6,
+          "stars": 16,
           "netStars": 12,
           "triples": 4,
-          "destruction": 481,
-          "averageStars": 2.8,
-          "averageDestruction": 96.2
+          "destruction": 539,
+          "averageStars": 2.67,
+          "averageDestruction": 89.83
         },
         "month": {
-          "attacks": 14,
-          "stars": 37,
+          "attacks": 15,
+          "stars": 39,
           "netStars": 30,
           "triples": 11,
-          "destruction": 1275,
-          "averageStars": 2.64,
-          "averageDestruction": 91.07
+          "destruction": 1333,
+          "averageStars": 2.6,
+          "averageDestruction": 88.87
         }
       }
     },
@@ -1046,7 +1046,7 @@
       "tag": "#GRQYL20Y9",
       "name": "MiniNitsy",
       "role": "member",
-      "expLevel": 47,
+      "expLevel": 48,
       "trophies": 0,
       "builderBaseTrophies": 816,
       "townHallLevel": 9,
