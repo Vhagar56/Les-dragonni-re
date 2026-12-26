@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-26T13:29:24.919294+00:00",
+  "updatedAt": "2026-12-26T19:22:31.100104+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 48,
+    "members": 49,
     "clanPoints": 35400,
-    "warWins": 35,
+    "warWins": 36,
     "warLosses": 6,
     "warTies": 3
   },
@@ -19,7 +19,7 @@
       "trophies": 412,
       "builderBaseTrophies": 2784,
       "townHallLevel": 15,
-      "donations": 311,
+      "donations": 468,
       "donationsReceived": 0,
       "weeklyProgress": -115,
       "warStats": {
@@ -57,12 +57,12 @@
       "name": "zoran",
       "role": "admin",
       "expLevel": 209,
-      "trophies": 328,
+      "trophies": 348,
       "builderBaseTrophies": 3094,
       "townHallLevel": 16,
       "donations": 1186,
       "donationsReceived": 758,
-      "weeklyProgress": 261,
+      "weeklyProgress": 281,
       "warStats": {
         "attacks": 12,
         "stars": 31,
@@ -98,12 +98,12 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 146,
-      "trophies": 242,
+      "trophies": 323,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 639,
-      "donationsReceived": 1499,
-      "weeklyProgress": 133,
+      "donationsReceived": 1595,
+      "weeklyProgress": 214,
       "warStats": {
         "attacks": 14,
         "stars": 37,
@@ -146,32 +146,32 @@
       "donationsReceived": 0,
       "weeklyProgress": -400,
       "warStats": {
-        "attacks": 12,
-        "stars": 33,
-        "triples": 9,
-        "destruction": 1167,
+        "attacks": 13,
+        "stars": 36,
+        "triples": 10,
+        "destruction": 1267,
         "netStars": 29,
-        "averageStars": 2.75,
-        "averageDestruction": 97.25
+        "averageStars": 2.77,
+        "averageDestruction": 97.46
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 10,
+          "attacks": 5,
+          "stars": 13,
           "netStars": 8,
-          "triples": 2,
-          "destruction": 380,
-          "averageStars": 2.5,
-          "averageDestruction": 95.0
+          "triples": 3,
+          "destruction": 480,
+          "averageStars": 2.6,
+          "averageDestruction": 96.0
         },
         "month": {
-          "attacks": 12,
-          "stars": 33,
+          "attacks": 13,
+          "stars": 36,
           "netStars": 29,
-          "triples": 9,
-          "destruction": 1167,
-          "averageStars": 2.75,
-          "averageDestruction": 97.25
+          "triples": 10,
+          "destruction": 1267,
+          "averageStars": 2.77,
+          "averageDestruction": 97.46
         }
       }
     },
@@ -207,7 +207,7 @@
       "trophies": 267,
       "builderBaseTrophies": 2762,
       "townHallLevel": 13,
-      "donations": 4468,
+      "donations": 4535,
       "donationsReceived": 775,
       "weeklyProgress": 15,
       "warStats": {
@@ -249,7 +249,7 @@
       "builderBaseTrophies": 1327,
       "townHallLevel": 13,
       "donations": 1404,
-      "donationsReceived": 2026,
+      "donationsReceived": 2067,
       "weeklyProgress": 184,
       "warStats": {
         "attacks": 16,
@@ -289,8 +289,8 @@
       "trophies": 291,
       "builderBaseTrophies": 1528,
       "townHallLevel": 13,
-      "donations": 1522,
-      "donationsReceived": 1135,
+      "donations": 1563,
+      "donationsReceived": 1177,
       "weeklyProgress": -99,
       "warStats": {
         "attacks": 15,
@@ -408,9 +408,9 @@
       "tag": "#R2LRJVLUC",
       "name": "kyfran89",
       "role": "admin",
-      "expLevel": 99,
+      "expLevel": 100,
       "trophies": 132,
-      "builderBaseTrophies": 2492,
+      "builderBaseTrophies": 2455,
       "townHallLevel": 11,
       "donations": 1260,
       "donationsReceived": 1410,
@@ -462,12 +462,12 @@
       "name": "Princessedel56",
       "role": "coLeader",
       "expLevel": 90,
-      "trophies": 182,
+      "trophies": 231,
       "builderBaseTrophies": 1507,
       "townHallLevel": 12,
       "donations": 146,
       "donationsReceived": 271,
-      "weeklyProgress": -147,
+      "weeklyProgress": -98,
       "warStats": {
         "attacks": 15,
         "stars": 39,
@@ -507,7 +507,7 @@
       "builderBaseTrophies": 2216,
       "townHallLevel": 11,
       "donations": 98,
-      "donationsReceived": 571,
+      "donationsReceived": 638,
       "weeklyProgress": -102,
       "warStats": {
         "attacks": 6,
@@ -548,7 +548,7 @@
       "builderBaseTrophies": 1147,
       "townHallLevel": 11,
       "donations": 97,
-      "donationsReceived": 0
+      "donationsReceived": 65
     },
     {
       "tag": "#GLQRU0JPV",
@@ -599,7 +599,7 @@
       "trophies": 0,
       "builderBaseTrophies": 466,
       "townHallLevel": 11,
-      "donations": 95,
+      "donations": 141,
       "donationsReceived": 1460,
       "weeklyProgress": -40,
       "warStats": {
@@ -648,7 +648,7 @@
       "tag": "#G8QRQR20P",
       "name": "sabo",
       "role": "admin",
-      "expLevel": 75,
+      "expLevel": 76,
       "trophies": 268,
       "builderBaseTrophies": 1919,
       "townHallLevel": 10,
@@ -730,7 +730,7 @@
       "tag": "#GVUUYQ9U0",
       "name": "wilou",
       "role": "admin",
-      "expLevel": 77,
+      "expLevel": 78,
       "trophies": 0,
       "builderBaseTrophies": 2051,
       "townHallLevel": 10,
@@ -785,7 +785,7 @@
       "role": "member",
       "expLevel": 67,
       "trophies": 218,
-      "builderBaseTrophies": 2119,
+      "builderBaseTrophies": 2168,
       "townHallLevel": 10,
       "donations": 582,
       "donationsReceived": 353,
@@ -900,9 +900,9 @@
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "admin",
-      "expLevel": 73,
+      "expLevel": 74,
       "trophies": 269,
-      "builderBaseTrophies": 2326,
+      "builderBaseTrophies": 2331,
       "townHallLevel": 10,
       "donations": 104,
       "donationsReceived": 31,
@@ -1150,10 +1150,10 @@
       "tag": "#GYCRLGLPR",
       "name": "Timothéw",
       "role": "member",
-      "expLevel": 68,
+      "expLevel": 69,
       "trophies": 0,
       "builderBaseTrophies": 1176,
-      "townHallLevel": 9,
+      "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0
     },
@@ -1297,7 +1297,7 @@
       "role": "member",
       "expLevel": 40,
       "trophies": 65,
-      "builderBaseTrophies": 627,
+      "builderBaseTrophies": 710,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
@@ -1469,6 +1469,17 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0
+    },
+    {
+      "tag": "#RPY2UV8G0",
+      "name": "Darter",
+      "role": "member",
+      "expLevel": 14,
+      "trophies": 0,
+      "builderBaseTrophies": 0,
+      "townHallLevel": 4,
+      "donations": 0,
+      "donationsReceived": 0
     }
   ],
   "clanHistory": {
@@ -1490,38 +1501,63 @@
     },
     "2026-12-26": {
       "clanPoints": 35400,
-      "members": 48
+      "members": 49
     }
   },
   "currentWar": {
     "clan": {
       "tag": "#2U02QL99C",
       "name": "Dragonnière",
-      "stars": 60,
-      "attacks": 26,
+      "stars": 0,
+      "attacks": 0,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
       "clanLevel": 7,
-      "destructionPercentage": 100.0
+      "destructionPercentage": 0.0
     },
-    "state": "inWar",
-    "endTime": "20261226T163229.000Z",
+    "state": "preparation",
+    "endTime": "20261228T163029.000Z",
     "opponent": {
-      "tag": "#2CCYR0QRV",
-      "name": "Noahs Ark",
-      "stars": 51,
-      "attacks": 22,
-      "badgeUrl": "https://api-assets.clashofclans.com/badges/200/jqabKPbWd6n4m2YWixgbHtNXRiwK3CrIagCzloAo_Z4.png",
-      "clanLevel": 5,
-      "destructionPercentage": 90.6
+      "tag": "#2L0PVU2JJ",
+      "name": "强烈之神(老玩家)",
+      "stars": 0,
+      "attacks": 0,
+      "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ku41QahkxWUrFyh31OBSEq7h63Qbj3vm8c4l9pQg3_g.png",
+      "clanLevel": 8,
+      "destructionPercentage": 0.0
     },
-    "teamSize": 20,
-    "startTime": "20261225T163229.000Z",
+    "teamSize": 30,
+    "startTime": "20261227T163029.000Z",
     "attacksPerMember": 2,
-    "preparationStartTime": "20261224T173229.000Z"
+    "preparationStartTime": "20261226T173029.000Z"
   },
-  "warUpdatedAt": "2026-12-26T13:29:24.919294+00:00",
+  "warUpdatedAt": "2026-12-26T19:22:31.100104+00:00",
   "warStatus": "available",
   "warLog": [
+    {
+      "state": "warEnded",
+      "teamSize": 20,
+      "attacksPerMember": 2,
+      "endTime": "20261226T163231.000Z",
+      "clan": {
+        "name": "Dragonnière",
+        "tag": "#2U02QL99C",
+        "clanLevel": 7,
+        "stars": 60,
+        "destructionPercentage": 100.0,
+        "attacks": 27,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
+      },
+      "opponent": {
+        "name": "Noahs Ark",
+        "tag": "#2CCYR0QRV",
+        "clanLevel": 5,
+        "stars": 51,
+        "destructionPercentage": 90.6,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/jqabKPbWd6n4m2YWixgbHtNXRiwK3CrIagCzloAo_Z4.png"
+      },
+      "result": "win",
+      "archiveStartTime": "20261225T163229.000Z"
+    },
     {
       "state": "warEnded",
       "teamSize": 30,
@@ -2587,7 +2623,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-26T13:29:24.919294+00:00",
+  "warLogUpdatedAt": "2026-12-26T19:22:31.100104+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
