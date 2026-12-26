@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T08:26:49.013157+00:00",
+  "updatedAt": "2026-12-26T09:18:40.472229+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -326,7 +326,7 @@
       "tag": "#LP2VRVUYC",
       "name": "Rama",
       "role": "coLeader",
-      "expLevel": 121,
+      "expLevel": 122,
       "trophies": 0,
       "builderBaseTrophies": 1777,
       "townHallLevel": 14,
@@ -744,7 +744,7 @@
       "role": "admin",
       "expLevel": 77,
       "trophies": 0,
-      "builderBaseTrophies": 1842,
+      "builderBaseTrophies": 1912,
       "townHallLevel": 10,
       "donations": 160,
       "donationsReceived": 330,
