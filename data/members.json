@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-26T16:49:37.167083+00:00",
+  "updatedAt": "2026-12-26T17:44:24.118151+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 48,
+    "members": 49,
     "clanPoints": 35400,
     "warWins": 36,
     "warLosses": 6,
@@ -19,7 +19,7 @@
       "trophies": 412,
       "builderBaseTrophies": 2784,
       "townHallLevel": 15,
-      "donations": 355,
+      "donations": 468,
       "donationsReceived": 0,
       "weeklyProgress": -115,
       "warStats": {
@@ -98,12 +98,12 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 146,
-      "trophies": 253,
+      "trophies": 283,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 639,
-      "donationsReceived": 1501,
-      "weeklyProgress": 144,
+      "donationsReceived": 1549,
+      "weeklyProgress": 174,
       "warStats": {
         "attacks": 14,
         "stars": 37,
@@ -548,7 +548,7 @@
       "builderBaseTrophies": 1147,
       "townHallLevel": 11,
       "donations": 97,
-      "donationsReceived": 0
+      "donationsReceived": 65
     },
     {
       "tag": "#GLQRU0JPV",
@@ -730,7 +730,7 @@
       "tag": "#GVUUYQ9U0",
       "name": "wilou",
       "role": "admin",
-      "expLevel": 77,
+      "expLevel": 78,
       "trophies": 0,
       "builderBaseTrophies": 2051,
       "townHallLevel": 10,
@@ -1469,6 +1469,17 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0
+    },
+    {
+      "tag": "#RPY2UV8G0",
+      "name": "Darter",
+      "role": "member",
+      "expLevel": 13,
+      "trophies": 0,
+      "builderBaseTrophies": 0,
+      "townHallLevel": 4,
+      "donations": 0,
+      "donationsReceived": 0
     }
   ],
   "warStatus": "available",
