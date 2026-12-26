@@ -2348,6 +2348,14 @@
         "destruction": 91,
         "defender": "#22GC828CV",
         "netStars": 2
+      },
+      "40": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GUC9P29Q9",
+        "netStars": 3
       }
     }
   }

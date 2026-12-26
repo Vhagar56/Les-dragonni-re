@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T07:38:57.996106+00:00",
+  "updatedAt": "2026-12-26T08:26:49.013157+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -193,7 +193,7 @@
       "role": "admin",
       "expLevel": 148,
       "trophies": 342,
-      "builderBaseTrophies": 1330,
+      "builderBaseTrophies": 1361,
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
@@ -562,32 +562,32 @@
       "donationsReceived": 430,
       "weeklyProgress": -22,
       "warStats": {
-        "attacks": 13,
-        "stars": 34,
-        "triples": 10,
-        "destruction": 1196,
-        "netStars": 33,
-        "averageStars": 2.62,
-        "averageDestruction": 92.0
+        "attacks": 14,
+        "stars": 37,
+        "triples": 11,
+        "destruction": 1296,
+        "netStars": 36,
+        "averageStars": 2.64,
+        "averageDestruction": 92.57
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 13,
-          "netStars": 13,
-          "triples": 3,
-          "destruction": 469,
-          "averageStars": 2.6,
-          "averageDestruction": 93.8
+          "attacks": 6,
+          "stars": 16,
+          "netStars": 16,
+          "triples": 4,
+          "destruction": 569,
+          "averageStars": 2.67,
+          "averageDestruction": 94.83
         },
         "month": {
-          "attacks": 13,
-          "stars": 34,
-          "netStars": 33,
-          "triples": 10,
-          "destruction": 1196,
-          "averageStars": 2.62,
-          "averageDestruction": 92.0
+          "attacks": 14,
+          "stars": 37,
+          "netStars": 36,
+          "triples": 11,
+          "destruction": 1296,
+          "averageStars": 2.64,
+          "averageDestruction": 92.57
         }
       }
     },
@@ -902,7 +902,7 @@
       "role": "admin",
       "expLevel": 73,
       "trophies": 269,
-      "builderBaseTrophies": 2351,
+      "builderBaseTrophies": 2326,
       "townHallLevel": 10,
       "donations": 104,
       "donationsReceived": 31,
