@@ -2376,22 +2376,22 @@
       "clan": {
         "tag": "#2U02QL99C",
         "name": "Dragonnière",
-        "stars": 36,
-        "attacks": 14,
+        "stars": 51,
+        "attacks": 20,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
         "clanLevel": 7,
-        "destructionPercentage": 66.75
+        "destructionPercentage": 89.35
       },
       "state": "inWar",
       "endTime": "20261226T163229.000Z",
       "opponent": {
         "tag": "#2CCYR0QRV",
         "name": "Noahs Ark",
-        "stars": 5,
-        "attacks": 4,
+        "stars": 8,
+        "attacks": 5,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/jqabKPbWd6n4m2YWixgbHtNXRiwK3CrIagCzloAo_Z4.png",
         "clanLevel": 5,
-        "destructionPercentage": 12.4
+        "destructionPercentage": 17.4
       },
       "teamSize": 20,
       "startTime": "20261225T163229.000Z",
@@ -2510,6 +2510,54 @@
         "destruction": 100,
         "defender": "#RYR9GGQYQ",
         "netStars": 3
+      },
+      "19": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8UYJGPYG",
+        "netStars": 2
+      },
+      "20": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R90RL8Y2Q",
+        "netStars": 3
+      },
+      "21": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GRRPUR0RV",
+        "netStars": 3
+      },
+      "22": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9GYV9RG8",
+        "netStars": 2
+      },
+      "23": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R98QGP0C8",
+        "netStars": 3
+      },
+      "24": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 2,
+        "destruction": 91,
+        "defender": "#22GC828CV",
+        "netStars": 2
       }
     }
   }
