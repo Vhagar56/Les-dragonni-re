@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-26T21:46:26.647103+00:00",
+  "updatedAt": "2026-12-26T22:46:19.844229+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 49,
-    "clanPoints": 35400,
+    "members": 50,
+    "clanPoints": 37000,
     "warWins": 36,
     "warLosses": 6,
     "warTies": 3
@@ -135,6 +135,18 @@
       }
     },
     {
+      "tag": "#PGGPR0298",
+      "name": "♣️shanks♣️",
+      "role": "member",
+      "expLevel": 172,
+      "trophies": 368,
+      "builderBaseTrophies": 2623,
+      "townHallLevel": 15,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": -113
+    },
+    {
       "tag": "#GCU0LJ8VR",
       "name": "LIEUTNANT IAP",
       "role": "admin",
@@ -205,7 +217,7 @@
       "role": "coLeader",
       "expLevel": 125,
       "trophies": 267,
-      "builderBaseTrophies": 2762,
+      "builderBaseTrophies": 2782,
       "townHallLevel": 13,
       "donations": 4535,
       "donationsReceived": 775,
@@ -1163,7 +1175,7 @@
       "role": "member",
       "expLevel": 39,
       "trophies": 0,
-      "builderBaseTrophies": 1409,
+      "builderBaseTrophies": 1429,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
