@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T20:51:16.313521+00:00",
+  "updatedAt": "2026-12-26T21:46:26.647103+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -501,7 +501,7 @@
     {
       "tag": "#GJ8JG2PU2",
       "name": "Drakkaris",
-      "role": "member",
+      "role": "admin",
       "expLevel": 89,
       "trophies": 132,
       "builderBaseTrophies": 2216,
@@ -887,7 +887,7 @@
     {
       "tag": "#R2L80PRV9",
       "name": "azerx972",
-      "role": "admin",
+      "role": "member",
       "expLevel": 73,
       "trophies": 0,
       "builderBaseTrophies": 691,
@@ -1067,7 +1067,7 @@
     {
       "tag": "#R9G889PU2",
       "name": "DragoonISAGA",
-      "role": "member",
+      "role": "admin",
       "expLevel": 39,
       "trophies": 276,
       "builderBaseTrophies": 750,
@@ -1294,7 +1294,7 @@
     {
       "tag": "#RYLUYRY8V",
       "name": "noam",
-      "role": "member",
+      "role": "admin",
       "expLevel": 40,
       "trophies": 65,
       "builderBaseTrophies": 710,
