@@ -2356,6 +2356,22 @@
         "destruction": 100,
         "defender": "#GUC9P29Q9",
         "netStars": 3
+      },
+      "43": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LUJRQ990C",
+        "netStars": 3
+      },
+      "44": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G99GY0UJQ",
+        "netStars": 2
       }
     }
   }
