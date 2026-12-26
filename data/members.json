@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T01:26:43.672363+00:00",
+  "updatedAt": "2026-12-26T06:55:10.162911+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -410,10 +410,10 @@
       "role": "admin",
       "expLevel": 99,
       "trophies": 132,
-      "builderBaseTrophies": 2455,
+      "builderBaseTrophies": 2492,
       "townHallLevel": 11,
       "donations": 1152,
-      "donationsReceived": 1306,
+      "donationsReceived": 1343,
       "weeklyProgress": -23,
       "warStats": {
         "attacks": 7,
@@ -732,7 +732,7 @@
       "role": "admin",
       "expLevel": 77,
       "trophies": 0,
-      "builderBaseTrophies": 2084,
+      "builderBaseTrophies": 2051,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
@@ -787,7 +787,7 @@
       "trophies": 218,
       "builderBaseTrophies": 2119,
       "townHallLevel": 10,
-      "donations": 545,
+      "donations": 582,
       "donationsReceived": 353,
       "weeklyProgress": -64,
       "warStats": {
@@ -902,7 +902,7 @@
       "role": "admin",
       "expLevel": 73,
       "trophies": 269,
-      "builderBaseTrophies": 2221,
+      "builderBaseTrophies": 2351,
       "townHallLevel": 10,
       "donations": 104,
       "donationsReceived": 31,
@@ -1508,18 +1508,18 @@
     "opponent": {
       "tag": "#2CCYR0QRV",
       "name": "Noahs Ark",
-      "stars": 8,
-      "attacks": 5,
+      "stars": 36,
+      "attacks": 15,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/jqabKPbWd6n4m2YWixgbHtNXRiwK3CrIagCzloAo_Z4.png",
       "clanLevel": 5,
-      "destructionPercentage": 17.4
+      "destructionPercentage": 66.05
     },
     "teamSize": 20,
     "startTime": "20261225T163229.000Z",
     "attacksPerMember": 2,
     "preparationStartTime": "20261224T173229.000Z"
   },
-  "warUpdatedAt": "2026-12-26T01:26:43.672363+00:00",
+  "warUpdatedAt": "2026-12-26T06:55:10.162911+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2587,7 +2587,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-26T01:26:43.672363+00:00",
+  "warLogUpdatedAt": "2026-12-26T06:55:10.162911+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}

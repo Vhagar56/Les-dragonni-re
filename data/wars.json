@@ -2387,11 +2387,11 @@
       "opponent": {
         "tag": "#2CCYR0QRV",
         "name": "Noahs Ark",
-        "stars": 8,
-        "attacks": 5,
+        "stars": 36,
+        "attacks": 15,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/jqabKPbWd6n4m2YWixgbHtNXRiwK3CrIagCzloAo_Z4.png",
         "clanLevel": 5,
-        "destructionPercentage": 17.4
+        "destructionPercentage": 66.05
       },
       "teamSize": 20,
       "startTime": "20261225T163229.000Z",
