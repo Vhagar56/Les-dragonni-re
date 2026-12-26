@@ -2376,22 +2376,22 @@
       "clan": {
         "tag": "#2U02QL99C",
         "name": "Dragonnière",
-        "stars": 51,
-        "attacks": 20,
+        "stars": 60,
+        "attacks": 26,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
         "clanLevel": 7,
-        "destructionPercentage": 89.35
+        "destructionPercentage": 100.0
       },
       "state": "inWar",
       "endTime": "20261226T163229.000Z",
       "opponent": {
         "tag": "#2CCYR0QRV",
         "name": "Noahs Ark",
-        "stars": 36,
-        "attacks": 15,
+        "stars": 51,
+        "attacks": 22,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/jqabKPbWd6n4m2YWixgbHtNXRiwK3CrIagCzloAo_Z4.png",
         "clanLevel": 5,
-        "destructionPercentage": 66.05
+        "destructionPercentage": 90.6
       },
       "teamSize": 20,
       "startTime": "20261225T163229.000Z",
@@ -2558,6 +2558,54 @@
         "destruction": 91,
         "defender": "#22GC828CV",
         "netStars": 2
+      },
+      "40": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GUC9P29Q9",
+        "netStars": 3
+      },
+      "43": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LUJRQ990C",
+        "netStars": 3
+      },
+      "44": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G99GY0UJQ",
+        "netStars": 2
+      },
+      "45": {
+        "tag": "#R2LRJVLUC",
+        "name": "kyfran89",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GRRPUR0RV",
+        "netStars": 0
+      },
+      "46": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 2,
+        "destruction": 58,
+        "defender": "#22GC828CV",
+        "netStars": 0
+      },
+      "48": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#22GC828CV",
+        "netStars": 1
       }
     }
   }
