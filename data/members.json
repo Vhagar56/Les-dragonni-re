@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-27T15:15:10.092132+00:00",
+  "updatedAt": "2026-12-27T15:54:15.395425+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 50,
-    "clanPoints": 36000,
+    "members": 48,
+    "clanPoints": 35600,
     "warWins": 36,
     "warLosses": 6,
     "warTies": 3
@@ -657,47 +657,6 @@
       "weeklyProgress": 0
     },
     {
-      "tag": "#G8QRQR20P",
-      "name": "sabo",
-      "role": "admin",
-      "expLevel": 76,
-      "trophies": 268,
-      "builderBaseTrophies": 1940,
-      "townHallLevel": 10,
-      "donations": 45,
-      "donationsReceived": 0,
-      "weeklyProgress": -93,
-      "warStats": {
-        "attacks": 8,
-        "stars": 22,
-        "triples": 6,
-        "destruction": 747,
-        "netStars": 20,
-        "averageStars": 2.75,
-        "averageDestruction": 93.38
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 5,
-          "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 8,
-          "stars": 22,
-          "netStars": 20,
-          "triples": 6,
-          "destruction": 747,
-          "averageStars": 2.75,
-          "averageDestruction": 93.38
-        }
-      }
-    },
-    {
       "tag": "#QGRGUQP8Q",
       "name": "DragoonEleven",
       "role": "leader",
@@ -872,18 +831,6 @@
           "averageDestruction": 100.0
         }
       }
-    },
-    {
-      "tag": "#R9PRJ8PC0",
-      "name": "ZiK360",
-      "role": "admin",
-      "expLevel": 63,
-      "trophies": 0,
-      "builderBaseTrophies": 1064,
-      "townHallLevel": 10,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": 0
     },
     {
       "tag": "#R8RR9RYJL",
@@ -1487,7 +1434,7 @@
       "tag": "#RPY2UV8G0",
       "name": "Darter",
       "role": "member",
-      "expLevel": 16,
+      "expLevel": 17,
       "trophies": 0,
       "builderBaseTrophies": 0,
       "townHallLevel": 5,
