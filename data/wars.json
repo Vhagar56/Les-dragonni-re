@@ -2657,6 +2657,22 @@
         "destruction": 75,
         "defender": "#R0P0Y922P",
         "netStars": 1
+      },
+      "45": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2J008288",
+        "netStars": 1
+      },
+      "44": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GU0U0J90Q",
+        "netStars": 2
       }
     }
   }
