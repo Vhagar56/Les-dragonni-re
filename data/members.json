@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T23:44:15.750874+00:00",
+  "updatedAt": "2026-12-27T00:15:21.924775+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -62,7 +62,7 @@
       "townHallLevel": 16,
       "donations": 1186,
       "donationsReceived": 758,
-      "weeklyProgress": 281,
+      "weeklyProgress": 271,
       "warStats": {
         "attacks": 12,
         "stars": 31,
@@ -103,7 +103,7 @@
       "townHallLevel": 14,
       "donations": 639,
       "donationsReceived": 1597,
-      "weeklyProgress": 214,
+      "weeklyProgress": 112,
       "warStats": {
         "attacks": 14,
         "stars": 37,
@@ -262,7 +262,7 @@
       "townHallLevel": 13,
       "donations": 1404,
       "donationsReceived": 2067,
-      "weeklyProgress": 184,
+      "weeklyProgress": 159,
       "warStats": {
         "attacks": 16,
         "stars": 40,
@@ -385,7 +385,7 @@
       "townHallLevel": 12,
       "donations": 504,
       "donationsReceived": 1389,
-      "weeklyProgress": 191,
+      "weeklyProgress": 51,
       "warStats": {
         "attacks": 15,
         "stars": 38,
@@ -474,12 +474,12 @@
       "name": "Princessedel56",
       "role": "coLeader",
       "expLevel": 90,
-      "trophies": 231,
+      "trophies": 271,
       "builderBaseTrophies": 1507,
       "townHallLevel": 12,
       "donations": 146,
       "donationsReceived": 271,
-      "weeklyProgress": -98,
+      "weeklyProgress": -58,
       "warStats": {
         "attacks": 15,
         "stars": 39,
@@ -520,7 +520,7 @@
       "townHallLevel": 11,
       "donations": 98,
       "donationsReceived": 638,
-      "weeklyProgress": -102,
+      "weeklyProgress": -129,
       "warStats": {
         "attacks": 6,
         "stars": 14,
@@ -552,27 +552,16 @@
       }
     },
     {
-      "tag": "#GLRRLJ2C0",
-      "name": "timeo",
-      "role": "member",
-      "expLevel": 84,
-      "trophies": 190,
-      "builderBaseTrophies": 1147,
-      "townHallLevel": 11,
-      "donations": 97,
-      "donationsReceived": 65
-    },
-    {
       "tag": "#GLQRU0JPV",
       "name": "Caraxès",
       "role": "admin",
-      "expLevel": 71,
-      "trophies": 130,
+      "expLevel": 72,
+      "trophies": 207,
       "builderBaseTrophies": 1226,
       "townHallLevel": 10,
       "donations": 64,
       "donationsReceived": 430,
-      "weeklyProgress": -22,
+      "weeklyProgress": -41,
       "warStats": {
         "attacks": 14,
         "stars": 37,
@@ -604,6 +593,18 @@
       }
     },
     {
+      "tag": "#GLRRLJ2C0",
+      "name": "timeo",
+      "role": "member",
+      "expLevel": 84,
+      "trophies": 190,
+      "builderBaseTrophies": 1147,
+      "townHallLevel": 11,
+      "donations": 97,
+      "donationsReceived": 65,
+      "weeklyProgress": 66
+    },
+    {
       "tag": "#R8RGQJVPP",
       "name": "Soldier 4",
       "role": "admin",
@@ -613,7 +614,7 @@
       "townHallLevel": 11,
       "donations": 141,
       "donationsReceived": 1460,
-      "weeklyProgress": -40,
+      "weeklyProgress": -199,
       "warStats": {
         "attacks": 12,
         "stars": 34,
@@ -1052,7 +1053,8 @@
       "builderBaseTrophies": 789,
       "townHallLevel": 9,
       "donations": 0,
-      "donationsReceived": 0
+      "donationsReceived": 0,
+      "weeklyProgress": -2
     },
     {
       "tag": "#GRQYL20Y9",
@@ -1486,7 +1488,7 @@
       "tag": "#RPY2UV8G0",
       "name": "Darter",
       "role": "member",
-      "expLevel": 14,
+      "expLevel": 15,
       "trophies": 0,
       "builderBaseTrophies": 0,
       "townHallLevel": 4,
