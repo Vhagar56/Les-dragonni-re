@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T13:30:57.602300+00:00",
+  "updatedAt": "2026-12-27T14:18:42.205199+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -207,7 +207,7 @@
       "trophies": 275,
       "builderBaseTrophies": 2782,
       "townHallLevel": 13,
-      "donations": 4626,
+      "donations": 4717,
       "donationsReceived": 775,
       "weeklyProgress": 23,
       "warStats": {
@@ -372,7 +372,7 @@
       "builderBaseTrophies": 1338,
       "townHallLevel": 12,
       "donations": 504,
-      "donationsReceived": 1454,
+      "donationsReceived": 1514,
       "weeklyProgress": 51,
       "warStats": {
         "attacks": 15,
@@ -947,7 +947,7 @@
       "builderBaseTrophies": 307,
       "townHallLevel": 9,
       "donations": 1,
-      "donationsReceived": 238,
+      "donationsReceived": 269,
       "weeklyProgress": -43,
       "warStats": {
         "attacks": 12,
@@ -1297,7 +1297,7 @@
       "tag": "#RYLUYRY8V",
       "name": "noam",
       "role": "admin",
-      "expLevel": 40,
+      "expLevel": 41,
       "trophies": 65,
       "builderBaseTrophies": 731,
       "townHallLevel": 7,
