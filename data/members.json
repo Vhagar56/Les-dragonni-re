@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-27T03:30:15.570499+00:00",
+  "updatedAt": "2026-12-27T04:30:27.333937+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 50,
-    "clanPoints": 37000,
+    "members": 49,
+    "clanPoints": 35400,
     "warWins": 36,
     "warLosses": 6,
     "warTies": 3
@@ -133,18 +133,6 @@
           "averageDestruction": 93.86
         }
       }
-    },
-    {
-      "tag": "#PGGPR0298",
-      "name": "♣️shanks♣️",
-      "role": "member",
-      "expLevel": 172,
-      "trophies": 368,
-      "builderBaseTrophies": 2623,
-      "townHallLevel": 15,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": -113
     },
     {
       "tag": "#GCU0LJ8VR",
