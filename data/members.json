@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-26T19:22:31.100104+00:00",
+  "updatedAt": "2026-12-27T00:59:05.288284+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 49,
-    "clanPoints": 35400,
+    "members": 50,
+    "clanPoints": 37000,
     "warWins": 36,
     "warLosses": 6,
     "warTies": 3
@@ -19,7 +19,7 @@
       "trophies": 412,
       "builderBaseTrophies": 2784,
       "townHallLevel": 15,
-      "donations": 468,
+      "donations": 470,
       "donationsReceived": 0,
       "weeklyProgress": -115,
       "warStats": {
@@ -62,7 +62,7 @@
       "townHallLevel": 16,
       "donations": 1186,
       "donationsReceived": 758,
-      "weeklyProgress": 281,
+      "weeklyProgress": 271,
       "warStats": {
         "attacks": 12,
         "stars": 31,
@@ -102,8 +102,8 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 639,
-      "donationsReceived": 1595,
-      "weeklyProgress": 214,
+      "donationsReceived": 1597,
+      "weeklyProgress": 112,
       "warStats": {
         "attacks": 14,
         "stars": 37,
@@ -133,6 +133,18 @@
           "averageDestruction": 93.86
         }
       }
+    },
+    {
+      "tag": "#PGGPR0298",
+      "name": "♣️shanks♣️",
+      "role": "member",
+      "expLevel": 172,
+      "trophies": 368,
+      "builderBaseTrophies": 2623,
+      "townHallLevel": 15,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": -113
     },
     {
       "tag": "#GCU0LJ8VR",
@@ -205,7 +217,7 @@
       "role": "coLeader",
       "expLevel": 125,
       "trophies": 267,
-      "builderBaseTrophies": 2762,
+      "builderBaseTrophies": 2782,
       "townHallLevel": 13,
       "donations": 4535,
       "donationsReceived": 775,
@@ -250,7 +262,7 @@
       "townHallLevel": 13,
       "donations": 1404,
       "donationsReceived": 2067,
-      "weeklyProgress": 184,
+      "weeklyProgress": 159,
       "warStats": {
         "attacks": 16,
         "stars": 40,
@@ -373,7 +385,7 @@
       "townHallLevel": 12,
       "donations": 504,
       "donationsReceived": 1389,
-      "weeklyProgress": 191,
+      "weeklyProgress": 51,
       "warStats": {
         "attacks": 15,
         "stars": 38,
@@ -462,12 +474,12 @@
       "name": "Princessedel56",
       "role": "coLeader",
       "expLevel": 90,
-      "trophies": 231,
+      "trophies": 271,
       "builderBaseTrophies": 1507,
       "townHallLevel": 12,
       "donations": 146,
       "donationsReceived": 271,
-      "weeklyProgress": -98,
+      "weeklyProgress": -58,
       "warStats": {
         "attacks": 15,
         "stars": 39,
@@ -501,14 +513,14 @@
     {
       "tag": "#GJ8JG2PU2",
       "name": "Drakkaris",
-      "role": "member",
+      "role": "admin",
       "expLevel": 89,
       "trophies": 132,
       "builderBaseTrophies": 2216,
       "townHallLevel": 11,
       "donations": 98,
       "donationsReceived": 638,
-      "weeklyProgress": -102,
+      "weeklyProgress": -129,
       "warStats": {
         "attacks": 6,
         "stars": 14,
@@ -540,27 +552,16 @@
       }
     },
     {
-      "tag": "#GLRRLJ2C0",
-      "name": "timeo",
-      "role": "member",
-      "expLevel": 84,
-      "trophies": 190,
-      "builderBaseTrophies": 1147,
-      "townHallLevel": 11,
-      "donations": 97,
-      "donationsReceived": 65
-    },
-    {
       "tag": "#GLQRU0JPV",
       "name": "Caraxès",
       "role": "admin",
-      "expLevel": 71,
-      "trophies": 130,
+      "expLevel": 72,
+      "trophies": 207,
       "builderBaseTrophies": 1226,
       "townHallLevel": 10,
       "donations": 64,
       "donationsReceived": 430,
-      "weeklyProgress": -22,
+      "weeklyProgress": -41,
       "warStats": {
         "attacks": 14,
         "stars": 37,
@@ -592,6 +593,18 @@
       }
     },
     {
+      "tag": "#GLRRLJ2C0",
+      "name": "timeo",
+      "role": "member",
+      "expLevel": 84,
+      "trophies": 190,
+      "builderBaseTrophies": 1147,
+      "townHallLevel": 11,
+      "donations": 97,
+      "donationsReceived": 65,
+      "weeklyProgress": 66
+    },
+    {
       "tag": "#R8RGQJVPP",
       "name": "Soldier 4",
       "role": "admin",
@@ -601,7 +614,7 @@
       "townHallLevel": 11,
       "donations": 141,
       "donationsReceived": 1460,
-      "weeklyProgress": -40,
+      "weeklyProgress": -199,
       "warStats": {
         "attacks": 12,
         "stars": 34,
@@ -650,7 +663,7 @@
       "role": "admin",
       "expLevel": 76,
       "trophies": 268,
-      "builderBaseTrophies": 1919,
+      "builderBaseTrophies": 1940,
       "townHallLevel": 10,
       "donations": 45,
       "donationsReceived": 0,
@@ -887,7 +900,7 @@
     {
       "tag": "#R2L80PRV9",
       "name": "azerx972",
-      "role": "admin",
+      "role": "member",
       "expLevel": 73,
       "trophies": 0,
       "builderBaseTrophies": 691,
@@ -1040,7 +1053,8 @@
       "builderBaseTrophies": 789,
       "townHallLevel": 9,
       "donations": 0,
-      "donationsReceived": 0
+      "donationsReceived": 0,
+      "weeklyProgress": -2
     },
     {
       "tag": "#GRQYL20Y9",
@@ -1067,7 +1081,7 @@
     {
       "tag": "#R9G889PU2",
       "name": "DragoonISAGA",
-      "role": "member",
+      "role": "admin",
       "expLevel": 39,
       "trophies": 276,
       "builderBaseTrophies": 750,
@@ -1163,7 +1177,7 @@
       "role": "member",
       "expLevel": 39,
       "trophies": 0,
-      "builderBaseTrophies": 1409,
+      "builderBaseTrophies": 1453,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
@@ -1294,7 +1308,7 @@
     {
       "tag": "#RYLUYRY8V",
       "name": "noam",
-      "role": "member",
+      "role": "admin",
       "expLevel": 40,
       "trophies": 65,
       "builderBaseTrophies": 710,
@@ -1474,7 +1488,7 @@
       "tag": "#RPY2UV8G0",
       "name": "Darter",
       "role": "member",
-      "expLevel": 14,
+      "expLevel": 15,
       "trophies": 0,
       "builderBaseTrophies": 0,
       "townHallLevel": 4,
@@ -1500,8 +1514,12 @@
       "clanPoints": 35400
     },
     "2026-12-26": {
-      "clanPoints": 35400,
-      "members": 49
+      "members": 50,
+      "clanPoints": 37000
+    },
+    "2026-12-27": {
+      "clanPoints": 37000,
+      "members": 50
     }
   },
   "currentWar": {
@@ -1530,7 +1548,7 @@
     "attacksPerMember": 2,
     "preparationStartTime": "20261226T173029.000Z"
   },
-  "warUpdatedAt": "2026-12-26T19:22:31.100104+00:00",
+  "warUpdatedAt": "2026-12-27T00:59:05.288284+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2623,7 +2641,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-26T19:22:31.100104+00:00",
+  "warLogUpdatedAt": "2026-12-27T00:59:05.288284+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
