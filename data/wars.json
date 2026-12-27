@@ -2537,6 +2537,70 @@
         "destruction": 100,
         "defender": "#GVR8LLUUJ",
         "netStars": 3
+      },
+      "27": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8PVQ2PJV",
+        "netStars": 3
+      },
+      "25": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GGG0GURL8",
+        "netStars": 3
+      },
+      "26": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#PQ0VJ8VU",
+        "netStars": 3
+      },
+      "33": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9QG8Q9G2",
+        "netStars": 3
+      },
+      "32": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GUVL8LJVJ",
+        "netStars": 3
+      },
+      "34": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9Y8QUPRQ",
+        "netStars": 2
+      },
+      "28": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GVRUY0C8J",
+        "netStars": 1
+      },
+      "29": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 1,
+        "destruction": 50,
+        "defender": "#R9Y8QUPRQ",
+        "netStars": 1
       }
     }
   }
