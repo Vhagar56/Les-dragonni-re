@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-27T14:18:42.205199+00:00",
+  "updatedAt": "2026-12-27T15:15:10.092132+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 49,
-    "clanPoints": 35400,
+    "members": 50,
+    "clanPoints": 36000,
     "warWins": 36,
     "warLosses": 6,
     "warTies": 3
@@ -17,7 +17,7 @@
       "role": "admin",
       "expLevel": 178,
       "trophies": 412,
-      "builderBaseTrophies": 2784,
+      "builderBaseTrophies": 2834,
       "townHallLevel": 15,
       "donations": 470,
       "donationsReceived": 0,
@@ -138,7 +138,7 @@
       "tag": "#GCU0LJ8VR",
       "name": "LIEUTNANT IAP",
       "role": "admin",
-      "expLevel": 95,
+      "expLevel": 96,
       "trophies": 0,
       "builderBaseTrophies": 1067,
       "townHallLevel": 14,
@@ -497,6 +497,17 @@
           "averageDestruction": 88.87
         }
       }
+    },
+    {
+      "tag": "#8V9RGLQ0U",
+      "name": "SARRAZIN",
+      "role": "member",
+      "expLevel": 130,
+      "trophies": 186,
+      "builderBaseTrophies": 2397,
+      "townHallLevel": 11,
+      "donations": 0,
+      "donationsReceived": 0
     },
     {
       "tag": "#GJ8JG2PU2",
@@ -903,7 +914,7 @@
       "role": "admin",
       "expLevel": 75,
       "trophies": 299,
-      "builderBaseTrophies": 2216,
+      "builderBaseTrophies": 2151,
       "townHallLevel": 10,
       "donations": 104,
       "donationsReceived": 31,
@@ -1072,7 +1083,7 @@
       "role": "admin",
       "expLevel": 39,
       "trophies": 276,
-      "builderBaseTrophies": 750,
+      "builderBaseTrophies": 764,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
@@ -1299,7 +1310,7 @@
       "role": "admin",
       "expLevel": 41,
       "trophies": 65,
-      "builderBaseTrophies": 731,
+      "builderBaseTrophies": 756,
       "townHallLevel": 7,
       "donations": 0,
       "donationsReceived": 20,
