@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T10:18:24.525164+00:00",
+  "updatedAt": "2026-12-27T11:22:00.991530+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -204,12 +204,12 @@
       "name": "vhagar",
       "role": "coLeader",
       "expLevel": 125,
-      "trophies": 267,
+      "trophies": 275,
       "builderBaseTrophies": 2782,
       "townHallLevel": 13,
       "donations": 4595,
       "donationsReceived": 775,
-      "weeklyProgress": 15,
+      "weeklyProgress": 23,
       "warStats": {
         "attacks": 11,
         "stars": 29,
@@ -410,7 +410,7 @@
       "role": "admin",
       "expLevel": 100,
       "trophies": 132,
-      "builderBaseTrophies": 2455,
+      "builderBaseTrophies": 2423,
       "townHallLevel": 11,
       "donations": 1260,
       "donationsReceived": 1410,
@@ -901,7 +901,7 @@
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "admin",
-      "expLevel": 74,
+      "expLevel": 75,
       "trophies": 299,
       "builderBaseTrophies": 2216,
       "townHallLevel": 10,
@@ -1479,7 +1479,7 @@
       "expLevel": 16,
       "trophies": 0,
       "builderBaseTrophies": 0,
-      "townHallLevel": 4,
+      "townHallLevel": 5,
       "donations": 0,
       "donationsReceived": 0
     }
