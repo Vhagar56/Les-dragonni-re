@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-27T00:59:05.288284+00:00",
+  "updatedAt": "2026-12-27T06:54:51.134745+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 50,
-    "clanPoints": 37000,
+    "members": 49,
+    "clanPoints": 35400,
     "warWins": 36,
     "warLosses": 6,
     "warTies": 3
@@ -135,18 +135,6 @@
       }
     },
     {
-      "tag": "#PGGPR0298",
-      "name": "♣️shanks♣️",
-      "role": "member",
-      "expLevel": 172,
-      "trophies": 368,
-      "builderBaseTrophies": 2623,
-      "townHallLevel": 15,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": -113
-    },
-    {
       "tag": "#GCU0LJ8VR",
       "name": "LIEUTNANT IAP",
       "role": "admin",
@@ -204,12 +192,12 @@
       "name": "islark",
       "role": "admin",
       "expLevel": 148,
-      "trophies": 342,
+      "trophies": 359,
       "builderBaseTrophies": 1361,
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 128
+      "weeklyProgress": 145
     },
     {
       "tag": "#GLG8PUGYG",
@@ -914,12 +902,12 @@
       "name": "Chooki",
       "role": "admin",
       "expLevel": 74,
-      "trophies": 269,
+      "trophies": 299,
       "builderBaseTrophies": 2331,
       "townHallLevel": 10,
       "donations": 104,
       "donationsReceived": 31,
-      "weeklyProgress": 1,
+      "weeklyProgress": 31,
       "warStats": {
         "attacks": 6,
         "stars": 18,
@@ -1518,8 +1506,8 @@
       "clanPoints": 37000
     },
     "2026-12-27": {
-      "clanPoints": 37000,
-      "members": 50
+      "clanPoints": 35400,
+      "members": 49
     }
   },
   "currentWar": {
@@ -1548,7 +1536,7 @@
     "attacksPerMember": 2,
     "preparationStartTime": "20261226T173029.000Z"
   },
-  "warUpdatedAt": "2026-12-27T00:59:05.288284+00:00",
+  "warUpdatedAt": "2026-12-27T06:54:51.134745+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2641,7 +2629,7 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-27T00:59:05.288284+00:00",
+  "warLogUpdatedAt": "2026-12-27T06:54:51.134745+00:00",
   "cwlStatus": "unavailable",
   "monthlyHonors": {},
   "monthlyHonorPending": {}
