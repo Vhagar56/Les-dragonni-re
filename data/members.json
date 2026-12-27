@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T05:28:46.065950+00:00",
+  "updatedAt": "2026-12-27T06:21:01.687274+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -902,12 +902,12 @@
       "name": "Chooki",
       "role": "admin",
       "expLevel": 74,
-      "trophies": 269,
+      "trophies": 299,
       "builderBaseTrophies": 2331,
       "townHallLevel": 10,
       "donations": 104,
       "donationsReceived": 31,
-      "weeklyProgress": 1,
+      "weeklyProgress": 31,
       "warStats": {
         "attacks": 6,
         "stars": 18,
