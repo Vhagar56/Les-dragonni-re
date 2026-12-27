@@ -2449,6 +2449,94 @@
         "destruction": 100,
         "defender": "#GRGQJLGYU",
         "netStars": 3
+      },
+      "17": {
+        "tag": "#QPGUUVGL2",
+        "name": "DragoonTen",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8G2PC2PQ",
+        "netStars": 3
+      },
+      "19": {
+        "tag": "#QPGUUVGL2",
+        "name": "DragoonTen",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RYQV9QC08",
+        "netStars": 2
+      },
+      "10": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G22V0PJRR",
+        "netStars": 3
+      },
+      "21": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 1,
+        "destruction": 51,
+        "defender": "#RYV9U08JL",
+        "netStars": 1
+      },
+      "22": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 2,
+        "destruction": 67,
+        "defender": "#GVRUY0C8J",
+        "netStars": 2
+      },
+      "20": {
+        "tag": "#QGRGUQP8Q",
+        "name": "DragoonEleven",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QR09U2RV8",
+        "netStars": 3
+      },
+      "23": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GJYQGCYQL",
+        "netStars": 3
+      },
+      "9": {
+        "tag": "#QLQ90JURJ",
+        "name": "DragoonEight",
+        "stars": 1,
+        "destruction": 81,
+        "defender": "#RYQV9QC08",
+        "netStars": 1
+      },
+      "11": {
+        "tag": "#Q929VU0GV",
+        "name": "DragoonNine",
+        "stars": 2,
+        "destruction": 86,
+        "defender": "#Q0GUUQJ88",
+        "netStars": 2
+      },
+      "14": {
+        "tag": "#Q929VU0GV",
+        "name": "DragoonNine",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RLPCJYJVY",
+        "netStars": 3
+      },
+      "24": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GVR8LLUUJ",
+        "netStars": 3
       }
     }
   }

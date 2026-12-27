@@ -1,57 +1,16 @@
 {
-  "updatedAt": "2026-12-27T16:50:04.661128+00:00",
+  "updatedAt": "2026-12-27T17:44:04.318796+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 47,
-    "clanPoints": 35600,
+    "members": 46,
+    "clanPoints": 33700,
     "warWins": 36,
     "warLosses": 6,
     "warTies": 3
   },
   "members": [
-    {
-      "tag": "#9RP0PQYRY",
-      "name": "ACE",
-      "role": "admin",
-      "expLevel": 178,
-      "trophies": 412,
-      "builderBaseTrophies": 2834,
-      "townHallLevel": 15,
-      "donations": 515,
-      "donationsReceived": 0,
-      "weeklyProgress": -115,
-      "warStats": {
-        "attacks": 10,
-        "stars": 30,
-        "triples": 10,
-        "destruction": 1000,
-        "netStars": 26,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 6,
-          "stars": 18,
-          "netStars": 16,
-          "triples": 6,
-          "destruction": 600,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 10,
-          "stars": 30,
-          "netStars": 26,
-          "triples": 10,
-          "destruction": 1000,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        }
-      }
-    },
     {
       "tag": "#2U2CUC2L",
       "name": "zoran",
@@ -101,36 +60,36 @@
       "trophies": 323,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
-      "donations": 639,
-      "donationsReceived": 1642,
+      "donations": 674,
+      "donationsReceived": 1688,
       "weeklyProgress": 112,
       "warStats": {
-        "attacks": 14,
-        "stars": 37,
-        "triples": 9,
-        "destruction": 1314,
-        "netStars": 19,
-        "averageStars": 2.64,
-        "averageDestruction": 93.86
+        "attacks": 15,
+        "stars": 40,
+        "triples": 10,
+        "destruction": 1414,
+        "netStars": 22,
+        "averageStars": 2.67,
+        "averageDestruction": 94.27
       },
       "warPeriods": {
         "week": {
-          "attacks": 6,
-          "stars": 17,
-          "netStars": 6,
-          "triples": 5,
-          "destruction": 597,
-          "averageStars": 2.83,
-          "averageDestruction": 99.5
+          "attacks": 7,
+          "stars": 20,
+          "netStars": 9,
+          "triples": 6,
+          "destruction": 697,
+          "averageStars": 2.86,
+          "averageDestruction": 99.57
         },
         "month": {
-          "attacks": 14,
-          "stars": 37,
-          "netStars": 19,
-          "triples": 9,
-          "destruction": 1314,
-          "averageStars": 2.64,
-          "averageDestruction": 93.86
+          "attacks": 15,
+          "stars": 40,
+          "netStars": 22,
+          "triples": 10,
+          "destruction": 1414,
+          "averageStars": 2.67,
+          "averageDestruction": 94.27
         }
       }
     },
@@ -139,12 +98,12 @@
       "name": "LIEUTNANT IAP",
       "role": "admin",
       "expLevel": 96,
-      "trophies": 72,
+      "trophies": 269,
       "builderBaseTrophies": 1067,
       "townHallLevel": 14,
-      "donations": 203,
+      "donations": 280,
       "donationsReceived": 45,
-      "weeklyProgress": -328,
+      "weeklyProgress": -131,
       "warStats": {
         "attacks": 13,
         "stars": 36,
@@ -465,36 +424,36 @@
       "trophies": 271,
       "builderBaseTrophies": 1507,
       "townHallLevel": 12,
-      "donations": 146,
+      "donations": 147,
       "donationsReceived": 271,
       "weeklyProgress": -58,
       "warStats": {
-        "attacks": 15,
-        "stars": 39,
-        "triples": 11,
-        "destruction": 1333,
-        "netStars": 30,
-        "averageStars": 2.6,
-        "averageDestruction": 88.87
+        "attacks": 16,
+        "stars": 42,
+        "triples": 12,
+        "destruction": 1433,
+        "netStars": 33,
+        "averageStars": 2.62,
+        "averageDestruction": 89.56
       },
       "warPeriods": {
         "week": {
-          "attacks": 6,
-          "stars": 16,
-          "netStars": 12,
-          "triples": 4,
-          "destruction": 539,
-          "averageStars": 2.67,
-          "averageDestruction": 89.83
+          "attacks": 7,
+          "stars": 19,
+          "netStars": 15,
+          "triples": 5,
+          "destruction": 639,
+          "averageStars": 2.71,
+          "averageDestruction": 91.29
         },
         "month": {
-          "attacks": 15,
-          "stars": 39,
-          "netStars": 30,
-          "triples": 11,
-          "destruction": 1333,
-          "averageStars": 2.6,
-          "averageDestruction": 88.87
+          "attacks": 16,
+          "stars": 42,
+          "netStars": 33,
+          "triples": 12,
+          "destruction": 1433,
+          "averageStars": 2.62,
+          "averageDestruction": 89.56
         }
       }
     },
@@ -562,32 +521,32 @@
       "donationsReceived": 431,
       "weeklyProgress": -41,
       "warStats": {
-        "attacks": 14,
-        "stars": 37,
-        "triples": 11,
-        "destruction": 1296,
-        "netStars": 36,
-        "averageStars": 2.64,
-        "averageDestruction": 92.57
+        "attacks": 15,
+        "stars": 40,
+        "triples": 12,
+        "destruction": 1396,
+        "netStars": 39,
+        "averageStars": 2.67,
+        "averageDestruction": 93.07
       },
       "warPeriods": {
         "week": {
-          "attacks": 6,
-          "stars": 16,
-          "netStars": 16,
-          "triples": 4,
-          "destruction": 569,
-          "averageStars": 2.67,
-          "averageDestruction": 94.83
+          "attacks": 7,
+          "stars": 19,
+          "netStars": 19,
+          "triples": 5,
+          "destruction": 669,
+          "averageStars": 2.71,
+          "averageDestruction": 95.57
         },
         "month": {
-          "attacks": 14,
-          "stars": 37,
-          "netStars": 36,
-          "triples": 11,
-          "destruction": 1296,
-          "averageStars": 2.64,
-          "averageDestruction": 92.57
+          "attacks": 15,
+          "stars": 40,
+          "netStars": 39,
+          "triples": 12,
+          "destruction": 1396,
+          "averageStars": 2.67,
+          "averageDestruction": 93.07
         }
       }
     },
@@ -600,7 +559,7 @@
       "builderBaseTrophies": 1147,
       "townHallLevel": 11,
       "donations": 97,
-      "donationsReceived": 65,
+      "donationsReceived": 132,
       "weeklyProgress": 66
     },
     {
@@ -668,32 +627,32 @@
       "donationsReceived": 151,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 7,
-        "stars": 18,
-        "triples": 5,
-        "destruction": 629,
-        "netStars": 15,
-        "averageStars": 2.57,
-        "averageDestruction": 89.86
+        "attacks": 8,
+        "stars": 21,
+        "triples": 6,
+        "destruction": 729,
+        "netStars": 18,
+        "averageStars": 2.62,
+        "averageDestruction": 91.12
       },
       "warPeriods": {
         "week": {
-          "attacks": 2,
-          "stars": 5,
-          "netStars": 5,
-          "triples": 1,
-          "destruction": 187,
-          "averageStars": 2.5,
-          "averageDestruction": 93.5
+          "attacks": 3,
+          "stars": 8,
+          "netStars": 8,
+          "triples": 2,
+          "destruction": 287,
+          "averageStars": 2.67,
+          "averageDestruction": 95.67
         },
         "month": {
-          "attacks": 7,
-          "stars": 18,
-          "netStars": 15,
-          "triples": 5,
-          "destruction": 629,
-          "averageStars": 2.57,
-          "averageDestruction": 89.86
+          "attacks": 8,
+          "stars": 21,
+          "netStars": 18,
+          "triples": 6,
+          "destruction": 729,
+          "averageStars": 2.62,
+          "averageDestruction": 91.12
         }
       }
     },
@@ -803,30 +762,30 @@
       "donationsReceived": 0,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 7,
-        "stars": 21,
-        "triples": 7,
-        "destruction": 700,
-        "netStars": 21,
+        "attacks": 9,
+        "stars": 27,
+        "triples": 9,
+        "destruction": 900,
+        "netStars": 26,
         "averageStars": 3.0,
         "averageDestruction": 100.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
+          "attacks": 4,
+          "stars": 12,
+          "netStars": 11,
+          "triples": 4,
+          "destruction": 400,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 7,
-          "stars": 21,
-          "netStars": 21,
-          "triples": 7,
-          "destruction": 700,
+          "attacks": 9,
+          "stars": 27,
+          "netStars": 26,
+          "triples": 9,
+          "destruction": 900,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
@@ -961,32 +920,32 @@
       "donationsReceived": 0,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 6,
-        "stars": 18,
-        "triples": 6,
-        "destruction": 600,
-        "netStars": 17,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
+        "attacks": 8,
+        "stars": 23,
+        "triples": 7,
+        "destruction": 786,
+        "netStars": 22,
+        "averageStars": 2.88,
+        "averageDestruction": 98.25
       },
       "warPeriods": {
         "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "attacks": 4,
+          "stars": 11,
+          "netStars": 11,
+          "triples": 3,
+          "destruction": 386,
+          "averageStars": 2.75,
+          "averageDestruction": 96.5
         },
         "month": {
-          "attacks": 6,
-          "stars": 18,
-          "netStars": 17,
-          "triples": 6,
-          "destruction": 600,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "attacks": 8,
+          "stars": 23,
+          "netStars": 22,
+          "triples": 7,
+          "destruction": 786,
+          "averageStars": 2.88,
+          "averageDestruction": 98.25
         }
       }
     },
@@ -1080,40 +1039,40 @@
       "tag": "#R9VYRQUY9",
       "name": "ilhomaslam",
       "role": "member",
-      "expLevel": 39,
+      "expLevel": 40,
       "trophies": 0,
-      "builderBaseTrophies": 1507,
+      "builderBaseTrophies": 1541,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 8,
-        "stars": 16,
+        "attacks": 10,
+        "stars": 19,
         "triples": 4,
-        "destruction": 628,
-        "netStars": 10,
-        "averageStars": 2.0,
-        "averageDestruction": 78.5
+        "destruction": 746,
+        "netStars": 13,
+        "averageStars": 1.9,
+        "averageDestruction": 74.6
       },
       "warPeriods": {
         "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 3,
+          "attacks": 4,
+          "stars": 9,
+          "netStars": 6,
           "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "destruction": 318,
+          "averageStars": 2.25,
+          "averageDestruction": 79.5
         },
         "month": {
-          "attacks": 8,
-          "stars": 16,
-          "netStars": 10,
+          "attacks": 10,
+          "stars": 19,
+          "netStars": 13,
           "triples": 4,
-          "destruction": 628,
-          "averageStars": 2.0,
-          "averageDestruction": 78.5
+          "destruction": 746,
+          "averageStars": 1.9,
+          "averageDestruction": 74.6
         }
       }
     },
@@ -1170,32 +1129,32 @@
       "donationsReceived": 0,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 7,
-        "stars": 20,
+        "attacks": 8,
+        "stars": 21,
         "triples": 6,
-        "destruction": 678,
-        "netStars": 18,
-        "averageStars": 2.86,
-        "averageDestruction": 96.86
+        "destruction": 759,
+        "netStars": 19,
+        "averageStars": 2.62,
+        "averageDestruction": 94.88
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 12,
-          "netStars": 12,
+          "attacks": 5,
+          "stars": 13,
+          "netStars": 13,
           "triples": 4,
-          "destruction": 400,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "destruction": 481,
+          "averageStars": 2.6,
+          "averageDestruction": 96.2
         },
         "month": {
-          "attacks": 7,
-          "stars": 20,
-          "netStars": 18,
+          "attacks": 8,
+          "stars": 21,
+          "netStars": 19,
           "triples": 6,
-          "destruction": 678,
-          "averageStars": 2.86,
-          "averageDestruction": 96.86
+          "destruction": 759,
+          "averageStars": 2.62,
+          "averageDestruction": 94.88
         }
       }
     },
