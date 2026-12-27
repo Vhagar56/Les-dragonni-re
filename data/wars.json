@@ -2398,5 +2398,58 @@
         "netStars": 1
       }
     }
+  },
+  "20261227T163029.000Z": {
+    "state": "inWar",
+    "attacks": {
+      "1": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#92QV8QLCU",
+        "netStars": 3
+      },
+      "3": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LQ2CPVQ0R",
+        "netStars": 3
+      },
+      "6": {
+        "tag": "#QLRP2C0RG",
+        "name": "DragoonSeven",
+        "stars": 0,
+        "destruction": 36,
+        "defender": "#R9R88L0P8",
+        "netStars": 0
+      },
+      "8": {
+        "tag": "#QLQ90JURJ",
+        "name": "DragoonEight",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9R88L0P8",
+        "netStars": 3
+      },
+      "2": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8LCY8JCC",
+        "netStars": 3
+      },
+      "4": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GRGQJLGYU",
+        "netStars": 3
+      }
+    }
   }
 }
