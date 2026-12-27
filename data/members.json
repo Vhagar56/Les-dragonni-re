@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T21:46:32.187986+00:00",
+  "updatedAt": "2026-12-27T22:48:26.304717+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -17,7 +17,7 @@
       "role": "admin",
       "expLevel": 178,
       "trophies": 412,
-      "builderBaseTrophies": 2834,
+      "builderBaseTrophies": 2829,
       "townHallLevel": 15,
       "donations": 2,
       "donationsReceived": 0,
@@ -978,32 +978,32 @@
       "donationsReceived": 269,
       "weeklyProgress": -3,
       "warStats": {
-        "attacks": 13,
-        "stars": 34,
+        "attacks": 14,
+        "stars": 35,
         "triples": 10,
-        "destruction": 1168,
-        "netStars": 28,
-        "averageStars": 2.62,
-        "averageDestruction": 89.85
+        "destruction": 1213,
+        "netStars": 29,
+        "averageStars": 2.5,
+        "averageDestruction": 86.64
       },
       "warPeriods": {
         "week": {
-          "attacks": 7,
-          "stars": 18,
-          "netStars": 15,
+          "attacks": 8,
+          "stars": 19,
+          "netStars": 16,
           "triples": 5,
-          "destruction": 619,
-          "averageStars": 2.57,
-          "averageDestruction": 88.43
+          "destruction": 664,
+          "averageStars": 2.38,
+          "averageDestruction": 83.0
         },
         "month": {
-          "attacks": 13,
-          "stars": 34,
-          "netStars": 28,
+          "attacks": 14,
+          "stars": 35,
+          "netStars": 29,
           "triples": 10,
-          "destruction": 1168,
-          "averageStars": 2.62,
-          "averageDestruction": 89.85
+          "destruction": 1213,
+          "averageStars": 2.5,
+          "averageDestruction": 86.64
         }
       }
     },
@@ -1492,7 +1492,7 @@
       "tag": "#RPY2UV8G0",
       "name": "Darter",
       "role": "member",
-      "expLevel": 17,
+      "expLevel": 18,
       "trophies": 0,
       "builderBaseTrophies": 0,
       "townHallLevel": 5,
