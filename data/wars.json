@@ -2745,6 +2745,30 @@
         "destruction": 100,
         "defender": "#R8GLUYC2Q",
         "netStars": 0
+      },
+      "81": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 2,
+        "destruction": 72,
+        "defender": "#92QV8QLCU",
+        "netStars": 0
+      },
+      "78": {
+        "tag": "#G2YPLJRR0",
+        "name": "islark",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GVRUY0C8J",
+        "netStars": 0
+      },
+      "79": {
+        "tag": "#G2YPLJRR0",
+        "name": "islark",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9R88L0P8",
+        "netStars": 0
       }
     }
   }
