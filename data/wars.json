@@ -2729,6 +2729,14 @@
         "destruction": 100,
         "defender": "#G0U02VGCU",
         "netStars": 3
+      },
+      "76": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 1,
+        "destruction": 92,
+        "defender": "#LQ2CPVQ0R",
+        "netStars": 0
       }
     }
   }

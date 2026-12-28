@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T10:30:31.432195+00:00",
+  "updatedAt": "2026-12-28T10:35:03.683222+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -252,32 +252,32 @@
       "donationsReceived": 0,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 17,
-        "stars": 43,
+        "attacks": 18,
+        "stars": 44,
         "triples": 10,
-        "destruction": 1448,
+        "destruction": 1540,
         "netStars": 34,
-        "averageStars": 2.53,
-        "averageDestruction": 85.18
+        "averageStars": 2.44,
+        "averageDestruction": 85.56
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 14,
+          "attacks": 6,
+          "stars": 15,
           "netStars": 11,
           "triples": 4,
-          "destruction": 463,
-          "averageStars": 2.8,
-          "averageDestruction": 92.6
+          "destruction": 555,
+          "averageStars": 2.5,
+          "averageDestruction": 92.5
         },
         "month": {
-          "attacks": 17,
-          "stars": 43,
+          "attacks": 18,
+          "stars": 44,
           "netStars": 34,
           "triples": 10,
-          "destruction": 1448,
-          "averageStars": 2.53,
-          "averageDestruction": 85.18
+          "destruction": 1540,
+          "averageStars": 2.44,
+          "averageDestruction": 85.56
         }
       }
     },
