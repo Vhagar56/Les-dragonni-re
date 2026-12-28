@@ -1,14 +1,19 @@
 {
-  "updatedAt": "2026-12-28T12:58:04.521138+00:00",
+  "updatedAt": "2026-12-28T19:31:45.084420+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
     "members": 48,
     "clanPoints": 36900,
-    "warWins": 36,
+    "warWins": 37,
     "warLosses": 6,
-    "warTies": 3
+    "warTies": 3,
+    "warWinStreak": 10,
+    "warLeague": {
+      "id": 48000006,
+      "name": "Silver League I"
+    }
   },
   "members": [
     {
@@ -50,7 +55,9 @@
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
-      }
+      },
+      "donationsTotal": 593,
+      "donationsReceivedTotal": 414
     },
     {
       "tag": "#2U2CUC2L",
@@ -63,35 +70,42 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0,
+      "cwlStars": 24,
+      "cwlSeasons": {
+        "2026-10": 10,
+        "2026-09": 14
+      },
       "warStats": {
-        "attacks": 13,
-        "stars": 33,
-        "triples": 9,
-        "destruction": 1224,
+        "attacks": 14,
+        "stars": 36,
+        "triples": 10,
+        "destruction": 1324,
         "netStars": 27,
-        "averageStars": 2.54,
-        "averageDestruction": 94.15
+        "averageStars": 2.57,
+        "averageDestruction": 94.57
       },
       "warPeriods": {
         "week": {
-          "attacks": 3,
-          "stars": 7,
+          "attacks": 4,
+          "stars": 10,
           "netStars": 3,
-          "triples": 1,
-          "destruction": 260,
-          "averageStars": 2.33,
-          "averageDestruction": 86.67
+          "triples": 2,
+          "destruction": 360,
+          "averageStars": 2.5,
+          "averageDestruction": 90.0
         },
         "month": {
-          "attacks": 13,
-          "stars": 33,
+          "attacks": 14,
+          "stars": 36,
           "netStars": 27,
-          "triples": 9,
-          "destruction": 1224,
-          "averageStars": 2.54,
-          "averageDestruction": 94.15
+          "triples": 10,
+          "destruction": 1324,
+          "averageStars": 2.57,
+          "averageDestruction": 94.57
         }
-      }
+      },
+      "donationsTotal": 1186,
+      "donationsReceivedTotal": 758
     },
     {
       "tag": "#Q2UQ9R8L0",
@@ -102,37 +116,39 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 0,
-      "donationsReceived": 45,
+      "donationsReceived": 90,
       "weeklyProgress": -28,
       "warStats": {
-        "attacks": 15,
-        "stars": 40,
-        "triples": 10,
-        "destruction": 1414,
+        "attacks": 16,
+        "stars": 43,
+        "triples": 11,
+        "destruction": 1514,
         "netStars": 22,
-        "averageStars": 2.67,
-        "averageDestruction": 94.27
+        "averageStars": 2.69,
+        "averageDestruction": 94.62
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 14,
+          "attacks": 6,
+          "stars": 17,
           "netStars": 7,
-          "triples": 4,
-          "destruction": 497,
-          "averageStars": 2.8,
-          "averageDestruction": 99.4
+          "triples": 5,
+          "destruction": 597,
+          "averageStars": 2.83,
+          "averageDestruction": 99.5
         },
         "month": {
-          "attacks": 15,
-          "stars": 40,
+          "attacks": 16,
+          "stars": 43,
           "netStars": 22,
-          "triples": 10,
-          "destruction": 1414,
-          "averageStars": 2.67,
-          "averageDestruction": 94.27
+          "triples": 11,
+          "destruction": 1514,
+          "averageStars": 2.69,
+          "averageDestruction": 94.62
         }
-      }
+      },
+      "donationsTotal": 674,
+      "donationsReceivedTotal": 1825
     },
     {
       "tag": "#GCU0LJ8VR",
@@ -173,7 +189,9 @@
           "averageStars": 2.8,
           "averageDestruction": 97.8
         }
-      }
+      },
+      "donationsTotal": 280,
+      "donationsReceivedTotal": 190
     },
     {
       "tag": "#R8PCYGJVV",
@@ -185,7 +203,9 @@
       "townHallLevel": 16,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0
+      "weeklyProgress": 0,
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 42
     },
     {
       "tag": "#G2YPLJRR0",
@@ -226,19 +246,26 @@
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
-      }
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#GLG8PUGYG",
       "name": "vhagar",
       "role": "coLeader",
-      "expLevel": 125,
+      "expLevel": 126,
       "trophies": 0,
       "builderBaseTrophies": 2805,
       "townHallLevel": 13,
       "donations": 258,
       "donationsReceived": 0,
       "weeklyProgress": -267,
+      "cwlStars": 27,
+      "cwlSeasons": {
+        "2026-10": 15,
+        "2026-09": 12
+      },
       "warStats": {
         "attacks": 11,
         "stars": 29,
@@ -267,19 +294,26 @@
           "averageStars": 2.64,
           "averageDestruction": 90.91
         }
-      }
+      },
+      "donationsTotal": 5261,
+      "donationsReceivedTotal": 775
     },
     {
       "tag": "#RPQYPQ220",
       "name": "soldier",
       "role": "coLeader",
       "expLevel": 103,
-      "trophies": 0,
+      "trophies": 12,
       "builderBaseTrophies": 1327,
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0,
+      "weeklyProgress": 12,
+      "cwlStars": 29,
+      "cwlSeasons": {
+        "2026-10": 18,
+        "2026-09": 11
+      },
       "warStats": {
         "attacks": 18,
         "stars": 44,
@@ -308,7 +342,9 @@
           "averageStars": 2.44,
           "averageDestruction": 85.56
         }
-      }
+      },
+      "donationsTotal": 1559,
+      "donationsReceivedTotal": 2067
     },
     {
       "tag": "#GRL0U8GUJ",
@@ -321,6 +357,11 @@
       "donations": 0,
       "donationsReceived": 41,
       "weeklyProgress": 0,
+      "cwlStars": 20,
+      "cwlSeasons": {
+        "2026-10": 13,
+        "2026-09": 7
+      },
       "warStats": {
         "attacks": 17,
         "stars": 47,
@@ -349,7 +390,9 @@
           "averageStars": 2.76,
           "averageDestruction": 94.82
         }
-      }
+      },
+      "donationsTotal": 1563,
+      "donationsReceivedTotal": 1301
     },
     {
       "tag": "#LP2VRVUYC",
@@ -362,6 +405,11 @@
       "donations": 0,
       "donationsReceived": 75,
       "weeklyProgress": 0,
+      "cwlStars": 34,
+      "cwlSeasons": {
+        "2026-10": 21,
+        "2026-09": 13
+      },
       "warStats": {
         "attacks": 5,
         "stars": 15,
@@ -390,7 +438,9 @@
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
-      }
+      },
+      "donationsTotal": 197,
+      "donationsReceivedTotal": 225
     },
     {
       "tag": "#R8UGY2LR2",
@@ -403,6 +453,10 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": -27,
+      "cwlStars": 15,
+      "cwlSeasons": {
+        "2026-10": 15
+      },
       "warStats": {
         "attacks": 17,
         "stars": 44,
@@ -431,7 +485,9 @@
           "averageStars": 2.59,
           "averageDestruction": 92.59
         }
-      }
+      },
+      "donationsTotal": 539,
+      "donationsReceivedTotal": 1514
     },
     {
       "tag": "#GQVUPGPY",
@@ -443,7 +499,13 @@
       "townHallLevel": 13,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0
+      "weeklyProgress": 0,
+      "cwlStars": 13,
+      "cwlSeasons": {
+        "2026-10": 13
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 154
     },
     {
       "tag": "#R2LRJVLUC",
@@ -451,11 +513,15 @@
       "role": "admin",
       "expLevel": 100,
       "trophies": 0,
-      "builderBaseTrophies": 2503,
+      "builderBaseTrophies": 2538,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0,
+      "cwlStars": 14,
+      "cwlSeasons": {
+        "2026-10": 14
+      },
       "warStats": {
         "attacks": 10,
         "stars": 30,
@@ -484,7 +550,9 @@
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
-      }
+      },
+      "donationsTotal": 1260,
+      "donationsReceivedTotal": 1410
     },
     {
       "tag": "#QLYQ2J9YU",
@@ -497,6 +565,11 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": -37,
+      "cwlStars": 14,
+      "cwlSeasons": {
+        "2026-10": 11,
+        "2026-09": 3
+      },
       "warStats": {
         "attacks": 17,
         "stars": 45,
@@ -525,7 +598,9 @@
           "averageStars": 2.65,
           "averageDestruction": 90.18
         }
-      }
+      },
+      "donationsTotal": 147,
+      "donationsReceivedTotal": 271
     },
     {
       "tag": "#8V9RGLQ0U",
@@ -536,7 +611,9 @@
       "builderBaseTrophies": 2397,
       "townHallLevel": 11,
       "donations": 0,
-      "donationsReceived": 0
+      "donationsReceived": 0,
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#GJ8JG2PU2",
@@ -544,7 +621,7 @@
       "role": "admin",
       "expLevel": 89,
       "trophies": 0,
-      "builderBaseTrophies": 2216,
+      "builderBaseTrophies": 2278,
       "townHallLevel": 11,
       "donations": 45,
       "donationsReceived": 67,
@@ -568,7 +645,9 @@
           "averageStars": 2.33,
           "averageDestruction": 91.33
         }
-      }
+      },
+      "donationsTotal": 143,
+      "donationsReceivedTotal": 705
     },
     {
       "tag": "#GLRRLJ2C0",
@@ -609,7 +688,9 @@
           "averageStars": 2.0,
           "averageDestruction": 80.0
         }
-      }
+      },
+      "donationsTotal": 97,
+      "donationsReceivedTotal": 132
     },
     {
       "tag": "#R8RGQJVPP",
@@ -650,7 +731,9 @@
           "averageStars": 2.86,
           "averageDestruction": 96.43
         }
-      }
+      },
+      "donationsTotal": 141,
+      "donationsReceivedTotal": 1794
     },
     {
       "tag": "#R8CR2GPUC",
@@ -662,7 +745,13 @@
       "townHallLevel": 12,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0
+      "weeklyProgress": 0,
+      "cwlStars": 12,
+      "cwlSeasons": {
+        "2026-10": 12
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#GLQRU0JPV",
@@ -675,6 +764,10 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": -90,
+      "cwlStars": 14,
+      "cwlSeasons": {
+        "2026-10": 14
+      },
       "warStats": {
         "attacks": 16,
         "stars": 43,
@@ -703,7 +796,9 @@
           "averageStars": 2.69,
           "averageDestruction": 93.5
         }
-      }
+      },
+      "donationsTotal": 64,
+      "donationsReceivedTotal": 431
     },
     {
       "tag": "#G8QRQR20P",
@@ -744,7 +839,9 @@
           "averageStars": 2.8,
           "averageDestruction": 94.7
         }
-      }
+      },
+      "donationsTotal": 45,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#QGRGUQP8Q",
@@ -785,7 +882,9 @@
           "averageStars": 2.62,
           "averageDestruction": 91.12
         }
-      }
+      },
+      "donationsTotal": 78,
+      "donationsReceivedTotal": 151
     },
     {
       "tag": "#GVUUYQ9U0",
@@ -793,11 +892,13 @@
       "role": "admin",
       "expLevel": 78,
       "trophies": 0,
-      "builderBaseTrophies": 2156,
+      "builderBaseTrophies": 2141,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0
+      "weeklyProgress": 0,
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#R8RPCQQLJ",
@@ -810,6 +911,10 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0,
+      "cwlStars": 9,
+      "cwlSeasons": {
+        "2026-10": 9
+      },
       "warStats": {
         "attacks": 10,
         "stars": 20,
@@ -829,17 +934,19 @@
           "averageStars": 2.0,
           "averageDestruction": 75.1
         }
-      }
+      },
+      "donationsTotal": 161,
+      "donationsReceivedTotal": 330
     },
     {
       "tag": "#R0PUPQVJP",
       "name": "karasco",
       "role": "member",
-      "expLevel": 67,
+      "expLevel": 68,
       "trophies": 0,
-      "builderBaseTrophies": 2168,
+      "builderBaseTrophies": 2142,
       "townHallLevel": 10,
-      "donations": 0,
+      "donations": 45,
       "donationsReceived": 0,
       "weeklyProgress": 0,
       "warStats": {
@@ -870,7 +977,52 @@
           "averageStars": 2.62,
           "averageDestruction": 91.25
         }
-      }
+      },
+      "donationsTotal": 659,
+      "donationsReceivedTotal": 353
+    },
+    {
+      "tag": "#GUV08QJP9",
+      "name": "Chooki",
+      "role": "admin",
+      "expLevel": 76,
+      "trophies": 18,
+      "builderBaseTrophies": 2188,
+      "townHallLevel": 10,
+      "donations": 20,
+      "donationsReceived": 0,
+      "weeklyProgress": 18,
+      "warStats": {
+        "attacks": 8,
+        "stars": 24,
+        "triples": 8,
+        "destruction": 800,
+        "netStars": 22,
+        "averageStars": 3.0,
+        "averageDestruction": 100.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 5,
+          "stars": 15,
+          "netStars": 13,
+          "triples": 5,
+          "destruction": 500,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 8,
+          "stars": 24,
+          "netStars": 22,
+          "triples": 8,
+          "destruction": 800,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        }
+      },
+      "donationsTotal": 124,
+      "donationsReceivedTotal": 31
     },
     {
       "tag": "#QPGUUVGL2",
@@ -883,6 +1035,11 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0,
+      "cwlStars": 30,
+      "cwlSeasons": {
+        "2026-10": 14,
+        "2026-09": 16
+      },
       "warStats": {
         "attacks": 9,
         "stars": 27,
@@ -911,7 +1068,9 @@
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
-      }
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#R8QUPYQUR",
@@ -952,7 +1111,9 @@
           "averageStars": 2.5,
           "averageDestruction": 86.64
         }
-      }
+      },
+      "donationsTotal": 26,
+      "donationsReceivedTotal": 300
     },
     {
       "tag": "#R8RR9RYJL",
@@ -963,7 +1124,9 @@
       "builderBaseTrophies": 1227,
       "townHallLevel": 9,
       "donations": 0,
-      "donationsReceived": 0
+      "donationsReceived": 0,
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#R2L80PRV9",
@@ -975,48 +1138,13 @@
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0
-    },
-    {
-      "tag": "#GUV08QJP9",
-      "name": "Chooki",
-      "role": "admin",
-      "expLevel": 76,
-      "trophies": 0,
-      "builderBaseTrophies": 2188,
-      "townHallLevel": 10,
-      "donations": 20,
-      "donationsReceived": 0,
       "weeklyProgress": 0,
-      "warStats": {
-        "attacks": 8,
-        "stars": 24,
-        "triples": 8,
-        "destruction": 800,
-        "netStars": 22,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
+      "cwlStars": 8,
+      "cwlSeasons": {
+        "2026-10": 8
       },
-      "warPeriods": {
-        "week": {
-          "attacks": 5,
-          "stars": 15,
-          "netStars": 13,
-          "triples": 5,
-          "destruction": 500,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 8,
-          "stars": 24,
-          "netStars": 22,
-          "triples": 8,
-          "destruction": 800,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        }
-      }
+      "donationsTotal": 78,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#GUU9R9GJP",
@@ -1028,7 +1156,13 @@
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0
+      "weeklyProgress": 0,
+      "cwlStars": 7,
+      "cwlSeasons": {
+        "2026-10": 7
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 35
     },
     {
       "tag": "#Q929VU0GV",
@@ -1041,6 +1175,11 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0,
+      "cwlStars": 22,
+      "cwlSeasons": {
+        "2026-10": 13,
+        "2026-09": 9
+      },
       "warStats": {
         "attacks": 8,
         "stars": 23,
@@ -1069,7 +1208,9 @@
           "averageStars": 2.88,
           "averageDestruction": 98.25
         }
-      }
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#GRQYL20Y9",
@@ -1080,7 +1221,9 @@
       "builderBaseTrophies": 816,
       "townHallLevel": 9,
       "donations": 0,
-      "donationsReceived": 0
+      "donationsReceived": 0,
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#Q9UJY92C9",
@@ -1091,7 +1234,9 @@
       "builderBaseTrophies": 1291,
       "townHallLevel": 10,
       "donations": 0,
-      "donationsReceived": 0
+      "donationsReceived": 0,
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#R89QJQ8PJ",
@@ -1132,14 +1277,16 @@
           "averageStars": 2.83,
           "averageDestruction": 95.83
         }
-      }
+      },
+      "donationsTotal": 42,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#GYCRLGLPR",
       "name": "Timothéw",
       "role": "admin",
       "expLevel": 70,
-      "trophies": 0,
+      "trophies": 28,
       "builderBaseTrophies": 1326,
       "townHallLevel": 10,
       "donations": 0,
@@ -1172,7 +1319,9 @@
           "averageStars": 1.5,
           "averageDestruction": 79.5
         }
-      }
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#R9VYRQUY9",
@@ -1180,7 +1329,7 @@
       "role": "member",
       "expLevel": 41,
       "trophies": 0,
-      "builderBaseTrophies": 1689,
+      "builderBaseTrophies": 1712,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
@@ -1213,7 +1362,9 @@
           "averageStars": 1.9,
           "averageDestruction": 74.6
         }
-      }
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#RP2RUCVR8",
@@ -1254,7 +1405,9 @@
           "averageStars": 2.5,
           "averageDestruction": 91.0
         }
-      }
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 288
     },
     {
       "tag": "#QLQ90JURJ",
@@ -1267,6 +1420,11 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0,
+      "cwlStars": 13,
+      "cwlSeasons": {
+        "2026-10": 10,
+        "2026-09": 3
+      },
       "warStats": {
         "attacks": 8,
         "stars": 21,
@@ -1295,7 +1453,9 @@
           "averageStars": 2.62,
           "averageDestruction": 94.88
         }
-      }
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#GCY8PRV8P",
@@ -1307,7 +1467,9 @@
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0
+      "weeklyProgress": 0,
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#G0YG02U8R",
@@ -1318,7 +1480,52 @@
       "builderBaseTrophies": 538,
       "townHallLevel": 9,
       "donations": 0,
-      "donationsReceived": 0
+      "donationsReceived": 0,
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 31
+    },
+    {
+      "tag": "#RYLUYRY8V",
+      "name": "noam",
+      "role": "admin",
+      "expLevel": 42,
+      "trophies": 5,
+      "builderBaseTrophies": 857,
+      "townHallLevel": 8,
+      "donations": 0,
+      "donationsReceived": 20,
+      "weeklyProgress": 5,
+      "warStats": {
+        "attacks": 7,
+        "stars": 7,
+        "triples": 2,
+        "destruction": 405,
+        "netStars": 1,
+        "averageStars": 1.0,
+        "averageDestruction": 57.86
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 2,
+          "stars": 0,
+          "netStars": 0,
+          "triples": 0,
+          "destruction": 79,
+          "averageStars": 0.0,
+          "averageDestruction": 39.5
+        },
+        "month": {
+          "attacks": 7,
+          "stars": 7,
+          "netStars": 1,
+          "triples": 2,
+          "destruction": 405,
+          "averageStars": 1.0,
+          "averageDestruction": 57.86
+        }
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 40
     },
     {
       "tag": "#QLRP2C0RG",
@@ -1359,48 +1566,9 @@
           "averageStars": 1.25,
           "averageDestruction": 57.25
         }
-      }
-    },
-    {
-      "tag": "#RYLUYRY8V",
-      "name": "noam",
-      "role": "admin",
-      "expLevel": 41,
-      "trophies": 0,
-      "builderBaseTrophies": 760,
-      "townHallLevel": 7,
-      "donations": 0,
-      "donationsReceived": 20,
-      "weeklyProgress": 0,
-      "warStats": {
-        "attacks": 7,
-        "stars": 7,
-        "triples": 2,
-        "destruction": 405,
-        "netStars": 1,
-        "averageStars": 1.0,
-        "averageDestruction": 57.86
       },
-      "warPeriods": {
-        "week": {
-          "attacks": 2,
-          "stars": 0,
-          "netStars": 0,
-          "triples": 0,
-          "destruction": 79,
-          "averageStars": 0.0,
-          "averageDestruction": 39.5
-        },
-        "month": {
-          "attacks": 7,
-          "stars": 7,
-          "netStars": 1,
-          "triples": 2,
-          "destruction": 405,
-          "averageStars": 1.0,
-          "averageDestruction": 57.86
-        }
-      }
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#R8Q9GQLUL",
@@ -1432,7 +1600,9 @@
           "averageStars": 1.5,
           "averageDestruction": 51.5
         }
-      }
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 20
     },
     {
       "tag": "#R0JGYVRY2",
@@ -1464,7 +1634,9 @@
           "averageStars": 0.0,
           "averageDestruction": 5.0
         }
-      }
+      },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#GJ8LJ9Q8L",
@@ -1476,7 +1648,9 @@
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0
+      "weeklyProgress": 0,
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#QVL808CR0",
@@ -1488,18 +1662,22 @@
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0
+      "weeklyProgress": 0,
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     },
     {
       "tag": "#RPY2UV8G0",
       "name": "Darter",
       "role": "member",
-      "expLevel": 18,
+      "expLevel": 19,
       "trophies": 0,
       "builderBaseTrophies": 0,
       "townHallLevel": 5,
       "donations": 0,
-      "donationsReceived": 0
+      "donationsReceived": 0,
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
     }
   ],
   "clanHistory": {
@@ -1536,31 +1714,56 @@
     "clan": {
       "tag": "#2U02QL99C",
       "name": "Dragonnière",
-      "stars": 90,
-      "attacks": 46,
+      "stars": 0,
+      "attacks": 0,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
       "clanLevel": 7,
-      "destructionPercentage": 100.0
+      "destructionPercentage": 0.0
     },
-    "state": "inWar",
-    "endTime": "20261228T163029.000Z",
+    "state": "preparation",
+    "endTime": "20261230T170816.000Z",
     "opponent": {
-      "tag": "#2L0PVU2JJ",
-      "name": "强烈之神(老玩家)",
-      "stars": 88,
-      "attacks": 38,
-      "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ku41QahkxWUrFyh31OBSEq7h63Qbj3vm8c4l9pQg3_g.png",
-      "clanLevel": 8,
-      "destructionPercentage": 99.63333
+      "tag": "#2U9V8VUQP",
+      "name": "Tân Hoà 3 TN",
+      "stars": 0,
+      "attacks": 0,
+      "badgeUrl": "https://api-assets.clashofclans.com/badges/200/tLPj2d1mC-NSuHm8tJel0rD3orZr3ektICARy5J1LaE.png",
+      "clanLevel": 5,
+      "destructionPercentage": 0.0
     },
-    "teamSize": 30,
-    "startTime": "20261227T163029.000Z",
+    "teamSize": 35,
+    "startTime": "20261229T170816.000Z",
     "attacksPerMember": 2,
-    "preparationStartTime": "20261226T173029.000Z"
+    "preparationStartTime": "20261228T180816.000Z"
   },
-  "warUpdatedAt": "2026-12-28T12:58:04.521138+00:00",
+  "warUpdatedAt": "2026-12-28T19:31:45.084420+00:00",
   "warStatus": "available",
   "warLog": [
+    {
+      "state": "warEnded",
+      "teamSize": 30,
+      "attacksPerMember": 2,
+      "endTime": "20261228T163029.000Z",
+      "clan": {
+        "name": "Dragonnière",
+        "tag": "#2U02QL99C",
+        "clanLevel": 7,
+        "stars": 90,
+        "destructionPercentage": 100.0,
+        "attacks": 49,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png"
+      },
+      "opponent": {
+        "name": "强烈之神(老玩家)",
+        "tag": "#2L0PVU2JJ",
+        "clanLevel": 8,
+        "stars": 88,
+        "destructionPercentage": 99.63333,
+        "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ku41QahkxWUrFyh31OBSEq7h63Qbj3vm8c4l9pQg3_g.png"
+      },
+      "result": "win",
+      "archiveStartTime": "20261227T163029.000Z"
+    },
     {
       "state": "warEnded",
       "teamSize": 20,
@@ -2651,8 +2854,2983 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-28T12:58:04.521138+00:00",
+  "warLogUpdatedAt": "2026-12-28T19:31:45.084420+00:00",
+  "cwlGroup": {
+    "status": "inactive",
+    "complete": false,
+    "checkedAt": "2026-12-28T19:31:45.604161+00:00",
+    "groupState": "notInWar",
+    "absenceChecks": 0
+  },
   "cwlStatus": "unavailable",
+  "cwlHistory": {
+    "2026-09": {
+      "clans": [
+        {
+          "tag": "#2CV9PCRVG",
+          "name": "المملكة البيضاء",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HSO49QDTDxNMie9FSlEqGAkp_eVORL5yLNDYpg1fy_w.png"
+        },
+        {
+          "tag": "#2GU2PRRCU",
+          "name": "Glow",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/WiYtvN70FgHKCKIGHyeNv3Ps4o9lJw0nOiRffPHwBn0.png"
+        },
+        {
+          "tag": "#2PLV22GLY",
+          "name": "JUICE WRLDperks",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/IopexvoXqatLQIMkEogtoO3Gw7ZlrGd4pTNnSBOLpB0.png"
+        },
+        {
+          "tag": "#2R88YGJRV",
+          "name": "پادشاهان کلش",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/bUiPq_-QfnFuzNEPAUQmsLHQRq8TPLIu6n0F7nK_tys.png"
+        },
+        {
+          "tag": "#2RCU0RV9P",
+          "name": "قاتل الشيطان",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/yBkusYyJAb81XnyYO5A1yW46mjYMdcDpOaMAQ1qlq7Y.png"
+        },
+        {
+          "tag": "#2RLJYY0QQ",
+          "name": "S.B",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xLM6-CCP_H_Uht1B2NMosJ_CBMq_DS8fopW7T26TZas.png"
+        },
+        {
+          "tag": "#2U02QL99C",
+          "name": "Dragonnière",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/JkO4lKj3WrqVVeP7eJk1ga1WRtRtTbitvJMgxP91mBQ.png"
+        },
+        {
+          "tag": "#Q9QL2Q8",
+          "name": "วัดใจ",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Ue5OsNCYB1PwvuphM-3Am0Q4G8mWTx1IIUg16VZ0kb4.png"
+        }
+      ],
+      "rounds": [
+        [
+          "#8RPQ0YCU2",
+          "#8RPQ0L0LR",
+          "#8RPQ0YJQC",
+          "#8RPQ0YV8Y"
+        ],
+        [
+          "#8RPRQ8YP2",
+          "#8RPRQ8QUR",
+          "#8RPRQ8LGY",
+          "#8RPRQ8R8V"
+        ],
+        [
+          "#8RPCJPQYC",
+          "#8RPCJPGJ2",
+          "#8RPCJPJ0Y",
+          "#8RPCJPCPR"
+        ],
+        [
+          "#8RY028CCQ",
+          "#8RY028V2C",
+          "#8RY0292JY",
+          "#8RY0290L2"
+        ],
+        [
+          "#8RY8PVG2Q",
+          "#8RY8PVU0Y",
+          "#8RY8PVRYC",
+          "#8RY8PVJJ2"
+        ],
+        [
+          "#8RYPCC2UR",
+          "#8RYPCC98V",
+          "#8RYPCCPQ9",
+          "#8RYPCCYCQ"
+        ],
+        [
+          "#8RYLY98YQ",
+          "#8RYLY8VJV",
+          "#8RYLY9229",
+          "#8RYLY99RC"
+        ]
+      ],
+      "season": "2026-09",
+      "source": {
+        "url": "https://api.clashk.ing/v2/cwl/%232U02QL99C/group?season=2026-09-02",
+        "name": "ClashKing",
+        "seasonId": "2026-09-02",
+        "retrievedAt": "2026-12-27T23:44:37.826068+00:00"
+      },
+      "status": "complete",
+      "matches": {
+        "#8RPCJPCPR": {
+          "tag": "#8RPCJPCPR",
+          "clan": {
+            "tag": "#2PLV22GLY",
+            "name": "JUICE WRLDperks",
+            "stars": 6,
+            "attacks": 3,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/IopexvoXqatLQIMkEogtoO3Gw7ZlrGd4pTNnSBOLpB0.png",
+            "destructionPercentage": 16.2
+          },
+          "round": 3,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260906T202209.000Z",
+          "opponent": {
+            "tag": "#Q9QL2Q8",
+            "name": "วัดใจ",
+            "stars": 25,
+            "attacks": 9,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Ue5OsNCYB1PwvuphM-3Am0Q4G8mWTx1IIUg16VZ0kb4.png",
+            "destructionPercentage": 58.666666666666664
+          },
+          "teamSize": 15,
+          "startTime": "20260905T202209.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RPCJPGJ2": {
+          "tag": "#8RPCJPGJ2",
+          "clan": {
+            "tag": "#2GU2PRRCU",
+            "name": "Glow",
+            "stars": 19,
+            "attacks": 7,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/WiYtvN70FgHKCKIGHyeNv3Ps4o9lJw0nOiRffPHwBn0.png",
+            "destructionPercentage": 43.733333333333334
+          },
+          "round": 3,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260906T202207.000Z",
+          "opponent": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 22,
+            "attacks": 13,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/JkO4lKj3WrqVVeP7eJk1ga1WRtRtTbitvJMgxP91mBQ.png",
+            "destructionPercentage": 51.93333333333333
+          },
+          "teamSize": 15,
+          "startTime": "20260905T202207.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RPCJPJ0Y": {
+          "tag": "#8RPCJPJ0Y",
+          "clan": {
+            "tag": "#2CV9PCRVG",
+            "name": "المملكة البيضاء",
+            "stars": 11,
+            "attacks": 5,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HSO49QDTDxNMie9FSlEqGAkp_eVORL5yLNDYpg1fy_w.png",
+            "destructionPercentage": 29.133333333333333
+          },
+          "round": 3,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260906T202208.000Z",
+          "opponent": {
+            "tag": "#2RLJYY0QQ",
+            "name": "S.B",
+            "stars": 6,
+            "attacks": 2,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xLM6-CCP_H_Uht1B2NMosJ_CBMq_DS8fopW7T26TZas.png",
+            "destructionPercentage": 13.333333333333334
+          },
+          "teamSize": 15,
+          "startTime": "20260905T202208.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RPCJPQYC": {
+          "tag": "#8RPCJPQYC",
+          "clan": {
+            "tag": "#2R88YGJRV",
+            "name": "پادشاهان کلش",
+            "stars": 17,
+            "attacks": 11,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/bUiPq_-QfnFuzNEPAUQmsLHQRq8TPLIu6n0F7nK_tys.png",
+            "destructionPercentage": 47.46666666666667
+          },
+          "round": 3,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260906T202205.000Z",
+          "opponent": {
+            "tag": "#2RCU0RV9P",
+            "name": "قاتل الشيطان",
+            "stars": 28,
+            "attacks": 10,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/yBkusYyJAb81XnyYO5A1yW46mjYMdcDpOaMAQ1qlq7Y.png",
+            "destructionPercentage": 65.53333333333333
+          },
+          "teamSize": 15,
+          "startTime": "20260905T202205.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RPQ0L0LR": {
+          "tag": "#8RPQ0L0LR",
+          "clan": {
+            "tag": "#2GU2PRRCU",
+            "name": "Glow",
+            "stars": 22,
+            "attacks": 8,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/WiYtvN70FgHKCKIGHyeNv3Ps4o9lJw0nOiRffPHwBn0.png",
+            "destructionPercentage": 52.2
+          },
+          "round": 1,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260904T184112.000Z",
+          "opponent": {
+            "tag": "#2RLJYY0QQ",
+            "name": "S.B",
+            "stars": 3,
+            "attacks": 1,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xLM6-CCP_H_Uht1B2NMosJ_CBMq_DS8fopW7T26TZas.png",
+            "destructionPercentage": 6.666666666666667
+          },
+          "teamSize": 15,
+          "startTime": "20260903T184112.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RPQ0YCU2": {
+          "tag": "#8RPQ0YCU2",
+          "clan": {
+            "tag": "#2R88YGJRV",
+            "name": "پادشاهان کلش",
+            "stars": 41,
+            "attacks": 15,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/bUiPq_-QfnFuzNEPAUQmsLHQRq8TPLIu6n0F7nK_tys.png",
+            "destructionPercentage": 97.93333333333334
+          },
+          "round": 1,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260904T184049.000Z",
+          "opponent": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 22,
+            "attacks": 14,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/JkO4lKj3WrqVVeP7eJk1ga1WRtRtTbitvJMgxP91mBQ.png",
+            "destructionPercentage": 56
+          },
+          "teamSize": 15,
+          "startTime": "20260903T184049.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RPQ0YJQC": {
+          "tag": "#8RPQ0YJQC",
+          "clan": {
+            "tag": "#2CV9PCRVG",
+            "name": "المملكة البيضاء",
+            "stars": 5,
+            "attacks": 4,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HSO49QDTDxNMie9FSlEqGAkp_eVORL5yLNDYpg1fy_w.png",
+            "destructionPercentage": 16.133333333333333
+          },
+          "round": 1,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260904T184227.000Z",
+          "opponent": {
+            "tag": "#Q9QL2Q8",
+            "name": "วัดใจ",
+            "stars": 34,
+            "attacks": 12,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Ue5OsNCYB1PwvuphM-3Am0Q4G8mWTx1IIUg16VZ0kb4.png",
+            "destructionPercentage": 78.4
+          },
+          "teamSize": 15,
+          "startTime": "20260903T184227.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RPQ0YV8Y": {
+          "tag": "#8RPQ0YV8Y",
+          "clan": {
+            "tag": "#2PLV22GLY",
+            "name": "JUICE WRLDperks",
+            "stars": 12,
+            "attacks": 4,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/IopexvoXqatLQIMkEogtoO3Gw7ZlrGd4pTNnSBOLpB0.png",
+            "destructionPercentage": 26.666666666666668
+          },
+          "round": 1,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260904T184059.000Z",
+          "opponent": {
+            "tag": "#2RCU0RV9P",
+            "name": "قاتل الشيطان",
+            "stars": 21,
+            "attacks": 10,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/yBkusYyJAb81XnyYO5A1yW46mjYMdcDpOaMAQ1qlq7Y.png",
+            "destructionPercentage": 51.8
+          },
+          "teamSize": 15,
+          "startTime": "20260903T184059.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RPRQ8LGY": {
+          "tag": "#8RPRQ8LGY",
+          "clan": {
+            "tag": "#2CV9PCRVG",
+            "name": "المملكة البيضاء",
+            "stars": 12,
+            "attacks": 5,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HSO49QDTDxNMie9FSlEqGAkp_eVORL5yLNDYpg1fy_w.png",
+            "destructionPercentage": 30.866666666666667
+          },
+          "round": 2,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260905T202159.000Z",
+          "opponent": {
+            "tag": "#2GU2PRRCU",
+            "name": "Glow",
+            "stars": 18,
+            "attacks": 7,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/WiYtvN70FgHKCKIGHyeNv3Ps4o9lJw0nOiRffPHwBn0.png",
+            "destructionPercentage": 40.266666666666666
+          },
+          "teamSize": 15,
+          "startTime": "20260904T202159.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RPRQ8QUR": {
+          "tag": "#8RPRQ8QUR",
+          "clan": {
+            "tag": "#2PLV22GLY",
+            "name": "JUICE WRLDperks",
+            "stars": 10,
+            "attacks": 4,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/IopexvoXqatLQIMkEogtoO3Gw7ZlrGd4pTNnSBOLpB0.png",
+            "destructionPercentage": 26
+          },
+          "round": 2,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260905T202159.000Z",
+          "opponent": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 6,
+            "attacks": 11,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/JkO4lKj3WrqVVeP7eJk1ga1WRtRtTbitvJMgxP91mBQ.png",
+            "destructionPercentage": 20.533333333333335
+          },
+          "teamSize": 15,
+          "startTime": "20260904T202159.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RPRQ8R8V": {
+          "tag": "#8RPRQ8R8V",
+          "clan": {
+            "tag": "#2RCU0RV9P",
+            "name": "قاتل الشيطان",
+            "stars": 21,
+            "attacks": 11,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/yBkusYyJAb81XnyYO5A1yW46mjYMdcDpOaMAQ1qlq7Y.png",
+            "destructionPercentage": 52.93333333333333
+          },
+          "round": 2,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260905T202201.000Z",
+          "opponent": {
+            "tag": "#Q9QL2Q8",
+            "name": "วัดใจ",
+            "stars": 30,
+            "attacks": 11,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Ue5OsNCYB1PwvuphM-3Am0Q4G8mWTx1IIUg16VZ0kb4.png",
+            "destructionPercentage": 68.2
+          },
+          "teamSize": 15,
+          "startTime": "20260904T202201.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RPRQ8YP2": {
+          "tag": "#8RPRQ8YP2",
+          "clan": {
+            "tag": "#2R88YGJRV",
+            "name": "پادشاهان کلش",
+            "stars": 41,
+            "attacks": 15,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/bUiPq_-QfnFuzNEPAUQmsLHQRq8TPLIu6n0F7nK_tys.png",
+            "destructionPercentage": 90.53333333333333
+          },
+          "round": 2,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260905T202157.000Z",
+          "opponent": {
+            "tag": "#2RLJYY0QQ",
+            "name": "S.B",
+            "stars": 27,
+            "attacks": 9,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xLM6-CCP_H_Uht1B2NMosJ_CBMq_DS8fopW7T26TZas.png",
+            "destructionPercentage": 60
+          },
+          "teamSize": 15,
+          "startTime": "20260904T202157.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RY028CCQ": {
+          "tag": "#8RY028CCQ",
+          "clan": {
+            "tag": "#2RLJYY0QQ",
+            "name": "S.B",
+            "stars": 17,
+            "attacks": 6,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xLM6-CCP_H_Uht1B2NMosJ_CBMq_DS8fopW7T26TZas.png",
+            "destructionPercentage": 38.46666666666667
+          },
+          "round": 4,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260907T205040.000Z",
+          "opponent": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 30,
+            "attacks": 11,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/JkO4lKj3WrqVVeP7eJk1ga1WRtRtTbitvJMgxP91mBQ.png",
+            "destructionPercentage": 68.8
+          },
+          "teamSize": 15,
+          "startTime": "20260906T205040.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RY028V2C": {
+          "tag": "#8RY028V2C",
+          "clan": {
+            "tag": "#2CV9PCRVG",
+            "name": "المملكة البيضاء",
+            "stars": 10,
+            "attacks": 5,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HSO49QDTDxNMie9FSlEqGAkp_eVORL5yLNDYpg1fy_w.png",
+            "destructionPercentage": 25.266666666666666
+          },
+          "round": 4,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260907T205042.000Z",
+          "opponent": {
+            "tag": "#2PLV22GLY",
+            "name": "JUICE WRLDperks",
+            "stars": 12,
+            "attacks": 4,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/IopexvoXqatLQIMkEogtoO3Gw7ZlrGd4pTNnSBOLpB0.png",
+            "destructionPercentage": 26.666666666666668
+          },
+          "teamSize": 15,
+          "startTime": "20260906T205042.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RY0290L2": {
+          "tag": "#8RY0290L2",
+          "clan": {
+            "tag": "#2GU2PRRCU",
+            "name": "Glow",
+            "stars": 17,
+            "attacks": 7,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/WiYtvN70FgHKCKIGHyeNv3Ps4o9lJw0nOiRffPHwBn0.png",
+            "destructionPercentage": 39.733333333333334
+          },
+          "round": 4,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260907T205043.000Z",
+          "opponent": {
+            "tag": "#2RCU0RV9P",
+            "name": "قاتل الشيطان",
+            "stars": 33,
+            "attacks": 12,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/yBkusYyJAb81XnyYO5A1yW46mjYMdcDpOaMAQ1qlq7Y.png",
+            "destructionPercentage": 76.46666666666667
+          },
+          "teamSize": 15,
+          "startTime": "20260906T205043.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RY0292JY": {
+          "tag": "#8RY0292JY",
+          "clan": {
+            "tag": "#2R88YGJRV",
+            "name": "پادشاهان کلش",
+            "stars": 11,
+            "attacks": 9,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/bUiPq_-QfnFuzNEPAUQmsLHQRq8TPLIu6n0F7nK_tys.png",
+            "destructionPercentage": 30.666666666666668
+          },
+          "round": 4,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260907T205042.000Z",
+          "opponent": {
+            "tag": "#Q9QL2Q8",
+            "name": "วัดใจ",
+            "stars": 42,
+            "attacks": 14,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Ue5OsNCYB1PwvuphM-3Am0Q4G8mWTx1IIUg16VZ0kb4.png",
+            "destructionPercentage": 93.33333333333333
+          },
+          "teamSize": 15,
+          "startTime": "20260906T205042.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RY8PVG2Q": {
+          "tag": "#8RY8PVG2Q",
+          "clan": {
+            "tag": "#2GU2PRRCU",
+            "name": "Glow",
+            "stars": 18,
+            "attacks": 8,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/WiYtvN70FgHKCKIGHyeNv3Ps4o9lJw0nOiRffPHwBn0.png",
+            "destructionPercentage": 47.266666666666666
+          },
+          "round": 5,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260908T205556.000Z",
+          "opponent": {
+            "tag": "#2PLV22GLY",
+            "name": "JUICE WRLDperks",
+            "stars": 12,
+            "attacks": 4,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/IopexvoXqatLQIMkEogtoO3Gw7ZlrGd4pTNnSBOLpB0.png",
+            "destructionPercentage": 26.666666666666668
+          },
+          "teamSize": 15,
+          "startTime": "20260907T205556.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RY8PVJJ2": {
+          "tag": "#8RY8PVJJ2",
+          "clan": {
+            "tag": "#2RCU0RV9P",
+            "name": "قاتل الشيطان",
+            "stars": 30,
+            "attacks": 11,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/yBkusYyJAb81XnyYO5A1yW46mjYMdcDpOaMAQ1qlq7Y.png",
+            "destructionPercentage": 71.06666666666666
+          },
+          "round": 5,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260908T205559.000Z",
+          "opponent": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 8,
+            "attacks": 12,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/JkO4lKj3WrqVVeP7eJk1ga1WRtRtTbitvJMgxP91mBQ.png",
+            "destructionPercentage": 28.866666666666667
+          },
+          "teamSize": 15,
+          "startTime": "20260907T205559.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RY8PVRYC": {
+          "tag": "#8RY8PVRYC",
+          "clan": {
+            "tag": "#2RLJYY0QQ",
+            "name": "S.B",
+            "stars": 16,
+            "attacks": 8,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xLM6-CCP_H_Uht1B2NMosJ_CBMq_DS8fopW7T26TZas.png",
+            "destructionPercentage": 38.13333333333333
+          },
+          "round": 5,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260908T205558.000Z",
+          "opponent": {
+            "tag": "#Q9QL2Q8",
+            "name": "วัดใจ",
+            "stars": 36,
+            "attacks": 12,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Ue5OsNCYB1PwvuphM-3Am0Q4G8mWTx1IIUg16VZ0kb4.png",
+            "destructionPercentage": 80
+          },
+          "teamSize": 15,
+          "startTime": "20260907T205558.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RY8PVU0Y": {
+          "tag": "#8RY8PVU0Y",
+          "clan": {
+            "tag": "#2CV9PCRVG",
+            "name": "المملكة البيضاء",
+            "stars": 5,
+            "attacks": 2,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HSO49QDTDxNMie9FSlEqGAkp_eVORL5yLNDYpg1fy_w.png",
+            "destructionPercentage": 10.333333333333334
+          },
+          "round": 5,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260908T205558.000Z",
+          "opponent": {
+            "tag": "#2R88YGJRV",
+            "name": "پادشاهان کلش",
+            "stars": 32,
+            "attacks": 13,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/bUiPq_-QfnFuzNEPAUQmsLHQRq8TPLIu6n0F7nK_tys.png",
+            "destructionPercentage": 76.66666666666667
+          },
+          "teamSize": 15,
+          "startTime": "20260907T205558.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RYLY8VJV": {
+          "tag": "#8RYLY8VJV",
+          "clan": {
+            "tag": "#2PLV22GLY",
+            "name": "JUICE WRLDperks",
+            "stars": 9,
+            "attacks": 3,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/IopexvoXqatLQIMkEogtoO3Gw7ZlrGd4pTNnSBOLpB0.png",
+            "destructionPercentage": 20
+          },
+          "round": 7,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260911T011209.000Z",
+          "opponent": {
+            "tag": "#2RLJYY0QQ",
+            "name": "S.B",
+            "stars": 16,
+            "attacks": 7,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xLM6-CCP_H_Uht1B2NMosJ_CBMq_DS8fopW7T26TZas.png",
+            "destructionPercentage": 37.333333333333336
+          },
+          "teamSize": 15,
+          "startTime": "20260910T011209.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RYLY9229": {
+          "tag": "#8RYLY9229",
+          "clan": {
+            "tag": "#2CV9PCRVG",
+            "name": "المملكة البيضاء",
+            "stars": 4,
+            "attacks": 3,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HSO49QDTDxNMie9FSlEqGAkp_eVORL5yLNDYpg1fy_w.png",
+            "destructionPercentage": 13
+          },
+          "round": 7,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260911T011211.000Z",
+          "opponent": {
+            "tag": "#2RCU0RV9P",
+            "name": "قاتل الشيطان",
+            "stars": 34,
+            "attacks": 12,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/-_JSuDcthLfsUeBRFV9fbPIIAqY6pGSci2Rk4I2l3dw.png",
+            "destructionPercentage": 76.8
+          },
+          "teamSize": 15,
+          "startTime": "20260910T011211.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RYLY98YQ": {
+          "tag": "#8RYLY98YQ",
+          "clan": {
+            "tag": "#2GU2PRRCU",
+            "name": "Glow",
+            "stars": 22,
+            "attacks": 8,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/WiYtvN70FgHKCKIGHyeNv3Ps4o9lJw0nOiRffPHwBn0.png",
+            "destructionPercentage": 49
+          },
+          "round": 7,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260911T011207.000Z",
+          "opponent": {
+            "tag": "#2R88YGJRV",
+            "name": "پادشاهان کلش",
+            "stars": 28,
+            "attacks": 10,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/vKL3y0PmRCnSkipUwBCc6Fwy2GZapLOH0gfuzLw2vhk.png",
+            "destructionPercentage": 63
+          },
+          "teamSize": 15,
+          "startTime": "20260910T011207.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RYLY99RC": {
+          "tag": "#8RYLY99RC",
+          "clan": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 6,
+            "attacks": 10,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/JkO4lKj3WrqVVeP7eJk1ga1WRtRtTbitvJMgxP91mBQ.png",
+            "destructionPercentage": 18.933333333333334
+          },
+          "round": 7,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260911T011211.000Z",
+          "opponent": {
+            "tag": "#Q9QL2Q8",
+            "name": "วัดใจ",
+            "stars": 30,
+            "attacks": 10,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Ue5OsNCYB1PwvuphM-3Am0Q4G8mWTx1IIUg16VZ0kb4.png",
+            "destructionPercentage": 66.66666666666667
+          },
+          "teamSize": 15,
+          "startTime": "20260910T011211.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RYPCC2UR": {
+          "tag": "#8RYPCC2UR",
+          "clan": {
+            "tag": "#2PLV22GLY",
+            "name": "JUICE WRLDperks",
+            "stars": 9,
+            "attacks": 3,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/IopexvoXqatLQIMkEogtoO3Gw7ZlrGd4pTNnSBOLpB0.png",
+            "destructionPercentage": 20
+          },
+          "round": 6,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260910T001307.000Z",
+          "opponent": {
+            "tag": "#2R88YGJRV",
+            "name": "پادشاهان کلش",
+            "stars": 11,
+            "attacks": 8,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/vKL3y0PmRCnSkipUwBCc6Fwy2GZapLOH0gfuzLw2vhk.png",
+            "destructionPercentage": 29.133333333333333
+          },
+          "teamSize": 15,
+          "startTime": "20260909T001307.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RYPCC98V": {
+          "tag": "#8RYPCC98V",
+          "clan": {
+            "tag": "#2RCU0RV9P",
+            "name": "قاتل الشيطان",
+            "stars": 32,
+            "attacks": 11,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/-_JSuDcthLfsUeBRFV9fbPIIAqY6pGSci2Rk4I2l3dw.png",
+            "destructionPercentage": 71.53333333333333
+          },
+          "round": 6,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260910T001309.000Z",
+          "opponent": {
+            "tag": "#2RLJYY0QQ",
+            "name": "S.B",
+            "stars": 20,
+            "attacks": 8,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xLM6-CCP_H_Uht1B2NMosJ_CBMq_DS8fopW7T26TZas.png",
+            "destructionPercentage": 44.06666666666667
+          },
+          "teamSize": 15,
+          "startTime": "20260909T001309.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RYPCCPQ9": {
+          "tag": "#8RYPCCPQ9",
+          "clan": {
+            "tag": "#2CV9PCRVG",
+            "name": "المملكة البيضاء",
+            "stars": 12,
+            "attacks": 4,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HSO49QDTDxNMie9FSlEqGAkp_eVORL5yLNDYpg1fy_w.png",
+            "destructionPercentage": 26.666666666666668
+          },
+          "round": 6,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260910T001310.000Z",
+          "opponent": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 22,
+            "attacks": 12,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/JkO4lKj3WrqVVeP7eJk1ga1WRtRtTbitvJMgxP91mBQ.png",
+            "destructionPercentage": 54.13333333333333
+          },
+          "teamSize": 15,
+          "startTime": "20260909T001310.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8RYPCCYCQ": {
+          "tag": "#8RYPCCYCQ",
+          "clan": {
+            "tag": "#2GU2PRRCU",
+            "name": "Glow",
+            "stars": 15,
+            "attacks": 8,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/WiYtvN70FgHKCKIGHyeNv3Ps4o9lJw0nOiRffPHwBn0.png",
+            "destructionPercentage": 39.8
+          },
+          "round": 6,
+          "state": "warEnded",
+          "season": "2026-09",
+          "endTime": "20260910T001311.000Z",
+          "opponent": {
+            "tag": "#Q9QL2Q8",
+            "name": "วัดใจ",
+            "stars": 30,
+            "attacks": 11,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Ue5OsNCYB1PwvuphM-3Am0Q4G8mWTx1IIUg16VZ0kb4.png",
+            "destructionPercentage": 72.13333333333334
+          },
+          "teamSize": 15,
+          "startTime": "20260909T001311.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        }
+      },
+      "closedAt": null,
+      "complete": true,
+      "conflict": false,
+      "division": {
+        "id": 48000006,
+        "name": "Silver League I"
+      },
+      "standings": [
+        {
+          "tag": "#Q9QL2Q8",
+          "name": "วัดใจ",
+          "rank": 1,
+          "wars": 7,
+          "wins": 7,
+          "bonus": 70,
+          "stars": 227,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Ue5OsNCYB1PwvuphM-3Am0Q4G8mWTx1IIUg16VZ0kb4.png",
+          "totalStars": 297,
+          "destructionTotal": 517.4
+        },
+        {
+          "tag": "#2RCU0RV9P",
+          "name": "قاتل الشيطان",
+          "rank": 2,
+          "wars": 7,
+          "wins": 6,
+          "bonus": 60,
+          "stars": 199,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/yBkusYyJAb81XnyYO5A1yW46mjYMdcDpOaMAQ1qlq7Y.png",
+          "totalStars": 259,
+          "destructionTotal": 466.1333333333333
+        },
+        {
+          "tag": "#2R88YGJRV",
+          "name": "پادشاهان کلش",
+          "rank": 3,
+          "wars": 7,
+          "wins": 5,
+          "bonus": 50,
+          "stars": 181,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/bUiPq_-QfnFuzNEPAUQmsLHQRq8TPLIu6n0F7nK_tys.png",
+          "totalStars": 231,
+          "destructionTotal": 435.40000000000003
+        },
+        {
+          "tag": "#2GU2PRRCU",
+          "name": "Glow",
+          "rank": 4,
+          "wars": 7,
+          "wins": 3,
+          "bonus": 30,
+          "stars": 131,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/WiYtvN70FgHKCKIGHyeNv3Ps4o9lJw0nOiRffPHwBn0.png",
+          "totalStars": 161,
+          "destructionTotal": 312.0
+        },
+        {
+          "tag": "#2U02QL99C",
+          "name": "Dragonnière",
+          "rank": 5,
+          "wars": 7,
+          "wins": 3,
+          "bonus": 30,
+          "stars": 116,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/JkO4lKj3WrqVVeP7eJk1ga1WRtRtTbitvJMgxP91mBQ.png",
+          "totalStars": 146,
+          "destructionTotal": 299.2
+        },
+        {
+          "tag": "#2RLJYY0QQ",
+          "name": "S.B",
+          "rank": 6,
+          "wars": 7,
+          "wins": 1,
+          "bonus": 10,
+          "stars": 105,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xLM6-CCP_H_Uht1B2NMosJ_CBMq_DS8fopW7T26TZas.png",
+          "totalStars": 115,
+          "destructionTotal": 238.0
+        },
+        {
+          "tag": "#2PLV22GLY",
+          "name": "JUICE WRLDperks",
+          "rank": 7,
+          "wars": 7,
+          "wins": 2,
+          "bonus": 20,
+          "stars": 70,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/IopexvoXqatLQIMkEogtoO3Gw7ZlrGd4pTNnSBOLpB0.png",
+          "totalStars": 90,
+          "destructionTotal": 162.20000000000002
+        },
+        {
+          "tag": "#2CV9PCRVG",
+          "name": "المملكة البيضاء",
+          "rank": 8,
+          "wars": 7,
+          "wins": 1,
+          "bonus": 10,
+          "stars": 59,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HSO49QDTDxNMie9FSlEqGAkp_eVORL5yLNDYpg1fy_w.png",
+          "totalStars": 69,
+          "destructionTotal": 151.4
+        }
+      ],
+      "ownSummary": {
+        "rank": 5,
+        "ties": 0,
+        "wins": 3,
+        "bonus": 30,
+        "stars": 116,
+        "losses": 4,
+        "played": 7,
+        "attacks": 83,
+        "expected": 7,
+        "totalStars": 146,
+        "destructionTotal": 299.2
+      },
+      "finalMatches": 28,
+      "closureReason": "historicalSourceImport",
+      "sourceSummary": {
+        "rank": 5,
+        "stars": 146,
+        "rounds": {
+          "won": 3,
+          "lost": 4,
+          "tied": 0
+        },
+        "warSize": 15,
+        "warLeague": {
+          "id": 48000006,
+          "name": "Silver League I"
+        },
+        "destruction": 299.2
+      },
+      "archiveVersion": 1,
+      "verifiedInGame": false,
+      "expectedMatches": 28,
+      "officialSummary": {
+        "rank": 5,
+        "source": "Capture officielle Clash of Clans fournie par Dan",
+        "division": {
+          "id": 48000006,
+          "name": "Silver League I"
+        },
+        "observedAt": "2026-12-28T00:45:35+01:00",
+        "totalStars": 146,
+        "gameDestruction": 4488
+      },
+      "sourceCheckedAt": "2026-12-27T23:44:37.826068+00:00",
+      "historicalSourceImported": true,
+      "verifiedOwnSummaryInGame": true
+    },
+    "2026-10": {
+      "clans": [
+        {
+          "tag": "#2CY2QU2JY",
+          "name": "Care Worker❜s",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/iN4ZHA8JQKdqZa7ie6nLcGRQqMfyRdfdQYbY7aReK8Q.png"
+        },
+        {
+          "tag": "#2JUJJ82RG",
+          "name": "FREETOPLAY",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/sDHmjj5-CwCCXgyvP1LLZKmNxv0mvzDgatbp2WrgQiI.png"
+        },
+        {
+          "tag": "#2JUJUJYV8",
+          "name": "DestructionCrew",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/B5tt85qcprgDTKEDt-CD5LDZDfzSo7ULl7XE_475hHE.png"
+        },
+        {
+          "tag": "#2LUR2YQYP",
+          "name": "COC传奇战队",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Iz-6r7LffJa3fGKh6zGUS5XTCkP2l9XOJ37mmiO25Sw.png"
+        },
+        {
+          "tag": "#2RVGQ8VVL",
+          "name": "PRIVATE ARMY",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HtFYJhOcK4GAxsSXAsN8DENX8jhskCpaAjmiEa_Hj9c.png"
+        },
+        {
+          "tag": "#2U022GPYP",
+          "name": "Gilan",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xRW1oQsDdc_crhAxGdSW3zg8fCfLmwonpuIUBPF9tXc.png"
+        },
+        {
+          "tag": "#2U02QL99C",
+          "name": "Dragonnière",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/h1lNTSXwiBrqYa8NHELbQbfkoZYCYAJ5hH3XQBq-9fU.png"
+        },
+        {
+          "tag": "#LQPJQYG8",
+          "name": "Русские Войны",
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ndN4kbnDZQmjAnh0HIWyNZkUXeW56RFYigf-28h39Co.png"
+        }
+      ],
+      "rounds": [
+        [
+          "#8G29LRJVQ",
+          "#8G29LRVG2",
+          "#8G29LJ88R",
+          "#8G29LRU9C"
+        ],
+        [
+          "#8G2PUVU2Q",
+          "#8G2PUVG8R",
+          "#8G2PUVRLV",
+          "#8G2PUVJC9"
+        ],
+        [
+          "#8G2Q809YC",
+          "#8G2Q80PJ2",
+          "#8G2Q80L0Y",
+          "#8G2Q80VU2"
+        ],
+        [
+          "#8G2RQ8YY9",
+          "#8G2RQ8LRQ",
+          "#8G2RQ8RP2",
+          "#8G2RQ8QVC"
+        ],
+        [
+          "#8G2CCYR29",
+          "#8G2CCYCRC",
+          "#8G2CCYJYQ",
+          "#8G2CCYV02"
+        ],
+        [
+          "#8G808CYVC",
+          "#8G808U22C",
+          "#8G808CQP2",
+          "#8G808CGGY"
+        ],
+        [
+          "#8G88LV08R",
+          "#8G88LVYYC",
+          "#8G88LV2LV",
+          "#8G88LV8C9"
+        ]
+      ],
+      "season": "2026-10",
+      "source": {
+        "url": "https://api.clashk.ing/v2/cwl/%232U02QL99C/group?season=2026-10-01",
+        "name": "ClashKing",
+        "seasonId": "2026-10-01",
+        "retrievedAt": "2026-12-27T23:44:37.826068+00:00"
+      },
+      "status": "complete",
+      "matches": {
+        "#8G29LJ88R": {
+          "tag": "#8G29LJ88R",
+          "clan": {
+            "tag": "#2CY2QU2JY",
+            "name": "Care Worker❜s",
+            "stars": 76,
+            "attacks": 28,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/iN4ZHA8JQKdqZa7ie6nLcGRQqMfyRdfdQYbY7aReK8Q.png",
+            "destructionPercentage": 87.43333333333334
+          },
+          "round": 1,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261003T114107.000Z",
+          "opponent": {
+            "tag": "#2LUR2YQYP",
+            "name": "COC传奇战队",
+            "stars": 23,
+            "attacks": 12,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Iz-6r7LffJa3fGKh6zGUS5XTCkP2l9XOJ37mmiO25Sw.png",
+            "destructionPercentage": 30.866666666666667
+          },
+          "teamSize": 30,
+          "startTime": "20261002T114107.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G29LRJVQ": {
+          "tag": "#8G29LRJVQ",
+          "clan": {
+            "tag": "#2RVGQ8VVL",
+            "name": "PRIVATE ARMY",
+            "stars": 54,
+            "attacks": 27,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HtFYJhOcK4GAxsSXAsN8DENX8jhskCpaAjmiEa_Hj9c.png",
+            "destructionPercentage": 65.96666666666667
+          },
+          "round": 1,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261003T114105.000Z",
+          "opponent": {
+            "tag": "#2U022GPYP",
+            "name": "Gilan",
+            "stars": 55,
+            "attacks": 19,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xRW1oQsDdc_crhAxGdSW3zg8fCfLmwonpuIUBPF9tXc.png",
+            "destructionPercentage": 61.8
+          },
+          "teamSize": 30,
+          "startTime": "20261002T114105.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G29LRU9C": {
+          "tag": "#8G29LRU9C",
+          "clan": {
+            "tag": "#2JUJUJYV8",
+            "name": "DestructionCrew",
+            "stars": 57,
+            "attacks": 20,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/B5tt85qcprgDTKEDt-CD5LDZDfzSo7ULl7XE_475hHE.png",
+            "destructionPercentage": 65.16666666666667
+          },
+          "round": 1,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261003T114106.000Z",
+          "opponent": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 27,
+            "attacks": 24,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/h1lNTSXwiBrqYa8NHELbQbfkoZYCYAJ5hH3XQBq-9fU.png",
+            "destructionPercentage": 37.86666666666667
+          },
+          "teamSize": 30,
+          "startTime": "20261002T114106.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G29LRVG2": {
+          "tag": "#8G29LRVG2",
+          "clan": {
+            "tag": "#2JUJJ82RG",
+            "name": "FREETOPLAY",
+            "stars": 69,
+            "attacks": 25,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/sDHmjj5-CwCCXgyvP1LLZKmNxv0mvzDgatbp2WrgQiI.png",
+            "destructionPercentage": 79.9
+          },
+          "round": 1,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261003T114108.000Z",
+          "opponent": {
+            "tag": "#LQPJQYG8",
+            "name": "Русские Войны",
+            "stars": 36,
+            "attacks": 15,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ndN4kbnDZQmjAnh0HIWyNZkUXeW56RFYigf-28h39Co.png",
+            "destructionPercentage": 43.53333333333333
+          },
+          "teamSize": 30,
+          "startTime": "20261002T114108.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2CCYCRC": {
+          "tag": "#8G2CCYCRC",
+          "clan": {
+            "tag": "#2JUJJ82RG",
+            "name": "FREETOPLAY",
+            "stars": 64,
+            "attacks": 24,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/sDHmjj5-CwCCXgyvP1LLZKmNxv0mvzDgatbp2WrgQiI.png",
+            "destructionPercentage": 74.36666666666666
+          },
+          "round": 5,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261007T120252.000Z",
+          "opponent": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 35,
+            "attacks": 26,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/h-Rram7bayHSuYehN6q-mSPLGc_FMHB8-918zVu3kKE.png",
+            "destructionPercentage": 45.3
+          },
+          "teamSize": 30,
+          "startTime": "20261006T120252.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2CCYJYQ": {
+          "tag": "#8G2CCYJYQ",
+          "clan": {
+            "tag": "#2CY2QU2JY",
+            "name": "Care Worker❜s",
+            "stars": 81,
+            "attacks": 30,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/iN4ZHA8JQKdqZa7ie6nLcGRQqMfyRdfdQYbY7aReK8Q.png",
+            "destructionPercentage": 93.2
+          },
+          "round": 5,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261007T120252.000Z",
+          "opponent": {
+            "tag": "#LQPJQYG8",
+            "name": "Русские Войны",
+            "stars": 40,
+            "attacks": 16,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ndN4kbnDZQmjAnh0HIWyNZkUXeW56RFYigf-28h39Co.png",
+            "destructionPercentage": 49.233333333333334
+          },
+          "teamSize": 30,
+          "startTime": "20261006T120252.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2CCYR29": {
+          "tag": "#8G2CCYR29",
+          "clan": {
+            "tag": "#2JUJUJYV8",
+            "name": "DestructionCrew",
+            "stars": 33,
+            "attacks": 18,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/B5tt85qcprgDTKEDt-CD5LDZDfzSo7ULl7XE_475hHE.png",
+            "destructionPercentage": 49.766666666666666
+          },
+          "round": 5,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261007T120250.000Z",
+          "opponent": {
+            "tag": "#2U022GPYP",
+            "name": "Gilan",
+            "stars": 50,
+            "attacks": 20,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xRW1oQsDdc_crhAxGdSW3zg8fCfLmwonpuIUBPF9tXc.png",
+            "destructionPercentage": 60.86666666666667
+          },
+          "teamSize": 30,
+          "startTime": "20261006T120250.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2CCYV02": {
+          "tag": "#8G2CCYV02",
+          "clan": {
+            "tag": "#2LUR2YQYP",
+            "name": "COC传奇战队",
+            "stars": 39,
+            "attacks": 13,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Iz-6r7LffJa3fGKh6zGUS5XTCkP2l9XOJ37mmiO25Sw.png",
+            "destructionPercentage": 43.333333333333336
+          },
+          "round": 5,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261007T120254.000Z",
+          "opponent": {
+            "tag": "#2RVGQ8VVL",
+            "name": "PRIVATE ARMY",
+            "stars": 67,
+            "attacks": 25,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HtFYJhOcK4GAxsSXAsN8DENX8jhskCpaAjmiEa_Hj9c.png",
+            "destructionPercentage": 75.96666666666667
+          },
+          "teamSize": 30,
+          "startTime": "20261006T120254.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2PUVG8R": {
+          "tag": "#8G2PUVG8R",
+          "clan": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 61,
+            "attacks": 24,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/h1lNTSXwiBrqYa8NHELbQbfkoZYCYAJ5hH3XQBq-9fU.png",
+            "destructionPercentage": 69.2
+          },
+          "round": 2,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261004T114113.000Z",
+          "opponent": {
+            "tag": "#LQPJQYG8",
+            "name": "Русские Войны",
+            "stars": 54,
+            "attacks": 20,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ndN4kbnDZQmjAnh0HIWyNZkUXeW56RFYigf-28h39Co.png",
+            "destructionPercentage": 63
+          },
+          "teamSize": 30,
+          "startTime": "20261003T114113.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2PUVJC9": {
+          "tag": "#8G2PUVJC9",
+          "clan": {
+            "tag": "#2JUJJ82RG",
+            "name": "FREETOPLAY",
+            "stars": 85,
+            "attacks": 29,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/sDHmjj5-CwCCXgyvP1LLZKmNxv0mvzDgatbp2WrgQiI.png",
+            "destructionPercentage": 96.3
+          },
+          "round": 2,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261004T114115.000Z",
+          "opponent": {
+            "tag": "#2RVGQ8VVL",
+            "name": "PRIVATE ARMY",
+            "stars": 58,
+            "attacks": 30,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HtFYJhOcK4GAxsSXAsN8DENX8jhskCpaAjmiEa_Hj9c.png",
+            "destructionPercentage": 67.66666666666667
+          },
+          "teamSize": 30,
+          "startTime": "20261003T114115.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2PUVRLV": {
+          "tag": "#8G2PUVRLV",
+          "clan": {
+            "tag": "#2JUJUJYV8",
+            "name": "DestructionCrew",
+            "stars": 33,
+            "attacks": 14,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/B5tt85qcprgDTKEDt-CD5LDZDfzSo7ULl7XE_475hHE.png",
+            "destructionPercentage": 38.56666666666667
+          },
+          "round": 2,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261004T114115.000Z",
+          "opponent": {
+            "tag": "#2LUR2YQYP",
+            "name": "COC传奇战队",
+            "stars": 40,
+            "attacks": 18,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Iz-6r7LffJa3fGKh6zGUS5XTCkP2l9XOJ37mmiO25Sw.png",
+            "destructionPercentage": 47.86666666666667
+          },
+          "teamSize": 30,
+          "startTime": "20261003T114115.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2PUVU2Q": {
+          "tag": "#8G2PUVU2Q",
+          "clan": {
+            "tag": "#2CY2QU2JY",
+            "name": "Care Worker❜s",
+            "stars": 55,
+            "attacks": 25,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/iN4ZHA8JQKdqZa7ie6nLcGRQqMfyRdfdQYbY7aReK8Q.png",
+            "destructionPercentage": 67.93333333333334
+          },
+          "round": 2,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261004T114111.000Z",
+          "opponent": {
+            "tag": "#2U022GPYP",
+            "name": "Gilan",
+            "stars": 44,
+            "attacks": 18,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xRW1oQsDdc_crhAxGdSW3zg8fCfLmwonpuIUBPF9tXc.png",
+            "destructionPercentage": 53.9
+          },
+          "teamSize": 30,
+          "startTime": "20261003T114111.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2Q809YC": {
+          "tag": "#8G2Q809YC",
+          "clan": {
+            "tag": "#2CY2QU2JY",
+            "name": "Care Worker❜s",
+            "stars": 78,
+            "attacks": 28,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/iN4ZHA8JQKdqZa7ie6nLcGRQqMfyRdfdQYbY7aReK8Q.png",
+            "destructionPercentage": 88.76666666666667
+          },
+          "round": 3,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261005T115200.000Z",
+          "opponent": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 28,
+            "attacks": 23,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/h1lNTSXwiBrqYa8NHELbQbfkoZYCYAJ5hH3XQBq-9fU.png",
+            "destructionPercentage": 40.233333333333334
+          },
+          "teamSize": 30,
+          "startTime": "20261004T115200.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2Q80L0Y": {
+          "tag": "#8G2Q80L0Y",
+          "clan": {
+            "tag": "#2JUJJ82RG",
+            "name": "FREETOPLAY",
+            "stars": 52,
+            "attacks": 24,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/sDHmjj5-CwCCXgyvP1LLZKmNxv0mvzDgatbp2WrgQiI.png",
+            "destructionPercentage": 62.56666666666667
+          },
+          "round": 3,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261005T115203.000Z",
+          "opponent": {
+            "tag": "#2JUJUJYV8",
+            "name": "DestructionCrew",
+            "stars": 43,
+            "attacks": 20,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/B5tt85qcprgDTKEDt-CD5LDZDfzSo7ULl7XE_475hHE.png",
+            "destructionPercentage": 56.13333333333333
+          },
+          "teamSize": 30,
+          "startTime": "20261004T115203.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2Q80PJ2": {
+          "tag": "#8G2Q80PJ2",
+          "clan": {
+            "tag": "#2LUR2YQYP",
+            "name": "COC传奇战队",
+            "stars": 31,
+            "attacks": 16,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Iz-6r7LffJa3fGKh6zGUS5XTCkP2l9XOJ37mmiO25Sw.png",
+            "destructionPercentage": 40.3
+          },
+          "round": 3,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261005T115202.000Z",
+          "opponent": {
+            "tag": "#2U022GPYP",
+            "name": "Gilan",
+            "stars": 49,
+            "attacks": 18,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xRW1oQsDdc_crhAxGdSW3zg8fCfLmwonpuIUBPF9tXc.png",
+            "destructionPercentage": 58.46666666666667
+          },
+          "teamSize": 30,
+          "startTime": "20261004T115202.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2Q80VU2": {
+          "tag": "#8G2Q80VU2",
+          "clan": {
+            "tag": "#2RVGQ8VVL",
+            "name": "PRIVATE ARMY",
+            "stars": 78,
+            "attacks": 30,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HtFYJhOcK4GAxsSXAsN8DENX8jhskCpaAjmiEa_Hj9c.png",
+            "destructionPercentage": 91.9
+          },
+          "round": 3,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261005T115204.000Z",
+          "opponent": {
+            "tag": "#LQPJQYG8",
+            "name": "Русские Войны",
+            "stars": 60,
+            "attacks": 21,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ndN4kbnDZQmjAnh0HIWyNZkUXeW56RFYigf-28h39Co.png",
+            "destructionPercentage": 67.16666666666667
+          },
+          "teamSize": 30,
+          "startTime": "20261004T115204.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2RQ8LRQ": {
+          "tag": "#8G2RQ8LRQ",
+          "clan": {
+            "tag": "#2CY2QU2JY",
+            "name": "Care Worker❜s",
+            "stars": 60,
+            "attacks": 26,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/iN4ZHA8JQKdqZa7ie6nLcGRQqMfyRdfdQYbY7aReK8Q.png",
+            "destructionPercentage": 72.73333333333333
+          },
+          "round": 4,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261006T115208.000Z",
+          "opponent": {
+            "tag": "#2JUJJ82RG",
+            "name": "FREETOPLAY",
+            "stars": 48,
+            "attacks": 22,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/sDHmjj5-CwCCXgyvP1LLZKmNxv0mvzDgatbp2WrgQiI.png",
+            "destructionPercentage": 59.86666666666667
+          },
+          "teamSize": 30,
+          "startTime": "20261005T115208.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2RQ8QVC": {
+          "tag": "#8G2RQ8QVC",
+          "clan": {
+            "tag": "#2JUJUJYV8",
+            "name": "DestructionCrew",
+            "stars": 57,
+            "attacks": 20,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/B5tt85qcprgDTKEDt-CD5LDZDfzSo7ULl7XE_475hHE.png",
+            "destructionPercentage": 66.03333333333333
+          },
+          "round": 4,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261006T115209.000Z",
+          "opponent": {
+            "tag": "#2RVGQ8VVL",
+            "name": "PRIVATE ARMY",
+            "stars": 50,
+            "attacks": 29,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HtFYJhOcK4GAxsSXAsN8DENX8jhskCpaAjmiEa_Hj9c.png",
+            "destructionPercentage": 65.8
+          },
+          "teamSize": 30,
+          "startTime": "20261005T115209.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2RQ8RP2": {
+          "tag": "#8G2RQ8RP2",
+          "clan": {
+            "tag": "#2LUR2YQYP",
+            "name": "COC传奇战队",
+            "stars": 39,
+            "attacks": 14,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Iz-6r7LffJa3fGKh6zGUS5XTCkP2l9XOJ37mmiO25Sw.png",
+            "destructionPercentage": 44.46666666666667
+          },
+          "round": 4,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261006T115208.000Z",
+          "opponent": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 55,
+            "attacks": 25,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/h1lNTSXwiBrqYa8NHELbQbfkoZYCYAJ5hH3XQBq-9fU.png",
+            "destructionPercentage": 64.46666666666667
+          },
+          "teamSize": 30,
+          "startTime": "20261005T115208.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G2RQ8YY9": {
+          "tag": "#8G2RQ8YY9",
+          "clan": {
+            "tag": "#2U022GPYP",
+            "name": "Gilan",
+            "stars": 59,
+            "attacks": 21,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xRW1oQsDdc_crhAxGdSW3zg8fCfLmwonpuIUBPF9tXc.png",
+            "destructionPercentage": 68.3
+          },
+          "round": 4,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261006T115206.000Z",
+          "opponent": {
+            "tag": "#LQPJQYG8",
+            "name": "Русские Войны",
+            "stars": 37,
+            "attacks": 15,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ndN4kbnDZQmjAnh0HIWyNZkUXeW56RFYigf-28h39Co.png",
+            "destructionPercentage": 43.766666666666666
+          },
+          "teamSize": 30,
+          "startTime": "20261005T115206.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G808CGGY": {
+          "tag": "#8G808CGGY",
+          "clan": {
+            "tag": "#2CY2QU2JY",
+            "name": "Care Worker❜s",
+            "stars": 85,
+            "attacks": 30,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/iN4ZHA8JQKdqZa7ie6nLcGRQqMfyRdfdQYbY7aReK8Q.png",
+            "destructionPercentage": 96.4
+          },
+          "round": 6,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261008T120457.000Z",
+          "opponent": {
+            "tag": "#2RVGQ8VVL",
+            "name": "PRIVATE ARMY",
+            "stars": 45,
+            "attacks": 24,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/2XIXlQU384p1P1WeIOGrOcyBiUZHWqYYcAlep7bOQlQ.png",
+            "destructionPercentage": 55.7
+          },
+          "teamSize": 30,
+          "startTime": "20261007T120457.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G808CQP2": {
+          "tag": "#8G808CQP2",
+          "clan": {
+            "tag": "#2JUJUJYV8",
+            "name": "DestructionCrew",
+            "stars": 42,
+            "attacks": 19,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/B5tt85qcprgDTKEDt-CD5LDZDfzSo7ULl7XE_475hHE.png",
+            "destructionPercentage": 50.53333333333333
+          },
+          "round": 6,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261008T120455.000Z",
+          "opponent": {
+            "tag": "#LQPJQYG8",
+            "name": "Русские Войны",
+            "stars": 41,
+            "attacks": 19,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ndN4kbnDZQmjAnh0HIWyNZkUXeW56RFYigf-28h39Co.png",
+            "destructionPercentage": 48.43333333333333
+          },
+          "teamSize": 30,
+          "startTime": "20261007T120455.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G808CYVC": {
+          "tag": "#8G808CYVC",
+          "clan": {
+            "tag": "#2U022GPYP",
+            "name": "Gilan",
+            "stars": 58,
+            "attacks": 20,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xRW1oQsDdc_crhAxGdSW3zg8fCfLmwonpuIUBPF9tXc.png",
+            "destructionPercentage": 66.26666666666667
+          },
+          "round": 6,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261008T120453.000Z",
+          "opponent": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 30,
+            "attacks": 22,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/h-Rram7bayHSuYehN6q-mSPLGc_FMHB8-918zVu3kKE.png",
+            "destructionPercentage": 36.63333333333333
+          },
+          "teamSize": 30,
+          "startTime": "20261007T120453.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G808U22C": {
+          "tag": "#8G808U22C",
+          "clan": {
+            "tag": "#2JUJJ82RG",
+            "name": "FREETOPLAY",
+            "stars": 73,
+            "attacks": 26,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/sDHmjj5-CwCCXgyvP1LLZKmNxv0mvzDgatbp2WrgQiI.png",
+            "destructionPercentage": 84.8
+          },
+          "round": 6,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261008T120455.000Z",
+          "opponent": {
+            "tag": "#2LUR2YQYP",
+            "name": "COC传奇战队",
+            "stars": 22,
+            "attacks": 10,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Iz-6r7LffJa3fGKh6zGUS5XTCkP2l9XOJ37mmiO25Sw.png",
+            "destructionPercentage": 28.9
+          },
+          "teamSize": 30,
+          "startTime": "20261007T120455.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G88LV08R": {
+          "tag": "#8G88LV08R",
+          "clan": {
+            "tag": "#2JUJJ82RG",
+            "name": "FREETOPLAY",
+            "stars": 55,
+            "attacks": 28,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/sDHmjj5-CwCCXgyvP1LLZKmNxv0mvzDgatbp2WrgQiI.png",
+            "destructionPercentage": 71.03333333333333
+          },
+          "round": 7,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261009T120726.000Z",
+          "opponent": {
+            "tag": "#2U022GPYP",
+            "name": "Gilan",
+            "stars": 58,
+            "attacks": 21,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xRW1oQsDdc_crhAxGdSW3zg8fCfLmwonpuIUBPF9tXc.png",
+            "destructionPercentage": 67.2
+          },
+          "teamSize": 30,
+          "startTime": "20261008T120726.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G88LV2LV": {
+          "tag": "#8G88LV2LV",
+          "clan": {
+            "tag": "#2CY2QU2JY",
+            "name": "Care Worker❜s",
+            "stars": 56,
+            "attacks": 22,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/iN4ZHA8JQKdqZa7ie6nLcGRQqMfyRdfdQYbY7aReK8Q.png",
+            "destructionPercentage": 66
+          },
+          "round": 7,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261009T120728.000Z",
+          "opponent": {
+            "tag": "#2JUJUJYV8",
+            "name": "DestructionCrew",
+            "stars": 35,
+            "attacks": 17,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/2oPQFpUwy5BgiNxVHEBLxY1U82hPIGjLctmyP0VKQuE.png",
+            "destructionPercentage": 45.53333333333333
+          },
+          "teamSize": 30,
+          "startTime": "20261008T120728.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G88LV8C9": {
+          "tag": "#8G88LV8C9",
+          "clan": {
+            "tag": "#2RVGQ8VVL",
+            "name": "PRIVATE ARMY",
+            "stars": 15,
+            "attacks": 6,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/2XIXlQU384p1P1WeIOGrOcyBiUZHWqYYcAlep7bOQlQ.png",
+            "destructionPercentage": 17.866666666666667
+          },
+          "round": 7,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261009T120729.000Z",
+          "opponent": {
+            "tag": "#2U02QL99C",
+            "name": "Dragonnière",
+            "stars": 69,
+            "attacks": 23,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/h-Rram7bayHSuYehN6q-mSPLGc_FMHB8-918zVu3kKE.png",
+            "destructionPercentage": 76.66666666666667
+          },
+          "teamSize": 30,
+          "startTime": "20261008T120729.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        },
+        "#8G88LVYYC": {
+          "tag": "#8G88LVYYC",
+          "clan": {
+            "tag": "#2LUR2YQYP",
+            "name": "COC传奇战队",
+            "stars": 34,
+            "attacks": 14,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Iz-6r7LffJa3fGKh6zGUS5XTCkP2l9XOJ37mmiO25Sw.png",
+            "destructionPercentage": 41.43333333333333
+          },
+          "round": 7,
+          "state": "warEnded",
+          "season": "2026-10",
+          "endTime": "20261009T120728.000Z",
+          "opponent": {
+            "tag": "#LQPJQYG8",
+            "name": "Русские Войны",
+            "stars": 58,
+            "attacks": 21,
+            "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ndN4kbnDZQmjAnh0HIWyNZkUXeW56RFYigf-28h39Co.png",
+            "destructionPercentage": 68.36666666666666
+          },
+          "teamSize": 30,
+          "startTime": "20261008T120728.000Z",
+          "observedAt": "2026-12-27T23:44:37.826068+00:00"
+        }
+      },
+      "closedAt": null,
+      "complete": true,
+      "conflict": false,
+      "division": {
+        "id": 48000006,
+        "name": "Silver League I"
+      },
+      "standings": [
+        {
+          "tag": "#2CY2QU2JY",
+          "name": "Care Worker❜s",
+          "rank": 1,
+          "wars": 7,
+          "wins": 7,
+          "bonus": 70,
+          "stars": 491,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/iN4ZHA8JQKdqZa7ie6nLcGRQqMfyRdfdQYbY7aReK8Q.png",
+          "totalStars": 561,
+          "destructionTotal": 572.4666666666667
+        },
+        {
+          "tag": "#2JUJJ82RG",
+          "name": "FREETOPLAY",
+          "rank": 2,
+          "wars": 7,
+          "wins": 5,
+          "bonus": 50,
+          "stars": 446,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/sDHmjj5-CwCCXgyvP1LLZKmNxv0mvzDgatbp2WrgQiI.png",
+          "totalStars": 496,
+          "destructionTotal": 528.8333333333334
+        },
+        {
+          "tag": "#2U022GPYP",
+          "name": "Gilan",
+          "rank": 3,
+          "wars": 7,
+          "wins": 6,
+          "bonus": 60,
+          "stars": 373,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/xRW1oQsDdc_crhAxGdSW3zg8fCfLmwonpuIUBPF9tXc.png",
+          "totalStars": 433,
+          "destructionTotal": 436.8
+        },
+        {
+          "tag": "#2RVGQ8VVL",
+          "name": "PRIVATE ARMY",
+          "rank": 4,
+          "wars": 7,
+          "wins": 2,
+          "bonus": 20,
+          "stars": 367,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/HtFYJhOcK4GAxsSXAsN8DENX8jhskCpaAjmiEa_Hj9c.png",
+          "totalStars": 387,
+          "destructionTotal": 440.8666666666667
+        },
+        {
+          "tag": "#LQPJQYG8",
+          "name": "Русские Войны",
+          "rank": 5,
+          "wars": 7,
+          "wins": 1,
+          "bonus": 10,
+          "stars": 326,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ndN4kbnDZQmjAnh0HIWyNZkUXeW56RFYigf-28h39Co.png",
+          "totalStars": 336,
+          "destructionTotal": 383.5
+        },
+        {
+          "tag": "#2U02QL99C",
+          "name": "Dragonnière",
+          "rank": 6,
+          "wars": 7,
+          "wins": 3,
+          "bonus": 30,
+          "stars": 305,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/h1lNTSXwiBrqYa8NHELbQbfkoZYCYAJ5hH3XQBq-9fU.png",
+          "totalStars": 335,
+          "destructionTotal": 370.3666666666667
+        },
+        {
+          "tag": "#2JUJUJYV8",
+          "name": "DestructionCrew",
+          "rank": 7,
+          "wars": 7,
+          "wins": 3,
+          "bonus": 30,
+          "stars": 300,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/B5tt85qcprgDTKEDt-CD5LDZDfzSo7ULl7XE_475hHE.png",
+          "totalStars": 330,
+          "destructionTotal": 371.73333333333335
+        },
+        {
+          "tag": "#2LUR2YQYP",
+          "name": "COC传奇战队",
+          "rank": 8,
+          "wars": 7,
+          "wins": 1,
+          "bonus": 10,
+          "stars": 228,
+          "badgeUrl": "https://api-assets.clashofclans.com/badges/200/Iz-6r7LffJa3fGKh6zGUS5XTCkP2l9XOJ37mmiO25Sw.png",
+          "totalStars": 238,
+          "destructionTotal": 277.1666666666667
+        }
+      ],
+      "ownSummary": {
+        "rank": 6,
+        "ties": 0,
+        "wins": 3,
+        "bonus": 30,
+        "stars": 305,
+        "losses": 4,
+        "played": 7,
+        "attacks": 167,
+        "expected": 7,
+        "totalStars": 335,
+        "destructionTotal": 370.3666666666667
+      },
+      "finalMatches": 28,
+      "closureReason": "historicalSourceImport",
+      "sourceSummary": {
+        "rank": 6,
+        "stars": 335,
+        "rounds": {
+          "won": 3,
+          "lost": 4,
+          "tied": 0
+        },
+        "warSize": 30,
+        "warLeague": {
+          "id": 48000006,
+          "name": "Silver League I"
+        },
+        "destruction": 370.37
+      },
+      "archiveVersion": 1,
+      "verifiedInGame": false,
+      "expectedMatches": 28,
+      "officialSummary": {
+        "rank": 6,
+        "source": "Capture officielle Clash of Clans fournie par Dan",
+        "division": {
+          "id": 48000006,
+          "name": "Silver League I"
+        },
+        "observedAt": "2026-12-28T00:45:35+01:00",
+        "totalStars": 335,
+        "gameDestruction": 11111
+      },
+      "sourceCheckedAt": "2026-12-27T23:44:37.826068+00:00",
+      "historicalSourceImported": true,
+      "verifiedOwnSummaryInGame": true
+    },
+    "2026-11": {
+      "clans": [],
+      "rounds": [],
+      "season": "2026-11",
+      "source": {
+        "name": "Capture officielle Clash of Clans",
+        "retrievedAt": "2026-12-28T00:45:35+01:00"
+      },
+      "status": "partial",
+      "matches": {},
+      "closedAt": null,
+      "complete": false,
+      "conflict": false,
+      "division": {
+        "id": 48000006,
+        "name": "Silver League I"
+      },
+      "standings": [],
+      "finalMatches": 0,
+      "closureReason": "historicalSourceImport",
+      "archiveVersion": 1,
+      "verifiedInGame": false,
+      "expectedMatches": null,
+      "officialSummary": {
+        "rank": 4,
+        "source": "Capture officielle Clash of Clans fournie par Dan",
+        "division": {
+          "id": 48000006,
+          "name": "Silver League I"
+        },
+        "observedAt": "2026-12-28T00:45:35+01:00",
+        "totalStars": 365,
+        "gameDestruction": 12866
+      },
+      "sourceCheckedAt": "2026-12-28T00:45:35+01:00",
+      "verifiedOwnSummaryInGame": true
+    },
+    "2026-12": {
+      "clans": [],
+      "rounds": [],
+      "season": "2026-12",
+      "source": {
+        "name": "Capture officielle Clash of Clans",
+        "retrievedAt": "2026-12-28T00:45:35+01:00"
+      },
+      "status": "partial",
+      "matches": {},
+      "closedAt": null,
+      "complete": false,
+      "conflict": false,
+      "division": {
+        "id": 48000006,
+        "name": "Silver League I"
+      },
+      "standings": [],
+      "finalMatches": 0,
+      "closureReason": "historicalSourceImport",
+      "archiveVersion": 1,
+      "verifiedInGame": false,
+      "expectedMatches": null,
+      "officialSummary": {
+        "rank": 5,
+        "source": "Capture officielle Clash of Clans fournie par Dan",
+        "division": {
+          "id": 48000006,
+          "name": "Silver League I"
+        },
+        "observedAt": "2026-12-28T00:45:35+01:00",
+        "totalStars": 291,
+        "gameDestruction": 9686
+      },
+      "sourceCheckedAt": "2026-12-28T00:45:35+01:00",
+      "verifiedOwnSummaryInGame": true
+    }
+  },
+  "cwlDivisionProgress": {
+    "best": {
+      "id": 48000006,
+      "name": "Silver League I"
+    },
+    "counts": {
+      "promotion": 0,
+      "maintien": 3,
+      "relegation": 0
+    },
+    "current": {
+      "id": 48000006,
+      "name": "Silver League I"
+    },
+    "transitions": {
+      "2026-09": {
+        "to": {
+          "id": 48000006,
+          "name": "Silver League I"
+        },
+        "from": {
+          "id": 48000006,
+          "name": "Silver League I"
+        },
+        "proof": "consecutiveHistoricalGameSummaries",
+        "outcome": "maintien",
+        "confirmedAt": "2026-12-28T17:10:49.176361+00:00"
+      },
+      "2026-10": {
+        "to": {
+          "id": 48000006,
+          "name": "Silver League I"
+        },
+        "from": {
+          "id": 48000006,
+          "name": "Silver League I"
+        },
+        "proof": "consecutiveHistoricalGameSummaries",
+        "outcome": "maintien",
+        "confirmedAt": "2026-12-28T17:10:49.176361+00:00"
+      },
+      "2026-11": {
+        "to": {
+          "id": 48000006,
+          "name": "Silver League I"
+        },
+        "from": {
+          "id": 48000006,
+          "name": "Silver League I"
+        },
+        "proof": "consecutiveHistoricalGameSummaries",
+        "outcome": "maintien",
+        "confirmedAt": "2026-12-28T17:10:49.176361+00:00"
+      }
+    },
+    "observedSince": "2026-12-28T17:10:49.176361+00:00",
+    "pendingSeasons": [
+      "2026-12"
+    ],
+    "currentConfirmed": true,
+    "currentObservedAt": "2026-12-28T19:31:45.084420+00:00"
+  },
+  "cwlCoverage": {
+    "all": {
+      "matches": 14,
+      "expectedAttacks": 250,
+      "archivedAttacks": 250,
+      "incompleteMatches": 0,
+      "unknownMatches": 0,
+      "activeMatches": 0
+    },
+    "seasons": {
+      "2026-10": {
+        "matches": 7,
+        "expectedAttacks": 167,
+        "archivedAttacks": 167,
+        "incompleteMatches": 0,
+        "unknownMatches": 0,
+        "activeMatches": 0
+      },
+      "2026-09": {
+        "matches": 7,
+        "expectedAttacks": 83,
+        "archivedAttacks": 83,
+        "incompleteMatches": 0,
+        "unknownMatches": 0,
+        "activeMatches": 0
+      }
+    },
+    "partialSeasons": [
+      "2026-11",
+      "2026-12"
+    ]
+  },
   "monthlyHonors": {},
-  "monthlyHonorPending": {}
+  "monthlyHonorPending": {},
+  "donationHistory": {
+    "closed": {
+      "before-2026-12-28": {
+        "players": {
+          "#2U2CUC2L": {
+            "given": 1186,
+            "received": 758
+          },
+          "#8RQV08L9": {
+            "given": 21,
+            "received": 0
+          },
+          "#GQVUPGPY": {
+            "given": 0,
+            "received": 154
+          },
+          "#8V9RGLQ0U": {
+            "given": 0,
+            "received": 0
+          },
+          "#9RP0PQYRY": {
+            "given": 496,
+            "received": 414
+          },
+          "#G0YG02U8R": {
+            "given": 0,
+            "received": 31
+          },
+          "#G2YPLJRR0": {
+            "given": 0,
+            "received": 0
+          },
+          "#G899PYR8C": {
+            "given": 0,
+            "received": 0
+          },
+          "#G8QRQR20P": {
+            "given": 45,
+            "received": 0
+          },
+          "#GCU0LJ8VR": {
+            "given": 280,
+            "received": 115
+          },
+          "#GCUG9V2RY": {
+            "given": 773,
+            "received": 1098
+          },
+          "#GCY8PRV8P": {
+            "given": 0,
+            "received": 0
+          },
+          "#GJ8JG2PU2": {
+            "given": 98,
+            "received": 638
+          },
+          "#GJ8LJ9Q8L": {
+            "given": 0,
+            "received": 0
+          },
+          "#GLG8PUGYG": {
+            "given": 5003,
+            "received": 775
+          },
+          "#GLQRU0JPV": {
+            "given": 64,
+            "received": 431
+          },
+          "#GLRRLJ2C0": {
+            "given": 97,
+            "received": 132
+          },
+          "#GQLCCYU80": {
+            "given": 0,
+            "received": 0
+          },
+          "#GRL0U8GUJ": {
+            "given": 1563,
+            "received": 1260
+          },
+          "#GRQYL20Y9": {
+            "given": 0,
+            "received": 0
+          },
+          "#GUU9R9GJP": {
+            "given": 0,
+            "received": 35
+          },
+          "#GUV08QJP9": {
+            "given": 104,
+            "received": 31
+          },
+          "#GVUUYQ9U0": {
+            "given": 0,
+            "received": 0
+          },
+          "#GYCRLGLPR": {
+            "given": 0,
+            "received": 0
+          },
+          "#LP2VRVUYC": {
+            "given": 197,
+            "received": 150
+          },
+          "#LRCUR9QRL": {
+            "given": 70,
+            "received": 12
+          },
+          "#PGGPR0298": {
+            "given": 330,
+            "received": 0
+          },
+          "#Q2UQ9R8L0": {
+            "given": 674,
+            "received": 1735
+          },
+          "#Q929VU0GV": {
+            "given": 0,
+            "received": 0
+          },
+          "#Q9UJY92C9": {
+            "given": 0,
+            "received": 0
+          },
+          "#QGRGUQP8Q": {
+            "given": 78,
+            "received": 151
+          },
+          "#QLQ90JURJ": {
+            "given": 0,
+            "received": 0
+          },
+          "#QLRP2C0RG": {
+            "given": 0,
+            "received": 0
+          },
+          "#QLYQ2J9YU": {
+            "given": 147,
+            "received": 271
+          },
+          "#QPGUUVGL2": {
+            "given": 0,
+            "received": 0
+          },
+          "#QVL808CR0": {
+            "given": 0,
+            "received": 0
+          },
+          "#R0JGYVRY2": {
+            "given": 0,
+            "received": 0
+          },
+          "#R0PUPQVJP": {
+            "given": 614,
+            "received": 353
+          },
+          "#R299YL9GG": {
+            "given": 0,
+            "received": 0
+          },
+          "#R2L80PRV9": {
+            "given": 78,
+            "received": 0
+          },
+          "#R2LRJVLUC": {
+            "given": 1260,
+            "received": 1410
+          },
+          "#R89QJQ8PJ": {
+            "given": 42,
+            "received": 0
+          },
+          "#R8CR2GPUC": {
+            "given": 0,
+            "received": 0
+          },
+          "#R8PCYGJVV": {
+            "given": 0,
+            "received": 42
+          },
+          "#R8Q9GQLUL": {
+            "given": 0,
+            "received": 20
+          },
+          "#R8QUPYQUR": {
+            "given": 26,
+            "received": 269
+          },
+          "#R8RGQJVPP": {
+            "given": 141,
+            "received": 1728
+          },
+          "#R8RPCQQLJ": {
+            "given": 161,
+            "received": 330
+          },
+          "#R8RR9RYJL": {
+            "given": 0,
+            "received": 0
+          },
+          "#R8UGY2LR2": {
+            "given": 539,
+            "received": 1514
+          },
+          "#R9G889PU2": {
+            "given": 0,
+            "received": 0
+          },
+          "#R9PRJ8PC0": {
+            "given": 0,
+            "received": 0
+          },
+          "#R9VYRQUY9": {
+            "given": 0,
+            "received": 0
+          },
+          "#RP2RUCVR8": {
+            "given": 0,
+            "received": 288
+          },
+          "#RPQYPQ220": {
+            "given": 1559,
+            "received": 2067
+          },
+          "#RPY2UV8G0": {
+            "given": 0,
+            "received": 0
+          },
+          "#RYLUYRY8V": {
+            "given": 0,
+            "received": 20
+          },
+          "#YUCCV0009": {
+            "given": 0,
+            "received": 0
+          },
+          "#YVP2GG0CG": {
+            "given": 0,
+            "received": 0
+          }
+        },
+        "closedAt": "2026-12-28T07:26:18.775340+00:00",
+        "startedAt": "2026-12-10T19:03:10.683953+00:00",
+        "lastObservedAt": "2026-12-28T01:36:33.004980+00:00"
+      }
+    },
+    "clanTag": "#2U02QL99C",
+    "current": {
+      "id": "2026-12-28",
+      "players": {
+        "#2U2CUC2L": {
+          "given": 0,
+          "received": 0
+        },
+        "#GQVUPGPY": {
+          "given": 0,
+          "received": 0
+        },
+        "#8V9RGLQ0U": {
+          "given": 0,
+          "received": 0
+        },
+        "#9RP0PQYRY": {
+          "given": 97,
+          "received": 0
+        },
+        "#G0YG02U8R": {
+          "given": 0,
+          "received": 0
+        },
+        "#G2YPLJRR0": {
+          "given": 0,
+          "received": 0
+        },
+        "#G8QRQR20P": {
+          "given": 0,
+          "received": 0
+        },
+        "#GCU0LJ8VR": {
+          "given": 0,
+          "received": 75
+        },
+        "#GCY8PRV8P": {
+          "given": 0,
+          "received": 0
+        },
+        "#GJ8JG2PU2": {
+          "given": 45,
+          "received": 67
+        },
+        "#GJ8LJ9Q8L": {
+          "given": 0,
+          "received": 0
+        },
+        "#GLG8PUGYG": {
+          "given": 258,
+          "received": 0
+        },
+        "#GLQRU0JPV": {
+          "given": 0,
+          "received": 0
+        },
+        "#GLRRLJ2C0": {
+          "given": 0,
+          "received": 0
+        },
+        "#GRL0U8GUJ": {
+          "given": 0,
+          "received": 41
+        },
+        "#GRQYL20Y9": {
+          "given": 0,
+          "received": 0
+        },
+        "#GUU9R9GJP": {
+          "given": 0,
+          "received": 0
+        },
+        "#GUV08QJP9": {
+          "given": 20,
+          "received": 0
+        },
+        "#GVUUYQ9U0": {
+          "given": 0,
+          "received": 0
+        },
+        "#GYCRLGLPR": {
+          "given": 0,
+          "received": 0
+        },
+        "#LP2VRVUYC": {
+          "given": 0,
+          "received": 75
+        },
+        "#Q2UQ9R8L0": {
+          "given": 0,
+          "received": 90
+        },
+        "#Q929VU0GV": {
+          "given": 0,
+          "received": 0
+        },
+        "#Q9UJY92C9": {
+          "given": 0,
+          "received": 0
+        },
+        "#QGRGUQP8Q": {
+          "given": 0,
+          "received": 0
+        },
+        "#QLQ90JURJ": {
+          "given": 0,
+          "received": 0
+        },
+        "#QLRP2C0RG": {
+          "given": 0,
+          "received": 0
+        },
+        "#QLYQ2J9YU": {
+          "given": 0,
+          "received": 0
+        },
+        "#QPGUUVGL2": {
+          "given": 0,
+          "received": 0
+        },
+        "#QVL808CR0": {
+          "given": 0,
+          "received": 0
+        },
+        "#R0JGYVRY2": {
+          "given": 0,
+          "received": 0
+        },
+        "#R0PUPQVJP": {
+          "given": 45,
+          "received": 0
+        },
+        "#R2L80PRV9": {
+          "given": 0,
+          "received": 0
+        },
+        "#R2LRJVLUC": {
+          "given": 0,
+          "received": 0
+        },
+        "#R89QJQ8PJ": {
+          "given": 0,
+          "received": 0
+        },
+        "#R8CR2GPUC": {
+          "given": 0,
+          "received": 0
+        },
+        "#R8PCYGJVV": {
+          "given": 0,
+          "received": 0
+        },
+        "#R8Q9GQLUL": {
+          "given": 0,
+          "received": 0
+        },
+        "#R8QUPYQUR": {
+          "given": 0,
+          "received": 31
+        },
+        "#R8RGQJVPP": {
+          "given": 0,
+          "received": 66
+        },
+        "#R8RPCQQLJ": {
+          "given": 0,
+          "received": 0
+        },
+        "#R8RR9RYJL": {
+          "given": 0,
+          "received": 0
+        },
+        "#R8UGY2LR2": {
+          "given": 0,
+          "received": 0
+        },
+        "#R9VYRQUY9": {
+          "given": 0,
+          "received": 0
+        },
+        "#RP2RUCVR8": {
+          "given": 0,
+          "received": 0
+        },
+        "#RPQYPQ220": {
+          "given": 0,
+          "received": 0
+        },
+        "#RPY2UV8G0": {
+          "given": 0,
+          "received": 0
+        },
+        "#RYLUYRY8V": {
+          "given": 0,
+          "received": 20
+        }
+      },
+      "startedAt": "2026-12-28T07:26:18.775340+00:00",
+      "lastObservedAt": "2026-12-28T19:31:45.084420+00:00"
+    },
+    "version": 1,
+    "lastRoster": {
+      "#9RP0PQYRY": {
+        "given": 97,
+        "received": 0
+      },
+      "#2U2CUC2L": {
+        "given": 0,
+        "received": 0
+      },
+      "#Q2UQ9R8L0": {
+        "given": 0,
+        "received": 90
+      },
+      "#GCU0LJ8VR": {
+        "given": 0,
+        "received": 75
+      },
+      "#R8PCYGJVV": {
+        "given": 0,
+        "received": 0
+      },
+      "#G2YPLJRR0": {
+        "given": 0,
+        "received": 0
+      },
+      "#GLG8PUGYG": {
+        "given": 258,
+        "received": 0
+      },
+      "#RPQYPQ220": {
+        "given": 0,
+        "received": 0
+      },
+      "#GRL0U8GUJ": {
+        "given": 0,
+        "received": 41
+      },
+      "#LP2VRVUYC": {
+        "given": 0,
+        "received": 75
+      },
+      "#R8UGY2LR2": {
+        "given": 0,
+        "received": 0
+      },
+      "#GQVUPGPY": {
+        "given": 0,
+        "received": 0
+      },
+      "#R2LRJVLUC": {
+        "given": 0,
+        "received": 0
+      },
+      "#QLYQ2J9YU": {
+        "given": 0,
+        "received": 0
+      },
+      "#8V9RGLQ0U": {
+        "given": 0,
+        "received": 0
+      },
+      "#GJ8JG2PU2": {
+        "given": 45,
+        "received": 67
+      },
+      "#GLRRLJ2C0": {
+        "given": 0,
+        "received": 0
+      },
+      "#R8RGQJVPP": {
+        "given": 0,
+        "received": 66
+      },
+      "#R8CR2GPUC": {
+        "given": 0,
+        "received": 0
+      },
+      "#GLQRU0JPV": {
+        "given": 0,
+        "received": 0
+      },
+      "#G8QRQR20P": {
+        "given": 0,
+        "received": 0
+      },
+      "#QGRGUQP8Q": {
+        "given": 0,
+        "received": 0
+      },
+      "#GVUUYQ9U0": {
+        "given": 0,
+        "received": 0
+      },
+      "#R8RPCQQLJ": {
+        "given": 0,
+        "received": 0
+      },
+      "#R0PUPQVJP": {
+        "given": 45,
+        "received": 0
+      },
+      "#GUV08QJP9": {
+        "given": 20,
+        "received": 0
+      },
+      "#QPGUUVGL2": {
+        "given": 0,
+        "received": 0
+      },
+      "#R8QUPYQUR": {
+        "given": 0,
+        "received": 31
+      },
+      "#R8RR9RYJL": {
+        "given": 0,
+        "received": 0
+      },
+      "#R2L80PRV9": {
+        "given": 0,
+        "received": 0
+      },
+      "#GUU9R9GJP": {
+        "given": 0,
+        "received": 0
+      },
+      "#Q929VU0GV": {
+        "given": 0,
+        "received": 0
+      },
+      "#GRQYL20Y9": {
+        "given": 0,
+        "received": 0
+      },
+      "#Q9UJY92C9": {
+        "given": 0,
+        "received": 0
+      },
+      "#R89QJQ8PJ": {
+        "given": 0,
+        "received": 0
+      },
+      "#GYCRLGLPR": {
+        "given": 0,
+        "received": 0
+      },
+      "#R9VYRQUY9": {
+        "given": 0,
+        "received": 0
+      },
+      "#RP2RUCVR8": {
+        "given": 0,
+        "received": 0
+      },
+      "#QLQ90JURJ": {
+        "given": 0,
+        "received": 0
+      },
+      "#GCY8PRV8P": {
+        "given": 0,
+        "received": 0
+      },
+      "#G0YG02U8R": {
+        "given": 0,
+        "received": 0
+      },
+      "#RYLUYRY8V": {
+        "given": 0,
+        "received": 20
+      },
+      "#QLRP2C0RG": {
+        "given": 0,
+        "received": 0
+      },
+      "#R8Q9GQLUL": {
+        "given": 0,
+        "received": 0
+      },
+      "#R0JGYVRY2": {
+        "given": 0,
+        "received": 0
+      },
+      "#GJ8LJ9Q8L": {
+        "given": 0,
+        "received": 0
+      },
+      "#QVL808CR0": {
+        "given": 0,
+        "received": 0
+      },
+      "#RPY2UV8G0": {
+        "given": 0,
+        "received": 0
+      }
+    },
+    "historySource": {
+      "method": "maximum_observed_in_each_season",
+      "snapshots": [
+        {
+          "ref": "9d749c2227825fa0c9da425ac0263fa933d8e4fd",
+          "sha": "9a68bb3faaa6369da589d9f49f247128e314585d",
+          "observedAt": "2026-12-10T19:03:10.683953+00:00"
+        },
+        {
+          "ref": "9569365759f5edb90cd0355ca1d525b715f59546",
+          "sha": "036edeecaecb5fe0da2246bc9a0e167e379787b4",
+          "observedAt": "2026-12-11T00:06:56.485168+00:00"
+        },
+        {
+          "ref": "e8bc2e16906bedfdd417903edb49a6105cdecc82",
+          "sha": "b9a6adf3cb673d6f3ebc074bd85fc9d1295056e7",
+          "observedAt": "2026-12-11T22:02:59.461836+00:00"
+        },
+        {
+          "ref": "9802b88ebef9136b7717f23921c0d18516d0f7e1",
+          "sha": "9aafb7685d23430a6e812726f3c50dc6f412275e",
+          "observedAt": "2026-12-12T23:58:40.510223+00:00"
+        },
+        {
+          "ref": "91773fa9e356a1c5ed971cfcbec5af6843b4c874",
+          "sha": "29fa71a6c5522df9a30ae57e0b704895b5782379",
+          "observedAt": "2026-12-13T23:08:00.302080+00:00"
+        },
+        {
+          "ref": "9744a1cc52e25d5cc329f4ed9f24365eb2c0bd4c",
+          "sha": "1c90f9411cc7155cde887c9e7da5abcd30c7845d",
+          "observedAt": "2026-12-14T23:25:20.367254+00:00"
+        },
+        {
+          "ref": "b329a4d4fc9daaf7e021624946374ef2f38a02ee",
+          "sha": "32c75048259b67bc61ccc5408b64cc351c5d4c61",
+          "observedAt": "2026-12-15T23:12:48.980707+00:00"
+        },
+        {
+          "ref": "57a2fb96801b22a23d8ffc7b8b328e6f4bbec1e8",
+          "sha": "22af3a21db1d5e3a1a03c78651dc8736cbf745d5",
+          "observedAt": "2026-12-16T23:28:59.508481+00:00"
+        },
+        {
+          "ref": "3b328cddb52a52e824f802a5c678fee172433684",
+          "sha": "d7b11fba94def0b223334681881e2268e185b8b1",
+          "observedAt": "2026-12-17T23:29:19.592424+00:00"
+        },
+        {
+          "ref": "a5fe22434f06871499119af6ab08086147c9860c",
+          "sha": "ccab04ea884cf9a928ae71112bc3fb82a496d749",
+          "observedAt": "2026-12-18T23:26:28.674948+00:00"
+        },
+        {
+          "ref": "565938ccf24c04e4848104ce3ef2b07fa6c70d3b",
+          "sha": "c877389c8cea7920dc0554ce7a699c09dea431ab",
+          "observedAt": "2026-12-19T23:24:30.775711+00:00"
+        },
+        {
+          "ref": "757c705a5c6988d666d5ee51b7df4f5d41719493",
+          "sha": "37ed8a22d990e36c219f7a0c4c00ba7f041ee5dc",
+          "observedAt": "2026-12-20T23:35:21.948479+00:00"
+        },
+        {
+          "ref": "c7764128d320a369015827434b1d30e8d34318a1",
+          "sha": "87b5071db43d2307dc925b2731839a2bebfbf84c",
+          "observedAt": "2026-12-21T23:30:59.644980+00:00"
+        },
+        {
+          "ref": "50c60bb9a8ebc7186b504a5d614297b979d77aeb",
+          "sha": "73bf746b889951778678cc19d20229e293d9386c",
+          "observedAt": "2026-12-22T23:32:06.331492+00:00"
+        },
+        {
+          "ref": "3e86c255b86ec20a4db34619d9bdbac8cb01c838",
+          "sha": "9c4761173de772a32cf7b2e43c2248543df32d50",
+          "observedAt": "2026-12-23T21:34:28.730791+00:00"
+        },
+        {
+          "ref": "6a50fe9a79ae361361e03fc1294293fd377818ff",
+          "sha": "f1e07d3039898821a122441c1453c93c4ae1571a",
+          "observedAt": "2026-12-23T22:24:41.798398+00:00"
+        },
+        {
+          "ref": "393ccf7efd13a0b6c2af70d6ebf80ef4931e278f",
+          "sha": "72e22dfe60f31f01a5598e847b2d4f5fae55c0ee",
+          "observedAt": "2026-12-24T00:59:08.492191+00:00"
+        },
+        {
+          "ref": "f4f0d7664f6ebb7461595737f6080125256320ce",
+          "sha": "7fd001f228919058c5dc96fe78621a90312f5474",
+          "observedAt": "2026-12-24T07:02:04.155769+00:00"
+        },
+        {
+          "ref": "83f88622689550a3e69f7874621db5f8c5aa38fa",
+          "sha": "fe343b7cab3ed8612284b286afcd538f264348ab",
+          "observedAt": "2026-12-24T12:56:04.025473+00:00"
+        },
+        {
+          "ref": "924875fb1712e60396ec7ff0b8c1326854e05868",
+          "sha": "bb3e75fa92291d71f811e67c4f3ce2696c901cfc",
+          "observedAt": "2026-12-24T19:28:32.949799+00:00"
+        },
+        {
+          "ref": "1167c6c9aad59fa4c9d4a1ebb5049b0f20a4b8e8",
+          "sha": "1072def89926fce8881e6d14c57e10c955a5d546",
+          "observedAt": "2026-12-25T00:59:32.037402+00:00"
+        },
+        {
+          "ref": "b685f0b874c0c2bcfa15b01bec5740994b734c08",
+          "sha": "bbdb827c63332a176fde0cd98d69a99c06e7ff8e",
+          "observedAt": "2026-12-25T07:04:37.744471+00:00"
+        },
+        {
+          "ref": "09d2e112a59ff4cc567e03412ddaa9ab483f6fea",
+          "sha": "ab5a33853b2f291eb20a8088e392bb589e8ebd41",
+          "observedAt": "2026-12-25T12:52:27.521947+00:00"
+        },
+        {
+          "ref": "a82ea40f1d0f8c4a22614e9ea5fcc398dcadfdbe",
+          "sha": "3c420be964400de6f9a1b8c83178173125b53fb4",
+          "observedAt": "2026-12-25T19:28:47.320845+00:00"
+        },
+        {
+          "ref": "797e7138eb7a6cb1679add7a5bd41072e531db52",
+          "sha": "dd963b33f1ad02d67982c047a283e36568c7bf53",
+          "observedAt": "2026-12-26T01:26:43.672363+00:00"
+        },
+        {
+          "ref": "8a8025b9e9b7bc6e66a30a7032371ebff3a64103",
+          "sha": "29c7257085a60e5c41b04904ae1ad1acc6096454",
+          "observedAt": "2026-12-26T06:55:10.162911+00:00"
+        },
+        {
+          "ref": "c8b5561caa655309b495f7ac205ac564d16c2647",
+          "sha": "b9492198430e3c69dd6ac7eba99487a48e24edd9",
+          "observedAt": "2026-12-26T13:29:24.919294+00:00"
+        },
+        {
+          "ref": "2d46cf67c25c87d1ea38ec6703fa46045d5a0169",
+          "sha": "4d4ba467c65e5ebb9fc3b1b2d418af3d9205deb9",
+          "observedAt": "2026-12-26T19:22:31.100104+00:00"
+        },
+        {
+          "ref": "863f7fd8791bbfc5296c79654b971cf14499906a",
+          "sha": "9dac7ff26692d43ddcbc225776120a6808b1560e",
+          "observedAt": "2026-12-27T00:59:05.288284+00:00"
+        },
+        {
+          "ref": "050c5d7b8693eaeedfee57a9d1a853c9834a14bd",
+          "sha": "842864a842ac16ab36b2f06dd8f26f769f572bb7",
+          "observedAt": "2026-12-27T06:54:51.134745+00:00"
+        },
+        {
+          "ref": "21fd1216c995f148b022e86a6c40870b10c1973a",
+          "sha": "5fd71b4443261a229785234fa7d0fd6e6012f051",
+          "observedAt": "2026-12-27T13:32:00.226603+00:00"
+        },
+        {
+          "ref": "6917f7b7ce70f615cd061d6ef998447ea27ac99b",
+          "sha": "6ce56df654210d5803124d206087e4466c8514f2",
+          "observedAt": "2026-12-27T19:23:44.613019+00:00"
+        },
+        {
+          "ref": "773c2e9a104cd16893f0e7674d6ba07172ad7278",
+          "sha": "cd33bb43d3dc378f1edbce924b07d13d17f985dd",
+          "observedAt": "2026-12-28T01:36:33.004980+00:00"
+        }
+      ],
+      "resetWindow": {
+        "postRef": "3b8fc9c8485031525e76b530e6cd94870560b435",
+        "postSha": "74d0ec7405d1f4a08824dc8007b595107af561d6",
+        "firstAfter": "2026-12-28T07:26:18.775340+00:00",
+        "lastBefore": "2026-12-28T01:36:33.004980+00:00"
+      },
+      "currentBootstrap": [
+        {
+          "proof": "public official synchronized roster",
+          "source": "https://lesdragonniere.pages.dev/api/clan-live/full",
+          "observedAt": "2026-12-28T09:23:50.355271+00:00"
+        },
+        {
+          "proof": "public official synchronized roster, same confirmed epoch, monotonic maxima",
+          "source": "https://lesdragonniere.pages.dev/api/clan-live/full",
+          "observedAt": "2026-12-28T11:31:26.593548+00:00"
+        },
+        {
+          "proof": "public official synchronized roster, same confirmed epoch, monotonic maxima",
+          "source": "https://lesdragonniere.pages.dev/api/clan-live/full",
+          "observedAt": "2026-12-28T12:08:48.990529+00:00"
+        }
+      ]
+    },
+    "firstObservedAt": "2026-12-10T19:03:10.683953+00:00"
+  },
+  "donationCoverage": {
+    "firstObservedAt": "2026-12-10T19:03:10.683953+00:00",
+    "closedPeriods": 1,
+    "boundaryPending": false,
+    "method": "documented_minimum"
+  }
 }
