@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T17:03:32.002675+00:00",
+  "updatedAt": "2026-12-28T17:56:14.147703+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -274,12 +274,12 @@
       "name": "soldier",
       "role": "coLeader",
       "expLevel": 103,
-      "trophies": 0,
+      "trophies": 12,
       "builderBaseTrophies": 1327,
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0,
+      "weeklyProgress": 12,
       "warStats": {
         "attacks": 18,
         "stars": 44,
@@ -793,7 +793,7 @@
       "role": "admin",
       "expLevel": 78,
       "trophies": 0,
-      "builderBaseTrophies": 2156,
+      "builderBaseTrophies": 2141,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
@@ -835,7 +835,7 @@
       "tag": "#R0PUPQVJP",
       "name": "karasco",
       "role": "member",
-      "expLevel": 67,
+      "expLevel": 68,
       "trophies": 0,
       "builderBaseTrophies": 2142,
       "townHallLevel": 10,
@@ -869,6 +869,47 @@
           "destruction": 730,
           "averageStars": 2.62,
           "averageDestruction": 91.25
+        }
+      }
+    },
+    {
+      "tag": "#GUV08QJP9",
+      "name": "Chooki",
+      "role": "admin",
+      "expLevel": 76,
+      "trophies": 18,
+      "builderBaseTrophies": 2178,
+      "townHallLevel": 10,
+      "donations": 20,
+      "donationsReceived": 0,
+      "weeklyProgress": 18,
+      "warStats": {
+        "attacks": 8,
+        "stars": 24,
+        "triples": 8,
+        "destruction": 800,
+        "netStars": 22,
+        "averageStars": 3.0,
+        "averageDestruction": 100.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 5,
+          "stars": 15,
+          "netStars": 13,
+          "triples": 5,
+          "destruction": 500,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 8,
+          "stars": 24,
+          "netStars": 22,
+          "triples": 8,
+          "destruction": 800,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
         }
       }
     },
@@ -976,47 +1017,6 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0
-    },
-    {
-      "tag": "#GUV08QJP9",
-      "name": "Chooki",
-      "role": "admin",
-      "expLevel": 76,
-      "trophies": 0,
-      "builderBaseTrophies": 2188,
-      "townHallLevel": 10,
-      "donations": 20,
-      "donationsReceived": 0,
-      "weeklyProgress": 0,
-      "warStats": {
-        "attacks": 8,
-        "stars": 24,
-        "triples": 8,
-        "destruction": 800,
-        "netStars": 22,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 5,
-          "stars": 15,
-          "netStars": 13,
-          "triples": 5,
-          "destruction": 500,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 8,
-          "stars": 24,
-          "netStars": 22,
-          "triples": 8,
-          "destruction": 800,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        }
-      }
     },
     {
       "tag": "#GUU9R9GJP",
@@ -1321,6 +1321,47 @@
       "donationsReceived": 0
     },
     {
+      "tag": "#RYLUYRY8V",
+      "name": "noam",
+      "role": "admin",
+      "expLevel": 42,
+      "trophies": 5,
+      "builderBaseTrophies": 857,
+      "townHallLevel": 8,
+      "donations": 0,
+      "donationsReceived": 20,
+      "weeklyProgress": 5,
+      "warStats": {
+        "attacks": 7,
+        "stars": 7,
+        "triples": 2,
+        "destruction": 405,
+        "netStars": 1,
+        "averageStars": 1.0,
+        "averageDestruction": 57.86
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 2,
+          "stars": 0,
+          "netStars": 0,
+          "triples": 0,
+          "destruction": 79,
+          "averageStars": 0.0,
+          "averageDestruction": 39.5
+        },
+        "month": {
+          "attacks": 7,
+          "stars": 7,
+          "netStars": 1,
+          "triples": 2,
+          "destruction": 405,
+          "averageStars": 1.0,
+          "averageDestruction": 57.86
+        }
+      }
+    },
+    {
       "tag": "#QLRP2C0RG",
       "name": "DragoonSeven",
       "role": "admin",
@@ -1358,47 +1399,6 @@
           "destruction": 229,
           "averageStars": 1.25,
           "averageDestruction": 57.25
-        }
-      }
-    },
-    {
-      "tag": "#RYLUYRY8V",
-      "name": "noam",
-      "role": "admin",
-      "expLevel": 42,
-      "trophies": 0,
-      "builderBaseTrophies": 857,
-      "townHallLevel": 8,
-      "donations": 0,
-      "donationsReceived": 20,
-      "weeklyProgress": 0,
-      "warStats": {
-        "attacks": 7,
-        "stars": 7,
-        "triples": 2,
-        "destruction": 405,
-        "netStars": 1,
-        "averageStars": 1.0,
-        "averageDestruction": 57.86
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 2,
-          "stars": 0,
-          "netStars": 0,
-          "triples": 0,
-          "destruction": 79,
-          "averageStars": 0.0,
-          "averageDestruction": 39.5
-        },
-        "month": {
-          "attacks": 7,
-          "stars": 7,
-          "netStars": 1,
-          "triples": 2,
-          "destruction": 405,
-          "averageStars": 1.0,
-          "averageDestruction": 57.86
         }
       }
     },
