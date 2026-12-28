@@ -1,0 +1,141 @@
+/* DOT V11 — Front de Ligue. One scoped stylesheet, no stacked revisions.
+   Same homepage and regular war panel; decorative layers stay outside content. */
+#cwl-panel[hidden],#cc-war-panel[hidden],#cwl-panel [hidden],#cwl-dialog [hidden]{display:none!important}
+#front-de-guerre #cwl-panel{
+ --fw-gold:#f0d9a8;--fw-muted:#c3d1df;--fw-ice:#d5e9f8;
+ box-sizing:border-box;position:relative;isolation:isolate;overflow:hidden;
+ width:100%;max-width:890px;min-width:0;margin-inline:auto;padding:17px clamp(18px,3vw,27px) 12px;
+ border:1px solid #aa9363;border-radius:12px;
+ background:radial-gradient(ellipse at 2% 2%,#733a315b,transparent 45%),radial-gradient(ellipse at 98% 2%,#2d658b56,transparent 45%),linear-gradient(155deg,#1c2b3e,#101e2d 54%,#142a3e);
+ box-shadow:inset 0 0 0 3px #101c29,0 8px 24px #02091155;
+ color:#f4eadb;text-align:center;
+}
+#cwl-panel::before{content:"";position:absolute;inset:5px;border:1px solid #b39c6c40;border-radius:8px;pointer-events:none;z-index:0}
+#cwl-panel::after{content:"";position:absolute;inset:8px;pointer-events:none;z-index:0;
+ background:
+ linear-gradient(90deg,#d9ab77,transparent) top left/52px 1px no-repeat,
+ linear-gradient(180deg,#d9ab77,transparent) top left/1px 28px no-repeat,
+ linear-gradient(270deg,#b2d8ec,transparent) top right/52px 1px no-repeat,
+ linear-gradient(180deg,#b2d8ec,transparent) top right/1px 28px no-repeat,
+ linear-gradient(90deg,#d9ab77,transparent) bottom left/52px 1px no-repeat,
+ linear-gradient(0deg,#d9ab77,transparent) bottom left/1px 28px no-repeat,
+ linear-gradient(270deg,#b2d8ec,transparent) bottom right/52px 1px no-repeat,
+ linear-gradient(0deg,#b2d8ec,transparent) bottom right/1px 28px no-repeat,
+ linear-gradient(137deg,transparent 42%,#cba273 43% 46%,transparent 47%) top left/13px 13px no-repeat,
+ linear-gradient(43deg,transparent 42%,#b4d7e9 43% 46%,transparent 47%) top right/13px 13px no-repeat,
+ linear-gradient(43deg,transparent 42%,#cba273 43% 46%,transparent 47%) bottom left/13px 13px no-repeat,
+ linear-gradient(137deg,transparent 42%,#b4d7e9 43% 46%,transparent 47%) bottom right/13px 13px no-repeat;
+}
+#cwl-panel > :not(.cwl-edge){position:relative;z-index:1}
+#cwl-panel .cwl-edge{position:absolute;z-index:0;top:17px;bottom:17px;width:11px;overflow:visible;pointer-events:none;background:none;contain:layout}
+#cwl-panel .cwl-edge-fire{left:6px}
+#cwl-panel .cwl-edge-ice{right:6px}
+#cwl-panel .cwl-edge i{position:absolute;display:block;width:2px;height:2px;border-radius:50%;left:3px;top:var(--y);opacity:.65}
+#cwl-panel .cwl-edge i:nth-child(1){--y:12%;--speed:4.7s;--phase:-1.3s}
+#cwl-panel .cwl-edge i:nth-child(2){--y:29%;--speed:6.2s;--phase:-3.7s;left:7px;width:3px;height:3px}
+#cwl-panel .cwl-edge i:nth-child(3){--y:49%;--speed:5.5s;--phase:-2.1s}
+#cwl-panel .cwl-edge i:nth-child(4){--y:68%;--speed:6.8s;--phase:-5.2s;left:7px;width:3px;height:3px}
+#cwl-panel .cwl-edge i:nth-child(5){--y:86%;--speed:4.4s;--phase:-2.9s}
+#cwl-panel .cwl-edge-fire i{--cwl-from:14px;--cwl-to:-14px;--cwl-angle:0deg;background:#ffca91;box-shadow:0 0 5px 1px #e6803e85;animation:cwl-element-drift var(--speed) var(--phase) linear infinite}
+#cwl-panel .cwl-edge-ice i{--cwl-from:-14px;--cwl-to:14px;--cwl-angle:45deg;background:#def6ff;box-shadow:0 0 5px 1px #8cd0ff85;border-radius:1px;animation:cwl-element-drift var(--speed) var(--phase) linear infinite}
+#cwl-panel .cwl-edge-ice i:nth-child(odd){--phase:-.8s}
+#cwl-panel .cwl-edge-ice i:nth-child(even){--phase:-2.6s}
+@keyframes cwl-element-drift{0%{opacity:0;transform:translate3d(0,var(--cwl-from),0) rotate(var(--cwl-angle)) scale(.72)}18%{opacity:.82}60%{opacity:.9}85%{opacity:.45}100%{opacity:0;transform:translate3d(0,var(--cwl-to),0) rotate(var(--cwl-angle)) scale(1.05)}}
+#cwl-panel .cwl-head{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 10px;margin:0;padding:0 0 10px;background:transparent;border:0;box-shadow:none}
+#cwl-panel .cwl-head::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#bd9a65a0 33%,#dec18f 50%,#bd9a65a0 67%,transparent)}
+#cwl-panel .cwl-head h2{grid-column:2;grid-row:1;justify-self:center;min-width:0;margin:0;color:#f0d9a8;font:700 clamp(18px,2.4vw,25px)/1.2 Georgia,serif;letter-spacing:.025em;text-shadow:0 2px 6px #07111a80}
+#cwl-panel .cwl-status{grid-column:3;grid-row:1;justify-self:end;min-width:0;max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:5px 9px;border:1px solid #8e9ba357;border-radius:5px;background:#0b1624;color:#c7d9e8;font:700 .75rem/1.35 Inter,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+#cwl-panel .cwl-status::before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#a2b8ca}
+#cwl-panel .cwl-status[data-state="inWar"]{color:#ffd4d3;background:#321a22;border-color:#b75f60}
+#cwl-panel .cwl-status[data-state="inWar"]::before{width:9px;height:9px;flex:0 0 9px;background:#ff565c;box-shadow:0 0 8px #fb535d;animation:cc-live-pulse 1.6s ease-in-out infinite}
+#cwl-panel .cwl-status[data-state="preparation"]{color:#c3e4f6;border-color:#728fa5}
+#cwl-panel .cwl-status[data-state="unknown"]{color:#e9cf9d;border-color:#a99161}
+#cwl-panel .cwl-meta{display:flex;align-items:center;justify-content:center;gap:11px;flex-wrap:wrap;margin:9px 0 4px;min-height:32px}
+#cwl-panel .cwl-division{display:inline-flex;gap:7px;align-items:center;justify-content:center;min-width:0;color:#e5c48d;font:700 .85rem/1.3 Inter,Arial,sans-serif}
+#cwl-panel .cwl-division img{width:32px;height:32px;flex:0 0 32px;object-fit:contain;filter:drop-shadow(0 2px 4px #0005)}
+#cwl-panel .cwl-day{margin:0;padding-left:11px;border-left:1px solid #ad956570;color:#e3c9a1;font:600 .88rem/1.4 Georgia,serif;letter-spacing:.015em}
+#cwl-panel .cwl-match{display:grid;grid-template-columns:minmax(0,1fr) clamp(24px,5vw,39px) minmax(0,1fr);align-items:stretch;gap:clamp(5px,1vw,12px);padding:7px 0 10px;margin:0}
+#cwl-panel .cwl-side{box-sizing:border-box;display:grid;grid-template-rows:minmax(2.6em,auto) auto auto;align-items:center;justify-items:center;gap:6px;min-width:0;text-align:center;padding:clamp(10px,2vw,17px) 8px;border:1px solid #ad826b75;border-radius:7px;background:linear-gradient(150deg,#352b33 0%,#1d2b3a 75%);box-shadow:inset 0 1px 0 #e7ae7930,0 3px 8px #0002}
+#cwl-panel .cwl-side:last-child{border-color:#759db483;background:linear-gradient(150deg,#233d50 0%,#1d2b3a 75%);box-shadow:inset 0 1px 0 #a6d9fc30,0 3px 8px #0002}
+#cwl-panel .cwl-side h3{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;margin:0;min-width:0;max-width:100%;font:700 clamp(.82rem,2.1vw,1.08rem)/1.25 Inter,Arial,sans-serif;color:#f0d9a8;overflow-wrap:anywhere;text-align:center}
+#cwl-panel .cwl-side:last-child h3{color:#d5e9f8}
+#cwl-panel .cwl-rank{color:#dfc599;font:600 .80rem/1.12 Georgia,serif;letter-spacing:.02em}
+#cwl-panel .cwl-side:last-child .cwl-rank{color:#b6d5e7}
+#cwl-panel .cwl-score{min-width:0;color:#ffe1a6;font:700 clamp(1.48rem,4.7vw,2.7rem)/1.1 Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em;text-shadow:0 2px 10px #fbab6130;white-space:nowrap;margin:0}
+#cwl-panel .cwl-side:last-child .cwl-score{color:#d5e9fc;text-shadow:0 2px 10px #8bd1fb30}
+#cwl-panel .cwl-numbers{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#c3d1df;font:500 clamp(.70rem,1.6vw,.85rem)/1.3 Inter,Arial,sans-serif;text-align:center;min-height:0}
+#cwl-panel .cwl-vs{align-self:center;justify-self:center;display:grid;place-items:center;width:100%;max-width:34px;aspect-ratio:1;border:1px solid #b09a6b80;border-radius:50%;background:#111c29;box-shadow:0 0 0 3px #b09a6b15;color:#e5cc98;font:700 clamp(.62rem,2vw,.86rem)/1 Georgia,serif}
+#cwl-panel .cwl-clock{margin:1px 0 4px;color:#e5cda0;font-size:.81rem;text-align:center;font-variant-numeric:tabular-nums;line-height:1.4}
+#cwl-panel .cwl-footer{display:flex;justify-content:center;align-items:center;margin-top:3px;padding:2px 0 0}
+#cwl-panel .cwl-action{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#e8cfa0;font:650 .83rem/1.3 Inter,Arial,sans-serif;background:#14283a;border:1px solid #b49b6560;border-radius:6px;padding:0 16px;cursor:pointer}
+#cwl-panel .cwl-action:hover{color:#fff1d2;border-color:#c8ab76;background:#1a3347}
+#cwl-panel .cwl-action:focus-visible{outline:2px solid #e6ca94;outline-offset:3px}
+#cwl-panel .cwl-source{color:#adbed0;font:500 .69rem/1.4 Inter,Arial,sans-serif;margin:7px 0 0}
+@media(max-width:650px){#front-de-guerre #cwl-panel{padding:14px 13px 9px}#cwl-panel .cwl-head{gap:6px;padding-bottom:8px}#cwl-panel .cwl-status{padding:4px 7px;font-size:.67rem}#cwl-panel .cwl-match{gap:5px;padding:7px 0 6px}#cwl-panel .cwl-side{padding:9px 4px;gap:4px}#cwl-panel .cwl-edge{width:7px}#cwl-panel .cwl-edge-fire{left:3px}#cwl-panel .cwl-edge-ice{right:3px}#cwl-panel .cwl-edge i:nth-child(even){left:4px}#cwl-panel .cwl-action{font-size:.77rem;padding-inline:12px}}
+@media(max-width:440px){#cwl-panel .cwl-head{grid-template-columns:minmax(0,1fr);gap:6px}#cwl-panel .cwl-head h2{grid-column:1;grid-row:1}#cwl-panel .cwl-head .cwl-status{grid-column:1;grid-row:2;justify-self:center}#cwl-panel .cwl-meta{gap:7px}#cwl-panel .cwl-day{padding-left:7px;font-size:.78rem}#cwl-panel .cwl-division{font-size:.8rem}#cwl-panel .cwl-division img{width:26px;height:26px;flex-basis:26px}}
+@media(prefers-reduced-motion:reduce){#cwl-panel .cwl-edge-fire i,#cwl-panel .cwl-edge-ice i{animation:none;transform:rotate(var(--cwl-angle));opacity:.58}#cwl-panel .cwl-status[data-state="inWar"]::before{animation:none}}
+/* Registre du tournoi : un tableau continu, aligné, sans cartes empilées. */
+#cwl-dialog{box-sizing:border-box;width:min(820px,calc(100vw - 24px));max-height:calc(100dvh - 28px);overflow:auto;background:radial-gradient(ellipse at 0 0,#65412930,transparent 34%),radial-gradient(ellipse at 100% 0,#295f8830,transparent 34%),linear-gradient(155deg,#1e3043,#101f30 58%,#142a3e);color:#eaf1f8;border:1px solid #aa9363;border-radius:12px;padding:clamp(14px,2.4vw,25px);box-shadow:inset 0 0 0 4px #0e1929,inset 0 0 0 5px #ad956534,0 20px 70px #0009}
+#cwl-dialog::backdrop{background:#07121bba}
+#cwl-dialog .cwl-modal-head{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:start;gap:8px;margin:0 0 8px;padding-bottom:12px;border-bottom:1px solid #ad95654d;background:transparent;box-shadow:none}
+#cwl-dialog .cwl-modal-head>div{grid-column:2;grid-row:1;text-align:center}
+#cwl-dialog h2{font:700 clamp(19px,2.5vw,26px)/1.2 Georgia,serif;color:#f0d9a8;margin:0;letter-spacing:.025em}
+#cwl-dialog .cwl-table-division{display:flex;align-items:center;justify-content:center;gap:7px;color:#e5c48d;font:650 .83rem/1.3 Inter,Arial,sans-serif;margin-top:6px}
+#cwl-dialog .cwl-table-division img{width:28px;height:28px;object-fit:contain}
+#cwl-dialog .cwl-close{grid-row:1;grid-column:3;cursor:pointer;background:#14283b;border:1px solid #405f79;color:#e4f0ff;min-height:44px;min-width:44px;border-radius:7px;font-size:1.25rem}
+#cwl-dialog .cwl-close:hover{border-color:#ad9565;color:#f4dfb2}
+#cwl-dialog .cwl-close:focus-visible{outline:2px solid #e4cc9d;outline-offset:2px}
+#cwl-dialog p{color:#b8cad9;font:500 .77rem/1.45 Inter,Arial,sans-serif;margin:6px 0;text-align:center}
+#cwl-dialog #cwl-zone-rule{color:#c7ccce;font-size:.75rem;margin:6px 0 12px}
+#cwl-dialog .cwl-table{width:100%;min-width:0;table-layout:fixed;border-collapse:separate;border-spacing:0;border:1px solid #ac966448;border-radius:7px;background:transparent;color:#dae6ef;margin:0;overflow:hidden}
+#cwl-dialog .cwl-table th,#cwl-dialog .cwl-table td{padding:10px 8px;border:0;border-bottom:1px solid #90a6b725;text-align:right;font-size:.84rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;vertical-align:middle;background:transparent}
+#cwl-dialog .cwl-table th{color:#dfc89f;font-size:.73rem;text-transform:none;font-weight:650;letter-spacing:.01em;border-bottom:1px solid #b69a6555}
+#cwl-dialog .cwl-table th abbr{text-decoration:none}
+#cwl-dialog .cwl-table th:first-child,#cwl-dialog .cwl-table td:first-child{text-align:center;width:10%}
+#cwl-dialog .cwl-table th:nth-child(2),#cwl-dialog .cwl-table td:nth-child(2){text-align:left;width:39%}
+#cwl-dialog .cwl-table th:nth-child(3){width:19%}
+#cwl-dialog .cwl-table th:nth-child(4){width:13%}
+#cwl-dialog .cwl-table td:first-child{font:700 1rem/1.2 Georgia,serif;color:#d9e6ef}
+#cwl-dialog .cwl-table tr:nth-child(-n+3) td:first-child{color:#e8c98f}
+#cwl-dialog .cwl-table tr:last-child td{border-bottom:0}
+#cwl-dialog .cwl-table tr[data-own="true"] td{background:#ae925b13;border-block:1px solid #d0ad706a;color:#f1dfb8}
+#cwl-dialog .cwl-table tr[data-own="true"] td:first-child{box-shadow:inset 2px 0 #d9b879}
+#cwl-dialog .cwl-table tr[data-own="true"] td:last-child{box-shadow:inset -2px 0 #d9b879}
+#cwl-dialog .cwl-table .cwl-total{font-weight:750;color:#f0d9a8}
+#cwl-dialog .cwl-table .cwl-clan{font-weight:650;color:#dbe8f3}
+#cwl-dialog .cwl-table tr[data-own="true"] .cwl-clan{color:#ffe1a6}
+#cwl-dialog .cwl-table small{display:block;color:#a6c0d3;font-size:.7rem;font-weight:450;line-height:1.3;margin-top:3px}
+#cwl-dialog .cwl-table .cwl-zone{font-size:.68rem;font-weight:550;color:#b9c9d6}
+#cwl-dialog .cwl-table .cwl-zone[data-zone="up"]{color:#a7dfbd}
+#cwl-dialog .cwl-table .cwl-zone[data-zone="down"]{color:#f0a89f}
+#cwl-dialog .cwl-table .cwl-zone[data-zone="tie"]{color:#f0d39a}
+#cwl-dialog .cwl-table .cwl-mobile-bonus{display:none}
+#cwl-dialog #cwl-table-note{margin-top:11px;color:#aabed0;font-size:.72rem}
+@media(max-width:540px){#cwl-dialog{width:calc(100vw - 16px);padding:13px 10px}#cwl-dialog .cwl-modal-head{grid-template-columns:36px minmax(0,1fr) 36px}#cwl-dialog .cwl-close{min-width:36px}#cwl-dialog h2{font-size:clamp(16px,4.6vw,22px)}#cwl-dialog .cwl-table th,#cwl-dialog .cwl-table td{padding:8px 4px;font-size:.75rem}#cwl-dialog .cwl-table th{font-size:.67rem}#cwl-dialog .cwl-table th:first-child,#cwl-dialog .cwl-table td:first-child{width:14%;white-space:nowrap}#cwl-dialog .cwl-table th:nth-child(2),#cwl-dialog .cwl-table td:nth-child(2){width:38%}#cwl-dialog .cwl-table th:nth-child(3){width:25%}#cwl-dialog .cwl-table .cwl-bonus-col,#cwl-dialog .cwl-table .cwl-desktop-raw{display:none}#cwl-dialog .cwl-table .cwl-mobile-bonus{display:block;font-size:.65rem}#cwl-dialog .cwl-table .cwl-zone{font-size:.65rem}#cwl-dialog .cwl-table th:last-child{width:23%}}
+
+/* Fourth stat, identical to the existing home cards. Only the grid changes:
+   one row of four on wide screens, a balanced 2 × 2 on phones.
+   Background, border, padding, colors and labels inherit refonte-feu-givre.css.
+   Do not restyle the three originals or the Dragonnier du mois. */
+.clan-war-league[hidden],.clan-war-league img[hidden]{display:none!important}
+.clan-war-league{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#edce9c;font:650 .78rem/1.3 Inter,Arial,sans-serif}
+.clan-war-league img{width:24px;height:24px;object-fit:contain;flex:none}
+body:not(.chat-page) #accueil.hero .home-clan-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+body:not(.chat-page) #accueil.hero .home-clan-stats>.stat{min-width:0}
+body:not(.chat-page) #accueil.hero #home-war-league .home-war-league-value{
+ display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;
+ font-size:clamp(16px,2.1vw,22px);line-height:1.15;white-space:normal;
+}
+#home-war-league-name{min-width:0;overflow-wrap:normal}
+#home-war-league img[hidden]{display:none!important}
+#home-war-league img{width:30px;height:30px;object-fit:contain;flex:0 0 30px}
+@media(min-width:651px) and (max-width:780px){
+ body:not(.chat-page) #accueil.hero #home-war-league .home-war-league-value{gap:4px;font-size:16px}
+ #home-war-league img{width:25px;height:25px;flex-basis:25px}
+}
+@media(max-width:650px){
+ body:not(.chat-page) #accueil.hero .home-clan-stats{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;max-width:480px}
+ body:not(.chat-page) #accueil.hero #home-war-league .home-war-league-value{min-height:26px;font-size:clamp(16px,5vw,22px);gap:5px}
+ #home-war-league img{width:25px;height:25px;flex-basis:25px}
+}
+#stats-war-league{padding:5px 9px;border:1px solid #a48a615e;border-radius:8px;text-align:center;max-width:50%}

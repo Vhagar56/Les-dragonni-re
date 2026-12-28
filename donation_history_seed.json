@@ -1,0 +1,836 @@
+{
+  "version": 1,
+  "clanTag": "#2U02QL99C",
+  "firstObservedAt": "2026-12-10T19:03:10.683953+00:00",
+  "historySource": {
+    "method": "maximum_observed_in_each_season",
+    "snapshots": [
+      {
+        "ref": "9d749c2227825fa0c9da425ac0263fa933d8e4fd",
+        "sha": "9a68bb3faaa6369da589d9f49f247128e314585d",
+        "observedAt": "2026-12-10T19:03:10.683953+00:00"
+      },
+      {
+        "ref": "9569365759f5edb90cd0355ca1d525b715f59546",
+        "sha": "036edeecaecb5fe0da2246bc9a0e167e379787b4",
+        "observedAt": "2026-12-11T00:06:56.485168+00:00"
+      },
+      {
+        "ref": "e8bc2e16906bedfdd417903edb49a6105cdecc82",
+        "sha": "b9a6adf3cb673d6f3ebc074bd85fc9d1295056e7",
+        "observedAt": "2026-12-11T22:02:59.461836+00:00"
+      },
+      {
+        "ref": "9802b88ebef9136b7717f23921c0d18516d0f7e1",
+        "sha": "9aafb7685d23430a6e812726f3c50dc6f412275e",
+        "observedAt": "2026-12-12T23:58:40.510223+00:00"
+      },
+      {
+        "ref": "91773fa9e356a1c5ed971cfcbec5af6843b4c874",
+        "sha": "29fa71a6c5522df9a30ae57e0b704895b5782379",
+        "observedAt": "2026-12-13T23:08:00.302080+00:00"
+      },
+      {
+        "ref": "9744a1cc52e25d5cc329f4ed9f24365eb2c0bd4c",
+        "sha": "1c90f9411cc7155cde887c9e7da5abcd30c7845d",
+        "observedAt": "2026-12-14T23:25:20.367254+00:00"
+      },
+      {
+        "ref": "b329a4d4fc9daaf7e021624946374ef2f38a02ee",
+        "sha": "32c75048259b67bc61ccc5408b64cc351c5d4c61",
+        "observedAt": "2026-12-15T23:12:48.980707+00:00"
+      },
+      {
+        "ref": "57a2fb96801b22a23d8ffc7b8b328e6f4bbec1e8",
+        "sha": "22af3a21db1d5e3a1a03c78651dc8736cbf745d5",
+        "observedAt": "2026-12-16T23:28:59.508481+00:00"
+      },
+      {
+        "ref": "3b328cddb52a52e824f802a5c678fee172433684",
+        "sha": "d7b11fba94def0b223334681881e2268e185b8b1",
+        "observedAt": "2026-12-17T23:29:19.592424+00:00"
+      },
+      {
+        "ref": "a5fe22434f06871499119af6ab08086147c9860c",
+        "sha": "ccab04ea884cf9a928ae71112bc3fb82a496d749",
+        "observedAt": "2026-12-18T23:26:28.674948+00:00"
+      },
+      {
+        "ref": "565938ccf24c04e4848104ce3ef2b07fa6c70d3b",
+        "sha": "c877389c8cea7920dc0554ce7a699c09dea431ab",
+        "observedAt": "2026-12-19T23:24:30.775711+00:00"
+      },
+      {
+        "ref": "757c705a5c6988d666d5ee51b7df4f5d41719493",
+        "sha": "37ed8a22d990e36c219f7a0c4c00ba7f041ee5dc",
+        "observedAt": "2026-12-20T23:35:21.948479+00:00"
+      },
+      {
+        "ref": "c7764128d320a369015827434b1d30e8d34318a1",
+        "sha": "87b5071db43d2307dc925b2731839a2bebfbf84c",
+        "observedAt": "2026-12-21T23:30:59.644980+00:00"
+      },
+      {
+        "ref": "50c60bb9a8ebc7186b504a5d614297b979d77aeb",
+        "sha": "73bf746b889951778678cc19d20229e293d9386c",
+        "observedAt": "2026-12-22T23:32:06.331492+00:00"
+      },
+      {
+        "ref": "3e86c255b86ec20a4db34619d9bdbac8cb01c838",
+        "sha": "9c4761173de772a32cf7b2e43c2248543df32d50",
+        "observedAt": "2026-12-23T21:34:28.730791+00:00"
+      },
+      {
+        "ref": "6a50fe9a79ae361361e03fc1294293fd377818ff",
+        "sha": "f1e07d3039898821a122441c1453c93c4ae1571a",
+        "observedAt": "2026-12-23T22:24:41.798398+00:00"
+      },
+      {
+        "ref": "393ccf7efd13a0b6c2af70d6ebf80ef4931e278f",
+        "sha": "72e22dfe60f31f01a5598e847b2d4f5fae55c0ee",
+        "observedAt": "2026-12-24T00:59:08.492191+00:00"
+      },
+      {
+        "ref": "f4f0d7664f6ebb7461595737f6080125256320ce",
+        "sha": "7fd001f228919058c5dc96fe78621a90312f5474",
+        "observedAt": "2026-12-24T07:02:04.155769+00:00"
+      },
+      {
+        "ref": "83f88622689550a3e69f7874621db5f8c5aa38fa",
+        "sha": "fe343b7cab3ed8612284b286afcd538f264348ab",
+        "observedAt": "2026-12-24T12:56:04.025473+00:00"
+      },
+      {
+        "ref": "924875fb1712e60396ec7ff0b8c1326854e05868",
+        "sha": "bb3e75fa92291d71f811e67c4f3ce2696c901cfc",
+        "observedAt": "2026-12-24T19:28:32.949799+00:00"
+      },
+      {
+        "ref": "1167c6c9aad59fa4c9d4a1ebb5049b0f20a4b8e8",
+        "sha": "1072def89926fce8881e6d14c57e10c955a5d546",
+        "observedAt": "2026-12-25T00:59:32.037402+00:00"
+      },
+      {
+        "ref": "b685f0b874c0c2bcfa15b01bec5740994b734c08",
+        "sha": "bbdb827c63332a176fde0cd98d69a99c06e7ff8e",
+        "observedAt": "2026-12-25T07:04:37.744471+00:00"
+      },
+      {
+        "ref": "09d2e112a59ff4cc567e03412ddaa9ab483f6fea",
+        "sha": "ab5a33853b2f291eb20a8088e392bb589e8ebd41",
+        "observedAt": "2026-12-25T12:52:27.521947+00:00"
+      },
+      {
+        "ref": "a82ea40f1d0f8c4a22614e9ea5fcc398dcadfdbe",
+        "sha": "3c420be964400de6f9a1b8c83178173125b53fb4",
+        "observedAt": "2026-12-25T19:28:47.320845+00:00"
+      },
+      {
+        "ref": "797e7138eb7a6cb1679add7a5bd41072e531db52",
+        "sha": "dd963b33f1ad02d67982c047a283e36568c7bf53",
+        "observedAt": "2026-12-26T01:26:43.672363+00:00"
+      },
+      {
+        "ref": "8a8025b9e9b7bc6e66a30a7032371ebff3a64103",
+        "sha": "29c7257085a60e5c41b04904ae1ad1acc6096454",
+        "observedAt": "2026-12-26T06:55:10.162911+00:00"
+      },
+      {
+        "ref": "c8b5561caa655309b495f7ac205ac564d16c2647",
+        "sha": "b9492198430e3c69dd6ac7eba99487a48e24edd9",
+        "observedAt": "2026-12-26T13:29:24.919294+00:00"
+      },
+      {
+        "ref": "2d46cf67c25c87d1ea38ec6703fa46045d5a0169",
+        "sha": "4d4ba467c65e5ebb9fc3b1b2d418af3d9205deb9",
+        "observedAt": "2026-12-26T19:22:31.100104+00:00"
+      },
+      {
+        "ref": "863f7fd8791bbfc5296c79654b971cf14499906a",
+        "sha": "9dac7ff26692d43ddcbc225776120a6808b1560e",
+        "observedAt": "2026-12-27T00:59:05.288284+00:00"
+      },
+      {
+        "ref": "050c5d7b8693eaeedfee57a9d1a853c9834a14bd",
+        "sha": "842864a842ac16ab36b2f06dd8f26f769f572bb7",
+        "observedAt": "2026-12-27T06:54:51.134745+00:00"
+      },
+      {
+        "ref": "21fd1216c995f148b022e86a6c40870b10c1973a",
+        "sha": "5fd71b4443261a229785234fa7d0fd6e6012f051",
+        "observedAt": "2026-12-27T13:32:00.226603+00:00"
+      },
+      {
+        "ref": "6917f7b7ce70f615cd061d6ef998447ea27ac99b",
+        "sha": "6ce56df654210d5803124d206087e4466c8514f2",
+        "observedAt": "2026-12-27T19:23:44.613019+00:00"
+      },
+      {
+        "ref": "773c2e9a104cd16893f0e7674d6ba07172ad7278",
+        "sha": "cd33bb43d3dc378f1edbce924b07d13d17f985dd",
+        "observedAt": "2026-12-28T01:36:33.004980+00:00"
+      }
+    ],
+    "resetWindow": {
+      "lastBefore": "2026-12-28T01:36:33.004980+00:00",
+      "firstAfter": "2026-12-28T07:26:18.775340+00:00",
+      "postRef": "3b8fc9c8485031525e76b530e6cd94870560b435",
+      "postSha": "74d0ec7405d1f4a08824dc8007b595107af561d6"
+    },
+    "currentBootstrap": [
+      {
+        "observedAt": "2026-12-28T09:23:50.355271+00:00",
+        "source": "https://lesdragonniere.pages.dev/api/clan-live/full",
+        "proof": "public official synchronized roster"
+      },
+      {
+        "observedAt": "2026-12-28T11:31:26.593548+00:00",
+        "source": "https://lesdragonniere.pages.dev/api/clan-live/full",
+        "proof": "public official synchronized roster, same confirmed epoch, monotonic maxima"
+      },
+      {
+        "observedAt": "2026-12-28T12:08:48.990529+00:00",
+        "source": "https://lesdragonniere.pages.dev/api/clan-live/full",
+        "proof": "public official synchronized roster, same confirmed epoch, monotonic maxima"
+      }
+    ]
+  },
+  "closed": {
+    "before-2026-12-28": {
+      "startedAt": "2026-12-10T19:03:10.683953+00:00",
+      "lastObservedAt": "2026-12-28T01:36:33.004980+00:00",
+      "closedAt": "2026-12-28T07:26:18.775340+00:00",
+      "players": {
+        "#2U2CUC2L": {
+          "given": 1186,
+          "received": 758
+        },
+        "#Q2UQ9R8L0": {
+          "given": 674,
+          "received": 1735
+        },
+        "#9RP0PQYRY": {
+          "given": 496,
+          "received": 414
+        },
+        "#GCU0LJ8VR": {
+          "given": 280,
+          "received": 115
+        },
+        "#R8PCYGJVV": {
+          "given": 0,
+          "received": 42
+        },
+        "#GLG8PUGYG": {
+          "given": 5003,
+          "received": 775
+        },
+        "#RPQYPQ220": {
+          "given": 1559,
+          "received": 2067
+        },
+        "#LP2VRVUYC": {
+          "given": 197,
+          "received": 150
+        },
+        "#GRL0U8GUJ": {
+          "given": 1563,
+          "received": 1260
+        },
+        "#R8UGY2LR2": {
+          "given": 539,
+          "received": 1514
+        },
+        "#R2LRJVLUC": {
+          "given": 1260,
+          "received": 1410
+        },
+        "#GQVUPGPY": {
+          "given": 0,
+          "received": 154
+        },
+        "#GQLCCYU80": {
+          "given": 0,
+          "received": 0
+        },
+        "#GCUG9V2RY": {
+          "given": 773,
+          "received": 1098
+        },
+        "#QLYQ2J9YU": {
+          "given": 147,
+          "received": 271
+        },
+        "#GJ8JG2PU2": {
+          "given": 98,
+          "received": 638
+        },
+        "#GVUUYQ9U0": {
+          "given": 0,
+          "received": 0
+        },
+        "#R8CR2GPUC": {
+          "given": 0,
+          "received": 0
+        },
+        "#GLQRU0JPV": {
+          "given": 64,
+          "received": 431
+        },
+        "#R8RGQJVPP": {
+          "given": 141,
+          "received": 1728
+        },
+        "#QGRGUQP8Q": {
+          "given": 78,
+          "received": 151
+        },
+        "#R8RPCQQLJ": {
+          "given": 161,
+          "received": 330
+        },
+        "#QPGUUVGL2": {
+          "given": 0,
+          "received": 0
+        },
+        "#GUU9R9GJP": {
+          "given": 0,
+          "received": 35
+        },
+        "#R9PRJ8PC0": {
+          "given": 0,
+          "received": 0
+        },
+        "#R2L80PRV9": {
+          "given": 78,
+          "received": 0
+        },
+        "#Q929VU0GV": {
+          "given": 0,
+          "received": 0
+        },
+        "#R0PUPQVJP": {
+          "given": 614,
+          "received": 353
+        },
+        "#8RQV08L9": {
+          "given": 21,
+          "received": 0
+        },
+        "#R8QUPYQUR": {
+          "given": 26,
+          "received": 269
+        },
+        "#LRCUR9QRL": {
+          "given": 70,
+          "received": 12
+        },
+        "#QLQ90JURJ": {
+          "given": 0,
+          "received": 0
+        },
+        "#R8Q9GQLUL": {
+          "given": 0,
+          "received": 20
+        },
+        "#YUCCV0009": {
+          "given": 0,
+          "received": 0
+        },
+        "#R299YL9GG": {
+          "given": 0,
+          "received": 0
+        },
+        "#R9G889PU2": {
+          "given": 0,
+          "received": 0
+        },
+        "#QLRP2C0RG": {
+          "given": 0,
+          "received": 0
+        },
+        "#RYLUYRY8V": {
+          "given": 0,
+          "received": 20
+        },
+        "#RP2RUCVR8": {
+          "given": 0,
+          "received": 288
+        },
+        "#R89QJQ8PJ": {
+          "given": 42,
+          "received": 0
+        },
+        "#R9VYRQUY9": {
+          "given": 0,
+          "received": 0
+        },
+        "#R0JGYVRY2": {
+          "given": 0,
+          "received": 0
+        },
+        "#GJ8LJ9Q8L": {
+          "given": 0,
+          "received": 0
+        },
+        "#QVL808CR0": {
+          "given": 0,
+          "received": 0
+        },
+        "#YVP2GG0CG": {
+          "given": 0,
+          "received": 0
+        },
+        "#PGGPR0298": {
+          "given": 330,
+          "received": 0
+        },
+        "#G2YPLJRR0": {
+          "given": 0,
+          "received": 0
+        },
+        "#G8QRQR20P": {
+          "given": 45,
+          "received": 0
+        },
+        "#GUV08QJP9": {
+          "given": 104,
+          "received": 31
+        },
+        "#GLRRLJ2C0": {
+          "given": 97,
+          "received": 132
+        },
+        "#GCY8PRV8P": {
+          "given": 0,
+          "received": 0
+        },
+        "#G899PYR8C": {
+          "given": 0,
+          "received": 0
+        },
+        "#R8RR9RYJL": {
+          "given": 0,
+          "received": 0
+        },
+        "#GRQYL20Y9": {
+          "given": 0,
+          "received": 0
+        },
+        "#G0YG02U8R": {
+          "given": 0,
+          "received": 31
+        },
+        "#Q9UJY92C9": {
+          "given": 0,
+          "received": 0
+        },
+        "#GYCRLGLPR": {
+          "given": 0,
+          "received": 0
+        },
+        "#RPY2UV8G0": {
+          "given": 0,
+          "received": 0
+        },
+        "#8V9RGLQ0U": {
+          "given": 0,
+          "received": 0
+        }
+      }
+    }
+  },
+  "current": {
+    "id": "2026-12-28",
+    "startedAt": "2026-12-28T07:26:18.775340+00:00",
+    "lastObservedAt": "2026-12-28T16:51:47.565236+00:00",
+    "players": {
+      "#9RP0PQYRY": {
+        "given": 97,
+        "received": 0
+      },
+      "#2U2CUC2L": {
+        "given": 0,
+        "received": 0
+      },
+      "#Q2UQ9R8L0": {
+        "given": 0,
+        "received": 90
+      },
+      "#GCU0LJ8VR": {
+        "given": 0,
+        "received": 75
+      },
+      "#R8PCYGJVV": {
+        "given": 0,
+        "received": 0
+      },
+      "#G2YPLJRR0": {
+        "given": 0,
+        "received": 0
+      },
+      "#GLG8PUGYG": {
+        "given": 258,
+        "received": 0
+      },
+      "#RPQYPQ220": {
+        "given": 0,
+        "received": 0
+      },
+      "#GRL0U8GUJ": {
+        "given": 0,
+        "received": 41
+      },
+      "#LP2VRVUYC": {
+        "given": 0,
+        "received": 75
+      },
+      "#R8UGY2LR2": {
+        "given": 0,
+        "received": 0
+      },
+      "#GQVUPGPY": {
+        "given": 0,
+        "received": 0
+      },
+      "#R2LRJVLUC": {
+        "given": 0,
+        "received": 0
+      },
+      "#QLYQ2J9YU": {
+        "given": 0,
+        "received": 0
+      },
+      "#8V9RGLQ0U": {
+        "given": 0,
+        "received": 0
+      },
+      "#GJ8JG2PU2": {
+        "given": 45,
+        "received": 67
+      },
+      "#GLRRLJ2C0": {
+        "given": 0,
+        "received": 0
+      },
+      "#R8RGQJVPP": {
+        "given": 0,
+        "received": 66
+      },
+      "#R8CR2GPUC": {
+        "given": 0,
+        "received": 0
+      },
+      "#GLQRU0JPV": {
+        "given": 0,
+        "received": 0
+      },
+      "#G8QRQR20P": {
+        "given": 0,
+        "received": 0
+      },
+      "#QGRGUQP8Q": {
+        "given": 0,
+        "received": 0
+      },
+      "#GVUUYQ9U0": {
+        "given": 0,
+        "received": 0
+      },
+      "#R8RPCQQLJ": {
+        "given": 0,
+        "received": 0
+      },
+      "#R0PUPQVJP": {
+        "given": 45,
+        "received": 0
+      },
+      "#QPGUUVGL2": {
+        "given": 0,
+        "received": 0
+      },
+      "#R8QUPYQUR": {
+        "given": 0,
+        "received": 31
+      },
+      "#R8RR9RYJL": {
+        "given": 0,
+        "received": 0
+      },
+      "#R2L80PRV9": {
+        "given": 0,
+        "received": 0
+      },
+      "#GUV08QJP9": {
+        "given": 20,
+        "received": 0
+      },
+      "#GUU9R9GJP": {
+        "given": 0,
+        "received": 0
+      },
+      "#Q929VU0GV": {
+        "given": 0,
+        "received": 0
+      },
+      "#GRQYL20Y9": {
+        "given": 0,
+        "received": 0
+      },
+      "#Q9UJY92C9": {
+        "given": 0,
+        "received": 0
+      },
+      "#R89QJQ8PJ": {
+        "given": 0,
+        "received": 0
+      },
+      "#GYCRLGLPR": {
+        "given": 0,
+        "received": 0
+      },
+      "#R9VYRQUY9": {
+        "given": 0,
+        "received": 0
+      },
+      "#RP2RUCVR8": {
+        "given": 0,
+        "received": 0
+      },
+      "#QLQ90JURJ": {
+        "given": 0,
+        "received": 0
+      },
+      "#GCY8PRV8P": {
+        "given": 0,
+        "received": 0
+      },
+      "#G0YG02U8R": {
+        "given": 0,
+        "received": 0
+      },
+      "#QLRP2C0RG": {
+        "given": 0,
+        "received": 0
+      },
+      "#RYLUYRY8V": {
+        "given": 0,
+        "received": 20
+      },
+      "#R8Q9GQLUL": {
+        "given": 0,
+        "received": 0
+      },
+      "#R0JGYVRY2": {
+        "given": 0,
+        "received": 0
+      },
+      "#GJ8LJ9Q8L": {
+        "given": 0,
+        "received": 0
+      },
+      "#QVL808CR0": {
+        "given": 0,
+        "received": 0
+      },
+      "#RPY2UV8G0": {
+        "given": 0,
+        "received": 0
+      }
+    }
+  },
+  "lastRoster": {
+    "#9RP0PQYRY": {
+      "given": 97,
+      "received": 0
+    },
+    "#2U2CUC2L": {
+      "given": 0,
+      "received": 0
+    },
+    "#Q2UQ9R8L0": {
+      "given": 0,
+      "received": 90
+    },
+    "#GCU0LJ8VR": {
+      "given": 0,
+      "received": 75
+    },
+    "#R8PCYGJVV": {
+      "given": 0,
+      "received": 0
+    },
+    "#G2YPLJRR0": {
+      "given": 0,
+      "received": 0
+    },
+    "#GLG8PUGYG": {
+      "given": 258,
+      "received": 0
+    },
+    "#RPQYPQ220": {
+      "given": 0,
+      "received": 0
+    },
+    "#GRL0U8GUJ": {
+      "given": 0,
+      "received": 41
+    },
+    "#LP2VRVUYC": {
+      "given": 0,
+      "received": 75
+    },
+    "#R8UGY2LR2": {
+      "given": 0,
+      "received": 0
+    },
+    "#GQVUPGPY": {
+      "given": 0,
+      "received": 0
+    },
+    "#R2LRJVLUC": {
+      "given": 0,
+      "received": 0
+    },
+    "#QLYQ2J9YU": {
+      "given": 0,
+      "received": 0
+    },
+    "#8V9RGLQ0U": {
+      "given": 0,
+      "received": 0
+    },
+    "#GJ8JG2PU2": {
+      "given": 45,
+      "received": 67
+    },
+    "#GLRRLJ2C0": {
+      "given": 0,
+      "received": 0
+    },
+    "#R8RGQJVPP": {
+      "given": 0,
+      "received": 66
+    },
+    "#R8CR2GPUC": {
+      "given": 0,
+      "received": 0
+    },
+    "#GLQRU0JPV": {
+      "given": 0,
+      "received": 0
+    },
+    "#G8QRQR20P": {
+      "given": 0,
+      "received": 0
+    },
+    "#QGRGUQP8Q": {
+      "given": 0,
+      "received": 0
+    },
+    "#GVUUYQ9U0": {
+      "given": 0,
+      "received": 0
+    },
+    "#R8RPCQQLJ": {
+      "given": 0,
+      "received": 0
+    },
+    "#R0PUPQVJP": {
+      "given": 45,
+      "received": 0
+    },
+    "#QPGUUVGL2": {
+      "given": 0,
+      "received": 0
+    },
+    "#R8QUPYQUR": {
+      "given": 0,
+      "received": 31
+    },
+    "#R8RR9RYJL": {
+      "given": 0,
+      "received": 0
+    },
+    "#R2L80PRV9": {
+      "given": 0,
+      "received": 0
+    },
+    "#GUV08QJP9": {
+      "given": 20,
+      "received": 0
+    },
+    "#GUU9R9GJP": {
+      "given": 0,
+      "received": 0
+    },
+    "#Q929VU0GV": {
+      "given": 0,
+      "received": 0
+    },
+    "#GRQYL20Y9": {
+      "given": 0,
+      "received": 0
+    },
+    "#Q9UJY92C9": {
+      "given": 0,
+      "received": 0
+    },
+    "#R89QJQ8PJ": {
+      "given": 0,
+      "received": 0
+    },
+    "#GYCRLGLPR": {
+      "given": 0,
+      "received": 0
+    },
+    "#R9VYRQUY9": {
+      "given": 0,
+      "received": 0
+    },
+    "#RP2RUCVR8": {
+      "given": 0,
+      "received": 0
+    },
+    "#QLQ90JURJ": {
+      "given": 0,
+      "received": 0
+    },
+    "#GCY8PRV8P": {
+      "given": 0,
+      "received": 0
+    },
+    "#G0YG02U8R": {
+      "given": 0,
+      "received": 0
+    },
+    "#QLRP2C0RG": {
+      "given": 0,
+      "received": 0
+    },
+    "#RYLUYRY8V": {
+      "given": 0,
+      "received": 20
+    },
+    "#R8Q9GQLUL": {
+      "given": 0,
+      "received": 0
+    },
+    "#R0JGYVRY2": {
+      "given": 0,
+      "received": 0
+    },
+    "#GJ8LJ9Q8L": {
+      "given": 0,
+      "received": 0
+    },
+    "#QVL808CR0": {
+      "given": 0,
+      "received": 0
+    },
+    "#RPY2UV8G0": {
+      "given": 0,
+      "received": 0
+    }
+  }
+}

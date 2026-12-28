@@ -15,6 +15,8 @@ from urllib.parse import quote
 from urllib.request import Request, urlopen
 
 import sync_clan as sync
+import cwl_group as cwl
+import donation_history as donation
 
 ROOT = Path(__file__).parent
 FILES = ("members", "wars", "progress")
@@ -140,6 +142,8 @@ def war_from_full(full):
             result["delta"][key] = copy.deepcopy(full["wars"][key])
     else:
         result["warStatus"] = "unavailable"
+    if isinstance(m.get("cwlGroup"), dict):
+        result["cwlGroup"] = copy.deepcopy(m["cwlGroup"])
     return validate_war(result)
 
 
@@ -181,6 +185,28 @@ def update_war(old, fetch=sync.api_get, stamp=None):
     except (HTTPError, URLError, TimeoutError, ValueError, AttributeError, TypeError):
         # Keep the last complete archive, not partially parsed changes.
         out["delta"] = copy.deepcopy(old["delta"])
+    # Independent from classic war success: no second job, no extra DB write.
+    own=sync.CLAN_TAG.strip().upper()
+    out["cwlGroup"] = cwl.collect(fetch, own, old.get("cwlGroup"), clock=(lambda: stamp) if fetch is not sync.api_get else cwl.now_iso, force=False)
+    # The fast row already keeps the closed group until full collection.
+    # Preserve the last closed season only if a new season arrives before a
+    # complete collection can archive the predecessor. No extra DB write.
+    closed=copy.deepcopy(old.get("cwlClosedArchive") or {})
+    closed_details=copy.deepcopy(old.get("cwlClosedDetails") or {})
+    previous_group=old.get("cwlGroup") or {}
+    if previous_group.get("season") and out["cwlGroup"].get("season") and previous_group["season"]!=out["cwlGroup"]["season"] and out["cwlGroup"].get("status")!="unavailable":
+        closed=cwl.archive_closed_seasons(closed,previous_group,out["cwlGroup"],own)
+        # Compact season archives omit individual attacks by design. Retain the
+        # outgoing group's own raw matches until the next complete collection.
+        # Otherwise a final observation made only by the quick channel is lost.
+        season=previous_group["season"]
+        if season in closed:
+            own_matches={tag:copy.deepcopy(m) for tag,m in previous_group.get("matches",{}).items()
+                         if m.get("season")==season and "ownAttacks" in m and
+                         own in (m.get("clan",{}).get("tag"),m.get("opponent",{}).get("tag"))}
+            if own_matches:closed_details[season]={"season":season,"matches":own_matches}
+    if closed:out["cwlClosedArchive"]=closed
+    if closed_details:out["cwlClosedDetails"]=closed_details
     return validate_war(out)
 
 
@@ -196,6 +222,32 @@ def merge_archive(full, war):
             merged["summary"]["state"] = "warEnded"
         net_stars(merged)
         combined["wars"][key] = merged
+    group = war.get("cwlGroup")
+    if isinstance(group, dict):
+        old = combined["members"].get("cwlGroup") or {}
+        if not old.get("checkedAt") or parse_stamp(group["checkedAt"]) >= parse_stamp(old["checkedAt"]):
+            history=copy.deepcopy(combined["members"].get("cwlHistory") or {})
+            for record in (war.get("cwlClosedArchive") or {}).values():
+                cwl.archive_season(history,record,sync.CLAN_TAG.strip().upper(),record.get("closureReason","seasonChanged"),record.get("closedAt"))
+            history=cwl.archive_closed_seasons(history,old,group,sync.CLAN_TAG.strip().upper())
+            if history:combined["members"]["cwlHistory"]=history
+            combined["members"]["cwlGroup"] = copy.deepcopy(group)
+            own=sync.CLAN_TAG.strip().upper()
+            # Recover own attack details from a season that rolled over before
+            # the full snapshot, and retain the prior full group's known detail.
+            for season,details in (war.get("cwlClosedDetails") or {}).items():
+                if season in history and details.get("season")==season:
+                    cwl.archive_own(cwl.retained_details(details,history[season]),combined["wars"],own)
+            if old.get("season") in history and old.get("season")!=group.get("season"):
+                cwl.archive_own(cwl.retained_details(old,history[old["season"]]),combined["wars"],own)
+            cwl.archive_own(group, combined["wars"], own)
+            for key, entry in combined["wars"].items():
+                if key.startswith("cwl:"):
+                    net_stars(entry)
+            # The fallback exporter and the full collector must start from the
+            # same recalculated CWL totals as the rapid browser channel.
+            if any(key.startswith("cwl:") for key in combined["wars"]) or group.get("season") or "cwlCoverage" in combined["members"]:
+                cwl.apply_archive_metrics(combined["members"], combined["wars"], sync.CLAN_TAG.strip().upper(), group)
     return combined
 
 
@@ -205,6 +257,67 @@ def validate_preserved(baseline, full):
         attacks = full["wars"].get(key, {}).get("attacks", {})
         if not set(entry.get("attacks", {})).issubset(attacks):
             raise RuntimeError("Historique d'attaques incomplet")
+        # A final CWL match is immutable: recovering earlier missing orders can
+        # change derived netStars, but never a known raw attack or final score.
+        if key.startswith("cwl:") and entry.get("state")=="warEnded":
+            current=full["wars"].get(key,{})
+            if current.get("state")!="warEnded":
+                raise RuntimeError("État final CWL altéré")
+            for order,attack in entry.get("attacks",{}).items():
+                for field in ("tag","stars","destruction","defender"):
+                    if attack.get(field) is not None and attack[field]!=attacks[order].get(field):
+                        raise RuntimeError("Attaque CWL finale altérée")
+            for side in ("clan","opponent"):
+                old_side=entry.get("summary",{}).get(side,{})
+                new_side=current.get("summary",{}).get(side,{})
+                for field in ("tag","stars","attacks","destructionPercentage"):
+                    if old_side.get(field) is not None and old_side[field]!=new_side.get(field):
+                        raise RuntimeError("Score CWL final altéré")
+    # Full official classic results are the basis for the lifetime win streak.
+    # A missing or contradictory result must not silently erase the record.
+    def classic_results(payload):
+        tag=payload.get("clan",{}).get("tag")
+        rows={}
+        for w in payload.get("warLog") or []:
+            if not isinstance(w,dict) or w.get("result") not in ("win","lose","tie") or w.get("state")!="warEnded" or w.get("clan",{}).get("tag")!=tag or not tag:
+                continue
+            end=sync.war_timestamp(w.get("endTime"))
+            if end is None or not w.get("opponent",{}).get("tag"):continue
+            key=end.isoformat()
+            if key in rows and rows[key].get("result")!=w["result"]:raise RuntimeError("Résultats officiels de guerre contradictoires")
+            rows[key]=w
+        return rows
+    old_results=classic_results(baseline["members"])
+    if old_results:
+        new_results=classic_results(full["members"])
+        for key,old in old_results.items():
+            current=new_results.get(key)
+            if not current:raise RuntimeError("Résultat officiel de guerre perdu")
+            for field in ("result","teamSize","attacksPerMember"):
+                if old.get(field) is not None and current.get(field)!=old[field]:raise RuntimeError("Résultat officiel de guerre altéré")
+            for side in ("clan","opponent"):
+                for field in ("tag","stars","destructionPercentage"):
+                    if old.get(side,{}).get(field) is not None and current.get(side,{}).get(field)!=old[side][field]:raise RuntimeError("Score officiel de guerre altéré")
+    old_history=baseline["members"].get("cwlHistory",{})
+    new_history=full["members"].get("cwlHistory",{})
+    if not set(old_history).issubset(new_history):
+        raise RuntimeError("Archive de saison CWL perdue")
+    for season,record in old_history.items():
+        if record.get("officialSummary") and new_history.get(season,{}).get("officialSummary")!=record["officialSummary"]:
+            raise RuntimeError("Résumé officiel historique altéré")
+        if record.get("archiveVersion")==1 and record.get("complete") and new_history.get(season)!=record:
+            raise RuntimeError("Archive de saison CWL finale altérée")
+    old_progress=baseline["members"].get("cwlDivisionProgress") or {}
+    new_progress=full["members"].get("cwlDivisionProgress") or {}
+    old_moves=old_progress.get("transitions") or {}
+    new_moves=new_progress.get("transitions") or {}
+    if any(new_moves.get(season)!=record for season,record in old_moves.items()):
+        raise RuntimeError("Progression officielle de ligue altérée")
+    old_best=cwl.division_order(old_progress.get("best"))
+    new_best=cwl.division_order(new_progress.get("best"))
+    if old_best is not None and (new_best is None or new_best<old_best):
+        raise RuntimeError("Meilleure division connue perdue")
+    donation.validate_preserved(baseline["members"], full["members"])
     old_awards = baseline["members"].get("monthlyHonors", {})
     new_awards = full["members"].get("monthlyHonors", {})
     if any(new_awards.get(k) != v for k, v in old_awards.items()):
@@ -260,6 +373,19 @@ def run(mode, store, directory):
         if parse_stamp(full["members"]["updatedAt"]) < parse_stamp(baseline["members"]["updatedAt"]):
             raise RuntimeError("Le secours Git est plus récent : intervention requise")
         baseline = merge_archive(full, war)
+    # Reviewed historical seed, released only with Dan's explicit approval.
+    # No recurring third-party calls: all imported facts are in the local file.
+    seed_path = directory.parent / "cwl_historical_seed.json"
+    if seed_path.is_file():
+        seed=json.loads(seed_path.read_text(encoding="utf-8"))
+        before_seed=baseline
+        baseline=cwl.import_historical_seed(baseline,seed,sync.CLAN_TAG.strip().upper())
+        validate_preserved(before_seed,baseline)
+    donation_seed = directory.parent / "donation_history_seed.json"
+    if donation_seed.is_file():
+        before_seed=baseline
+        baseline=donation.import_seed(baseline,json.loads(donation_seed.read_text(encoding="utf-8")),sync.CLAN_TAG.strip().upper())
+        validate_preserved(before_seed,baseline)
     write_files(directory, baseline)
     old_out = sync.OUT
     try:
@@ -282,3 +408,4 @@ if __name__ == "__main__":
         # Never log HTTP bodies, headers, keys or raw credentials.
         print("Échec du relevé : " + type(exc).__name__ + " — publication non confirmée.", file=sys.stderr)
         sys.exit(1)
+

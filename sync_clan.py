@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Synchronise le clan Dragonnière depuis l'API officielle Clash of Clans."""
 import json, os, sys
-from datetime import datetime, timezone, timedelta
+import cwl_group as cwl
+import donation_history as donation
+from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -20,6 +22,33 @@ def api_get(path):
     })
     with urlopen(req, timeout=30) as response:
         return json.loads(response.read().decode("utf-8"))
+
+def official_war_league(league):
+    """Only the clan's official warLeague object, never a player's ranking."""
+    if not isinstance(league, dict) or type(league.get("id")) is not int or not isinstance(league.get("name"), str) or not league["name"].strip():
+        return None
+    result = {"id": league["id"], "name": league["name"]}
+    # The current WarLeague schema normally exposes only id/name. Do not guess
+    # a crest or substitute a player league/clan badge. Future iconUrls may be
+    # used only if provided by this exact official object on its approved CDN.
+    from urllib.parse import urlsplit
+    urls = league.get("iconUrls")
+    if isinstance(urls, dict):
+        for size in ("medium", "small", "large", "tiny"):
+            url = urls.get(size)
+            if not isinstance(url, str):
+                continue
+            try:
+                parts = urlsplit(url)
+            except ValueError:
+                continue
+            if (parts.scheme == "https" and parts.netloc == "api-assets.clashofclans.com"
+                and parts.path.startswith("/leagues/") and parts.path.endswith(".png")
+                and not parts.query and not parts.fragment and ".." not in parts.path):
+                result["iconUrl"] = url
+                break
+    return result
+
 
 def war_summary(war):
     """Expose uniquement les champs du relevé officiel, sans déduire un score absent."""
@@ -154,7 +183,8 @@ def reconcile_warlog(wars, old_log, log, clan_tag):
         summary = dict(entry, startTime=key)
         wars[key]["summary"] = merge_summary(wars[key].get("summary"), summary)
         wars[key]["state"] = "warEnded"
-    return sorted(entries.values(), key=lambda item: war_timestamp(item["endTime"]), reverse=True)[:100]
+    # Keep every official result; truncation would erase the lifetime win-streak record.
+    return sorted(entries.values(), key=lambda item: war_timestamp(item["endTime"]), reverse=True)
 
 
 from zoneinfo import ZoneInfo
@@ -267,7 +297,8 @@ def main():
                 "clanPoints": clan.get("clanPoints"),
                 "warWins": clan.get("warWins"),
                 "warLosses": clan.get("warLosses"),
-                "warTies": clan.get("warTies")
+                "warTies": clan.get("warTies"),
+                **({"warWinStreak": clan["warWinStreak"]} if type(clan.get("warWinStreak")) is int and clan["warWinStreak"] >= 0 else {})
             },
             "members": [{
                 "tag": m.get("tag"),
@@ -281,6 +312,9 @@ def main():
                 "donationsReceived": m.get("donationsReceived")
             } for m in members_data.get("items", [])]
         }
+        league = official_war_league(clan.get("warLeague"))
+        if league:
+            payload["clan"]["warLeague"] = league
         # Conserve une mesure quotidienne par joueur pour la progression.
         history_path = OUT.parent / "progress.json"
         history = json.loads(history_path.read_text(encoding="utf-8")) if history_path.exists() else {}
@@ -291,7 +325,6 @@ def main():
             points = history.setdefault(member["tag"], {})
             points[today] = member["trophies"]
             dates = sorted(points)
-            from datetime import date, timedelta
             cutoff = (date.fromisoformat(today) - timedelta(days=7)).isoformat()
             baseline = [d for d in dates if d <= cutoff]
             if baseline:
@@ -354,34 +387,21 @@ def main():
             payload["warLogStatus"] = "unavailable"
             if previous.get("warLogUpdatedAt"):
                 payload["warLogUpdatedAt"] = previous["warLogUpdatedAt"]
-        # Ligue de guerre : archive distincte, sans écraser les guerres classiques.
-        try:
-            group = api_get("/clans/" + tag + "/currentwar/leaguegroup")
-            payload["cwlSeason"] = group.get("season")
-            payload["cwlStatus"] = "available"
-            for round_data in group.get("rounds", []):
-                for war_tag in round_data.get("warTags", []):
-                    if war_tag == "#0":
-                        continue
-                    key = "cwl:" + war_tag
-                    if wars.get(key, {}).get("state") == "warEnded":
-                        continue
-                    league_war = api_get("/clanwarleagues/wars/" + quote(war_tag, safe=""))
-                    if league_war.get("state") not in ("inWar", "warEnded"):
-                        continue
-                    side = next((s for s in (league_war.get("clan", {}), league_war.get("opponent", {})) if s.get("tag") == CLAN_TAG.strip().upper()), None)
-                    if side is None:
-                        continue
-                    attacks = dict(wars.get(key, {}).get("attacks", {}))
-                    for member in side.get("members", []):
-                        for attack in member.get("attacks", []):
-                            if attack.get("order") is not None:
-                                attacks[str(attack["order"])] = {"tag": member.get("tag"), "name": member.get("name"), "stars": attack.get("stars", 0), "destruction": attack.get("destructionPercentage", 0), "defender": attack.get("defenderTag")}
-                    opponent = next((s for s in (league_war.get("clan", {}), league_war.get("opponent", {})) if s.get("tag") != CLAN_TAG.strip().upper()), {})
-                    normalized = war_summary(dict(league_war, clan=side, opponent=opponent))
-                    wars[key] = {"state": league_war["state"], "season": group.get("season"), "startTime": league_war.get("startTime"), "summary": merge_summary(wars.get(key, {}).get("summary"), normalized), "attacks": attacks}
-        except (HTTPError, URLError, TimeoutError, ValueError):
-            payload["cwlStatus"] = "unavailable"
+        # Ligue : snapshot de groupe indépendant, y compris les autres clans.
+        group = cwl.collect(api_get, CLAN_TAG.strip().upper(), previous.get("cwlGroup"))
+        if group.get("status") == "active" and not group.get("division") and league:
+            group["division"] = league
+        payload["cwlGroup"] = group
+        payload["cwlStatus"] = "available" if group.get("status") == "active" else "unavailable"
+        if group.get("season"):
+            payload["cwlSeason"] = group["season"]
+        old_group = previous.get("cwlGroup") or {}
+        cwl_history = cwl.archive_closed_seasons(previous.get("cwlHistory"), old_group, group, CLAN_TAG.strip().upper())
+        if cwl_history:
+            payload["cwlHistory"] = cwl_history
+        # The clan's official warLeague alone can establish a division change.
+        payload["cwlDivisionProgress"] = cwl.division_progress(previous.get("cwlDivisionProgress"), league, group, cwl_history, payload["updatedAt"])
+        cwl.archive_own(group, wars, CLAN_TAG.strip().upper())
         # Les étoiles brutes ne sont pas toutes des étoiles nouvelles pour le clan.
         totals = {}
         for recorded in wars.values():
@@ -394,17 +414,9 @@ def main():
                 if defender:
                     best[defender] = max(previous, stars)
 
-        cwl_totals = {}
-        cwl_seasons = {}
+        cwl.apply_archive_metrics(payload, wars, CLAN_TAG.strip().upper(), group)
         for key, war in wars.items():
             if key.startswith("cwl:"):
-                for attack in war["attacks"].values():
-                    player = attack["tag"]
-                    cwl_totals[player] = cwl_totals.get(player, 0) + attack["netStars"]
-                    season = war.get("season")
-                    if season:
-                        seasons = cwl_seasons.setdefault(player, {})
-                        seasons[season] = seasons.get(season, 0) + attack["netStars"]
                 continue
             for attack in war["attacks"].values():
                 row = totals.setdefault(attack["tag"], {"attacks": 0, "stars": 0, "triples": 0, "destruction": 0, "netStars": 0})
@@ -414,9 +426,6 @@ def main():
                 row["triples"] += int(attack["stars"] == 3)
                 row["destruction"] += attack["destruction"]
         for member in payload["members"]:
-            if member["tag"] in cwl_totals:
-                member["cwlStars"] = cwl_totals[member["tag"]]
-                member["cwlSeasons"] = cwl_seasons.get(member["tag"], {})
             row = totals.get(member["tag"])
             if row:
                 member["warStats"] = dict(row, averageStars=round(row["stars"]/row["attacks"], 2), averageDestruction=round(row["destruction"]/row["attacks"], 2))
@@ -445,6 +454,8 @@ def main():
                 if row:
                     member.setdefault("warPeriods", {})[period] = dict(row, averageStars=round(row["stars"]/row["attacks"],2), averageDestruction=round(row["destruction"]/row["attacks"],2))
         settle_honors(previous_payload, payload, wars, datetime.fromisoformat(payload["updatedAt"]))
+        if previous_payload.get("donationHistory") is not None:
+            donation.advance(payload, previous_payload["donationHistory"])
         OUT.parent.mkdir(parents=True, exist_ok=True)
         archive_tmp = archive.with_suffix(".tmp")
         archive_tmp.write_text(json.dumps(wars, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -464,3 +475,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

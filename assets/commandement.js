@@ -69,6 +69,38 @@
     return {available,total,entries:rows,ambiguous:ambiguous.size,globalCounts:counts.every(v=>v!==null)?counts:null,
       first:rows.length?parseWarDate(rows.at(-1).endTime):null,last:rows.length?parseWarDate(rows[0].endTime):null};
   }
+  // Clash of Clans preserves a win streak after a perfect-perfect draw
+  // (Supercell, February 2024). It never counts that draw as a win.
+  // Only the complete, deduplicated classic war journal proves a lifetime record.
+  function perfectDraw(w){
+    const size=w.teamSize,ds=[w.clan?.destructionPercentage,w.opponent?.destructionPercentage],ss=[w.clan?.stars,w.opponent?.stars];
+    if(ds.some(d=>typeof d==='number'&&Number.isFinite(d)&&d>=0&&d<100))return false;
+    if(Number.isInteger(size)&&size>0&&size<=50&&ss.some(a=>Number.isInteger(a)&&a>=0&&a<3*size))return false;
+    if(Number.isInteger(size)&&size>0&&size<=50&&ds.every(d=>d===100)&&ss.every(a=>a===3*size))return true;
+    return null;
+  }
+  function warWinStreak(official,reported=null){
+    const t=official.total,ct=official.globalCounts;
+    if(!official.available||official.ambiguous||!ct||
+       t.wars!==ct.reduce((a,b)=>a+b,0)||t.wins!==ct[0]||t.losses!==ct[1]||t.ties!==ct[2]||
+       official.entries.some(w=>w.attacksPerMember===1))return {confirmed:false,reason:'Historique officiel incomplet'};
+    let current=0,best=0,draws=0,start=null,last=null,bestStart=null,bestEnd=null;
+    for(const w of [...official.entries].reverse()){
+      const time=parseWarDate(w.endTime);
+      if(w.result==='win'){
+        if(!current)start=time;
+        current++;last=time;
+        if(current>best){best=current;bestStart=start;bestEnd=last}
+      }else if(w.result==='tie'){
+        const perfect=perfectDraw(w);
+        if(perfect===null)return {confirmed:false,reason:'Égalité à confirmer'};
+        if(perfect){if(current)draws++}
+        else{current=0;draws=0;start=null;last=null}
+      }else{current=0;draws=0;start=null;last=null}
+    }
+    if(nonNegativeInt(reported)!==null&&reported!==current)return {confirmed:false,reason:'Série officielle en cours de rapprochement'};
+    return {confirmed:true,current,best,draws,start,last,bestStart,bestEnd};
+  }
   function warResultCounters(official,filter){
     const lifetime=filter==='all'&&official.globalCounts!==null;
     const [wins,losses,ties]=lifetime?official.globalCounts:[official.total.wins,official.total.losses,official.total.ties];
@@ -122,7 +154,7 @@
     }
     return [...dates.values()].sort((a,b)=>a.date.localeCompare(b.date)).map(d=>({...d,value:d.total/d.count}));
   }
-  const api={num,nfmt,parseWarDate,warPresentation,warEntries,summarize,officialWarSummary,warResultCounters,detailedWarSummary,monthly,monthlyHonors,officialHonors,activeHonor,parisMonth,historySeries};
+  const api={num,nfmt,parseWarDate,warPresentation,warEntries,summarize,officialWarSummary,warWinStreak,warResultCounters,detailedWarSummary,monthly,monthlyHonors,officialHonors,activeHonor,parisMonth,historySeries};
   if(typeof module!=='undefined'&&module.exports){module.exports=api;return;}
   root.DragonCommand=api;
   if(!root.document)return;
@@ -254,6 +286,20 @@
     if(officialWars.ambiguous)officialNote+=' · '+officialWars.ambiguous+' résultat(s) ambigu(s) exclu(s)';
     if(ot.attacksKnown<ot.wars||ot.starsKnown<ot.wars)officialNote+=' · Totaux partiels';
     set('cc-war-official-note',officialNote+'.');
+    const streak=warWinStreak(allOfficial,data.clan?.warWinStreak);
+    const countLabel=v=>v+' victoire'+(v===1?'':'s');
+    const streakWindow=$('cc-war-streak-kpis');
+    if(streakWindow){
+      const recorded=streak.confirmed&&data.warLogStatus!=='available';
+      const shortDay=value=>new Date(value).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'});
+      const currentDetails=streak.confirmed?(streak.current?'Depuis le '+shortDay(streak.start)+(streak.draws?' · '+streak.draws+' nul'+(streak.draws===1?' parfait':'s parfaits'):''):'Aucune série en cours'):streak.reason;
+      const bestDetails=streak.confirmed?(streak.best?(streak.current===streak.best?'Record atteint · ':'')+'Depuis la création':'Aucune victoire enregistrée'):streak.reason;
+      streakWindow.replaceChildren(
+        metric(recorded?'Dernière série connue':'Série actuelle',streak.confirmed?countLabel(streak.current):'—',currentDetails),
+        metric('Record',streak.confirmed?countLabel(streak.best):'—',bestDetails));
+      set('cc-war-streak-note',(recorded?'Dernier journal disponible. ':'')+'Toutes les GDC terminées. Un nul parfait conserve la série sans ajouter de victoire.');
+    }
+
     const detail=detailedWarSummary(wars,accept),t=detail.total;renderWarList(accept,officialWars,allOfficial);
     $('cc-war-kpis').replaceChildren(
       metric('Guerres archivées',wars?nfmt(detail.count):'—',detail.active?detail.active+' en cours · par date de début':'Par date de début'),
@@ -309,7 +355,9 @@
     data=details;const seq=++serial;
     if(details.__liveSnapshot){history=details.__liveSnapshot.progress;wars=details.__liveSnapshot.wars;}else{
     const stamp=Date.now();const [h,w]=await Promise.allSettled(['progress','wars'].map(f=>fetch('./data/'+f+'.json?ts='+stamp,{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Indisponible');return r.json()})));
-    if(seq!==serial)return;history=h.status==='fulfilled'?h.value:null;wars=w.status==='fulfilled'?w.value:null;}
+    if(seq!==serial)return;history=h.status==='fulfilled'?h.value:null;wars=w.status==='fulfilled'?w.value:null;
+    // Share the existing fallback read with CWL; no duplicate request.
+    document.dispatchEvent(new CustomEvent('dragon-clan-archive',{detail:{snapshot:details,wars}}));}
     set('cc-source','Relevé : '+new Date(data.updatedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris'})+' · '+(Date.now()-Date.parse(data.updatedAt)>(data.__fastSync?30*60000:5400000)?'Données anciennes':'Source synchronisée')+(history&&wars?'':' · Historique partiellement indisponible'));
     renderWar();renderStats();renderPlayerList();
   }

@@ -1,0 +1,43 @@
+/* Guide d'installation discret, isolé du reste du site. */
+#dn-install-guide{position:relative;max-width:min(100%,660px);margin:10px auto 18px;color:#e9dfc8;text-align:center;scroll-margin-top:145px}
+#dn-install-guide[hidden],#dn-install-guide [hidden]{display:none!important}
+#dn-install-guide>summary{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:4px 11px;cursor:pointer;list-style:none;color:#f0d7a2;font-size:13px;font-weight:650;line-height:1.3;text-decoration:none;border-radius:8px;transition:background .16s ease,color .16s ease}
+#dn-install-guide>summary::-webkit-details-marker{display:none}
+#dn-install-guide>summary::marker{content:""}
+#dn-install-guide>summary:hover,#dn-install-guide>summary:focus-visible{background:rgba(15,35,55,.8);color:#fff3d4}
+#dn-install-guide>summary:focus-visible,#dn-install-guide button:focus-visible,#dn-install-guide a:focus-visible{outline:2px solid #e8c78b;outline-offset:3px}
+#dn-install-guide>summary img{width:24px;height:24px;flex-shrink:0;border:1px solid #67829a;border-radius:6px;object-fit:contain}
+#dn-install-guide .dn-chevron{display:inline-block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 2px 3px 4px;transition:transform .16s ease}
+#dn-install-guide[open] .dn-chevron{transform:rotate(225deg);margin-bottom:-2px}
+#dn-install-guide .dn-install-panel{margin:4px 0 6px;padding:17px 19px;background:linear-gradient(125deg,#142c48,#0e2032);border:1px solid #647487;border-top-color:#bd985c;border-radius:11px;box-shadow:0 10px 24px #020b1660;text-align:left;color:#e3eaf3;line-height:1.55;font:inherit;font-size:14px}
+#dn-install-guide .dn-install-title{display:flex;align-items:center;gap:10px;font-weight:700;color:#f3dbac;font-size:16px;line-height:1.35}
+#dn-install-guide .dn-install-title img{width:42px;height:42px;border-radius:9px;border:1px solid #71859c}
+#dn-install-guide .dn-install-intro{font-size:13px;color:#c1d0df;margin:8px 0 13px}
+#dn-install-guide .dn-install-platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#dn-install-guide .dn-platform{border:1px solid #425974;border-radius:9px;padding:10px 12px;background:#172b40;min-width:0}
+#dn-install-guide .dn-platform h3{margin:0 0 5px;color:#f2d5a0;font-size:14px;line-height:1.35}
+#dn-install-guide .dn-platform ol{margin:0;padding:0 0 0 20px;font-size:13px;color:#e3eaf3}
+#dn-install-guide .dn-platform li{margin:3px 0}
+#dn-install-guide[data-platform="android"] .dn-android{order:-1}
+#dn-install-guide .dn-platform-icon{font-size:15px;margin-right:5px;color:#a8cdf1}
+#dn-install-guide .dn-install-native{width:100%;margin:0 0 11px;min-height:44px;padding:8px 12px;border:1px solid #d6b273;border-radius:8px;background:linear-gradient(180deg,#e7c68c,#c9a363);color:#13283d;font:inherit;font-weight:750;cursor:pointer}
+#dn-install-guide .dn-install-native:disabled{opacity:.7;cursor:default}
+#dn-install-guide .dn-install-status:not(:empty){margin:0 0 11px;color:#e9dfc8;font-size:13px}
+#dn-install-guide .dn-install-note{margin-top:11px;color:#bdccdc;font-size:12px}
+#dn-install-guide .dn-platform-help{display:inline-block;margin-top:6px;color:#b4d7f4;font-size:12px;text-decoration:underline;text-underline-offset:2px}
+#dn-install-guide .dn-other-platform{min-height:44px;margin:2px 0 0;padding:7px 0;background:none;color:#b4d7f4;border:0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;font:inherit;font-size:13px;font-weight:600}
+#dn-install-guide[data-platform]:not(.dn-show-both) .dn-install-platforms{grid-template-columns:1fr}
+@media(max-width:540px){#dn-install-guide{max-width:100%;margin:2px auto 0}#dn-install-guide .dn-install-panel{padding:13px}#dn-install-guide .dn-install-platforms{grid-template-columns:1fr}#dn-install-guide>summary{font-size:13px}}
+@media(display-mode:standalone),(display-mode:fullscreen){#dn-install-guide{display:none!important}}
+@media(prefers-reduced-motion:reduce){#dn-install-guide>summary,#dn-install-guide .dn-chevron{transition:none}}
+
+/* Discreet link outside the hero; no artwork or stat card changed. */
+body:not(.chat-page) main>#dn-install-entry{padding:0 12px!important;margin:0!important;min-height:0!important;max-width:none!important;background:#0a192a!important;border:0!important;text-align:center}
+body:not(.chat-page) main>#dn-install-entry .dn-install-link{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:7px;padding:3px 8px;color:#e4c995;font-size:13px;font-weight:600;text-decoration:none;line-height:1.35;border-radius:6px}
+#dn-install-entry .dn-install-link img,#siteNav .dn-menu-install img{width:20px;height:20px;border-radius:5px;border:1px solid #72879a;flex:none}
+#dn-install-entry .dn-install-link:hover,#dn-install-entry .dn-install-link:focus-visible{color:#fff3d4;text-decoration:underline;text-underline-offset:3px}
+#dn-install-entry .dn-install-link:focus-visible,#siteNav .dn-menu-install:focus-visible{outline:2px solid #e8c78b;outline-offset:3px}
+#siteNav .dn-menu-install{display:none!important}
+@media(max-width:700px){header #siteNav.is-open .dn-menu-install:not([hidden]){display:inline-flex!important;align-items:center;gap:6px}}
+#dn-install-entry[hidden],#siteNav .dn-menu-install[hidden]{display:none!important}
+@media(display-mode:standalone),(display-mode:fullscreen){#dn-install-entry,#siteNav .dn-menu-install{display:none!important}}

@@ -1,0 +1,31 @@
+/* Only the new CWL performance rubric. Original classic section and
+   approved Front de Ligue are unchanged. */
+#cwl-classic-performance[hidden],#cwl-league-performance[hidden],#cwl-classic-period[hidden],#cwl-performance-badge[hidden],#cwl-performance-more[hidden]{display:none!important}
+#cc-view-war .cwl-performance-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-width:520px;margin:6px 0 18px;padding:4px;background:#0d1e30;border:1px solid #405f7966;border-radius:10px}
+#cc-view-war .cwl-performance-tabs .cc-tab{border:1px solid transparent;background:transparent;color:#c3d1df;font:650 .88rem/1.3 Inter,Arial,sans-serif;cursor:pointer;border-radius:7px;min-height:44px;padding:9px 10px;white-space:normal}
+#cc-view-war .cwl-performance-tabs .cc-tab[aria-selected="true"]{background:linear-gradient(160deg,#243b50,#192b3e);color:#f4dfb2;border:1px solid #b59c68;box-shadow:inset 0 -2px #c7a86f}
+#cwl-league-performance .cwl-performance-head{align-items:flex-start;margin-block:14px 6px}
+#cwl-league-performance .cwl-performance-head h4{margin:0;color:#f4dfb2;font:700 clamp(19px,2.4vw,25px)/1.2 Georgia,serif}
+#cwl-league-performance .cwl-performance-head p{margin:5px 0 0}
+#cwl-league-performance .cwl-performance-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid #b59a655e;border-radius:6px;padding:6px 10px;background:#12273a;color:#e5cda0;font-size:.8rem;margin:4px 0 12px}
+#cwl-performance-history .cwl-season-row,#cwl-performance-matches .cwl-match-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 3px;border-bottom:1px solid #59718444;min-width:0}
+#cwl-performance-history .cwl-season-row:last-child,#cwl-performance-matches .cwl-match-row:last-child{border-bottom:0}
+#cwl-performance-history .cwl-season-date{font:650 .96rem/1.35 Inter,Arial,sans-serif;color:#f0d9a8;border:0;background:transparent;padding:4px 0;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+#cwl-performance-history .cwl-season-date:focus-visible{outline:2px solid #e3cda9;outline-offset:3px}
+#cwl-league-performance .cwl-record-meta{display:block;color:#b9c9d8;font-size:.76rem;line-height:1.45;margin:2px 0 0;overflow-wrap:anywhere}
+#cwl-performance-history .cwl-record-stats,#cwl-performance-matches .cwl-record-stats{text-align:right;flex:0 1 auto;min-width:0}
+#cwl-league-performance .cwl-record-score{display:block;color:#f0d9a8;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+#cwl-league-performance .cwl-record-title{display:block;color:#f0d9a8;font-weight:650;overflow-wrap:anywhere}
+#cwl-league-performance .cwl-record-result{display:block;font-size:.8rem;font-weight:600;margin-top:3px;color:#c5d5e2}
+#cwl-league-performance .cwl-record-result[data-result="win"]{color:#a7dfbd}
+#cwl-league-performance .cwl-record-result[data-result="loss"]{color:#f0a89f}
+#cwl-league-performance .cwl-record-result[data-result="draw"]{color:#b9def1}
+#cwl-league-performance .cc-more{margin-top:10px}
+@media(max-width:540px){#cc-view-war .cwl-performance-tabs{gap:4px;padding:3px;margin-bottom:12px}#cc-view-war .cwl-performance-tabs .cc-tab{font-size:.77rem;padding:8px 4px}#cwl-league-performance .cwl-performance-head{gap:8px}#cwl-performance-history .cwl-season-row,#cwl-performance-matches .cwl-match-row{gap:8px;padding:11px 2px}#cwl-league-performance .cwl-record-score{font-size:.85rem}#cwl-league-performance .cwl-record-meta{font-size:.70rem}}
+#cwl-performance-progression .cwl-progression-division .cc-value{display:flex;align-items:center;gap:7px;min-width:0;font-size:clamp(17px,2.4vw,25px);overflow-wrap:anywhere}
+#cwl-performance-progression .cwl-progression-icon{width:30px;height:30px;object-fit:contain;flex:0 0 30px}
+#cwl-performance-progression .cc-metric{border-color:#ad95654d;background:linear-gradient(145deg,#22394d54,#ffffff04)}
+@media(max-width:540px){#cwl-performance-progression .cwl-progression-division .cc-value{font-size:clamp(15px,4.4vw,19px)}#cwl-performance-progression .cwl-progression-icon{width:24px;height:24px;flex-basis:24px}}
+#cwl-performance-source[hidden]{display:none!important}
+#cwl-performance-source{font-size:.72rem;margin:10px 0 0;color:#aabed0}
+#cwl-performance-source a{color:#e5cda0;text-decoration:underline;text-underline-offset:2px}

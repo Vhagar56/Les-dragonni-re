@@ -1,7 +1,8 @@
 {
   "version": 1,
   "include": [
-    "/api/clan-live/*"
+    "/api/clan-live/*",
+    "/api/release-announcements"
   ],
   "exclude": []
 }

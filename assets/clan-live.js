@@ -4,6 +4,60 @@
   'use strict';
   const MINUTE=60000,OBJECT=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
   const stamp=v=>typeof v==='string'?Date.parse(v):NaN;
+  function enrichCwlArchive(wars,group,own){
+    for(const [tag,match] of Object.entries(group?.matches||{})){
+      if(!['inWar','warEnded'].includes(match?.state)||!OBJECT(match.ownAttacks))continue;
+      let a=match.clan,b=match.opponent;
+      if(b?.tag===own)[a,b]=[b,a];
+      if(!a||!b||a.tag!==own||!Number.isInteger(a.attacks)||a.attacks<0||a.attacks>50)continue;
+      const key='cwl:'+tag,previous=wars[key]||{},oldAttacks=OBJECT(previous.attacks)?previous.attacks:{};
+      const incoming=Object.fromEntries(Object.entries(match.ownAttacks).filter(([order,attack])=>/^\d+$/.test(order)&&Number(order)>0&&OBJECT(attack)&&typeof attack.tag==='string'&&typeof attack.defender==='string'&&Number.isInteger(attack.stars)&&attack.stars>=0&&attack.stars<=3));
+      if(previous.state==='warEnded'&&match.state!=='warEnded')continue;
+      if(previous.state==='warEnded'){
+        const sides=[['clan',a],['opponent',b]];
+        if(sides.some(([side,current])=>['tag','stars','attacks','destructionPercentage'].some(field=>previous.summary?.[side]?.[field]!=null&&previous.summary[side][field]!==current[field])))continue;
+        if(Object.entries(incoming).some(([order,attack])=>oldAttacks[order]&&['tag','stars','destruction','defender'].some(field=>oldAttacks[order][field]!=null&&attack[field]!=null&&oldAttacks[order][field]!==attack[field])))continue;
+      }
+      const merged={...incoming,...oldAttacks};
+      if(previous.state!=='warEnded')Object.assign(merged,incoming);
+      else for(const [order,attack] of Object.entries(oldAttacks)){
+        if(incoming[order])merged[order]={...incoming[order],...Object.fromEntries(Object.entries(attack).filter(([k,v])=>v!=null))};
+      }
+      const expected=previous.state==='warEnded'&&Number.isInteger(previous.summary?.clan?.attacks)?previous.summary.clan.attacks:a.attacks;
+      if(Object.keys(merged).length>expected)continue;
+      const summary=previous.state==='warEnded'?previous.summary:{...previous.summary,state:match.state,teamSize:match.teamSize,startTime:match.startTime,endTime:match.endTime,clan:a,opponent:b,attacksPerMember:1};
+      wars[key]={...previous,state:match.state,season:match.season,startTime:match.startTime,summary,attacks:merged};
+    }
+  }
+  function cwlMetrics(wars,own){
+    const totals=new Map(),seasons=new Map(),coverage=Object.create(null);
+    const bucket=()=>({matches:0,expectedAttacks:0,archivedAttacks:0,incompleteMatches:0,unknownMatches:0,activeMatches:0});
+    const all=bucket();
+    for(const [key,entry] of Object.entries(wars)){
+      if(!key.startsWith('cwl:')||!['inWar','warEnded'].includes(entry?.state))continue;
+      const side=entry.summary?.clan||{};
+      if(side.tag&&side.tag!==own)continue;
+      const season=typeof entry.season==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(entry.season)?entry.season:'unknown',expected=side.attacks;
+      let observed=0;const best=new Map();
+      for(const [,attack] of Object.entries(entry.attacks||{}).sort((a,b)=>Number(a[0])-Number(b[0]))){
+        if(!attack?.tag||!attack.defender||!Number.isInteger(attack.stars)||attack.stars<0||attack.stars>3)continue;
+        observed++;
+        const previous=best.get(attack.defender)||0,net=Math.max(0,attack.stars-previous);
+        best.set(attack.defender,Math.max(previous,attack.stars));totals.set(attack.tag,(totals.get(attack.tag)||0)+net);
+        if(season!=='unknown'){
+          if(!seasons.has(attack.tag))seasons.set(attack.tag,Object.create(null));
+          const row=seasons.get(attack.tag);row[season]=(row[season]||0)+net;
+        }
+      }
+      const row=coverage[season]||(coverage[season]=bucket());
+      for(const c of [all,row]){
+        c.matches++;c.archivedAttacks+=observed;c.activeMatches+=Number(entry.state==='inWar');
+        if(!Number.isInteger(expected)||expected<0||expected>50)c.unknownMatches++;
+        else{c.expectedAttacks+=expected;c.incompleteMatches+=Number(observed!==expected)}
+      }
+    }
+    return {totals,seasons,coverage:{all,seasons:coverage}};
+  }
   function createReader({fetcher,now=()=>Date.now(),timeout=2000,edge=false}){
     let configPromise,fastExpected=false,previousFull=null,fullReadAt=0,pendingFull=null;
     const validDate=(v)=>Number.isFinite(stamp(v))&&stamp(v)<=now()+2*MINUTE;
@@ -57,8 +111,46 @@
         const war=await remote('war');
         if(!validWar(war)||previousWar&&stamp(war.checkedAt)<stamp(previousWar.checkedAt))throw Error('Relevé guerre invalide');
         previousWar=war;warReadAt=now();return war;
-      }catch(e){return previousWar?{...previousWar,warStatus:'unavailable'}:null}
+      }catch(e){return previousWar?{...previousWar,warStatus:'unavailable',...(previousWar.cwlGroup?{cwlGroup:{...previousWar.cwlGroup,status:'unavailable',complete:false}}:{})}:null}
       })().finally(()=>{pendingWar=null});return pendingWar;
+    }
+    const closedFacts=m=>JSON.stringify([m?.round,m?.teamSize,m?.startTime,m?.endTime,
+      [m?.clan,m?.opponent].map(x=>[x?.tag,x?.stars,x?.attacks,x?.destructionPercentage]).sort((a,b)=>String(a[0]).localeCompare(String(b[0])))]);
+    function retainedDetails(group,record){
+      const season=record?.season,matches={};
+      if(group?.season!==season||!season)return {matches};
+      for(const [tag,m] of Object.entries(group.matches||{})){
+        if(m?.season!==season||!OBJECT(m.ownAttacks))continue;
+        const final=record.matches?.[tag];
+        if(m.state==='warEnded'&&(!final||closedFacts(m)!==closedFacts(final)))continue;
+        if(m.state!=='warEnded'&&(m.state!=='inWar'||final))continue;
+        matches[tag]=m;
+      }
+      return {season,matches};
+    }
+    function mergeClosedHistory(members,war,wars){
+      const history={...members.cwlHistory};
+      const own=members.clan?.tag;
+      for(const [season,record] of Object.entries(war.cwlClosedArchive||{})){
+        if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(season)||record?.season!==season||record.archiveVersion!==1||!OBJECT(record.matches))continue;
+        const prior=history[season];
+        if(prior?.complete)continue;
+        // Final scores already known in the complete feed are authoritative.
+        if(Object.entries(prior?.matches||{}).some(([tag,m])=>record.matches[tag]&&closedFacts(m)!==closedFacts(record.matches[tag])))continue;
+        if(prior?.officialSummary){
+          const summary=record.ownSummary||{},rank=prior.officialSummary.rank;
+          const rankMatches=summary.rankPending===true?Number.isInteger(rank)&&rank>=summary.rankFrom&&rank<=summary.rankTo:summary.rank===rank;
+          if(record.complete&&(!rankMatches||summary.totalStars!==prior.officialSummary.totalStars||(Number.isInteger(summary.gameDestruction)&&summary.gameDestruction!==prior.officialSummary.gameDestruction)))continue;
+          if(record.officialSummary&&['rank','totalStars','gameDestruction'].some(k=>record.officialSummary[k]!==prior.officialSummary[k]))continue;
+        }
+        // Never lose a final match already held in the complete feed.
+        if(record.complete&&Object.keys(prior?.matches||{}).some(tag=>!record.matches[tag]))continue;
+        history[season]={...prior,...record,matches:{...prior?.matches,...record.matches},...(prior?.officialSummary?{officialSummary:prior.officialSummary,verifiedOwnSummaryInGame:prior.verifiedOwnSummaryInGame}:{}),...(prior?.source?{source:prior.source}:{})};
+      }
+      if(Object.keys(history).length)members.cwlHistory=history;
+      for(const [season,details] of Object.entries(war.cwlClosedDetails||{})){
+        if(history[season]&&details?.season===season&&OBJECT(details.matches))enrichCwlArchive(wars,retainedDetails(details,history[season]),own);
+      }
     }
     function compose(full,war){
       if(!full.live)return full;
@@ -76,6 +168,27 @@
           if(old.state==='warEnded'){wars[key].state='warEnded';wars[key].summary.state='warEnded'}
         }
       }
+      // A CWL observation carries its own clock, independent of classic war.
+      if(war?.cwlGroup&&validDate(war.cwlGroup.checkedAt)&&(!members.cwlGroup||stamp(war.cwlGroup.checkedAt)>=stamp(members.cwlGroup.checkedAt))){
+        const outgoing=members.cwlGroup;
+        members.cwlGroup=war.cwlGroup;
+        {
+          mergeClosedHistory(members,war,wars);
+          if(outgoing?.season!==war.cwlGroup.season&&members.cwlHistory?.[outgoing?.season])enrichCwlArchive(wars,retainedDetails(outgoing,members.cwlHistory[outgoing.season]),members.clan?.tag);
+          enrichCwlArchive(wars,war.cwlGroup,members.clan?.tag);
+          const metrics=cwlMetrics(wars,members.clan?.tag);
+          if(metrics.coverage.all.matches){
+            members.cwlCoverage=metrics.coverage;
+            members.cwlCoverage.partialSeasons=Object.entries(members.cwlHistory||{}).filter(([,r])=>r&&!r.complete).map(([s])=>s).sort();
+            if(['preparation','inWar'].includes(war.cwlGroup.groupState))members.cwlCoverage.activeSeason=war.cwlGroup.season;
+            members.members=members.members.map(member=>{
+              const m={...member};delete m.cwlStars;delete m.cwlSeasons;
+              if(metrics.totals.has(m.tag)){m.cwlStars=metrics.totals.get(m.tag);m.cwlSeasons=metrics.seasons.get(m.tag)||{}}
+              return m;
+            });
+          }
+        }
+      }
       return {members,wars,progress:full.progress,live:true};
     }
     async function read(){
@@ -87,6 +200,7 @@
     }
     return {read,loadFull,compose};
   }
-  if(typeof module!=='undefined'&&module.exports){module.exports={createReader};return}
+  if(typeof module!=='undefined'&&module.exports){module.exports={createReader,enrichCwlArchive,cwlMetrics};return}
   root.DragonLive=createReader({fetcher:(...args)=>root.fetch(...args),edge:true});
 })(typeof window==='undefined'?globalThis:window);
+

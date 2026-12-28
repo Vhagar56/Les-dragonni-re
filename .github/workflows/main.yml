@@ -44,6 +44,7 @@ jobs:
       - name: Contrôler les protections et la publication
         run: |
           python -m unittest discover -s tests -p test_live_sync.py
+          python -m unittest discover -s tests -p "test_cwl*.py"
           python -m unittest discover -s tests -p test_sync_schedule.py
           python -m unittest discover -s qa -p test_verify_published_clan.py
       - name: Utiliser la passerelle Clash of Clans existante
@@ -66,3 +67,4 @@ jobs:
       - name: Vérifier la sauvegarde publique de secours
         if: steps.mode.outputs.mode == 'backup' && steps.mode.outputs.pages_publish == 'true'
         run: python qa/verify_published_clan.py data --base-url https://lesdragonniere.pages.dev --timeout 180
+
