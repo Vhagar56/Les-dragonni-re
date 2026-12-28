@@ -2625,22 +2625,22 @@
       "clan": {
         "tag": "#2U02QL99C",
         "name": "Dragonnière",
-        "stars": 79,
-        "attacks": 37,
+        "stars": 81,
+        "attacks": 38,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
         "clanLevel": 7,
-        "destructionPercentage": 88.166664
+        "destructionPercentage": 90.0
       },
       "state": "inWar",
       "endTime": "20261228T163029.000Z",
       "opponent": {
         "tag": "#2L0PVU2JJ",
         "name": "强烈之神(老玩家)",
-        "stars": 43,
-        "attacks": 16,
+        "stars": 73,
+        "attacks": 29,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/ku41QahkxWUrFyh31OBSEq7h63Qbj3vm8c4l9pQg3_g.png",
         "clanLevel": 8,
-        "destructionPercentage": 52.033333
+        "destructionPercentage": 85.166664
       },
       "teamSize": 30,
       "startTime": "20261227T163029.000Z",
@@ -2943,6 +2943,14 @@
         "destruction": 45,
         "defender": "#R8J8CJR0R",
         "netStars": 1
+      },
+      "65": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8J8CJR0R",
+        "netStars": 2
       }
     }
   }
