@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:01:56.625740+00:00",
+  "updatedAt": "2026-12-28T15:59:59.409557+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -105,32 +105,32 @@
       "donationsReceived": 90,
       "weeklyProgress": -28,
       "warStats": {
-        "attacks": 15,
-        "stars": 40,
-        "triples": 10,
-        "destruction": 1414,
+        "attacks": 16,
+        "stars": 43,
+        "triples": 11,
+        "destruction": 1514,
         "netStars": 22,
-        "averageStars": 2.67,
-        "averageDestruction": 94.27
+        "averageStars": 2.69,
+        "averageDestruction": 94.62
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 14,
+          "attacks": 6,
+          "stars": 17,
           "netStars": 7,
-          "triples": 4,
-          "destruction": 497,
-          "averageStars": 2.8,
-          "averageDestruction": 99.4
+          "triples": 5,
+          "destruction": 597,
+          "averageStars": 2.83,
+          "averageDestruction": 99.5
         },
         "month": {
-          "attacks": 15,
-          "stars": 40,
+          "attacks": 16,
+          "stars": 43,
           "netStars": 22,
-          "triples": 10,
-          "destruction": 1414,
-          "averageStars": 2.67,
-          "averageDestruction": 94.27
+          "triples": 11,
+          "destruction": 1514,
+          "averageStars": 2.69,
+          "averageDestruction": 94.62
         }
       }
     },
@@ -232,7 +232,7 @@
       "tag": "#GLG8PUGYG",
       "name": "vhagar",
       "role": "coLeader",
-      "expLevel": 125,
+      "expLevel": 126,
       "trophies": 0,
       "builderBaseTrophies": 2805,
       "townHallLevel": 13,
@@ -1367,7 +1367,7 @@
       "role": "admin",
       "expLevel": 42,
       "trophies": 0,
-      "builderBaseTrophies": 824,
+      "builderBaseTrophies": 857,
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 20,
@@ -1494,7 +1494,7 @@
       "tag": "#RPY2UV8G0",
       "name": "Darter",
       "role": "member",
-      "expLevel": 18,
+      "expLevel": 19,
       "trophies": 0,
       "builderBaseTrophies": 0,
       "townHallLevel": 5,
