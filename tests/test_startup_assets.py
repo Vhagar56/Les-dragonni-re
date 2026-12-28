@@ -24,5 +24,5 @@ class Startup(unittest.TestCase):
  def test_safe_boot(self):
   manifest=json.loads((ROOT/'manifest.webmanifest').read_text());self.assertEqual(manifest['background_color'],'#142c48');self.assertEqual(manifest['theme_color'],'#142c48');self.assertEqual(manifest['display'],'standalone');self.assertEqual(manifest['start_url'],'/#accueil')
   for f in ('index.html','chat.html','journal.html'):
-   s=(ROOT/f).read_text();m=re.search(r'<script id="dn-app-startup-theme">(.*?)</script>',s,re.S);self.assertIsNotNone(m);script=m[1];self.assertIn('window.top!==window.self',script);self.assertIn('if(!installed)return',script);self.assertNotIn('setTimeout',script);self.assertNotIn('fetch(',script);self.assertNotIn('location.reload',script)
+   s=(ROOT/f).read_text();m=re.search(r'<script id="dn-app-startup-theme">(.*?)</script>',s,re.S);self.assertIsNotNone(m);script=m[1];self.assertIn('window.top!==window.self',script);self.assertIn('if(!installed)return',script);self.assertIn('MIN_VISIBLE=1500, MAX_WAIT=4500, FADE=180',script);self.assertIn("window.addEventListener('pagehide',clear",script);self.assertIn('clearTimeout(safetyTimer)',script);self.assertNotIn('fetch(',script);self.assertNotIn('location.reload',script)
 if __name__=='__main__':unittest.main()

@@ -8,37 +8,11 @@
 <style id="dn-app-startup-style">
 @media (display-mode:standalone){html:not(.widget-mode){background-color:#142c48}}
 html.dn-app-startup{background-color:#142c48}
-html.dn-app-booting::before{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;background:#142c48 url('/assets/startup/dn-startup-390x844-3x-portrait.png') center center / cover no-repeat}
-@media (orientation:landscape){html.dn-app-booting::before{background-image:url('/assets/startup/dn-startup-390x844-3x-landscape.png')}}
+html.dn-app-booting::before{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:auto;background:#142c48 var(--dn-startup-art,url('/assets/startup/dn-startup-390x844-3x-portrait.png')) var(--dn-startup-position,center center) / var(--dn-startup-size,cover) no-repeat;opacity:1;transition:opacity 180ms ease-out}
+html.dn-app-booting.dn-app-fading::before{opacity:0}
+@media (prefers-reduced-motion:reduce){html.dn-app-booting::before{transition:none}}
+@media (orientation:landscape){html.dn-app-booting::before{background-image:var(--dn-startup-art,url('/assets/startup/dn-startup-390x844-3x-landscape.png'))}}
 </style>
-<script id="dn-app-startup-theme">(()=>{
- const root=document.documentElement;
- const clear=()=>root.classList.remove('dn-app-booting');
- try{
-  if(window.top!==window.self)return;
-  const installed=navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
-  if(!installed)return;
-  root.classList.add('dn-app-startup');
-  let meta=document.querySelector('meta[name="theme-color"]');
-  if(!meta){meta=document.createElement('meta');meta.name='theme-color';document.head.append(meta)}
-  meta.content='#142c48';meta.removeAttribute('media');
-  // Never cover internal app navigation, the chat widget, or a restored page.
-  if(document.referrer&&new URL(document.referrer).origin===location.origin)return;
-  if(performance.getEntriesByType?.('navigation')?.[0]?.type==='back_forward')return;
-  root.classList.add('dn-app-booting');
-  // Fetch only the existing validated artwork, and only on a standalone cold launch.
-  const link=document.createElement('link');
-  link.rel='preload';link.as='image';
-  link.href=window.matchMedia('(orientation: landscape)').matches?'/assets/startup/dn-startup-390x844-3x-landscape.png':'/assets/startup/dn-startup-390x844-3x-portrait.png';
-  document.head.append(link);
-  // Release after the first real document is ready. No fixed wait, no dependence on data/API/music.
-  let scheduled=false;
-  const ready=()=>{if(scheduled)return;scheduled=true;if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(clear));else clear()};
-  if(document.readyState==='loading'){document.addEventListener('readystatechange',()=>{if(document.readyState!=='loading')ready()},{once:true});document.addEventListener('DOMContentLoaded',ready,{once:true})}else ready();
-  window.addEventListener('pageshow',e=>{if(e.persisted)clear()});
-  window.addEventListener('pagehide',clear);
- }catch{clear()}
-})();</script>
 <link rel="apple-touch-startup-image" href="/assets/startup/dn-startup-320x568-2x-portrait.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="/assets/startup/dn-startup-320x568-2x-landscape.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape), (device-width: 568px) and (device-height: 320px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
 <link rel="apple-touch-startup-image" href="/assets/startup/dn-startup-375x667-2x-portrait.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
@@ -85,6 +59,89 @@ html.dn-app-booting::before{content:"";position:fixed;inset:0;z-index:2147483647
 <link rel="apple-touch-startup-image" href="/assets/startup/dn-startup-1024x1366-2x-landscape.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape), (device-width: 1366px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
 <link rel="apple-touch-startup-image" href="/assets/startup/dn-startup-1032x1376-2x-portrait.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="/assets/startup/dn-startup-1032x1376-2x-landscape.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape), (device-width: 1376px) and (device-height: 1032px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
+<script id="dn-app-startup-theme">(()=>{
+ const root=document.documentElement;
+ const MIN_VISIBLE=1500, MAX_WAIT=4500, FADE=180;
+ let done=false,holdTimer,fadeTimer,safetyTimer;
+ const clear=()=>{done=true;clearTimeout(holdTimer);clearTimeout(fadeTimer);clearTimeout(safetyTimer);root.classList.remove('dn-app-booting','dn-app-fading');['--dn-startup-art','--dn-startup-size','--dn-startup-position'].forEach(k=>root.style.removeProperty(k))};
+ try{
+  if(window.top!==window.self)return;
+  const installed=navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
+  if(!installed)return;
+  root.classList.add('dn-app-startup');
+  let meta=document.querySelector('meta[name="theme-color"]');
+  if(!meta){meta=document.createElement('meta');meta.name='theme-color';document.head.append(meta)}
+  meta.content='#142c48';meta.removeAttribute('media');
+  // Never cover internal app navigation, the chat widget, or a restored page.
+  if(document.referrer&&new URL(document.referrer).origin===location.origin)return;
+  if(performance.getEntriesByType?.('navigation')?.[0]?.type==='back_forward')return;
+  const landscape=window.matchMedia('(orientation: landscape)').matches;
+  const orientation=landscape?'landscape':'portrait';
+  // Reuse the exact native image on known devices, including tablets.
+  // For other devices use the closest aspect ratio, bounded to the existing validated artwork.
+  const images=Array.from(document.querySelectorAll('link[rel="apple-touch-startup-image"]')).filter(el=>el.getAttribute('href')?.endsWith('-'+orientation+'.png'));
+  const exact=images.find(el=>window.matchMedia(el.media).matches);
+  const vw=Math.max(1,window.innerWidth),vh=Math.max(1,window.innerHeight);
+  const ratio=vw/vh;
+  const score=el=>{const m=el.getAttribute('href').match(/-(\d+)x(\d+)-\d+x-/);if(!m)return Infinity;const w=Number(m[1]),h=Number(m[2]);return Math.abs(Math.log((landscape?h/w:w/h)/ratio))};
+  const closest=images.reduce((best,el)=>!best||score(el)<score(best)?el:best,null);
+  const fallback='/assets/startup/dn-startup-390x844-3x-'+orientation+'.png';
+  const src=(exact||closest)?.getAttribute('href')||fallback;
+  // Lock the artwork's scale and position: WebKit can change its viewport during launch.
+  // Native iOS startup artwork occupies the physical screen, whereas the web view
+  // may start below the system status bar. Match that physical coordinate space
+  // on known devices, not the changing viewport rectangle.
+  const dimensions=src.match(/-(\d+)x(\d+)-(\d+)x-/);
+  const dw=dimensions?Number(dimensions[1]):390,dh=dimensions?Number(dimensions[2]):844;
+  const aw=landscape?dh:dw,ah=landscape?dw:dh;
+  let scale=Math.max(vw/aw,vh/ah),x=(vw-aw*scale)/2,y=(vh-ah*scale)/2;
+  if(navigator.standalone===true&&exact&&Math.abs(aw-vw)<=100&&Math.abs(ah-vh)<=100&&vw<=aw+2&&vh<=ah+2){
+   scale=1;
+   const gapX=Math.max(0,aw-vw),gapY=Math.max(0,ah-vh);
+   x=-gapX/2;
+   // Default iOS status-bar mode places web content below the bar.
+   // Preserve the full-image position, accounting for an optional bottom home-indicator inset.
+   const portraitTop=dw>=500?24:dh<=736?20:dh===812||dh===896||dh===780?44:dh===844||dw===428&&dh===926?47:dw===393||dw===430?59:62;
+   const expectedTop=landscape?(dw<500&&gapY<=24?0:Math.min(gapY,64)):portraitTop;
+   const reportedTop=Number(window.screen?.availTop)||0;
+   y=-Math.min(gapY,reportedTop>0&&reportedTop<=gapY?reportedTop:expectedTop);
+  }
+  root.style.setProperty('--dn-startup-size',aw*scale+'px '+ah*scale+'px');
+  root.style.setProperty('--dn-startup-position',x+'px '+y+'px');
+  root.style.setProperty('--dn-startup-art','url("'+src+'")');
+  root.classList.add('dn-app-booting');
+  // The maximum is a safety valve only; it cannot delay a normal launch.
+  safetyTimer=setTimeout(clear,MAX_WAIT);
+  window.addEventListener('pagehide',clear,{once:true});
+  window.addEventListener('orientationchange',clear,{once:true});
+  window.addEventListener('pageshow',e=>{if(e.persisted)clear()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
+  let documentReady=document.readyState!=='loading',visibleLongEnough=false,imageReady=false,failed=false,leaving=false;
+  const finish=()=>{
+   if(done||leaving||!documentReady||!visibleLongEnough)return;
+   leaving=true;
+   // Reduced-motion users keep the same short presentation, without the fade.
+   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||failed){clear();return}
+   root.classList.add('dn-app-fading');
+   fadeTimer=setTimeout(clear,FADE);
+  };
+  const ready=()=>{documentReady=document.readyState!=='loading';finish()};
+  if(!documentReady){document.addEventListener('readystatechange',ready);document.addEventListener('DOMContentLoaded',ready,{once:true})}
+  const paint=()=>{
+   if(done||imageReady)return;
+   imageReady=true;
+   const hold=()=>{if(!done)holdTimer=setTimeout(()=>{visibleLongEnough=true;finish()},MIN_VISIBLE)};
+   if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(hold));else hold();
+  };
+  // No fixed wait before the artwork loads: time is measured only after it can actually paint.
+  const artwork=new Image();
+  artwork.onload=()=>{if(typeof artwork.decode==='function'){artwork.decode().catch(()=>{}).then(paint)}else paint()};
+  artwork.onerror=()=>{if(done)return;failed=true;visibleLongEnough=true;finish()};
+  artwork.src=src;
+  if(artwork.complete&&artwork.naturalWidth)artwork.onload();
+ }catch{clear()}
+})();
+</script>
 <meta property="og:title" content="Les Dragonnière"><meta property="og:description" content="Notre communauté Clash of Clans. Rejoins le clan."><meta property="og:type" content="website">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;600;700;800&display=swap');
