@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-28T05:15:41.545025+00:00",
+  "updatedAt": "2026-12-28T05:27:32.201848+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
     "members": 48,
-    "clanPoints": 35900,
+    "clanPoints": 36000,
     "warWins": 36,
     "warLosses": 6,
     "warTies": 3
@@ -139,12 +139,12 @@
       "name": "LIEUTNANT IAP",
       "role": "admin",
       "expLevel": 96,
-      "trophies": 350,
+      "trophies": 0,
       "builderBaseTrophies": 1067,
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 350,
+      "weeklyProgress": 0,
       "warStats": {
         "attacks": 13,
         "stars": 36,
@@ -405,16 +405,28 @@
       }
     },
     {
+      "tag": "#GQVUPGPY",
+      "name": "tof",
+      "role": "coLeader",
+      "expLevel": 125,
+      "trophies": 0,
+      "builderBaseTrophies": 2118,
+      "townHallLevel": 13,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": 0
+    },
+    {
       "tag": "#R2LRJVLUC",
       "name": "kyfran89",
       "role": "admin",
       "expLevel": 100,
-      "trophies": 132,
+      "trophies": 0,
       "builderBaseTrophies": 2503,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 132,
+      "weeklyProgress": 0,
       "warStats": {
         "attacks": 10,
         "stars": 30,
@@ -444,18 +456,6 @@
           "averageDestruction": 100.0
         }
       }
-    },
-    {
-      "tag": "#GQVUPGPY",
-      "name": "tof",
-      "role": "coLeader",
-      "expLevel": 125,
-      "trophies": 0,
-      "builderBaseTrophies": 2118,
-      "townHallLevel": 13,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": 0
     },
     {
       "tag": "#QLYQ2J9YU",
@@ -912,12 +912,12 @@
       "name": "Chooki",
       "role": "admin",
       "expLevel": 75,
-      "trophies": 299,
+      "trophies": 0,
       "builderBaseTrophies": 2151,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 299,
+      "weeklyProgress": 0,
       "warStats": {
         "attacks": 8,
         "stars": 24,
