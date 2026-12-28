@@ -2769,6 +2769,14 @@
         "destruction": 100,
         "defender": "#R9R88L0P8",
         "netStars": 0
+      },
+      "85": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#LQ2CPVQ0R",
+        "netStars": 0
       }
     }
   }

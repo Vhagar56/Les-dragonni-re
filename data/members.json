@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T13:48:34.782849+00:00",
+  "updatedAt": "2026-12-28T15:00:33.707764+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -64,32 +64,32 @@
       "donationsReceived": 0,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 13,
-        "stars": 33,
-        "triples": 9,
-        "destruction": 1224,
+        "attacks": 14,
+        "stars": 36,
+        "triples": 10,
+        "destruction": 1324,
         "netStars": 27,
-        "averageStars": 2.54,
-        "averageDestruction": 94.15
+        "averageStars": 2.57,
+        "averageDestruction": 94.57
       },
       "warPeriods": {
         "week": {
-          "attacks": 3,
-          "stars": 7,
+          "attacks": 4,
+          "stars": 10,
           "netStars": 3,
-          "triples": 1,
-          "destruction": 260,
-          "averageStars": 2.33,
-          "averageDestruction": 86.67
+          "triples": 2,
+          "destruction": 360,
+          "averageStars": 2.5,
+          "averageDestruction": 90.0
         },
         "month": {
-          "attacks": 13,
-          "stars": 33,
+          "attacks": 14,
+          "stars": 36,
           "netStars": 27,
-          "triples": 9,
-          "destruction": 1224,
-          "averageStars": 2.54,
-          "averageDestruction": 94.15
+          "triples": 10,
+          "destruction": 1324,
+          "averageStars": 2.57,
+          "averageDestruction": 94.57
         }
       }
     },
@@ -102,7 +102,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 0,
-      "donationsReceived": 45,
+      "donationsReceived": 90,
       "weeklyProgress": -28,
       "warStats": {
         "attacks": 15,
@@ -837,9 +837,9 @@
       "role": "member",
       "expLevel": 67,
       "trophies": 0,
-      "builderBaseTrophies": 2168,
+      "builderBaseTrophies": 2142,
       "townHallLevel": 10,
-      "donations": 0,
+      "donations": 45,
       "donationsReceived": 0,
       "weeklyProgress": 0,
       "warStats": {
@@ -1365,10 +1365,10 @@
       "tag": "#RYLUYRY8V",
       "name": "noam",
       "role": "admin",
-      "expLevel": 41,
+      "expLevel": 42,
       "trophies": 0,
-      "builderBaseTrophies": 755,
-      "townHallLevel": 7,
+      "builderBaseTrophies": 824,
+      "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 20,
       "weeklyProgress": 0,
