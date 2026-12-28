@@ -2713,6 +2713,22 @@
         "destruction": 100,
         "defender": "#GUUGVRQQ8",
         "netStars": 3
+      },
+      "74": {
+        "tag": "#LP2VRVUYC",
+        "name": "Rama",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8GLUYC2Q",
+        "netStars": 3
+      },
+      "73": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G0U02VGCU",
+        "netStars": 3
       }
     }
   }
