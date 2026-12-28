@@ -184,11 +184,10 @@
     const known=cw&&['preparation','inWar','warEnded','notInWar'].includes(cw.state);
     let status='Informations de guerre incomplètes',own={name:data.clan?.name},opponent=null;
     if(known&&cw.state!=='notInWar'){
-      status={preparation:'À confirmer',inWar:'À confirmer',warEnded:'Guerre terminée'}[cw.state];
+      status={preparation:'À confirmer',inWar:'À confirmer',warEnded:'Terminée'}[cw.state];
       own={...cw.clan,name:cw.clan?.name||data.clan?.name};opponent=cw.opponent;
       const target=cw.state==='preparation'?cw.startTime:cw.state==='inWar'?cw.endTime:null;
       const ms=parseWarDate(target);if(Number.isFinite(ms))timing={ms,label:cw.state==='preparation'?'Début dans':'Fin prévue dans',state:cw.state};
-      if(cw.state==='warEnded'&&num(own.stars)!==null&&num(opponent?.stars)!==null&&num(own.destructionPercentage)!==null&&num(opponent?.destructionPercentage)!==null){const result=own.stars-opponent.stars||own.destructionPercentage-opponent.destructionPercentage;status=result>0?'Victoire':result<0?'Défaite':'Égalité';}
     }else{
       if(known&&cw.state==='notInWar'){status='Aucune guerre en cours au relevé';}
       if(last){const [key,w]=last;const attacks=Object.values(w.attacks||{});const net=attacks.reduce((tot,a)=>tot+(num(a.netStars)||0),0);
@@ -196,11 +195,19 @@
         else{own.attacks=attacks.length;own.archivedStars=net;}
       }
       const official=(data.warLog||[])[0];
+      const verified=known&&cw.state==='notInWar'&&data.warStatus==='available'?officialWarSummary(data).entries[0]:null;
+      const lastEnd=last?(parseWarDate(last[1].summary?.endTime)||parseWarDate(last[0])+86400000):NaN;
       if(!legacyActive&&official&&Number.isFinite(parseWarDate(official.endTime))&&(!last||parseWarDate(official.endTime)>((parseWarDate(last[1].summary?.endTime)||parseWarDate(last[0])+86400000)))){own={...official.clan,name:official.clan?.name||data.clan?.name};opponent=official.opponent;}
+      if(verified&&(!last||parseWarDate(verified.endTime)>=lastEnd)){
+        const sameArchived=!!last&&parseWarDate(verified.endTime)===lastEnd&&(!last[1].summary?.opponent?.tag||last[1].summary.opponent.tag===verified.opponent.tag);
+        own={...(sameArchived?own:{}),...verified.clan,name:verified.clan?.name||data.clan?.name};
+        opponent={...(sameArchived?opponent:{}),...verified.opponent};
+        status='Terminée';
+      }
       if(legacyActive){status='Dernier relevé disponible';}
       else if(data.warStatus==='unavailable')status='Service de guerre indisponible au relevé';
     }
-    const panel=$('cc-war-panel');panel.dataset.warState=known?cw.state:legacyActive?'inWar':'unknown';delete panel.dataset.warConfirmation;
+    const panel=$('cc-war-panel');panel.dataset.warState=status==='Terminée'?'warEnded':known?cw.state:legacyActive?'inWar':'unknown';delete panel.dataset.warConfirmation;
     panel.dataset.warPresentation='neutral';$('cc-war-state').removeAttribute('title');
     set('cc-war-state',status);
     side('cc-war-own',own,'Dragonnière',true);side('cc-war-other',opponent,'Adversaire non renseigné',false);

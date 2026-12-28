@@ -7,10 +7,9 @@
   const entry=document.getElementById('dn-install-entry');
   const shortcuts=[...document.querySelectorAll('a[data-dn-install-link]')];
   const appMode=window.matchMedia('(display-mode: standalone)');
-  const fullMode=window.matchMedia('(display-mode: fullscreen)');
   let deferred=null,installedThisPage=false;
-  const standalone=()=>appMode.matches||fullMode.matches||navigator.standalone===true||installedThisPage;
-  const update=()=>{guide.hidden=standalone();if(entry)entry.hidden=guide.hidden;for(const link of shortcuts)link.hidden=guide.hidden;install.hidden=guide.hidden||!deferred};
+  const standalone=()=>appMode.matches||navigator.standalone===true;
+  const update=()=>{guide.hidden=standalone();if(entry)entry.hidden=guide.hidden;for(const link of shortcuts)link.hidden=guide.hidden;install.hidden=guide.hidden||installedThisPage||!deferred};
   const openGuide=()=>{if(!standalone())guide.open=true};
   shortcuts.forEach(link=>link.addEventListener('click',openGuide));
   window.addEventListener('hashchange',()=>{if(location.hash==='#dn-install-guide')openGuide()});
@@ -34,7 +33,7 @@
     other.addEventListener('click',()=>setAlternate(other.getAttribute('aria-expanded')!=='true'));
   }
   window.addEventListener('beforeinstallprompt',event=>{
-    if(standalone())return;
+    if(standalone()||installedThisPage)return;
     if(typeof event.prompt!=='function')return;
     event.preventDefault();
     deferred=event;status.textContent='';update();
@@ -53,7 +52,7 @@
     finally{install.disabled=false;update()}
   });
   window.addEventListener('appinstalled',()=>{installedThisPage=true;deferred=null;guide.open=false;update()});
-  for(const query of [appMode,fullMode]){
+  for(const query of [appMode]){
     if(query.addEventListener)query.addEventListener('change',update);
     else if(query.addListener)query.addListener(update);
   }

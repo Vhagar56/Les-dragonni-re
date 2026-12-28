@@ -521,3 +521,34 @@ html.roster-view body:not(.chat-page) main>#membres{padding-top:clamp(20px,3vw,4
 .cc-war-stat-group>p{margin:.35rem 0;color:var(--cc-muted)}
 .cc-war-detail-group{border-top:1px solid var(--cc-border);padding-top:18px;margin-top:20px}
 .cc-war-detail-group h4{color:var(--cc-ice)}
+
+/* Donations: both counters on the same row, selected ranking visibly distinct. */
+#cc-view-rank #cc-ranking-table.cc-donation-ranking{min-width:0;table-layout:fixed}
+#cc-view-rank .cc-donation-ranking th:first-child{width:12%}
+#cc-view-rank .cc-donation-ranking th:nth-child(2){width:40%}
+#cc-view-rank .cc-donation-ranking th:nth-child(3),#cc-view-rank .cc-donation-ranking th:nth-child(4){width:24%;text-align:right}
+#cc-view-rank .cc-donation-ranking td.cc-donation-number{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;color:#c5d6e5}
+#cc-view-rank .cc-donation-ranking [aria-sort="descending"]{color:#f3d9a5}
+#cc-view-rank .cc-donation-ranking td.cc-donation-active{color:#f3d9a5;font-weight:700}
+#cc-view-rank .cc-donation-ranking .player-link{max-width:100%;text-align:left;overflow-wrap:anywhere;white-space:normal}
+#cc-view-rank .cc-donation-podium .cc-donation-podium-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:100%;max-width:160px;margin-top:3px}
+#cc-view-rank .cc-donation-podium-values>span{display:flex;flex-direction:column;align-items:center;min-width:0;padding:4px 2px;background:#14283a;border:1px solid #3b5064;border-radius:5px;color:#c5d6e5}
+#cc-view-rank .cc-donation-podium-values>span.cc-donation-active{border-color:#b08f58;color:#f3d9a5}
+#cc-view-rank .cc-donation-podium-values small{font-size:.64rem;line-height:1.15;color:inherit}
+#cc-view-rank .cc-donation-podium-values strong{font-family:inherit;font-size:clamp(.72rem,1.5vw,.95rem);font-variant-numeric:tabular-nums;line-height:1.25;color:inherit;white-space:nowrap}
+@media(max-width:650px){
+ #cc-view-rank .cc-donation-ranking th,#cc-view-rank .cc-donation-ranking td{padding-inline:4px}
+ #cc-view-rank .cc-donation-ranking th{font-size:.66rem;letter-spacing:0;white-space:normal;overflow-wrap:normal}
+ #cc-view-rank .cc-donation-ranking td.cc-donation-number{font-size:.76rem}
+ #cc-view-rank .cc-donation-ranking th:first-child{width:13%}
+ #cc-view-rank .cc-donation-ranking th:nth-child(2){width:37%}
+ #cc-view-rank .cc-donation-ranking th:nth-child(3),#cc-view-rank .cc-donation-ranking th:nth-child(4){width:25%}
+ #cc-view-rank .cc-donation-podium .cc-donation-podium-values{grid-template-columns:1fr;gap:3px;max-width:100px}
+ #cc-view-rank .cc-donation-podium-values>span{padding:3px 1px}
+}
+/* Match existing selector skin and override legacy generic podium span rules. */
+body:not(.chat-page) #classement #donationSort{background:#0b1726;color:#edf6ff;border:1px solid #547690;border-radius:8px;font-size:15px;padding:12px}
+body:not(.chat-page) #classement .cc-donation-podium article .cc-donation-podium-values{display:grid;margin:3px 0 0;font-size:inherit;font-weight:400}
+body:not(.chat-page) #classement .cc-donation-podium article .cc-donation-podium-values>span{display:flex;margin:0;font-size:inherit;font-weight:500;gap:2px;color:#c5d6e5}
+body:not(.chat-page) #classement .cc-donation-podium article .cc-donation-podium-values>span.cc-donation-active{color:#f3d9a5}
+body:not(.chat-page) #classement .cc-donation-podium article .cc-donation-podium-values small{margin:0;color:inherit;letter-spacing:0;font-weight:500}
