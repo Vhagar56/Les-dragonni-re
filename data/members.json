@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T17:56:14.147703+00:00",
+  "updatedAt": "2026-12-28T19:00:31.457208+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -451,7 +451,7 @@
       "role": "admin",
       "expLevel": 100,
       "trophies": 0,
-      "builderBaseTrophies": 2503,
+      "builderBaseTrophies": 2538,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 0,
@@ -878,7 +878,7 @@
       "role": "admin",
       "expLevel": 76,
       "trophies": 18,
-      "builderBaseTrophies": 2178,
+      "builderBaseTrophies": 2188,
       "townHallLevel": 10,
       "donations": 20,
       "donationsReceived": 0,
@@ -1139,7 +1139,7 @@
       "name": "Timothéw",
       "role": "admin",
       "expLevel": 70,
-      "trophies": 0,
+      "trophies": 28,
       "builderBaseTrophies": 1326,
       "townHallLevel": 10,
       "donations": 0,
