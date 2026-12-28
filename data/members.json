@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T10:35:03.683222+00:00",
+  "updatedAt": "2026-12-28T11:30:40.170782+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -207,7 +207,7 @@
       "trophies": 0,
       "builderBaseTrophies": 2805,
       "townHallLevel": 13,
-      "donations": 217,
+      "donations": 258,
       "donationsReceived": 0,
       "weeklyProgress": -267,
       "warStats": {
@@ -290,35 +290,35 @@
       "builderBaseTrophies": 1528,
       "townHallLevel": 13,
       "donations": 0,
-      "donationsReceived": 0,
+      "donationsReceived": 41,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 16,
-        "stars": 44,
-        "triples": 13,
-        "destruction": 1512,
+        "attacks": 17,
+        "stars": 47,
+        "triples": 14,
+        "destruction": 1612,
         "netStars": 35,
-        "averageStars": 2.75,
-        "averageDestruction": 94.5
+        "averageStars": 2.76,
+        "averageDestruction": 94.82
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 15,
+          "attacks": 6,
+          "stars": 18,
           "netStars": 13,
-          "triples": 5,
-          "destruction": 500,
+          "triples": 6,
+          "destruction": 600,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 16,
-          "stars": 44,
+          "attacks": 17,
+          "stars": 47,
           "netStars": 35,
-          "triples": 13,
-          "destruction": 1512,
-          "averageStars": 2.75,
-          "averageDestruction": 94.5
+          "triples": 14,
+          "destruction": 1612,
+          "averageStars": 2.76,
+          "averageDestruction": 94.82
         }
       }
     },
@@ -1108,7 +1108,7 @@
     {
       "tag": "#GYCRLGLPR",
       "name": "Timothéw",
-      "role": "member",
+      "role": "admin",
       "expLevel": 70,
       "trophies": 0,
       "builderBaseTrophies": 1326,
@@ -1151,7 +1151,7 @@
       "role": "member",
       "expLevel": 40,
       "trophies": 0,
-      "builderBaseTrophies": 1699,
+      "builderBaseTrophies": 1689,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
@@ -1271,7 +1271,7 @@
     {
       "tag": "#GCY8PRV8P",
       "name": "T.E.A",
-      "role": "member",
+      "role": "admin",
       "expLevel": 49,
       "trophies": 0,
       "builderBaseTrophies": 789,
