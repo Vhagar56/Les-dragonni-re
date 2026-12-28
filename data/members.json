@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T08:09:38.004496+00:00",
+  "updatedAt": "2026-12-28T09:15:42.252055+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -205,7 +205,7 @@
       "role": "coLeader",
       "expLevel": 125,
       "trophies": 0,
-      "builderBaseTrophies": 2782,
+      "builderBaseTrophies": 2805,
       "townHallLevel": 13,
       "donations": 66,
       "donationsReceived": 0,
@@ -247,7 +247,7 @@
       "expLevel": 102,
       "trophies": 0,
       "builderBaseTrophies": 1327,
-      "townHallLevel": 13,
+      "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0,
@@ -469,32 +469,32 @@
       "donationsReceived": 0,
       "weeklyProgress": -37,
       "warStats": {
-        "attacks": 16,
-        "stars": 42,
-        "triples": 12,
-        "destruction": 1433,
-        "netStars": 33,
-        "averageStars": 2.62,
-        "averageDestruction": 89.56
+        "attacks": 17,
+        "stars": 45,
+        "triples": 13,
+        "destruction": 1533,
+        "netStars": 36,
+        "averageStars": 2.65,
+        "averageDestruction": 90.18
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 14,
-          "netStars": 12,
-          "triples": 4,
-          "destruction": 458,
-          "averageStars": 2.8,
-          "averageDestruction": 91.6
+          "attacks": 6,
+          "stars": 17,
+          "netStars": 15,
+          "triples": 5,
+          "destruction": 558,
+          "averageStars": 2.83,
+          "averageDestruction": 93.0
         },
         "month": {
-          "attacks": 16,
-          "stars": 42,
-          "netStars": 33,
-          "triples": 12,
-          "destruction": 1433,
-          "averageStars": 2.62,
-          "averageDestruction": 89.56
+          "attacks": 17,
+          "stars": 45,
+          "netStars": 36,
+          "triples": 13,
+          "destruction": 1533,
+          "averageStars": 2.65,
+          "averageDestruction": 90.18
         }
       }
     },
@@ -954,7 +954,7 @@
       "role": "admin",
       "expLevel": 76,
       "trophies": 0,
-      "builderBaseTrophies": 2151,
+      "builderBaseTrophies": 2184,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
