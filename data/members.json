@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T20:00:18.785023+00:00",
+  "updatedAt": "2026-12-29T20:56:12.260053+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -19,7 +19,7 @@
       "trophies": 374,
       "builderBaseTrophies": 2909,
       "townHallLevel": 15,
-      "donations": 211,
+      "donations": 278,
       "donationsReceived": 0,
       "weeklyProgress": 7,
       "warStats": {
@@ -97,13 +97,13 @@
       "tag": "#Q2UQ9R8L0",
       "name": "supreme23",
       "role": "admin",
-      "expLevel": 146,
-      "trophies": 224,
+      "expLevel": 147,
+      "trophies": 238,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 183,
-      "weeklyProgress": 118,
+      "weeklyProgress": 132,
       "warStats": {
         "attacks": 17,
         "stars": 46,
@@ -233,12 +233,12 @@
       "name": "vhagar",
       "role": "coLeader",
       "expLevel": 126,
-      "trophies": 81,
+      "trophies": 151,
       "builderBaseTrophies": 2730,
       "townHallLevel": 13,
-      "donations": 552,
+      "donations": 617,
       "donationsReceived": 13,
-      "weeklyProgress": -186,
+      "weeklyProgress": -116,
       "warStats": {
         "attacks": 12,
         "stars": 32,
@@ -434,6 +434,47 @@
       }
     },
     {
+      "tag": "#QLYQ2J9YU",
+      "name": "Princessedel56",
+      "role": "coLeader",
+      "expLevel": 91,
+      "trophies": 118,
+      "builderBaseTrophies": 1507,
+      "townHallLevel": 12,
+      "donations": 0,
+      "donationsReceived": 71,
+      "weeklyProgress": 54,
+      "warStats": {
+        "attacks": 18,
+        "stars": 47,
+        "triples": 13,
+        "destruction": 1617,
+        "netStars": 38,
+        "averageStars": 2.61,
+        "averageDestruction": 89.83
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 7,
+          "stars": 19,
+          "netStars": 17,
+          "triples": 5,
+          "destruction": 642,
+          "averageStars": 2.71,
+          "averageDestruction": 91.71
+        },
+        "month": {
+          "attacks": 18,
+          "stars": 47,
+          "netStars": 38,
+          "triples": 13,
+          "destruction": 1617,
+          "averageStars": 2.61,
+          "averageDestruction": 89.83
+        }
+      }
+    },
+    {
       "tag": "#R2LRJVLUC",
       "name": "kyfran89",
       "role": "admin",
@@ -471,47 +512,6 @@
           "destruction": 1100,
           "averageStars": 3.0,
           "averageDestruction": 100.0
-        }
-      }
-    },
-    {
-      "tag": "#QLYQ2J9YU",
-      "name": "Princessedel56",
-      "role": "coLeader",
-      "expLevel": 91,
-      "trophies": 52,
-      "builderBaseTrophies": 1507,
-      "townHallLevel": 12,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": -12,
-      "warStats": {
-        "attacks": 18,
-        "stars": 47,
-        "triples": 13,
-        "destruction": 1617,
-        "netStars": 38,
-        "averageStars": 2.61,
-        "averageDestruction": 89.83
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 7,
-          "stars": 19,
-          "netStars": 17,
-          "triples": 5,
-          "destruction": 642,
-          "averageStars": 2.71,
-          "averageDestruction": 91.71
-        },
-        "month": {
-          "attacks": 18,
-          "stars": 47,
-          "netStars": 38,
-          "triples": 13,
-          "destruction": 1617,
-          "averageStars": 2.61,
-          "averageDestruction": 89.83
         }
       }
     },
@@ -576,7 +576,7 @@
       "builderBaseTrophies": 2315,
       "townHallLevel": 11,
       "donations": 45,
-      "donationsReceived": 67,
+      "donationsReceived": 134,
       "weeklyProgress": -90,
       "warStats": {
         "attacks": 6,
@@ -646,7 +646,7 @@
       "role": "admin",
       "expLevel": 78,
       "trophies": 204,
-      "builderBaseTrophies": 1989,
+      "builderBaseTrophies": 2012,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 0,
@@ -686,12 +686,12 @@
       "name": "Caraxès",
       "role": "admin",
       "expLevel": 72,
-      "trophies": 40,
+      "trophies": 80,
       "builderBaseTrophies": 1226,
       "townHallLevel": 10,
-      "donations": 0,
+      "donations": 6,
       "donationsReceived": 132,
-      "weeklyProgress": -90,
+      "weeklyProgress": -50,
       "warStats": {
         "attacks": 17,
         "stars": 46,
@@ -956,12 +956,12 @@
       "name": "Kiillyy",
       "role": "admin",
       "expLevel": 49,
-      "trophies": 40,
+      "trophies": 80,
       "builderBaseTrophies": 307,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 31,
-      "weeklyProgress": -143,
+      "weeklyProgress": -103,
       "warStats": {
         "attacks": 15,
         "stars": 38,
@@ -1114,12 +1114,12 @@
       "name": "Luffy",
       "role": "admin",
       "expLevel": 42,
-      "trophies": 61,
+      "trophies": 101,
       "builderBaseTrophies": 156,
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -33,
+      "weeklyProgress": 7,
       "warStats": {
         "attacks": 13,
         "stars": 37,
