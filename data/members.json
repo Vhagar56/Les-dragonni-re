@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T15:00:11.728691+00:00",
+  "updatedAt": "2026-12-29T15:59:49.964429+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -16,12 +16,12 @@
       "name": "ACE",
       "role": "admin",
       "expLevel": 178,
-      "trophies": 354,
+      "trophies": 363,
       "builderBaseTrophies": 2829,
       "townHallLevel": 15,
       "donations": 211,
       "donationsReceived": 0,
-      "weeklyProgress": -13,
+      "weeklyProgress": -4,
       "warStats": {
         "attacks": 10,
         "stars": 30,
@@ -234,7 +234,7 @@
       "role": "coLeader",
       "expLevel": 126,
       "trophies": 81,
-      "builderBaseTrophies": 2738,
+      "builderBaseTrophies": 2730,
       "townHallLevel": 13,
       "donations": 414,
       "donationsReceived": 13,
@@ -434,6 +434,47 @@
       }
     },
     {
+      "tag": "#R2LRJVLUC",
+      "name": "kyfran89",
+      "role": "admin",
+      "expLevel": 100,
+      "trophies": 59,
+      "builderBaseTrophies": 2494,
+      "townHallLevel": 11,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": 59,
+      "warStats": {
+        "attacks": 10,
+        "stars": 30,
+        "triples": 10,
+        "destruction": 1000,
+        "netStars": 22,
+        "averageStars": 3.0,
+        "averageDestruction": 100.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 6,
+          "stars": 18,
+          "netStars": 13,
+          "triples": 6,
+          "destruction": 600,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 10,
+          "stars": 30,
+          "netStars": 22,
+          "triples": 10,
+          "destruction": 1000,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        }
+      }
+    },
+    {
       "tag": "#QLYQ2J9YU",
       "name": "Princessedel56",
       "role": "coLeader",
@@ -471,47 +512,6 @@
           "destruction": 1533,
           "averageStars": 2.65,
           "averageDestruction": 90.18
-        }
-      }
-    },
-    {
-      "tag": "#R2LRJVLUC",
-      "name": "kyfran89",
-      "role": "admin",
-      "expLevel": 100,
-      "trophies": 27,
-      "builderBaseTrophies": 2494,
-      "townHallLevel": 11,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": 27,
-      "warStats": {
-        "attacks": 10,
-        "stars": 30,
-        "triples": 10,
-        "destruction": 1000,
-        "netStars": 22,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 6,
-          "stars": 18,
-          "netStars": 13,
-          "triples": 6,
-          "destruction": 600,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 10,
-          "stars": 30,
-          "netStars": 22,
-          "triples": 10,
-          "destruction": 1000,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
         }
       }
     },
@@ -804,12 +804,12 @@
       "name": "Prkince",
       "role": "admin",
       "expLevel": 78,
-      "trophies": 40,
+      "trophies": 121,
       "builderBaseTrophies": 1943,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 40,
+      "weeklyProgress": 121,
       "warStats": {
         "attacks": 10,
         "stars": 20,
@@ -836,12 +836,12 @@
       "name": "karasco",
       "role": "member",
       "expLevel": 68,
-      "trophies": 11,
+      "trophies": 51,
       "builderBaseTrophies": 2130,
       "townHallLevel": 10,
       "donations": 45,
       "donationsReceived": 0,
-      "weeklyProgress": -207,
+      "weeklyProgress": -167,
       "warStats": {
         "attacks": 8,
         "stars": 21,
@@ -877,12 +877,12 @@
       "name": "Chooki",
       "role": "admin",
       "expLevel": 78,
-      "trophies": 191,
+      "trophies": 248,
       "builderBaseTrophies": 2202,
       "townHallLevel": 10,
       "donations": 20,
       "donationsReceived": 0,
-      "weeklyProgress": 162,
+      "weeklyProgress": 219,
       "warStats": {
         "attacks": 8,
         "stars": 24,
@@ -1324,7 +1324,7 @@
       "tag": "#RYLUYRY8V",
       "name": "noam",
       "role": "admin",
-      "expLevel": 42,
+      "expLevel": 43,
       "trophies": 45,
       "builderBaseTrophies": 1126,
       "townHallLevel": 8,
