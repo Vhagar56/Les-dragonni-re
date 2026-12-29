@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T08:38:07.697224+00:00",
+  "updatedAt": "2026-12-29T09:36:02.882805+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -397,12 +397,12 @@
       "name": "Soldier 3",
       "role": "admin",
       "expLevel": 81,
-      "trophies": 0,
+      "trophies": 13,
       "builderBaseTrophies": 1338,
       "townHallLevel": 12,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -255,
+      "weeklyProgress": -242,
       "warStats": {
         "attacks": 17,
         "stars": 44,
@@ -918,12 +918,12 @@
       "name": "Chooki",
       "role": "admin",
       "expLevel": 77,
-      "trophies": 18,
+      "trophies": 31,
       "builderBaseTrophies": 2159,
       "townHallLevel": 10,
       "donations": 20,
       "donationsReceived": 0,
-      "weeklyProgress": -11,
+      "weeklyProgress": 2,
       "warStats": {
         "attacks": 8,
         "stars": 24,
