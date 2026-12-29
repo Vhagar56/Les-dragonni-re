@@ -17,5 +17,5 @@ for(const [kind,title,expected,member,help,retry] of [
 for(const mode of ['visitor','conversation','loading']){ctx.renderChatGate(mode);assert.equal(gate().hidden,true);assert.equal(state(),mode);}
 assert.match(html, /id="widgetLogin"[\s\S]*?Se connecter[\s\S]*?href="\.\/chat\.html#inscription"[^>]*>Créer un compte/);
 assert.match(html, /renderChatGate\(b.data===true\?'suspended':m.error\|\|b.error\?'unavailable'/);
-assert.match(html, /renderChatGate\(nodes.length\?'conversation':'empty'\)/);
+assert.match(html, /renderChatGate\(allNodes.length\?'conversation':'empty'\)/);
 console.log('8 états du tchat et liens de récupération vérifiés');

@@ -1,5 +1,5 @@
 const fs = require("node:fs");
-const vm = require("node:vm");
+const {spawnSync} = require("node:child_process");
 const assert = require("node:assert/strict");
 
 const chat = fs.readFileSync("chat.html", "utf8");
@@ -21,8 +21,9 @@ assert.doesNotMatch(chat + index, /SUPABASE_SERVICE_ROLE_KEY/, "La clé service_
 
 const moduleScript = chat.match(/<script type="module">([\s\S]*?)<\/script>/);
 assert.ok(moduleScript, "Le script principal de l'espace membre doit exister.");
-const browserCode = moduleScript[1].replace(/^import\s+\{[^}]+\}\s+from\s+[^;]+;\s*/m, "");
-assert.doesNotThrow(() => new vm.Script(`(async () => {\n${browserCode}\n})()`), "Le JavaScript de l'espace membre doit être syntaxiquement valide.");
+const moduleCheck=spawnSync(process.execPath,['--input-type=module','--check'],{input:moduleScript[1],encoding:'utf8'});
+assert.ifError(moduleCheck.error);
+assert.equal(moduleCheck.status,0,moduleCheck.stderr||"Le JavaScript de l'espace membre doit être syntaxiquement valide.");
 
 assert.match(edge, /email_confirmed_at/, "L'e-mail doit être confirmé avant activation.");
 const guarded=fs.readFileSync("backend/clan-membership-correction-candidate.sql","utf8");

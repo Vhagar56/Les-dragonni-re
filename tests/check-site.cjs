@@ -16,7 +16,10 @@ for(const id of ['approve','audit','profile','send','messages','admin'])assert(c
 for(const id of ['playerDialog','period','season','awards'])assert(ids.includes(id),'Performance : '+id);
 assert(html.includes('./chat.html'),'Lien chat absent');
 const moduleCode=chat.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
-new vm.Script('(async()=>{'+moduleCode.replace(/^import .*;$/m,'')+'})',{filename:'chat.js'});
+const {spawnSync}=require('node:child_process');
+// Parser le module ES tel qu'il sera livré (imports multiples et await autorisés).
+const moduleCheck=spawnSync(process.execPath,['--input-type=module','--check'],{input:moduleCode,encoding:'utf8'});
+assert.ifError(moduleCheck.error);assert.equal(moduleCheck.status,0,moduleCheck.stderr||'Syntaxe du module chat invalide');
 assert(chat.includes('p.textContent=m.body'),'Messages non échappés');
 console.log('Chat, administration et performances : contrôles statiques OK');
 
