@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-29T11:30:32.746871+00:00",
+  "updatedAt": "2026-12-29T12:28:33.783709+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 49,
-    "clanPoints": 36900,
+    "members": 48,
+    "clanPoints": 36800,
     "warWins": 37,
     "warLosses": 6,
     "warTies": 3
@@ -475,28 +475,16 @@
       }
     },
     {
-      "tag": "#GQVUPGPY",
-      "name": "tof",
-      "role": "coLeader",
-      "expLevel": 125,
-      "trophies": 0,
-      "builderBaseTrophies": 2118,
-      "townHallLevel": 13,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": 0
-    },
-    {
       "tag": "#R2LRJVLUC",
       "name": "kyfran89",
       "role": "admin",
       "expLevel": 100,
-      "trophies": 0,
-      "builderBaseTrophies": 2530,
+      "trophies": 27,
+      "builderBaseTrophies": 2539,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0,
+      "weeklyProgress": 27,
       "warStats": {
         "attacks": 10,
         "stars": 30,
@@ -526,6 +514,18 @@
           "averageDestruction": 100.0
         }
       }
+    },
+    {
+      "tag": "#GQVUPGPY",
+      "name": "tof",
+      "role": "coLeader",
+      "expLevel": 125,
+      "trophies": 0,
+      "builderBaseTrophies": 2118,
+      "townHallLevel": 13,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": 0
     },
     {
       "tag": "#8V9RGLQ0U",
@@ -873,6 +873,47 @@
       }
     },
     {
+      "tag": "#GUV08QJP9",
+      "name": "Chooki",
+      "role": "admin",
+      "expLevel": 77,
+      "trophies": 151,
+      "builderBaseTrophies": 2159,
+      "townHallLevel": 10,
+      "donations": 20,
+      "donationsReceived": 0,
+      "weeklyProgress": 122,
+      "warStats": {
+        "attacks": 8,
+        "stars": 24,
+        "triples": 8,
+        "destruction": 800,
+        "netStars": 22,
+        "averageStars": 3.0,
+        "averageDestruction": 100.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 5,
+          "stars": 15,
+          "netStars": 13,
+          "triples": 5,
+          "destruction": 500,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 8,
+          "stars": 24,
+          "netStars": 22,
+          "triples": 8,
+          "destruction": 800,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        }
+      }
+    },
+    {
       "tag": "#R8QUPYQUR",
       "name": "Kiillyy",
       "role": "admin",
@@ -912,58 +953,6 @@
           "averageDestruction": 86.64
         }
       }
-    },
-    {
-      "tag": "#GUV08QJP9",
-      "name": "Chooki",
-      "role": "admin",
-      "expLevel": 77,
-      "trophies": 31,
-      "builderBaseTrophies": 2159,
-      "townHallLevel": 10,
-      "donations": 20,
-      "donationsReceived": 0,
-      "weeklyProgress": 2,
-      "warStats": {
-        "attacks": 8,
-        "stars": 24,
-        "triples": 8,
-        "destruction": 800,
-        "netStars": 22,
-        "averageStars": 3.0,
-        "averageDestruction": 100.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 5,
-          "stars": 15,
-          "netStars": 13,
-          "triples": 5,
-          "destruction": 500,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 8,
-          "stars": 24,
-          "netStars": 22,
-          "triples": 8,
-          "destruction": 800,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        }
-      }
-    },
-    {
-      "tag": "#GVURCLGUP",
-      "name": "lea",
-      "role": "member",
-      "expLevel": 65,
-      "trophies": 15,
-      "builderBaseTrophies": 1637,
-      "townHallLevel": 10,
-      "donations": 0,
-      "donationsReceived": 0
     },
     {
       "tag": "#QPGUUVGL2",
