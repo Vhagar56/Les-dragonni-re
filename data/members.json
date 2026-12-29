@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T01:48:26.368631+00:00",
+  "updatedAt": "2026-12-29T06:56:26.637247+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -561,7 +561,7 @@
       "role": "admin",
       "expLevel": 100,
       "trophies": 0,
-      "builderBaseTrophies": 2538,
+      "builderBaseTrophies": 2530,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 0,
@@ -744,12 +744,12 @@
       "name": "Soldier 4",
       "role": "admin",
       "expLevel": 60,
-      "trophies": 20,
+      "trophies": 36,
       "builderBaseTrophies": 466,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 66,
-      "weeklyProgress": 20,
+      "weeklyProgress": 36,
       "warStats": {
         "attacks": 14,
         "stars": 40,
@@ -787,12 +787,12 @@
       "name": "timeo",
       "role": "admin",
       "expLevel": 84,
-      "trophies": 0,
+      "trophies": 27,
       "builderBaseTrophies": 1147,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -83,
+      "weeklyProgress": -56,
       "warStats": {
         "attacks": 1,
         "stars": 2,
@@ -1028,9 +1028,9 @@
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "admin",
-      "expLevel": 76,
+      "expLevel": 77,
       "trophies": 18,
-      "builderBaseTrophies": 2188,
+      "builderBaseTrophies": 2146,
       "townHallLevel": 10,
       "donations": 20,
       "donationsReceived": 0,
@@ -1753,7 +1753,7 @@
     "attacksPerMember": 2,
     "preparationStartTime": "20261228T180816.000Z"
   },
-  "warUpdatedAt": "2026-12-29T01:48:26.368631+00:00",
+  "warUpdatedAt": "2026-12-29T06:56:26.637247+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2871,11 +2871,11 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-29T01:48:26.368631+00:00",
+  "warLogUpdatedAt": "2026-12-29T06:56:26.637247+00:00",
   "cwlGroup": {
     "status": "inactive",
     "complete": false,
-    "checkedAt": "2026-12-29T01:48:26.906542+00:00",
+    "checkedAt": "2026-12-29T06:56:27.027373+00:00",
     "groupState": "notInWar",
     "absenceChecks": 0
   },
@@ -4972,7 +4972,7 @@
       "2026-12"
     ],
     "currentConfirmed": true,
-    "currentObservedAt": "2026-12-29T01:48:26.368631+00:00"
+    "currentObservedAt": "2026-12-29T06:56:26.637247+00:00"
   },
   "cwlCoverage": {
     "all": {
@@ -5456,7 +5456,7 @@
         }
       },
       "startedAt": "2026-12-28T07:26:18.775340+00:00",
-      "lastObservedAt": "2026-12-29T01:48:26.368631+00:00"
+      "lastObservedAt": "2026-12-29T06:56:26.637247+00:00"
     },
     "version": 1,
     "lastRoster": {
