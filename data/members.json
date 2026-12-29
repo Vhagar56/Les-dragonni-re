@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T22:48:35.531558+00:00",
+  "updatedAt": "2026-12-29T23:48:08.437616+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -236,7 +236,7 @@
       "trophies": 171,
       "builderBaseTrophies": 2730,
       "townHallLevel": 13,
-      "donations": 750,
+      "donations": 816,
       "donationsReceived": 89,
       "weeklyProgress": -96,
       "warStats": {
@@ -690,7 +690,7 @@
       "builderBaseTrophies": 1226,
       "townHallLevel": 10,
       "donations": 6,
-      "donationsReceived": 132,
+      "donationsReceived": 198,
       "weeklyProgress": -50,
       "warStats": {
         "attacks": 17,
@@ -829,6 +829,47 @@
       "weeklyProgress": 0
     },
     {
+      "tag": "#R8RPCQQLJ",
+      "name": "Prkince",
+      "role": "admin",
+      "expLevel": 78,
+      "trophies": 281,
+      "builderBaseTrophies": 1943,
+      "townHallLevel": 10,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": 281,
+      "warStats": {
+        "attacks": 11,
+        "stars": 23,
+        "triples": 7,
+        "destruction": 851,
+        "netStars": 20,
+        "averageStars": 2.09,
+        "averageDestruction": 77.36
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 1,
+          "stars": 3,
+          "netStars": 3,
+          "triples": 1,
+          "destruction": 100,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 11,
+          "stars": 23,
+          "netStars": 20,
+          "triples": 7,
+          "destruction": 851,
+          "averageStars": 2.09,
+          "averageDestruction": 77.36
+        }
+      }
+    },
+    {
       "tag": "#R0PUPQVJP",
       "name": "karasco",
       "role": "member",
@@ -866,47 +907,6 @@
           "destruction": 830,
           "averageStars": 2.67,
           "averageDestruction": 92.22
-        }
-      }
-    },
-    {
-      "tag": "#R8RPCQQLJ",
-      "name": "Prkince",
-      "role": "admin",
-      "expLevel": 78,
-      "trophies": 161,
-      "builderBaseTrophies": 1943,
-      "townHallLevel": 10,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": 161,
-      "warStats": {
-        "attacks": 11,
-        "stars": 23,
-        "triples": 7,
-        "destruction": 851,
-        "netStars": 20,
-        "averageStars": 2.09,
-        "averageDestruction": 77.36
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 1,
-          "stars": 3,
-          "netStars": 3,
-          "triples": 1,
-          "destruction": 100,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 11,
-          "stars": 23,
-          "netStars": 20,
-          "triples": 7,
-          "destruction": 851,
-          "averageStars": 2.09,
-          "averageDestruction": 77.36
         }
       }
     },
@@ -1228,12 +1228,12 @@
       "name": "Soldier 5",
       "role": "admin",
       "expLevel": 32,
-      "trophies": 23,
+      "trophies": 39,
       "builderBaseTrophies": 292,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 23,
+      "weeklyProgress": 39,
       "warStats": {
         "attacks": 15,
         "stars": 38,
