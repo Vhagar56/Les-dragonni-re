@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T15:59:49.964429+00:00",
+  "updatedAt": "2026-12-29T17:00:27.019014+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -15,13 +15,13 @@
       "tag": "#9RP0PQYRY",
       "name": "ACE",
       "role": "admin",
-      "expLevel": 178,
-      "trophies": 363,
-      "builderBaseTrophies": 2829,
+      "expLevel": 179,
+      "trophies": 374,
+      "builderBaseTrophies": 2909,
       "townHallLevel": 15,
       "donations": 211,
       "donationsReceived": 0,
-      "weeklyProgress": -4,
+      "weeklyProgress": 7,
       "warStats": {
         "attacks": 10,
         "stars": 30,
@@ -437,7 +437,7 @@
       "tag": "#R2LRJVLUC",
       "name": "kyfran89",
       "role": "admin",
-      "expLevel": 100,
+      "expLevel": 101,
       "trophies": 59,
       "builderBaseTrophies": 2494,
       "townHallLevel": 11,
@@ -800,6 +800,47 @@
       "weeklyProgress": 0
     },
     {
+      "tag": "#R0PUPQVJP",
+      "name": "karasco",
+      "role": "member",
+      "expLevel": 68,
+      "trophies": 158,
+      "builderBaseTrophies": 2130,
+      "townHallLevel": 10,
+      "donations": 45,
+      "donationsReceived": 0,
+      "weeklyProgress": -60,
+      "warStats": {
+        "attacks": 8,
+        "stars": 21,
+        "triples": 6,
+        "destruction": 730,
+        "netStars": 17,
+        "averageStars": 2.62,
+        "averageDestruction": 91.25
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 2,
+          "stars": 5,
+          "netStars": 5,
+          "triples": 1,
+          "destruction": 166,
+          "averageStars": 2.5,
+          "averageDestruction": 83.0
+        },
+        "month": {
+          "attacks": 8,
+          "stars": 21,
+          "netStars": 17,
+          "triples": 6,
+          "destruction": 730,
+          "averageStars": 2.62,
+          "averageDestruction": 91.25
+        }
+      }
+    },
+    {
       "tag": "#R8RPCQQLJ",
       "name": "Prkince",
       "role": "admin",
@@ -828,47 +869,6 @@
           "destruction": 751,
           "averageStars": 2.0,
           "averageDestruction": 75.1
-        }
-      }
-    },
-    {
-      "tag": "#R0PUPQVJP",
-      "name": "karasco",
-      "role": "member",
-      "expLevel": 68,
-      "trophies": 51,
-      "builderBaseTrophies": 2130,
-      "townHallLevel": 10,
-      "donations": 45,
-      "donationsReceived": 0,
-      "weeklyProgress": -167,
-      "warStats": {
-        "attacks": 8,
-        "stars": 21,
-        "triples": 6,
-        "destruction": 730,
-        "netStars": 17,
-        "averageStars": 2.62,
-        "averageDestruction": 91.25
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 2,
-          "stars": 5,
-          "netStars": 5,
-          "triples": 1,
-          "destruction": 166,
-          "averageStars": 2.5,
-          "averageDestruction": 83.0
-        },
-        "month": {
-          "attacks": 8,
-          "stars": 21,
-          "netStars": 17,
-          "triples": 6,
-          "destruction": 730,
-          "averageStars": 2.62,
-          "averageDestruction": 91.25
         }
       }
     },
@@ -1326,7 +1326,7 @@
       "role": "admin",
       "expLevel": 43,
       "trophies": 45,
-      "builderBaseTrophies": 1126,
+      "builderBaseTrophies": 1163,
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 20,
