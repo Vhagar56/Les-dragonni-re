@@ -2787,5 +2787,98 @@
         "netStars": 0
       }
     }
+  },
+  "20261229T170816.000Z": {
+    "state": "inWar",
+    "attacks": {
+      "4": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GPR2CRLPU",
+        "netStars": 3
+      },
+      "9": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QYGV0UGR2",
+        "netStars": 3
+      },
+      "10": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GJ0RPVJ9G",
+        "netStars": 3
+      },
+      "2": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RL2JGGR80",
+        "netStars": 3
+      },
+      "3": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2J8RLGJ8",
+        "netStars": 3
+      },
+      "5": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9LYJ2VQC",
+        "netStars": 3
+      },
+      "7": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RYRY90LLR",
+        "netStars": 3
+      },
+      "6": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 2,
+        "destruction": 77,
+        "defender": "#R9P99VRRY",
+        "netStars": 2
+      },
+      "8": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GVLCULVUL",
+        "netStars": 3
+      },
+      "11": {
+        "tag": "#8V9RGLQ0U",
+        "name": "SARRAZIN",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RL92UQ9RC",
+        "netStars": 3
+      },
+      "12": {
+        "tag": "#8V9RGLQ0U",
+        "name": "SARRAZIN",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R228PR2LC",
+        "netStars": 3
+      }
+    }
   }
 }
