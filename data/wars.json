@@ -5457,33 +5457,202 @@
     }
   },
   "20261229T170816.000Z": {
-    "state": "preparation",
+    "state": "inWar",
     "summary": {
       "clan": {
         "tag": "#2U02QL99C",
         "name": "Dragonnière",
-        "stars": 0,
-        "attacks": 0,
+        "stars": 60,
+        "attacks": 21,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
         "clanLevel": 7,
-        "destructionPercentage": 0.0
+        "destructionPercentage": 58.8
       },
-      "state": "preparation",
+      "state": "inWar",
       "endTime": "20261230T170816.000Z",
       "opponent": {
         "tag": "#2U9V8VUQP",
         "name": "Tân Hoà 3 TN",
-        "stars": 0,
-        "attacks": 0,
+        "stars": 26,
+        "attacks": 13,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/tLPj2d1mC-NSuHm8tJel0rD3orZr3ektICARy5J1LaE.png",
         "clanLevel": 5,
-        "destructionPercentage": 0.0
+        "destructionPercentage": 25.314285
       },
       "teamSize": 35,
       "startTime": "20261229T170816.000Z",
       "attacksPerMember": 2,
       "preparationStartTime": "20261228T180816.000Z"
     },
-    "attacks": {}
+    "attacks": {
+      "2": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RL2JGGR80",
+        "netStars": 3
+      },
+      "3": {
+        "tag": "#RYLUYRY8V",
+        "name": "noam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2J8RLGJ8",
+        "netStars": 3
+      },
+      "4": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GPR2CRLPU",
+        "netStars": 3
+      },
+      "5": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9LYJ2VQC",
+        "netStars": 3
+      },
+      "6": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 2,
+        "destruction": 77,
+        "defender": "#R9P99VRRY",
+        "netStars": 2
+      },
+      "7": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RYRY90LLR",
+        "netStars": 3
+      },
+      "8": {
+        "tag": "#R89QJQ8PJ",
+        "name": "Luffy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GVLCULVUL",
+        "netStars": 3
+      },
+      "9": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QYGV0UGR2",
+        "netStars": 3
+      },
+      "10": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GJ0RPVJ9G",
+        "netStars": 3
+      },
+      "11": {
+        "tag": "#8V9RGLQ0U",
+        "name": "SARRAZIN",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RL92UQ9RC",
+        "netStars": 3
+      },
+      "12": {
+        "tag": "#8V9RGLQ0U",
+        "name": "SARRAZIN",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R228PR2LC",
+        "netStars": 3
+      },
+      "16": {
+        "tag": "#R8RPCQQLJ",
+        "name": "Prkince",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R88CCJ2YL",
+        "netStars": 3
+      },
+      "20": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QC2QGJGG8",
+        "netStars": 3
+      },
+      "21": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GY0PLG09L",
+        "netStars": 3
+      },
+      "22": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R88L8P0JP",
+        "netStars": 3
+      },
+      "23": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GLCUR2C2Q",
+        "netStars": 3
+      },
+      "24": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RYLCLYPC2",
+        "netStars": 3
+      },
+      "25": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9Y0QUU92",
+        "netStars": 3
+      },
+      "26": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8R0GPYUY",
+        "netStars": 3
+      },
+      "31": {
+        "tag": "#RPY2UV8G0",
+        "name": "Darter",
+        "stars": 1,
+        "destruction": 81,
+        "defender": "#R92VJGQP2",
+        "netStars": 1
+      },
+      "34": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QCVQ9PVGL",
+        "netStars": 3
+      }
+    }
   }
 }
