@@ -2878,6 +2878,62 @@
         "destruction": 100,
         "defender": "#R228PR2LC",
         "netStars": 3
+      },
+      "21": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GY0PLG09L",
+        "netStars": 3
+      },
+      "23": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GLCUR2C2Q",
+        "netStars": 3
+      },
+      "22": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R88L8P0JP",
+        "netStars": 3
+      },
+      "16": {
+        "tag": "#R8RPCQQLJ",
+        "name": "Prkince",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R88CCJ2YL",
+        "netStars": 3
+      },
+      "20": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#QC2QGJGG8",
+        "netStars": 3
+      },
+      "25": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9Y0QUU92",
+        "netStars": 3
+      },
+      "24": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RYLCLYPC2",
+        "netStars": 3
       }
     }
   }
