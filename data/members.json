@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T09:36:02.882805+00:00",
+  "updatedAt": "2026-12-29T10:32:45.926118+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -233,12 +233,12 @@
       "name": "vhagar",
       "role": "coLeader",
       "expLevel": 126,
-      "trophies": 28,
+      "trophies": 81,
       "builderBaseTrophies": 2791,
       "townHallLevel": 13,
       "donations": 369,
       "donationsReceived": 13,
-      "weeklyProgress": -239,
+      "weeklyProgress": -186,
       "warStats": {
         "attacks": 11,
         "stars": 29,
@@ -274,12 +274,12 @@
       "name": "soldier",
       "role": "coLeader",
       "expLevel": 103,
-      "trophies": 12,
+      "trophies": 25,
       "builderBaseTrophies": 1327,
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 12,
+      "weeklyProgress": 25,
       "warStats": {
         "attacks": 18,
         "stars": 44,
@@ -612,6 +612,47 @@
       }
     },
     {
+      "tag": "#R8RGQJVPP",
+      "name": "Soldier 4",
+      "role": "admin",
+      "expLevel": 60,
+      "trophies": 51,
+      "builderBaseTrophies": 466,
+      "townHallLevel": 11,
+      "donations": 0,
+      "donationsReceived": 66,
+      "weeklyProgress": 51,
+      "warStats": {
+        "attacks": 14,
+        "stars": 40,
+        "triples": 13,
+        "destruction": 1350,
+        "netStars": 27,
+        "averageStars": 2.86,
+        "averageDestruction": 96.43
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 5,
+          "stars": 15,
+          "netStars": 11,
+          "triples": 5,
+          "destruction": 500,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 14,
+          "stars": 40,
+          "netStars": 27,
+          "triples": 13,
+          "destruction": 1350,
+          "averageStars": 2.86,
+          "averageDestruction": 96.43
+        }
+      }
+    },
+    {
       "tag": "#GLQRU0JPV",
       "name": "Caraxès",
       "role": "admin",
@@ -653,57 +694,16 @@
       }
     },
     {
-      "tag": "#R8RGQJVPP",
-      "name": "Soldier 4",
-      "role": "admin",
-      "expLevel": 60,
-      "trophies": 36,
-      "builderBaseTrophies": 466,
-      "townHallLevel": 11,
-      "donations": 0,
-      "donationsReceived": 66,
-      "weeklyProgress": 36,
-      "warStats": {
-        "attacks": 14,
-        "stars": 40,
-        "triples": 13,
-        "destruction": 1350,
-        "netStars": 27,
-        "averageStars": 2.86,
-        "averageDestruction": 96.43
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 5,
-          "stars": 15,
-          "netStars": 11,
-          "triples": 5,
-          "destruction": 500,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 14,
-          "stars": 40,
-          "netStars": 27,
-          "triples": 13,
-          "destruction": 1350,
-          "averageStars": 2.86,
-          "averageDestruction": 96.43
-        }
-      }
-    },
-    {
       "tag": "#GLRRLJ2C0",
       "name": "timeo",
       "role": "admin",
       "expLevel": 84,
-      "trophies": 27,
+      "trophies": 38,
       "builderBaseTrophies": 1147,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -56,
+      "weeklyProgress": -45,
       "warStats": {
         "attacks": 1,
         "stars": 2,
@@ -791,7 +791,7 @@
       "tag": "#GVUUYQ9U0",
       "name": "wilou",
       "role": "admin",
-      "expLevel": 78,
+      "expLevel": 79,
       "trophies": 0,
       "builderBaseTrophies": 2141,
       "townHallLevel": 10,
@@ -837,7 +837,7 @@
       "role": "member",
       "expLevel": 68,
       "trophies": 0,
-      "builderBaseTrophies": 2142,
+      "builderBaseTrophies": 2130,
       "townHallLevel": 10,
       "donations": 45,
       "donationsReceived": 0,
