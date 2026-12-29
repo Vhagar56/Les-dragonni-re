@@ -478,11 +478,21 @@ test('Tchat flottant : ouverture indépendante de la musique',async({page})=>{
 });
 
 
-test('Inscription : le formulaire unique conserve le pseudo et le tag après confirmation', async ({ page }) => {
+test('Inscription : le formulaire initial unique présente le pseudo, le tag et la création du compte', async ({ page }) => {
   await page.goto('http://127.0.0.1:8000/chat.html#inscription');
   await expect(page.locator('#signupNickname')).toBeVisible();
   await expect(page.locator('#signupPlayerTag')).toBeVisible();
-  await expect(page.locator('#signupForm button')).toContainText('envoyer ma demande');
+  await expect(page.locator('#signupForm')).toHaveCount(1);
+  await expect(page.locator('#signupForm button')).toHaveCount(1);
+  const submitButton = page.locator('#signupForm').getByRole('button', { name: 'Créer mon compte', exact: true });
+  await expect(submitButton).toHaveCount(1);
+  await expect(submitButton).toBeVisible();
+  await expect(submitButton).toHaveText('Créer mon compte');
+  await expect(page.locator('#signupNickname')).toHaveAttribute('required', '');
+  await expect(page.locator('#signupNickname')).toHaveAttribute('minlength', '2');
+  await expect(page.locator('#signupNickname')).toHaveAttribute('maxlength', '24');
+  await expect(page.locator('#signupPlayerTag')).toHaveAttribute('required', '');
+  await expect(page.locator('#signupPlayerTag')).toHaveAttribute('pattern', '[0289PYLQGRJCUV]{3,15}');
   const source = await page.locator('#signupForm').evaluate(form => form.outerHTML);
   expect(source).toContain('signupNickname');
   expect(source).toContain('signupPlayerTag');
