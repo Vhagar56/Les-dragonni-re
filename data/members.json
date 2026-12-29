@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T20:56:12.260053+00:00",
+  "updatedAt": "2026-12-29T21:54:09.538617+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -236,7 +236,7 @@
       "trophies": 151,
       "builderBaseTrophies": 2730,
       "townHallLevel": 13,
-      "donations": 617,
+      "donations": 750,
       "donationsReceived": 13,
       "weeklyProgress": -116,
       "warStats": {
@@ -396,13 +396,13 @@
       "tag": "#R8UGY2LR2",
       "name": "Soldier 3",
       "role": "admin",
-      "expLevel": 81,
-      "trophies": 133,
+      "expLevel": 82,
+      "trophies": 258,
       "builderBaseTrophies": 1338,
       "townHallLevel": 12,
       "donations": 2,
-      "donationsReceived": 67,
-      "weeklyProgress": -122,
+      "donationsReceived": 134,
+      "weeklyProgress": 3,
       "warStats": {
         "attacks": 18,
         "stars": 47,
@@ -608,7 +608,7 @@
       "builderBaseTrophies": 466,
       "townHallLevel": 11,
       "donations": 0,
-      "donationsReceived": 164,
+      "donationsReceived": 230,
       "weeklyProgress": 289,
       "warStats": {
         "attacks": 15,
@@ -874,12 +874,12 @@
       "name": "Prkince",
       "role": "admin",
       "expLevel": 78,
-      "trophies": 121,
+      "trophies": 161,
       "builderBaseTrophies": 1943,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 121,
+      "weeklyProgress": 161,
       "warStats": {
         "attacks": 11,
         "stars": 23,
