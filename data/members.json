@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T07:52:22.721558+00:00",
+  "updatedAt": "2026-12-30T09:00:29.743857+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -278,7 +278,7 @@
       "builderBaseTrophies": 1327,
       "townHallLevel": 14,
       "donations": 0,
-      "donationsReceived": 0,
+      "donationsReceived": 2,
       "weeklyProgress": -180,
       "warStats": {
         "attacks": 19,
@@ -404,32 +404,32 @@
       "donationsReceived": 134,
       "weeklyProgress": -12,
       "warStats": {
-        "attacks": 18,
-        "stars": 47,
-        "triples": 14,
-        "destruction": 1674,
-        "netStars": 36,
-        "averageStars": 2.61,
-        "averageDestruction": 93.0
+        "attacks": 19,
+        "stars": 50,
+        "triples": 15,
+        "destruction": 1774,
+        "netStars": 37,
+        "averageStars": 2.63,
+        "averageDestruction": 93.37
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 15,
-          "netStars": 12,
-          "triples": 5,
-          "destruction": 500,
+          "attacks": 6,
+          "stars": 18,
+          "netStars": 13,
+          "triples": 6,
+          "destruction": 600,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 18,
-          "stars": 47,
-          "netStars": 36,
-          "triples": 14,
-          "destruction": 1674,
-          "averageStars": 2.61,
-          "averageDestruction": 93.0
+          "attacks": 19,
+          "stars": 50,
+          "netStars": 37,
+          "triples": 15,
+          "destruction": 1774,
+          "averageStars": 2.63,
+          "averageDestruction": 93.37
         }
       }
     },
@@ -872,12 +872,12 @@
     {
       "tag": "#R0PUPQVJP",
       "name": "karasco",
-      "role": "member",
+      "role": "admin",
       "expLevel": 68,
       "trophies": 191,
-      "builderBaseTrophies": 2130,
+      "builderBaseTrophies": 2114,
       "townHallLevel": 10,
-      "donations": 51,
+      "donations": 53,
       "donationsReceived": 0,
       "weeklyProgress": -27,
       "warStats": {
@@ -1533,7 +1533,7 @@
     {
       "tag": "#RPY2UV8G0",
       "name": "Darter",
-      "role": "member",
+      "role": "admin",
       "expLevel": 22,
       "trophies": 0,
       "builderBaseTrophies": 197,
