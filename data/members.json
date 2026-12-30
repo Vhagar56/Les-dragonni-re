@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T00:58:16.826286+00:00",
+  "updatedAt": "2026-12-30T07:04:53.581560+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -162,32 +162,32 @@
       "donationsReceived": 120,
       "weeklyProgress": 34,
       "warStats": {
-        "attacks": 15,
-        "stars": 42,
-        "triples": 12,
-        "destruction": 1467,
-        "netStars": 35,
-        "averageStars": 2.8,
-        "averageDestruction": 97.8
+        "attacks": 16,
+        "stars": 45,
+        "triples": 13,
+        "destruction": 1567,
+        "netStars": 38,
+        "averageStars": 2.81,
+        "averageDestruction": 97.94
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 14,
-          "netStars": 11,
-          "triples": 4,
-          "destruction": 491,
-          "averageStars": 2.8,
-          "averageDestruction": 98.2
+          "attacks": 6,
+          "stars": 17,
+          "netStars": 14,
+          "triples": 5,
+          "destruction": 591,
+          "averageStars": 2.83,
+          "averageDestruction": 98.5
         },
         "month": {
-          "attacks": 15,
-          "stars": 42,
-          "netStars": 35,
-          "triples": 12,
-          "destruction": 1467,
-          "averageStars": 2.8,
-          "averageDestruction": 97.8
+          "attacks": 16,
+          "stars": 45,
+          "netStars": 38,
+          "triples": 13,
+          "destruction": 1567,
+          "averageStars": 2.81,
+          "averageDestruction": 97.94
         }
       },
       "donationsTotal": 280,
@@ -212,12 +212,12 @@
       "name": "islark",
       "role": "admin",
       "expLevel": 148,
-      "trophies": 0,
+      "trophies": 8,
       "builderBaseTrophies": 1361,
       "townHallLevel": 14,
       "donations": 12,
       "donationsReceived": 0,
-      "weeklyProgress": -305,
+      "weeklyProgress": -297,
       "warStats": {
         "attacks": 2,
         "stars": 6,
@@ -303,12 +303,12 @@
       "name": "soldier",
       "role": "coLeader",
       "expLevel": 103,
-      "trophies": 25,
+      "trophies": 55,
       "builderBaseTrophies": 1327,
       "townHallLevel": 14,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -210,
+      "weeklyProgress": -180,
       "cwlStars": 29,
       "cwlSeasons": {
         "2026-10": 18,
@@ -553,30 +553,30 @@
         "2026-10": 14
       },
       "warStats": {
-        "attacks": 11,
-        "stars": 33,
-        "triples": 11,
-        "destruction": 1100,
-        "netStars": 25,
+        "attacks": 12,
+        "stars": 36,
+        "triples": 12,
+        "destruction": 1200,
+        "netStars": 26,
         "averageStars": 3.0,
         "averageDestruction": 100.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 7,
-          "stars": 21,
-          "netStars": 16,
-          "triples": 7,
-          "destruction": 700,
+          "attacks": 8,
+          "stars": 24,
+          "netStars": 17,
+          "triples": 8,
+          "destruction": 800,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 11,
-          "stars": 33,
-          "netStars": 25,
-          "triples": 11,
-          "destruction": 1100,
+          "attacks": 12,
+          "stars": 36,
+          "netStars": 26,
+          "triples": 12,
+          "destruction": 1200,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
@@ -816,12 +816,12 @@
       "name": "timeo",
       "role": "admin",
       "expLevel": 84,
-      "trophies": 38,
+      "trophies": 65,
       "builderBaseTrophies": 1147,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -107,
+      "weeklyProgress": -80,
       "warStats": {
         "attacks": 1,
         "stars": 2,
@@ -921,7 +921,7 @@
       "role": "admin",
       "expLevel": 79,
       "trophies": 0,
-      "builderBaseTrophies": 2080,
+      "builderBaseTrophies": 2071,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
@@ -1025,7 +1025,7 @@
       "role": "admin",
       "expLevel": 78,
       "trophies": 248,
-      "builderBaseTrophies": 2080,
+      "builderBaseTrophies": 2017,
       "townHallLevel": 10,
       "donations": 20,
       "donationsReceived": 0,
@@ -1295,43 +1295,16 @@
       "donationsReceivedTotal": 0
     },
     {
-      "tag": "#GRQYL20Y9",
-      "name": "MiniNitsy",
-      "role": "member",
-      "expLevel": 48,
-      "trophies": 0,
-      "builderBaseTrophies": 816,
-      "townHallLevel": 9,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": 0,
-      "donationsTotal": 0,
-      "donationsReceivedTotal": 0
-    },
-    {
-      "tag": "#Q9UJY92C9",
-      "name": "titan fore",
-      "role": "member",
-      "expLevel": 57,
-      "trophies": 0,
-      "builderBaseTrophies": 1291,
-      "townHallLevel": 10,
-      "donations": 0,
-      "donationsReceived": 0,
-      "donationsTotal": 0,
-      "donationsReceivedTotal": 0
-    },
-    {
       "tag": "#R9VYRQUY9",
       "name": "ilhomaslam",
       "role": "member",
       "expLevel": 42,
-      "trophies": 0,
+      "trophies": 8,
       "builderBaseTrophies": 1712,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0,
+      "weeklyProgress": 8,
       "warStats": {
         "attacks": 12,
         "stars": 25,
@@ -1361,6 +1334,33 @@
           "averageDestruction": 78.83
         }
       },
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
+    },
+    {
+      "tag": "#GRQYL20Y9",
+      "name": "MiniNitsy",
+      "role": "member",
+      "expLevel": 48,
+      "trophies": 0,
+      "builderBaseTrophies": 816,
+      "townHallLevel": 9,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": 0,
+      "donationsTotal": 0,
+      "donationsReceivedTotal": 0
+    },
+    {
+      "tag": "#Q9UJY92C9",
+      "name": "titan fore",
+      "role": "member",
+      "expLevel": 57,
+      "trophies": 0,
+      "builderBaseTrophies": 1291,
+      "townHallLevel": 10,
+      "donations": 0,
+      "donationsReceived": 0,
       "donationsTotal": 0,
       "donationsReceivedTotal": 0
     },
@@ -1791,29 +1791,29 @@
     "clan": {
       "tag": "#2U02QL99C",
       "name": "Dragonnière",
-      "stars": 88,
-      "attacks": 31,
+      "stars": 92,
+      "attacks": 33,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
       "clanLevel": 7,
-      "destructionPercentage": 84.6
+      "destructionPercentage": 88.11429
     },
     "state": "inWar",
     "endTime": "20261230T170816.000Z",
     "opponent": {
       "tag": "#2U9V8VUQP",
       "name": "Tân Hoà 3 TN",
-      "stars": 69,
-      "attacks": 30,
+      "stars": 80,
+      "attacks": 38,
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/tLPj2d1mC-NSuHm8tJel0rD3orZr3ektICARy5J1LaE.png",
       "clanLevel": 5,
-      "destructionPercentage": 66.37143
+      "destructionPercentage": 79.0
     },
     "teamSize": 35,
     "startTime": "20261229T170816.000Z",
     "attacksPerMember": 2,
     "preparationStartTime": "20261228T180816.000Z"
   },
-  "warUpdatedAt": "2026-12-30T00:58:16.826286+00:00",
+  "warUpdatedAt": "2026-12-30T07:04:53.581560+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2931,11 +2931,11 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2026-12-30T00:58:16.826286+00:00",
+  "warLogUpdatedAt": "2026-12-30T07:04:53.581560+00:00",
   "cwlGroup": {
     "status": "inactive",
     "complete": false,
-    "checkedAt": "2026-12-30T00:58:17.470893+00:00",
+    "checkedAt": "2026-12-30T07:04:54.164474+00:00",
     "groupState": "notInWar",
     "absenceChecks": 0
   },
@@ -5032,7 +5032,7 @@
       "2026-12"
     ],
     "currentConfirmed": true,
-    "currentObservedAt": "2026-12-30T00:58:16.826286+00:00"
+    "currentObservedAt": "2026-12-30T07:04:53.581560+00:00"
   },
   "cwlCoverage": {
     "all": {
@@ -5516,7 +5516,7 @@
         }
       },
       "startedAt": "2026-12-28T07:26:18.775340+00:00",
-      "lastObservedAt": "2026-12-30T00:58:16.826286+00:00"
+      "lastObservedAt": "2026-12-30T07:04:53.581560+00:00"
     },
     "version": 1,
     "lastRoster": {
@@ -5652,15 +5652,15 @@
         "given": 0,
         "received": 0
       },
+      "#R9VYRQUY9": {
+        "given": 0,
+        "received": 0
+      },
       "#GRQYL20Y9": {
         "given": 0,
         "received": 0
       },
       "#Q9UJY92C9": {
-        "given": 0,
-        "received": 0
-      },
-      "#R9VYRQUY9": {
         "given": 0,
         "received": 0
       },

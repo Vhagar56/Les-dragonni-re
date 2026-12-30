@@ -5462,22 +5462,22 @@
       "clan": {
         "tag": "#2U02QL99C",
         "name": "Dragonnière",
-        "stars": 88,
-        "attacks": 31,
+        "stars": 92,
+        "attacks": 33,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
         "clanLevel": 7,
-        "destructionPercentage": 84.6
+        "destructionPercentage": 88.11429
       },
       "state": "inWar",
       "endTime": "20261230T170816.000Z",
       "opponent": {
         "tag": "#2U9V8VUQP",
         "name": "Tân Hoà 3 TN",
-        "stars": 69,
-        "attacks": 30,
+        "stars": 80,
+        "attacks": 38,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/tLPj2d1mC-NSuHm8tJel0rD3orZr3ektICARy5J1LaE.png",
         "clanLevel": 5,
-        "destructionPercentage": 66.37143
+        "destructionPercentage": 79.0
       },
       "teamSize": 35,
       "startTime": "20261229T170816.000Z",
@@ -5732,6 +5732,22 @@
         "destruction": 100,
         "defender": "#QLUPGYYUP",
         "netStars": 3
+      },
+      "65": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G0Q999GYR",
+        "netStars": 3
+      },
+      "71": {
+        "tag": "#R2LRJVLUC",
+        "name": "kyfran89",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9P99VRRY",
+        "netStars": 1
       }
     }
   }
