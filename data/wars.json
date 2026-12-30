@@ -3094,6 +3094,38 @@
         "destruction": 52,
         "defender": "#G02LGYVUJ",
         "netStars": 0
+      },
+      "79": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G0LGVLVC9",
+        "netStars": 3
+      },
+      "83": {
+        "tag": "#RPY2UV8G0",
+        "name": "Darter",
+        "stars": 2,
+        "destruction": 68,
+        "defender": "#RL2JGGR80",
+        "netStars": 0
+      },
+      "80": {
+        "tag": "#G2YPLJRR0",
+        "name": "islark",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G02LGYVUJ",
+        "netStars": 1
+      },
+      "81": {
+        "tag": "#G2YPLJRR0",
+        "name": "islark",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R92VJGQP2",
+        "netStars": 0
       }
     }
   }
