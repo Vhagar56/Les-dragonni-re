@@ -3078,6 +3078,22 @@
         "destruction": 100,
         "defender": "#GRQL08RRC",
         "netStars": 3
+      },
+      "77": {
+        "tag": "#QLYQ2J9YU",
+        "name": "Princessedel56",
+        "stars": 2,
+        "destruction": 75,
+        "defender": "#G02LGYVUJ",
+        "netStars": 2
+      },
+      "78": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 1,
+        "destruction": 52,
+        "defender": "#G02LGYVUJ",
+        "netStars": 0
       }
     }
   }
