@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T20:55:14.584715+00:00",
+  "updatedAt": "2026-12-30T21:53:37.641030+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -192,12 +192,12 @@
       "name": "islark",
       "role": "admin",
       "expLevel": 148,
-      "trophies": 58,
+      "trophies": 74,
       "builderBaseTrophies": 1361,
       "townHallLevel": 14,
       "donations": 39,
       "donationsReceived": 0,
-      "weeklyProgress": -247,
+      "weeklyProgress": -231,
       "warStats": {
         "attacks": 4,
         "stars": 12,
@@ -236,7 +236,7 @@
       "trophies": 290,
       "builderBaseTrophies": 2772,
       "townHallLevel": 13,
-      "donations": 959,
+      "donations": 999,
       "donationsReceived": 89,
       "weeklyProgress": 23,
       "warStats": {
@@ -273,13 +273,13 @@
       "tag": "#RPQYPQ220",
       "name": "soldier",
       "role": "coLeader",
-      "expLevel": 103,
-      "trophies": 83,
+      "expLevel": 104,
+      "trophies": 154,
       "builderBaseTrophies": 1327,
       "townHallLevel": 14,
       "donations": 66,
-      "donationsReceived": 43,
-      "weeklyProgress": -152,
+      "donationsReceived": 85,
+      "weeklyProgress": -81,
       "warStats": {
         "attacks": 20,
         "stars": 49,
@@ -730,7 +730,7 @@
       "trophies": 90,
       "builderBaseTrophies": 1147,
       "townHallLevel": 11,
-      "donations": 0,
+      "donations": 2,
       "donationsReceived": 0,
       "weeklyProgress": -55,
       "warStats": {
