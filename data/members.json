@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-30T15:59:38.803158+00:00",
+  "updatedAt": "2026-12-30T16:58:34.109086+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 48,
+    "members": 47,
     "clanPoints": 36800,
     "warWins": 37,
     "warLosses": 6,
@@ -98,39 +98,39 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 147,
-      "trophies": 248,
+      "trophies": 288,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 0,
-      "donationsReceived": 183,
-      "weeklyProgress": 134,
+      "donationsReceived": 229,
+      "weeklyProgress": 174,
       "warStats": {
-        "attacks": 17,
-        "stars": 46,
-        "triples": 12,
-        "destruction": 1614,
+        "attacks": 18,
+        "stars": 49,
+        "triples": 13,
+        "destruction": 1714,
         "netStars": 25,
-        "averageStars": 2.71,
-        "averageDestruction": 94.94
+        "averageStars": 2.72,
+        "averageDestruction": 95.22
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 15,
+          "attacks": 6,
+          "stars": 18,
           "netStars": 10,
-          "triples": 5,
-          "destruction": 500,
+          "triples": 6,
+          "destruction": 600,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 17,
-          "stars": 46,
+          "attacks": 18,
+          "stars": 49,
           "netStars": 25,
-          "triples": 12,
-          "destruction": 1614,
-          "averageStars": 2.71,
-          "averageDestruction": 94.94
+          "triples": 13,
+          "destruction": 1714,
+          "averageStars": 2.72,
+          "averageDestruction": 95.22
         }
       }
     },
@@ -192,12 +192,12 @@
       "name": "islark",
       "role": "admin",
       "expLevel": 148,
-      "trophies": 31,
+      "trophies": 58,
       "builderBaseTrophies": 1361,
       "townHallLevel": 14,
       "donations": 39,
       "donationsReceived": 0,
-      "weeklyProgress": -274,
+      "weeklyProgress": -247,
       "warStats": {
         "attacks": 4,
         "stars": 12,
@@ -233,12 +233,12 @@
       "name": "vhagar",
       "role": "coLeader",
       "expLevel": 126,
-      "trophies": 171,
+      "trophies": 185,
       "builderBaseTrophies": 2772,
       "townHallLevel": 13,
       "donations": 939,
       "donationsReceived": 89,
-      "weeklyProgress": -96,
+      "weeklyProgress": -82,
       "warStats": {
         "attacks": 13,
         "stars": 35,
@@ -875,9 +875,9 @@
       "role": "admin",
       "expLevel": 68,
       "trophies": 191,
-      "builderBaseTrophies": 2077,
+      "builderBaseTrophies": 2069,
       "townHallLevel": 10,
-      "donations": 53,
+      "donations": 99,
       "donationsReceived": 0,
       "weeklyProgress": -27,
       "warStats": {
@@ -1359,47 +1359,6 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0
-    },
-    {
-      "tag": "#RYLUYRY8V",
-      "name": "noam",
-      "role": "admin",
-      "expLevel": 43,
-      "trophies": 85,
-      "builderBaseTrophies": 1356,
-      "townHallLevel": 8,
-      "donations": 0,
-      "donationsReceived": 20,
-      "weeklyProgress": 20,
-      "warStats": {
-        "attacks": 9,
-        "stars": 13,
-        "triples": 4,
-        "destruction": 605,
-        "netStars": 7,
-        "averageStars": 1.44,
-        "averageDestruction": 67.22
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 9,
-          "stars": 13,
-          "netStars": 7,
-          "triples": 4,
-          "destruction": 605,
-          "averageStars": 1.44,
-          "averageDestruction": 67.22
-        }
-      }
     },
     {
       "tag": "#QLRP2C0RG",
