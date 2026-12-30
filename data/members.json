@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T01:17:53.777088+00:00",
+  "updatedAt": "2026-12-30T02:30:29.963158+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -146,32 +146,32 @@
       "donationsReceived": 120,
       "weeklyProgress": 34,
       "warStats": {
-        "attacks": 14,
-        "stars": 39,
-        "triples": 11,
-        "destruction": 1367,
-        "netStars": 35,
-        "averageStars": 2.79,
-        "averageDestruction": 97.64
+        "attacks": 15,
+        "stars": 42,
+        "triples": 12,
+        "destruction": 1467,
+        "netStars": 38,
+        "averageStars": 2.8,
+        "averageDestruction": 97.8
       },
       "warPeriods": {
         "week": {
-          "attacks": 4,
-          "stars": 11,
-          "netStars": 11,
-          "triples": 3,
-          "destruction": 391,
-          "averageStars": 2.75,
-          "averageDestruction": 97.75
+          "attacks": 5,
+          "stars": 14,
+          "netStars": 14,
+          "triples": 4,
+          "destruction": 491,
+          "averageStars": 2.8,
+          "averageDestruction": 98.2
         },
         "month": {
-          "attacks": 14,
-          "stars": 39,
-          "netStars": 35,
-          "triples": 11,
-          "destruction": 1367,
-          "averageStars": 2.79,
-          "averageDestruction": 97.64
+          "attacks": 15,
+          "stars": 42,
+          "netStars": 38,
+          "triples": 12,
+          "destruction": 1467,
+          "averageStars": 2.8,
+          "averageDestruction": 97.8
         }
       }
     },
@@ -727,12 +727,12 @@
       "name": "timeo",
       "role": "admin",
       "expLevel": 84,
-      "trophies": 38,
+      "trophies": 65,
       "builderBaseTrophies": 1147,
       "townHallLevel": 11,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -107,
+      "weeklyProgress": -80,
       "warStats": {
         "attacks": 1,
         "stars": 2,
