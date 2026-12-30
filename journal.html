@@ -9,10 +9,13 @@
 <style id="dn-app-startup-style">
 @media (display-mode:standalone){html:not(.widget-mode){background-color:#142c48}}
 html.dn-app-startup{background-color:#142c48}
-html.dn-app-booting::before{content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:auto;background:#142c48 var(--dn-startup-art,url('/assets/startup/dn-startup-390x844-3x-portrait.png')) var(--dn-startup-position,center center) / var(--dn-startup-size,cover) no-repeat;opacity:1;transition:opacity 180ms ease-out}
-html.dn-app-booting.dn-app-fading::before{opacity:0}
-@media (prefers-reduced-motion:reduce){html.dn-app-booting::before{transition:none}}
-@media (orientation:landscape){html.dn-app-booting::before{background-image:var(--dn-startup-art,url('/assets/startup/dn-startup-390x844-3x-landscape.png'))}}
+#dn-app-boot-overlay{display:none}
+html.dn-app-booting #dn-app-boot-overlay{display:block;position:fixed;inset:0;z-index:2147483647;pointer-events:auto;background:radial-gradient(ellipse at 42% 42%,#202c47 0%,transparent 65%),radial-gradient(ellipse at 76% 34%,#17364f 0%,transparent 58%),linear-gradient(112deg,#14223b,#142c48 60%,#0e2540);opacity:1;transition:opacity 180ms ease-out}
+html.dn-app-booting #dn-app-boot-overlay .dn-startup-brand{position:absolute;left:clamp(0px,var(--dn-brand-left),max(0px,calc(100vw - var(--dn-brand-width))));top:clamp(0px,var(--dn-brand-top),max(0px,calc(100vh - var(--dn-brand-height))));width:var(--dn-brand-width);height:var(--dn-brand-height);max-width:100vw;max-height:100vh;display:block;overflow:visible}
+html.dn-app-booting.dn-app-responsive #dn-app-boot-overlay .dn-startup-brand{left:50%;top:50%;transform:translate(-50%,-50%);width:39.3vmin;height:auto;aspect-ratio:644/704;max-width:none;max-height:none;transition:none}
+html.dn-app-booting.dn-app-fading #dn-app-boot-overlay{opacity:0}
+@media (prefers-reduced-motion:reduce){html.dn-app-booting #dn-app-boot-overlay{transition:none}}
+
 </style>
 <link rel="apple-touch-startup-image" href="/assets/startup/dn-startup-320x568-2x-portrait.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="/assets/startup/dn-startup-320x568-2x-landscape.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape), (device-width: 568px) and (device-height: 320px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
@@ -60,11 +63,12 @@ html.dn-app-booting.dn-app-fading::before{opacity:0}
 <link rel="apple-touch-startup-image" href="/assets/startup/dn-startup-1024x1366-2x-landscape.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape), (device-width: 1366px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
 <link rel="apple-touch-startup-image" href="/assets/startup/dn-startup-1032x1376-2x-portrait.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
 <link rel="apple-touch-startup-image" href="/assets/startup/dn-startup-1032x1376-2x-landscape.png" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape), (device-width: 1376px) and (device-height: 1032px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)">
-<script id="dn-app-startup-theme">(()=>{
+<script id="dn-app-startup-theme">
+(()=>{
  const root=document.documentElement;
  const MIN_VISIBLE=1500, MAX_WAIT=4500, FADE=180;
- let done=false,holdTimer,fadeTimer,safetyTimer;
- const clear=()=>{done=true;clearTimeout(holdTimer);clearTimeout(fadeTimer);clearTimeout(safetyTimer);root.classList.remove('dn-app-booting','dn-app-fading');['--dn-startup-art','--dn-startup-size','--dn-startup-position'].forEach(k=>root.style.removeProperty(k))};
+ let done=false,holdTimer,fadeTimer,safetyTimer,resizeHandler;
+ const clear=()=>{done=true;clearTimeout(holdTimer);clearTimeout(fadeTimer);clearTimeout(safetyTimer);if(resizeHandler)window.removeEventListener?.('resize',resizeHandler);root.classList.remove('dn-app-booting','dn-app-fading','dn-app-responsive');['--dn-brand-left','--dn-brand-top','--dn-brand-width','--dn-brand-height'].forEach(k=>root.style.removeProperty(k))};
  try{
   if(window.top!==window.self)return;
   const installed=navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
@@ -75,7 +79,8 @@ html.dn-app-booting.dn-app-fading::before{opacity:0}
   meta.content='#142c48';meta.removeAttribute('media');
   // Never cover internal app navigation, the chat widget, or a restored page.
   if(document.referrer&&new URL(document.referrer).origin===location.origin)return;
-  if(performance.getEntriesByType?.('navigation')?.[0]?.type==='back_forward')return;
+  const navigationType=performance.getEntriesByType?.('navigation')?.[0]?.type;
+  if(navigationType==='back_forward'||navigationType==='reload'||(!navigationType&&performance.navigation?.type===1)||document.hidden)return;
   const landscape=window.matchMedia('(orientation: landscape)').matches;
   const orientation=landscape?'landscape':'portrait';
   // Reuse the exact native image on known devices, including tablets.
@@ -107,9 +112,41 @@ html.dn-app-booting.dn-app-fading::before{opacity:0}
    const reportedTop=Number(window.screen?.availTop)||0;
    y=-Math.min(gapY,reportedTop>0&&reportedTop<=gapY?reportedTop:expectedTop);
   }
-  root.style.setProperty('--dn-startup-size',aw*scale+'px '+ah*scale+'px');
-  root.style.setProperty('--dn-startup-position',x+'px '+y+'px');
-  root.style.setProperty('--dn-startup-art','url("'+src+'")');
+  // The approved original SVG emblem is rendered inline, with lettering
+  // outlined from the same visual design. No image request, no decoding gate.
+  // Align to measured native artwork bounds on exact Apple displays; for
+  // other windows use the short axis so ultra-wide or narrow frames never crop.
+  const metrics={"dn-startup-1024x1366-2x-landscape.png":[0.351025,0.30127,0.297584,0.428223],"dn-startup-414x896-3x-landscape.png":[0.409598,0.300322,0.180804,0.429952],"dn-startup-834x1112-2x-portrait.png":[0.303957,0.335432,0.392086,0.322392],"dn-startup-375x667-2x-portrait.png":[0.304,0.362069,0.392,0.241379],"dn-startup-744x1133-2x-portrait.png":[0.303091,0.348632,0.394489,0.281995],"dn-startup-810x1080-2x-landscape.png":[0.350926,0.300617,0.298148,0.429012],"dn-startup-375x812-3x-portrait.png":[0.304889,0.375616,0.391111,0.198276],"dn-startup-420x912-3x-landscape.png":[0.409357,0.300794,0.181287,0.430159],"dn-startup-440x956-3x-portrait.png":[0.30303,0.37622,0.393939,0.197001],"dn-startup-320x568-2x-portrait.png":[0.30625,0.361796,0.389062,0.242077],"dn-startup-1032x1376-2x-landscape.png":[0.352108,0.300872,0.295422,0.428779],"dn-startup-820x1180-2x-landscape.png":[0.363559,0.30122,0.272881,0.429268],"dn-startup-430x932-3x-landscape.png":[0.409156,0.300775,0.181688,0.428682],"dn-startup-393x852-3x-portrait.png":[0.303647,0.375978,0.391858,0.197966],"dn-startup-360x780-3x-portrait.png":[0.301852,0.376068,0.397222,0.198291],"dn-startup-1024x1366-2x-portrait.png":[0.30127,0.336018,0.396973,0.32101],"dn-startup-834x1210-2x-landscape.png":[0.364876,0.30036,0.270248,0.429856],"dn-startup-375x812-3x-landscape.png":[0.409688,0.301333,0.180624,0.429333],"dn-startup-834x1112-2x-landscape.png":[0.352968,0.30036,0.294065,0.429856],"dn-startup-834x1194-2x-landscape.png":[0.363065,0.30036,0.273869,0.429856],"dn-startup-402x874-3x-landscape.png":[0.409611,0.300995,0.180778,0.429519],"dn-startup-834x1210-2x-portrait.png":[0.303957,0.343802,0.392086,0.296281],"dn-startup-428x926-3x-portrait.png":[0.302181,0.37581,0.395639,0.198344],"dn-startup-430x932-3x-portrait.png":[0.303101,0.375894,0.393798,0.197783],"dn-startup-440x956-3x-landscape.png":[0.409344,0.301515,0.181311,0.42803],"dn-startup-744x1133-2x-landscape.png":[0.370697,0.300403,0.259047,0.429435],"dn-startup-320x568-2x-landscape.png":[0.390845,0.301562,0.21919,0.429688],"dn-startup-390x844-3x-portrait.png":[0.301709,0.375592,0.395726,0.199052],"dn-startup-402x874-3x-portrait.png":[0.303483,0.376049,0.393035,0.197559],"dn-startup-820x1180-2x-portrait.png":[0.303659,0.34322,0.392683,0.298305],"dn-startup-414x896-2x-portrait.png":[0.301932,0.376116,0.396135,0.197545],"dn-startup-428x926-3x-landscape.png":[0.408567,0.301402,0.182865,0.429128],"dn-startup-768x1024-2x-landscape.png":[0.351074,0.30013,0.29834,0.429688],"dn-startup-375x667-2x-landscape.png":[0.389805,0.301333,0.22039,0.429333],"dn-startup-1032x1376-2x-portrait.png":[0.30281,0.335756,0.393895,0.321584],"dn-startup-810x1080-2x-portrait.png":[0.301235,0.335648,0.397531,0.321759],"dn-startup-390x844-3x-landscape.png":[0.408373,0.300855,0.182859,0.430769],"dn-startup-768x1024-2x-portrait.png":[0.301432,0.335449,0.397135,0.322266],"dn-startup-834x1194-2x-portrait.png":[0.303957,0.342546,0.392086,0.300251],"dn-startup-360x780-3x-landscape.png":[0.408547,0.300926,0.183333,0.42963],"dn-startup-414x896-3x-portrait.png":[0.304348,0.375744,0.391304,0.198661],"dn-startup-414x736-3x-portrait.png":[0.304348,0.361866,0.391304,0.241848],"dn-startup-393x852-3x-landscape.png":[0.409233,0.301103,0.181142,0.429177],"dn-startup-414x896-2x-landscape.png":[0.408482,0.301932,0.183036,0.427536],"dn-startup-414x736-3x-landscape.png":[0.389946,0.300322,0.220109,0.429952],"dn-startup-420x912-3x-portrait.png":[0.303175,0.375731,0.393651,0.198099]};
+  const bbox=metrics[src.split('/').pop()];
+  let bw,bh,bx,by;
+  const nativeAligned=navigator.standalone===true&&exact&&bbox&&Math.abs(aw-vw)<=100&&Math.abs(ah-vh)<=100;
+  if(nativeAligned){
+    bw=aw*scale*bbox[2];bh=bw*704/644;
+    bx=x+aw*scale*(bbox[0]+bbox[2]/2)-bw/2;
+    by=y+ah*scale*(bbox[1]+bbox[3]/2)-bh/2;
+  }else{
+    bw=Math.min(vw,vh)*0.393;bh=bw*704/644;bx=(vw-bw)/2;by=(vh-bh)/2;
+  }
+  root.style.setProperty('--dn-brand-width',bw+'px');root.style.setProperty('--dn-brand-height',bh+'px');
+  root.style.setProperty('--dn-brand-left',bx+'px');root.style.setProperty('--dn-brand-top',by+'px');
+  // Non-native/unknown windows are fluid from the very first paint.
+  // Known Apple launches retain the exact initial physical alignment through
+  // minor status-bar changes. On a materially different viewport, or if any
+  // part risks clipping, permanently hand off to centered responsive CSS
+  // until the current splash is dismissed. No restart or delay.
+  if(!nativeAligned)root.classList.add('dn-app-responsive');
+  else{
+   resizeHandler=()=>{
+    if(done||root.classList.contains('dn-app-responsive'))return;
+    const w=window.innerWidth,h=window.innerHeight;
+    if(Math.abs(w-vw)>64||Math.abs(h-vh)>100||bx<0||by<0||bx+bw>w||by+bh>h){
+     root.classList.add('dn-app-responsive');
+     window.removeEventListener?.('resize',resizeHandler);
+    }
+   };
+   window.addEventListener('resize',resizeHandler,{passive:true});
+   resizeHandler();
+  }
   root.classList.add('dn-app-booting');
   // The maximum is a safety valve only; it cannot delay a normal launch.
   safetyTimer=setTimeout(clear,MAX_WAIT);
@@ -117,29 +154,32 @@ html.dn-app-booting.dn-app-fading::before{opacity:0}
   window.addEventListener('orientationchange',clear,{once:true});
   window.addEventListener('pageshow',e=>{if(e.persisted)clear()});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)clear()});
-  let documentReady=document.readyState!=='loading',visibleLongEnough=false,imageReady=false,failed=false,leaving=false;
+  let documentReady=document.readyState!=='loading',visibleLongEnough=false,paintStarted=false,leaving=false;
   const finish=()=>{
    if(done||leaving||!documentReady||!visibleLongEnough)return;
    leaving=true;
    // Reduced-motion users keep the same short presentation, without the fade.
-   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||failed){clear();return}
+   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){clear();return}
    root.classList.add('dn-app-fading');
    fadeTimer=setTimeout(clear,FADE);
   };
-  const ready=()=>{documentReady=document.readyState!=='loading';finish()};
-  if(!documentReady){document.addEventListener('readystatechange',ready);document.addEventListener('DOMContentLoaded',ready,{once:true})}
   const paint=()=>{
-   if(done||imageReady)return;
-   imageReady=true;
+   if(done||paintStarted)return;
+   if(!document.getElementById('dn-app-boot-overlay')){if(documentReady)clear();return}
+   paintStarted=true;
    const hold=()=>{if(!done)holdTimer=setTimeout(()=>{visibleLongEnough=true;finish()},MIN_VISIBLE)};
    if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(hold));else hold();
   };
-  // No fixed wait before the artwork loads: time is measured only after it can actually paint.
-  const artwork=new Image();
-  artwork.onload=()=>{if(typeof artwork.decode==='function'){artwork.decode().catch(()=>{}).then(paint)}else paint()};
-  artwork.onerror=()=>{if(done)return;failed=true;visibleLongEnough=true;finish()};
-  artwork.src=src;
-  if(artwork.complete&&artwork.naturalWidth)artwork.onload();
+  const ready=()=>{documentReady=document.readyState!=='loading';paint();finish()};
+  // The overlay is the first body child. Observe it before page readiness,
+  // but do not start counting until a paint can occur.
+  if(typeof MutationObserver==='function'){
+   const observer=new MutationObserver(()=>{if(done||document.getElementById('dn-app-boot-overlay')){observer.disconnect();paint()}});
+   observer.observe(root,{childList:true,subtree:true});
+   window.addEventListener('pagehide',()=>observer.disconnect(),{once:true});
+   if(document.getElementById('dn-app-boot-overlay')){observer.disconnect();paint()}
+  }
+  if(documentReady)ready();else document.addEventListener('DOMContentLoaded',ready,{once:true});
  }catch{clear()}
 })();
 </script>
@@ -149,7 +189,7 @@ html.dn-app-booting.dn-app-fading::before{opacity:0}
 <link rel="icon" type="image/svg+xml" href="./assets/dragon-crest.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/dragonniere-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="Dragonnière">
+<meta name="apple-mobile-web-app-title" content="Les Dragonnière">
 <link rel="stylesheet" href="./assets/journal.css">
 
 
@@ -199,6 +239,8 @@ html.dn-app-booting.dn-app-fading::before{opacity:0}
 
 </head>
 <body class="dn-journal">
+<div id="dn-app-boot-overlay" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 644 704" class="dn-startup-brand" aria-hidden="true" focusable="false"><svg x="105" y="-8" width="434" height="470" viewBox="0 0 240 260"><defs><linearGradient id="dn-startup-steel" x2="1" y2="1"><stop stop-color="#d3d4ca"/><stop offset=".45" stop-color="#a18a96"/><stop offset="1" stop-color="#d3d4ca"/></linearGradient><linearGradient id="dn-startup-fire" x2=".8" y2="1"><stop stop-color="#d32d3f"/><stop offset=".45" stop-color="#d32d3f"/><stop offset="1" stop-color="#ae2437"/></linearGradient></defs><path d="M120 8 222 43 211 150Q194 213 120 250 46 213 29 150L18 43Z" fill="#132a43" stroke="url(#dn-startup-steel)" stroke-width="8"/><path d="M120 23 207 53 196 148Q180 203 120 232 60 203 44 148L33 53Z" fill="#203c59" stroke="#607e9c" stroke-width="2"/><path d="M69 183Q34 117 85 77L58 53 104 66 124 39 134 72 169 56 160 83 192 108 181 126 151 123 164 143 139 137Q102 137 110 169 116 188 150 184L132 211Q89 210 69 183Z" fill="url(#dn-startup-fire)" stroke="#d3d4ca" stroke-width="2" stroke-linejoin="round"/><path d="m93 83 27 9-33 22 15-3q-24 34-4 68-34-27-23-61Z" fill="#ae2437"/><path d="m142 96 24 6-16 8Z" fill="#eaffff"/><path d="m164 124 7 11 4-10m-21-1 5 10 5-9" fill="#f3f8ff"/><path d="M45 61 120 35M195 61l-23-8" stroke="#e4f4ff" stroke-width="2" opacity=".65"/></svg><g fill="#d3d4ca"><g transform="translate(0.0000 537.0000) scale(0.027857 -0.027490) translate(-96.000 -1899.000)"><path transform="translate(0 0)" d="M96 0V121H287V1372H96V1493H864V1372H672V137H1260V373H1395V0Z"/><path transform="translate(1440 0)" d="M96 0V121H287V1372H96V1493H1438V1141H1300V1356H672V877H1063V1067H1200V551H1063V741H672V137H1319V352H1456V0Z"/><path transform="translate(3001 0)" d="M158 72V426H285Q314 258 422.0 175.0Q530 92 721 92Q876 92 957.0 151.0Q1038 210 1038 324Q1038 414 983.0 464.0Q928 514 756 557L532 612Q313 668 224.0 767.5Q135 867 135 1051Q135 1273 282.5 1396.5Q430 1520 696 1520Q827 1520 968.5 1498.0Q1110 1476 1262 1432V1102H1135Q1106 1256 1008.0 1327.5Q910 1399 729 1399Q581 1399 505.5 1347.5Q430 1296 430 1194Q430 1101 482.0 1052.5Q534 1004 737 952L961 897Q1169 845 1262.5 735.0Q1356 625 1356 432Q1356 206 1200.0 88.5Q1044 -29 741 -29Q595 -29 451.0 -4.0Q307 21 158 72Z"/><path transform="translate(5193 0)" d="M672 121H811Q1045 121 1153.5 271.0Q1262 421 1262 748Q1262 1073 1154.0 1222.5Q1046 1372 811 1372H672ZM96 0V121H287V1372H96V1493H862Q1264 1493 1477.0 1301.0Q1690 1109 1690 748Q1690 385 1476.5 192.5Q1263 0 862 0Z"/><path transform="translate(6969 0)" d="M1087 729Q1176 716 1237.0 670.0Q1298 624 1343 537L1561 121H1714V0H1223L985 451Q916 591 867.5 629.5Q819 668 733 668H672V121H864V0H96V121H287V1372H96V1493H948Q1208 1493 1349.5 1388.5Q1491 1284 1491 1092Q1491 936 1390.5 845.5Q1290 755 1087 729ZM672 788H803Q943 788 1018.5 864.0Q1094 940 1094 1081Q1094 1222 1018.5 1297.0Q943 1372 803 1372H672Z"/><path transform="translate(8671 0)" d="M-16 0V121H106L668 1493H907L1470 121H1612V0H913V121H1059L936 426H375L250 121H428V0ZM424 547H887L657 1118Z"/><path transform="translate(10260 0)" d="M1409 1024Q1364 1222 1259.0 1310.5Q1154 1399 963 1399Q731 1399 622.5 1241.5Q514 1084 514 745Q514 409 618.0 250.5Q722 92 942 92Q1026 92 1098.0 111.0Q1170 130 1229 168V578H1049V698H1587V125Q1419 47 1251.5 9.0Q1084 -29 909 -29Q525 -29 305.5 178.0Q86 385 86 745Q86 1106 305.5 1313.0Q525 1520 909 1520Q1069 1520 1224.0 1488.0Q1379 1456 1536 1391V1024Z"/><path transform="translate(12009 0)" d="M891 92Q1082 92 1175.0 253.0Q1268 414 1268 745Q1268 1077 1175.0 1238.0Q1082 1399 891 1399Q701 1399 607.5 1236.5Q514 1074 514 745Q514 417 607.5 254.5Q701 92 891 92ZM891 -29Q514 -29 300.0 177.0Q86 383 86 745Q86 1107 300.5 1313.5Q515 1520 891 1520Q1268 1520 1482.0 1314.0Q1696 1108 1696 745Q1696 383 1481.5 177.0Q1267 -29 891 -29Z"/><path transform="translate(13793 0)" d="M90 0V121H281V1372H90V1493H557L1458 436V1372H1268V1493H1790V1372H1599V0H1337L422 1079V121H612V0Z"/><path transform="translate(15665 0)" d="M90 0V121H281V1372H90V1493H557L1458 436V1372H1268V1493H1790V1372H1599V0H1337L422 1079V121H612V0Z"/><path transform="translate(17537 0)" d="M96 0V121H287V1372H96V1493H864V1372H672V121H864V0Z"/><path transform="translate(18495 0)" d="M96 0V121H287V1372H96V1493H1438V1141H1300V1356H672V877H1063V1067H1200V551H1063V741H672V137H1319V352H1456V0ZM799 1899 981 1635H817L520 1899Z"/><path transform="translate(20056 0)" d="M1087 729Q1176 716 1237.0 670.0Q1298 624 1343 537L1561 121H1714V0H1223L985 451Q916 591 867.5 629.5Q819 668 733 668H672V121H864V0H96V121H287V1372H96V1493H948Q1208 1493 1349.5 1388.5Q1491 1284 1491 1092Q1491 936 1390.5 845.5Q1290 755 1087 729ZM672 788H803Q943 788 1018.5 864.0Q1094 940 1094 1081Q1094 1222 1018.5 1297.0Q943 1372 803 1372H672Z"/><path transform="translate(21758 0)" d="M96 0V121H287V1372H96V1493H1438V1141H1300V1356H672V877H1063V1067H1200V551H1063V741H672V137H1319V352H1456V0Z"/></g><g transform="translate(159.0000 622.0000) scale(0.018365 -0.016139) translate(-113.000 -1520.000)"><path transform="translate(0 0)" d="M113 0V106H303V1386H113V1493H1335V1161H1212V1370H506V870H1016V1057H1139V561H1016V748H506V106H745V0Z"/><path transform="translate(1751 0)" d="M113 0V106H303V1386H113V1493H1315V1161H1192V1370H506V870H995V1057H1118V561H995V748H506V123H1208V332H1331V0Z"/><path transform="translate(3576 0)" d="M287 1386H96V1493H680V1386H489V614Q489 328 582.5 215.0Q676 102 905 102Q1134 102 1227.5 215.0Q1321 328 1321 614V1386H1130V1493H1634V1386H1444V594Q1444 253 1313.0 112.0Q1182 -29 868 -29Q554 -29 420.5 113.0Q287 255 287 594Z"/><path transform="translate(6613 0)" d="M1106 231 524 844Q437 766 393.5 675.5Q350 585 350 483Q350 317 465.0 204.5Q580 92 752 92Q854 92 944.5 127.5Q1035 163 1106 231ZM1726 0H1325L1188 145Q1083 57 964.0 14.0Q845 -29 707 -29Q449 -29 298.0 103.0Q147 235 147 461Q147 594 223.5 709.5Q300 825 455 926Q404 987 380.0 1047.5Q356 1108 356 1174Q356 1333 470.5 1426.5Q585 1520 782 1520Q849 1520 938.5 1503.0Q1028 1486 1143 1452V1194H1030Q1016 1301 952.0 1357.0Q888 1413 778 1413Q675 1413 611.0 1356.5Q547 1300 547 1210Q547 1149 581.0 1088.5Q615 1028 723 915L1239 371Q1308 451 1347.5 543.5Q1387 636 1397 741H1217V848H1690V741H1518Q1501 611 1451.5 498.0Q1402 385 1319 289L1491 106H1726Z"/><path transform="translate(9747 0)" d="M1311 1047Q1276 1234 1165.0 1323.5Q1054 1413 856 1413Q598 1413 471.0 1247.0Q344 1081 344 745Q344 416 475.0 247.0Q606 78 860 78Q973 78 1076.0 106.0Q1179 134 1272 190V575H991V682H1475V125Q1342 48 1188.5 9.5Q1035 -29 860 -29Q522 -29 318.5 182.5Q115 394 115 745Q115 1099 319.0 1309.5Q523 1520 868 1520Q996 1520 1132.5 1490.5Q1269 1461 1423 1401V1047Z"/><path transform="translate(11713 0)" d="M506 106H696V0H113V106H303V1386H113V1493H696V1386H506Z"/><path transform="translate(12852 0)" d="M358 1386 799 240 1239 1386H1071V1493H1509V1386H1364L831 0H659L129 1386H-20V1493H524V1386Z"/><path transform="translate(14661 0)" d="M981 741Q1051 722 1101.5 676.5Q1152 631 1192 549L1409 106H1591V0H1239L1006 475Q939 613 883.0 653.5Q827 694 729 694H506V106H717V0H113V106H303V1386H113V1493H870Q1088 1493 1206.5 1389.0Q1325 1285 1325 1094Q1325 940 1238.5 851.5Q1152 763 981 741ZM506 801H801Q952 801 1024.0 872.5Q1096 944 1096 1094Q1096 1244 1024.0 1315.0Q952 1386 801 1386H506Z"/><path transform="translate(16533 0)" d="M113 0V106H303V1386H113V1493H1315V1161H1192V1370H506V870H995V1057H1118V561H995V748H506V123H1208V332H1331V0Z"/></g></g><g stroke="#a18a96" stroke-width="2"><path d="M158 695H299 M345 695H486"/></g><path fill="#d3d4ca" d="M322 688l7 7-7 7-7-7z"/></svg></div>
+
 <a class="journal-skip" href="#journal-content">Aller au contenu</a>
 <header class="journal-header">
   <a class="journal-brand" href="./#accueil" aria-label="Les Dragonnières, accueil"><img src="./assets/dragon-crest.svg" width="40" height="40" alt=""><span>Les Dragonnières<small>Feu &amp; Givre</small></span></a>
@@ -209,10 +251,18 @@ html.dn-app-booting.dn-app-fading::before{opacity:0}
     <div class="journal-hero-content"><p class="journal-eyebrow">Les chroniques du royaume</p><h1>Journal des mises à jour</h1><p>Retrouve les nouveautés, les améliorations et l’histoire de notre site.</p><div class="journal-ornament" aria-hidden="true"><i></i><b>◆</b><i></i></div></div>
   </div>
   <div class="journal-wrap">
-    <div class="journal-intro"><span class="journal-kicker">Historique des versions</span><span class="journal-version-current">Version 1.1.0</span></div>
+    <div class="journal-intro"><span class="journal-kicker">Historique des versions</span><span class="journal-version-current">Version 1.1.1</span></div>
     <ol class="journal-timeline" aria-label="Versions du site, de la plus récente à la plus ancienne">
-      <li><article class="journal-entry journal-latest" id="version-1-1-0" aria-labelledby="title-1-1-0">
-        <div class="journal-entry-header"><div class="journal-release-label"><span class="journal-release-number">V1.1.0</span><span class="journal-badge">Dernière version</span></div><span class="journal-date" data-release-date="1.1.0"><time datetime="2026-12-28">28 décembre 2026</time></span><h2 id="title-1-1-0">Le royaume évolue</h2><p>Une première grande mise à jour pour suivre nos batailles, nos performances et notre communauté.</p></div>
+      <li><article class="journal-entry journal-latest" id="version-1-1-1" aria-labelledby="title-1-1-1">
+        <div class="journal-entry-header"><div class="journal-release-label"><span class="journal-release-number">V1.1.1</span><span class="journal-badge">Dernière version</span></div><span class="journal-date" data-release-date="1.1.1"><time datetime="2026-12-30">30 décembre 2026</time></span><h2 id="title-1-1-1">Fiabilité et démarrage de l’application</h2><p>Un correctif ciblé pour rendre l’ouverture du royaume plus stable, sans changer nos fonctionnalités ni notre identité.</p></div>
+        <div class="journal-feature-grid">
+          <section class="journal-feature" aria-labelledby="startup-patch-feature"><div class="journal-feature-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 6h4m-3 12h2"/></svg></div><div><h3 id="startup-patch-feature">Démarrage en mode application</h3><ul><li>Blason vectoriel plus stable et proportions conservées lorsque la taille de l’écran change.</li><li>Présentation web sans chargement d’image supplémentaire.</li><li>Aucun écran de lancement supplémentaire en navigateur classique ou lors d’une actualisation.</li></ul></div></section>
+          <section class="journal-feature" aria-labelledby="quality-patch-feature"><div class="journal-feature-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></div><div><h3 id="quality-patch-feature">Fiabilité technique</h3><ul><li>Renforcement des contrôles de compatibilité et de non-régression.</li><li>Conservation de l’espace membre, du tchat, des statistiques et de l’actualisation automatique.</li></ul></div></section>
+        </div>
+        <p class="journal-note">Sur certains appareils Apple, un bref flash blanc ou un décalage entre l’écran système et notre écran de démarrage peut encore apparaître. Nous suivons l’évolution d’iOS et d’iPadOS ; le site reste utilisable normalement.</p>
+      </article></li>
+      <li><article class="journal-entry" id="version-1-1-0" aria-labelledby="title-1-1-0">
+        <div class="journal-entry-header"><div class="journal-release-label"><span class="journal-release-number">V1.1.0</span></div><span class="journal-date" data-release-date="1.1.0"><time datetime="2026-12-28">28 décembre 2026</time></span><h2 id="title-1-1-0">Le royaume évolue</h2><p>Une première grande mise à jour pour suivre nos batailles, nos performances et notre communauté.</p></div>
         <div class="journal-feature-grid">
           <section class="journal-feature" aria-labelledby="league-feature"><div class="journal-feature-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 3 1 11 11-2 2L5 7 4 4Zm16 0-3 1-4 4m-2 2-6 6 2 2 6-6m1 1 4 4m-13-4-3 3m17-1 1 1-3 3m-14-1 1 1 3-3"/></svg></div><div><h3 id="league-feature">Ligue des clans</h3><ul><li>Front de Ligue Feu &amp; Givre, classement du groupe et bascule automatique entre guerre classique et ligue.</li><li>Ligue officielle et insigne sur l’accueil, selon les données disponibles.</li><li>Archives et statistiques dédiées : résultats, rangs, promotions, maintiens et relégations confirmés, meilleure ligue atteinte.</li></ul></div></section>
           <section class="journal-feature" aria-labelledby="stats-feature"><div class="journal-feature-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9m5 10v-6m5 6V7m5 12V4M3 19h18"/><path d="m4 6 5-2 5 1 5-3"/></svg></div><div><h3 id="stats-feature">Statistiques &amp; classements</h3><ul><li>Série actuelle et record de victoires en guerres classiques.</li><li>Dons et dons reçus par saison ou cumulés depuis les premiers relevés disponibles.</li></ul></div></section>
