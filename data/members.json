@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T22:52:21.196367+00:00",
+  "updatedAt": "2026-12-30T23:48:39.442508+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -19,7 +19,7 @@
       "trophies": 383,
       "builderBaseTrophies": 2873,
       "townHallLevel": 15,
-      "donations": 312,
+      "donations": 314,
       "donationsReceived": 0,
       "weeklyProgress": 16,
       "warStats": {
@@ -102,7 +102,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 30,
-      "donationsReceived": 324,
+      "donationsReceived": 326,
       "weeklyProgress": 254,
       "warStats": {
         "attacks": 18,
@@ -138,7 +138,7 @@
       "tag": "#GCU0LJ8VR",
       "name": "LIEUTNANT IAP",
       "role": "admin",
-      "expLevel": 96,
+      "expLevel": 97,
       "trophies": 52,
       "builderBaseTrophies": 1067,
       "townHallLevel": 14,
@@ -274,12 +274,12 @@
       "name": "soldier",
       "role": "coLeader",
       "expLevel": 104,
-      "trophies": 255,
+      "trophies": 295,
       "builderBaseTrophies": 1327,
       "townHallLevel": 14,
       "donations": 108,
       "donationsReceived": 224,
-      "weeklyProgress": 20,
+      "weeklyProgress": 60,
       "warStats": {
         "attacks": 20,
         "stars": 49,
@@ -315,12 +315,12 @@
       "name": "Soldier 2",
       "role": "admin",
       "expLevel": 89,
-      "trophies": 303,
+      "trophies": 320,
       "builderBaseTrophies": 1528,
       "townHallLevel": 13,
       "donations": 192,
       "donationsReceived": 167,
-      "weeklyProgress": 52,
+      "weeklyProgress": 69,
       "warStats": {
         "attacks": 19,
         "stars": 53,
