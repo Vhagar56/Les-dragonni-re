@@ -3062,6 +3062,22 @@
         "destruction": 100,
         "defender": "#G2J00JJYG",
         "netStars": 1
+      },
+      "74": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GVQU088YC",
+        "netStars": 3
+      },
+      "73": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GRQL08RRC",
+        "netStars": 3
       }
     }
   }
