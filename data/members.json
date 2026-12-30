@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-30T19:58:38.145908+00:00",
+  "updatedAt": "2026-12-30T20:55:14.584715+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 47,
-    "clanPoints": 36800,
+    "members": 48,
+    "clanPoints": 37100,
     "warWins": 38,
     "warLosses": 6,
     "warTies": 3
@@ -17,7 +17,7 @@
       "role": "admin",
       "expLevel": 179,
       "trophies": 374,
-      "builderBaseTrophies": 2909,
+      "builderBaseTrophies": 2873,
       "townHallLevel": 15,
       "donations": 312,
       "donationsReceived": 0,
@@ -764,6 +764,17 @@
       }
     },
     {
+      "tag": "#G8PR2J2LP",
+      "name": "riskeupan",
+      "role": "member",
+      "expLevel": 105,
+      "trophies": 8,
+      "builderBaseTrophies": 1669,
+      "townHallLevel": 12,
+      "donations": 0,
+      "donationsReceived": 0
+    },
+    {
       "tag": "#R8CR2GPUC",
       "name": "ZiK180",
       "role": "admin",
@@ -916,7 +927,7 @@
       "role": "admin",
       "expLevel": 79,
       "trophies": 248,
-      "builderBaseTrophies": 2081,
+      "builderBaseTrophies": 2052,
       "townHallLevel": 10,
       "donations": 55,
       "donationsReceived": 0,
@@ -1493,7 +1504,7 @@
       "tag": "#RPY2UV8G0",
       "name": "Darter",
       "role": "admin",
-      "expLevel": 24,
+      "expLevel": 25,
       "trophies": 0,
       "builderBaseTrophies": 300,
       "townHallLevel": 7,
