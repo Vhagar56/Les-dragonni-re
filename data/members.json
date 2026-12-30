@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T05:37:57.708035+00:00",
+  "updatedAt": "2026-12-30T06:36:48.830622+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -486,30 +486,30 @@
       "donationsReceived": 0,
       "weeklyProgress": 59,
       "warStats": {
-        "attacks": 11,
-        "stars": 33,
-        "triples": 11,
-        "destruction": 1100,
-        "netStars": 25,
+        "attacks": 12,
+        "stars": 36,
+        "triples": 12,
+        "destruction": 1200,
+        "netStars": 26,
         "averageStars": 3.0,
         "averageDestruction": 100.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 7,
-          "stars": 21,
-          "netStars": 16,
-          "triples": 7,
-          "destruction": 700,
+          "attacks": 8,
+          "stars": 24,
+          "netStars": 17,
+          "triples": 8,
+          "destruction": 800,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 11,
-          "stars": 33,
-          "netStars": 25,
-          "triples": 11,
-          "destruction": 1100,
+          "attacks": 12,
+          "stars": 36,
+          "netStars": 26,
+          "triples": 12,
+          "destruction": 1200,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
@@ -1152,39 +1152,16 @@
       }
     },
     {
-      "tag": "#GRQYL20Y9",
-      "name": "MiniNitsy",
-      "role": "member",
-      "expLevel": 48,
-      "trophies": 0,
-      "builderBaseTrophies": 816,
-      "townHallLevel": 9,
-      "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": 0
-    },
-    {
-      "tag": "#Q9UJY92C9",
-      "name": "titan fore",
-      "role": "member",
-      "expLevel": 57,
-      "trophies": 0,
-      "builderBaseTrophies": 1291,
-      "townHallLevel": 10,
-      "donations": 0,
-      "donationsReceived": 0
-    },
-    {
       "tag": "#R9VYRQUY9",
       "name": "ilhomaslam",
       "role": "member",
       "expLevel": 42,
-      "trophies": 0,
+      "trophies": 8,
       "builderBaseTrophies": 1712,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0,
+      "weeklyProgress": 8,
       "warStats": {
         "attacks": 12,
         "stars": 25,
@@ -1214,6 +1191,29 @@
           "averageDestruction": 78.83
         }
       }
+    },
+    {
+      "tag": "#GRQYL20Y9",
+      "name": "MiniNitsy",
+      "role": "member",
+      "expLevel": 48,
+      "trophies": 0,
+      "builderBaseTrophies": 816,
+      "townHallLevel": 9,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": 0
+    },
+    {
+      "tag": "#Q9UJY92C9",
+      "name": "titan fore",
+      "role": "member",
+      "expLevel": 57,
+      "trophies": 0,
+      "builderBaseTrophies": 1291,
+      "townHallLevel": 10,
+      "donations": 0,
+      "donationsReceived": 0
     },
     {
       "tag": "#GYCRLGLPR",
