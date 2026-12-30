@@ -3134,6 +3134,22 @@
         "destruction": 100,
         "defender": "#GLCUR2C2Q",
         "netStars": 0
+      },
+      "92": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GPR2CRLPU",
+        "netStars": 0
+      },
+      "90": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 2,
+        "destruction": 61,
+        "defender": "#QYGV0UGR2",
+        "netStars": 0
       }
     }
   }
