@@ -5,6 +5,22 @@ test "$(git branch --show-current)" = main
 if [ "${MARKER_VALID:-true}" != "true" ]; then
   echo "::warning::Marqueur Pages illisible : sauvegarde Git seulement, aucune construction automatique."
 fi
+# Fail closed if a future regression puts private defense data in tracked files.
+python - <<'PY_GUARD'
+import json
+from pathlib import Path
+def guard(value):
+    if isinstance(value, dict):
+        if "defenseArchive" in value:
+            raise RuntimeError("Archive défensive privée interdite dans Git")
+        for child in value.values():
+            guard(child)
+    elif isinstance(value, list):
+        for child in value:
+            guard(child)
+for p in (Path("data") / n for n in ("members.json", "wars.json", "progress.json")):
+    guard(json.loads(p.read_text(encoding="utf-8")))
+PY_GUARD
 case "${PAGES_PUBLISH:-}" in
   true)
     python sync_schedule.py --record-attempt "$DAILY_SLOT" "$TRANSITION_ATTEMPTS"

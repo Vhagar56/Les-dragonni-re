@@ -3,6 +3,7 @@ Group data is separate from the classic-war archive. Every match has its own
 UTC observation timestamp; final results are immutable and reused.
 """
 import copy
+import defense_archive as defense
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
@@ -65,6 +66,7 @@ def normalize(raw, tag, season, round_number, group_tags, own, observed):
                     raise ValueError("Invalid attack")
                 attacks[str(order)]={"tag":player["tag"],"name":player.get("name"),"stars":attack["stars"],"destruction":attack["destructionPercentage"],"defender":attack.get("defenderTag")}
         match["ownAttacks"]=attacks
+        defense.retain(match, defense.capture(raw, own, observed, attacks_per_member=1))
     return match
 
 def details_complete(match, own):
@@ -184,6 +186,7 @@ def collect(fetch, own, previous=None, clock=now_iso, force=True):
                     for k in ("clan","opponent"):
                         if any(fresh[k][field] != final[k][field] for field in ("tag","stars","attacks","destructionPercentage")):
                             raise ValueError("Final score changed")
+                    defense.retain(final, fresh.get(defense.FIELD))
                     merged = dict(final.get("ownAttacks", {}))
                     for order, attack in fresh.get("ownAttacks", {}).items():
                         if order in merged and any(merged[order].get(field) is not None and attack.get(field) is not None and merged[order].get(field) != attack.get(field) for field in ("tag","stars","destruction","defender")):
@@ -204,7 +207,9 @@ def collect(fetch, own, previous=None, clock=now_iso, force=True):
                 if cached:
                     if {cached["clan"]["tag"],cached["opponent"]["tag"]}!={fresh["clan"]["tag"],fresh["opponent"]["tag"]}:raise ValueError("Opponents changed")
                     if cached.get("round")!=i or cached["state"]=="inWar" and fresh["state"]=="preparation":raise ValueError("Match regressed")
-                    if "ownAttacks" in fresh:fresh["ownAttacks"]={**cached.get("ownAttacks",{}),**fresh["ownAttacks"]}
+                    if "ownAttacks" in fresh:
+                        fresh["ownAttacks"]={**cached.get("ownAttacks",{}),**fresh["ownAttacks"]}
+                        defense.retain(fresh, fresh.get(defense.FIELD), previous=cached.get(defense.FIELD) or {})
                 return t,fresh,False
             except ERRORS:
                 return t,copy.deepcopy(cached),True
@@ -264,6 +269,7 @@ def archive_own(group, wars, own):
             if any(old_summary.get(side,{}).get(field) is not None and old_summary[side][field]!=current.get(field)
                    for side,current in (("clan",a),("opponent",b)) for field in ("tag","stars","attacks","destructionPercentage")):
                 continue
+            defense.retain(prior, m.get(defense.FIELD))
             existing=dict(prior.get("attacks",{}))
             if any(order in existing and any(existing[order].get(field) is not None and attack.get(field) is not None and existing[order][field]!=attack[field]
                    for field in ("tag","stars","destruction","defender")) for order,attack in m["ownAttacks"].items()):
@@ -281,6 +287,7 @@ def archive_own(group, wars, own):
         summary={k:m[k] for k in ("state","teamSize","startTime","endTime")}
         summary.update(clan={k:v for k,v in a.items() if v is not None},opponent={k:v for k,v in b.items() if v is not None},attacksPerMember=1)
         wars[key]={"state":m["state"],"season":m["season"],"startTime":m["startTime"],"summary":{**prior.get("summary",{}),**summary},"attacks":{**prior.get("attacks",{}),**m["ownAttacks"]}}
+        defense.retain(wars[key], m.get(defense.FIELD), previous=prior.get(defense.FIELD) or {})
 
 def archive_metrics(wars, own):
     """Metrics for known CWL archives, separate from classic wars.

@@ -3,6 +3,8 @@
 import json, os, sys
 import cwl_group as cwl
 import donation_history as donation
+import defense_archive as defense
+import defense_private_store as private_defense
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
 from urllib.parse import quote
@@ -12,6 +14,7 @@ from urllib.error import HTTPError, URLError
 CLAN_TAG = os.environ.get("CLAN_TAG", "#2U02QL99C")  # zéro, pas la lettre O
 API_TOKEN = os.environ.get("COC_API_TOKEN")
 OUT = Path(__file__).parent / "data" / "members.json"
+PRIVATE_EXPORT = False  # raw facts may only be written by isolated collector
 
 def api_get(path):
     url = "https://api.clashofclans.com/v1" + path
@@ -183,6 +186,7 @@ def reconcile_warlog(wars, old_log, log, clan_tag):
         summary = dict(entry, startTime=key)
         wars[key]["summary"] = merge_summary(wars[key].get("summary"), summary)
         wars[key]["state"] = "warEnded"
+        defense.retain(wars[key])
     # Keep every official result; truncation would erase the lifetime win-streak record.
     return sorted(entries.values(), key=lambda item: war_timestamp(item["endTime"]), reverse=True)
 
@@ -279,7 +283,9 @@ def settle_honors(previous, payload, wars, now):
     payload["monthlyHonorPending"] = pending
 
 
-def main():
+def main(public_only=None):
+    if public_only is None:
+        public_only = not PRIVATE_EXPORT
     if not API_TOKEN:
         print("ERREUR: variable COC_API_TOKEN absente.", file=sys.stderr)
         sys.exit(2)
@@ -366,7 +372,9 @@ def main():
                                 "destruction": attack.get("destructionPercentage", 0),
                                 "defender": attack.get("defenderTag")
                             }
-                wars[key] = {"state": war["state"], "summary": merge_summary(wars.get(key, {}).get("summary"), payload["currentWar"]), "attacks": {**wars.get(key, {}).get("attacks", {}), **attacks}}
+                prior = wars.get(key, {})
+                wars[key] = {"state": war["state"], "summary": merge_summary(prior.get("summary"), payload["currentWar"]), "attacks": {**prior.get("attacks", {}), **attacks}}
+                defense.retain(wars[key], defense.capture(war, CLAN_TAG.strip().upper(), payload["updatedAt"]), previous=prior.get(defense.FIELD) or {})
                 payload["currentWar"] = wars[key]["summary"]
             payload["warStatus"] = "available"
         except (HTTPError, URLError, TimeoutError, ValueError):
@@ -458,6 +466,8 @@ def main():
             donation.advance(payload, previous_payload["donationHistory"])
         OUT.parent.mkdir(parents=True, exist_ok=True)
         archive_tmp = archive.with_suffix(".tmp")
+        if public_only:
+            wars, payload = private_defense.strip(wars), private_defense.strip(payload)
         archive_tmp.write_text(json.dumps(wars, ensure_ascii=False, indent=2), encoding="utf-8")
         archive_tmp.replace(archive)
         OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -466,13 +476,13 @@ def main():
         tmp.replace(OUT)
         print(f"OK: {len(payload['members'])} membres synchronisés à {payload['updatedAt']}")
     except HTTPError as e:
-        detail = e.read().decode("utf-8", "replace")
-        print(f"Erreur API HTTP {e.code}: {detail}", file=sys.stderr)
+        # Do not publish raw service bodies in GitHub Actions logs.
+        print(f"Erreur API HTTP {e.code}", file=sys.stderr)
         sys.exit(1)
     except (URLError, TimeoutError, ValueError) as e:
-        print(f"Erreur de synchronisation: {e}", file=sys.stderr)
+        print(f"Erreur de synchronisation: {type(e).__name__}", file=sys.stderr)
         sys.exit(1)
 
 if __name__ == "__main__":
-    main()
+    main(public_only=True)
 

@@ -17,6 +17,8 @@ from urllib.request import Request, urlopen
 import sync_clan as sync
 import cwl_group as cwl
 import donation_history as donation
+import defense_archive as defense
+import defense_private_store as private_defense
 
 ROOT = Path(__file__).parent
 FILES = ("members", "wars", "progress")
@@ -111,6 +113,7 @@ class Store:
         return rows[0] if rows else None
 
     def publish(self, row, bootstrap=False):
+        private_defense.assert_public(row)
         self.request("POST" if bootstrap else "PATCH", data={"id": "clan", **row} if bootstrap else row)
         actual = self.read(",".join(row), public=True)
         if actual != row:
@@ -179,6 +182,7 @@ def update_war(old, fetch=sync.api_get, stamp=None):
                             "stars": a["stars"], "destruction": a["destructionPercentage"], "defender": a.get("defenderTag")}
             entry.update(state=state, summary=sync.merge_summary(entry.get("summary"), summary))
             net_stars(entry)
+            defense.retain(entry, defense.capture(war, sync.CLAN_TAG.strip().upper(), stamp))
             delta[key] = entry
             summary = entry["summary"]
         out.update(warStatus="available", warUpdatedAt=stamp, currentWar=summary)
@@ -220,6 +224,8 @@ def merge_archive(full, war):
         if previous.get("state") == "warEnded":
             merged["state"] = "warEnded"
             merged["summary"]["state"] = "warEnded"
+        defense_summary = previous.get("summary", {}) if previous.get("state") == "warEnded" and entry.get("state") != "warEnded" else merged["summary"]
+        defense.retain(merged, entry.get(defense.FIELD), previous=previous.get(defense.FIELD) or {}, summary=defense_summary)
         net_stars(merged)
         combined["wars"][key] = merged
     group = war.get("cwlGroup")
@@ -252,6 +258,7 @@ def merge_archive(full, war):
 
 
 def validate_preserved(baseline, full):
+    defense.validate_preserved(baseline["wars"], full["wars"])
     # Refuse accidental loss of any already verified attack or official award.
     for key, entry in baseline["wars"].items():
         attacks = full["wars"].get(key, {}).get("attacks", {})
@@ -353,6 +360,8 @@ def export_confirmed(store, directory):
 
 
 def run(mode, store, directory):
+    if isinstance(store, Store):
+        raise RuntimeError("Utiliser uniquement la collecte privée isolée")
     if mode == "export-confirmed":
         return export_confirmed(store, directory)
 
@@ -388,11 +397,14 @@ def run(mode, store, directory):
         validate_preserved(before_seed,baseline)
     write_files(directory, baseline)
     old_out = sync.OUT
+    old_private = sync.PRIVATE_EXPORT
     try:
         sync.OUT = directory / "members.json"
+        sync.PRIVATE_EXPORT = True
         sync.main()
     finally:
         sync.OUT = old_out
+        sync.PRIVATE_EXPORT = old_private
     full = validate_full(read_files(directory))
     if parse_stamp(full["members"]["updatedAt"]) <= parse_stamp(baseline["members"]["updatedAt"]):
         raise RuntimeError("Le relevé complet n'est pas plus récent")
@@ -403,7 +415,10 @@ def run(mode, store, directory):
 
 if __name__ == "__main__":
     try:
-        print("Publication publique confirmée :", run(sys.argv[1], Store(), ROOT / "data"))
+        public_store = Store()
+        private_store = private_defense.PrivateStore(public_store, PROJECT, public_store.secret)
+        print("Publication publique et archivage privé confirmés :", private_defense.run_isolated(
+            sys.argv[1], private_store, ROOT / "data", run, read_files, write_files))
     except Exception as exc:
         # Never log HTTP bodies, headers, keys or raw credentials.
         print("Échec du relevé : " + type(exc).__name__ + " — publication non confirmée.", file=sys.stderr)
