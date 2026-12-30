@@ -3,12 +3,12 @@ import unittest
 from datetime import datetime
 import sync_clan as s
 
-def sample_war(end, players, state="warEnded"):
+def sample_war(end, players, state="warEnded",per=4,start=None):
     attacks = {}
     for tag in players:
-        for i in range(4):
-            attacks[str(len(attacks)+1)] = {"tag":tag, "name":tag, "stars":3,"netStars":3,"destruction":100}
-    return {"state":state,"summary":{"endTime":end,"clan":{"attacks":len(attacks)}},"attacks":attacks}
+        for i in range(per):
+            attacks[str(len(attacks)+1)] = {"tag":tag, "name":tag, "stars":3,"netStars":3,"destruction":100,"defender":"#D"+str(len(attacks)+1)}
+    return {"state":state,"summary":{"startTime":start,"endTime":end,"state":state,"teamSize":5 if len(attacks)<=5 else 10,"attacksPerMember":2,"clan":{"tag":s.CLAN_TAG,"attacks":len(attacks),"stars":3*len(attacks),"destructionPercentage":len(attacks)/(5 if len(attacks)<=5 else 10)*100},"opponent":{"tag":"#OTHER","stars":0,"destructionPercentage":0}},"attacks":attacks}
 
 class MonthlyRelease(unittest.TestCase):
     def setUp(self):
@@ -25,8 +25,14 @@ class MonthlyRelease(unittest.TestCase):
         first=jan["monthlyHonors"]["2026-12"]
         self.assertEqual([p["rank"] for p in first["rows"]],[1,1])
         jan["updatedAt"]="2027-01-31T22:00:00+00:00"
-        feb=self.settle(jan,self.payload("2027-02-01T19:00:00+00:00"),{
-          **dec,"20270130T180000.000Z":sample_war("20270131T180000.000Z",["#B"])})
+        next_key="20270130T180000.000Z"
+        next_war=sample_war("20270131T180000.000Z",["#B"],per=2,start=next_key)
+        second_key="20270128T180000.000Z"
+        second=sample_war("20270129T180000.000Z",["#B"],per=2,start=second_key)
+        feb_payload=self.payload("2027-02-01T19:00:00+00:00")
+        feb_payload["warLog"]=[dict(next_war["summary"],archiveStartTime=next_key,result="win"),dict(second["summary"],archiveStartTime=second_key,result="win")]
+        feb_payload["clan"]={"warWins":2,"warLosses":0,"warTies":0}
+        feb=self.settle(jan,feb_payload,{**dec,next_key:next_war,second_key:second})
         self.assertEqual(feb["monthlyHonors"]["2026-12"],first)
         self.assertEqual([p["tag"] for p in feb["monthlyHonors"]["2027-01"]["rows"]],["#B"])
     def test_active_war_and_retry(self):
@@ -45,7 +51,8 @@ class MonthlyRelease(unittest.TestCase):
         early=self.settle(old,self.payload("2027-07-01T17:59:00+00:00"),wars)
         self.assertFalse(early["monthlyHonors"])
         done=self.settle(early,self.payload("2027-07-01T18:00:00+00:00"),wars)
-        self.assertEqual(done["monthlyHonors"]["2027-06"]["partialWars"],1)
+        self.assertFalse(done["monthlyHonors"])
+        self.assertEqual(done["monthlyHonorPending"]["2027-06"]["coverage"]["status"],"incomplete")
     def test_empty_source_no_fabricated_award(self):
         old=self.payload("2026-12-31T22:00:00+00:00")
         jan=self.settle(old,self.payload("2027-01-01T19:00:00+00:00"),{})

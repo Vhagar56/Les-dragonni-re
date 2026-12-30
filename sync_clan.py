@@ -4,6 +4,7 @@ import json, os, sys
 import cwl_group as cwl
 import donation_history as donation
 import defense_archive as defense
+import closure_evidence as closure
 import defense_private_store as private_defense
 from datetime import date, datetime, timezone, timedelta
 from pathlib import Path
@@ -244,6 +245,125 @@ def honor_rank(wars, month, members):
         last = r
     return rows, included, partial, len(players)
 
+def monthly_honor_coverage(wars, month, war_log, clan):
+    """Confirm complete individual classic-war evidence before sealing a future title.
+    Never infer missing individual attacks. Return public aggregate counts only.
+    """
+    official = {}
+    issues = set()
+    own = CLAN_TAG.strip().upper()
+    # Global official counters detect a war absent from BOTH the log and archive.
+    # Fail closed if inventory is incomplete, without inventing missing dates.
+    from collections import Counter
+    counters = {"win":"warWins","lose":"warLosses","tie":"warTies"}
+    observed_results=Counter()
+    identities=set()
+    for entry in war_log or []:
+        if not isinstance(entry,dict):
+            issues.add("invalid_official_identity")
+            continue
+        end=war_timestamp(entry.get("endTime"))
+        a,b=entry.get("clan") or {},entry.get("opponent") or {}
+        result=entry.get("result")
+        if (not end or entry.get("state")!="warEnded" or a.get("tag")!=own
+                or not closure.tag(b.get("tag")) or b.get("tag")==own or result not in counters):
+            issues.add("invalid_official_identity")
+            continue
+        # A terminal result must agree with the official collective score.
+        import math
+        try:
+            size=entry.get("teamSize")
+            if not defense.integer(size,1,50):raise ValueError("invalid team")
+            for side in (a,b):
+                if not defense.integer(side.get("stars"),0,size*3) or type(side.get("destructionPercentage")) not in (int,float) or not math.isfinite(side["destructionPercentage"]) or not 0<=side["destructionPercentage"]<=100:
+                    raise ValueError("invalid score")
+            va=(a["stars"],a["destructionPercentage"]);vb=(b["stars"],b["destructionPercentage"])
+            if result!=("win" if va>vb else "lose" if va<vb else "tie"):raise ValueError("contradictory result")
+        except (ValueError,TypeError,KeyError):
+            issues.add("official_result_score_conflict")
+        identity=end
+        if identity in identities:
+            issues.add("duplicate_official_result")
+            continue
+        identities.add(identity)
+        observed_results[result]+=1
+    if not isinstance(clan,dict) or any(type(clan.get(field)) is not int or clan[field]<0
+            or clan[field]!=observed_results[result] for result,field in counters.items()):
+        issues.add("official_inventory_gap")
+    for entry in war_log or []:
+        end = war_timestamp(entry.get("endTime")) if isinstance(entry, dict) else None
+        if not end:
+            issues.add("invalid_official_end")
+            continue
+        if month_of(end) != month:
+            continue
+        key = entry.get("archiveStartTime")
+        if not isinstance(key, str) or not war_timestamp(key) or war_timestamp(key)>=end or key in official:
+            issues.add("unlinked_or_duplicate_war")
+            continue
+        official[key] = entry
+    archives = {
+        key: war for key, war in wars.items()
+        if not key.startswith("cwl:") and war.get("state") == "warEnded"
+        and (end := war_timestamp((war.get("summary") or {}).get("endTime")))
+        and month_of(end) == month
+    }
+    if not official or set(official) != set(archives):
+        issues.add("war_log_archive_mismatch")
+    expected = recorded = 0
+    for key, entry in official.items():
+        w = archives.get(key)
+        count = (entry.get("clan") or {}).get("attacks")
+        score = (entry.get("clan") or {}).get("stars")
+        if type(count) is not int or count < 0 or type(score) is not int or score < 0:
+            issues.add("official_totals_missing")
+            continue
+        expected += count
+        if not w:
+            continue
+        summary = w.get("summary") or {}
+        if war_timestamp(summary.get("endTime")) != war_timestamp(entry.get("endTime")) or (summary.get("clan") or {}).get("attacks") != count or (summary.get("clan") or {}).get("stars") != score:
+            issues.add("summary_mismatch")
+        if (summary.get("startTime")!=key or any(
+                (summary.get(side) or {}).get("tag")!=(entry.get(side) or {}).get("tag") for side in ("clan","opponent"))
+                or any(summary.get(field)!=entry.get(field) for field in ("teamSize","attacksPerMember"))
+                or (summary.get("clan") or {}).get("destructionPercentage")!=(entry.get("clan") or {}).get("destructionPercentage")):
+            issues.add("summary_identity_mismatch")
+        if not closure.offensive_complete(entry,w.get("attacks"),own,require_net=True):
+            issues.add("invalid_attack_evidence")
+        attacks = w.get("attacks") or {}
+        if not isinstance(attacks, dict):
+            issues.add("invalid_attack")
+            continue
+        recorded += len(attacks)
+        if len(attacks) != count:
+            issues.add("attack_count_mismatch")
+        try:
+            keys = sorted(attacks, key=int)
+            if any(not isinstance(order,str) or not order.isdigit() or int(order) <= 0 or str(int(order)) != order for order in keys):
+                raise ValueError("invalid order")
+            from math import isfinite
+            best, total = {}, 0
+            for order in keys:
+                a = attacks[order]
+                stars, damage, defender = a.get("stars"), a.get("destruction"), a.get("defender")
+                if not a.get("tag") or not defender or type(stars) is not int or not 0 <= stars <= 3 or type(damage) not in (int,float) or not isfinite(damage) or not 0 <= damage <= 100:
+                    raise ValueError("invalid attack")
+                prev = best.get(defender,0)
+                net = max(0,stars-prev)
+                if type(a.get("netStars")) is not int or a["netStars"] != net:
+                    raise ValueError("net mismatch")
+                best[defender] = max(prev,stars)
+                total += net
+            if total != score:
+                issues.add("star_total_mismatch")
+        except (ValueError,TypeError,AttributeError,OverflowError):
+            issues.add("invalid_attack")
+    return {"status":"complete" if not issues else "incomplete", "officialWars":len(official),
+            "archivedWars":len(archives), "expectedAttacks":expected, "recordedAttacks":recorded,
+            "issues":sorted(issues)}
+
+
 def settle_honors(previous, payload, wars, now):
     """Archive each month once, after 20:00 Paris on the first following day.
     If feeds are unavailable, wait for the next successful sync; never overwrite a settled title.
@@ -276,6 +396,14 @@ def settle_honors(previous, payload, wars, now):
         if not count or not snapshot["members"]:
             continue  # no reliable basis for a final decision
         official_count=sum(1 for w in payload.get("warLog",[]) if (end:=war_timestamp(w.get("endTime"))) and month_of(end)==month)
+        # Forward-only guard: December 2026 stays under its already agreed
+        # process; from January 2027 require full official coverage before a title
+        # can become immutable. Keep the closure roster in pending for retries.
+        if month >= "2027-01":
+            coverage = monthly_honor_coverage(wars, month, payload.get("warLog", []), payload.get("clan"))
+            if coverage["status"] != "complete" or partial:
+                pending[month] = {**snapshot, "coverage": coverage}
+                continue
         status="awarded" if rows else "unawarded"
         records[month] = {"month":month,"status":status,"finalizedAt":now.isoformat(),"rosterAt":snapshot["rosterAt"],"rows":rows,"wars":count,"partialWars":partial,"officialWars":official_count,"players":players,"rule":"classic-end-paris-v1"}
         pending.pop(month)
@@ -374,6 +502,7 @@ def main(public_only=None):
                             }
                 prior = wars.get(key, {})
                 wars[key] = {"state": war["state"], "summary": merge_summary(prior.get("summary"), payload["currentWar"]), "attacks": {**prior.get("attacks", {}), **attacks}}
+                wars[key]["closureOffenseFinal"] = war["state"]=="warEnded" and closure.offensive_complete(war_summary(war),wars[key]["attacks"],CLAN_TAG.strip().upper())
                 defense.retain(wars[key], defense.capture(war, CLAN_TAG.strip().upper(), payload["updatedAt"]), previous=prior.get(defense.FIELD) or {})
                 payload["currentWar"] = wars[key]["summary"]
             payload["warStatus"] = "available"

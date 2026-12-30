@@ -134,6 +134,16 @@ class PrivateStore:
             raise RuntimeError("Le collecteur privé exige un relevé public existant")
         raw = changes(row, self.archives)
         public = strip(row)
+        for receipt in public.get("war",{}).get("closureSchedule",[]):
+            if receipt.get("defenseFinal") is not True:
+                continue
+            key=receipt["key"]
+            key=key[4:] if key.startswith("GDC:") else "cwl:"+key[4:]
+            archived=raw.get(key) or self.archives.get(key) or {}
+            archive=archived.get("archive") or {}
+            coverage=archive.get("coverage") or {}
+            receipt["defenseFinal"]=bool(archive.get("finalEvidence") and
+                coverage.get("final") is True and coverage.get("status")=="complete" and archive.get("conflict") is False)
         assert_public(public)
         receipt = self.rpc("clan_defense_collector_publish",
                            {"p_expected":self.expected,"p_row":public,"p_archives":raw})

@@ -18,6 +18,7 @@ import sync_clan as sync
 import cwl_group as cwl
 import donation_history as donation
 import defense_archive as defense
+import closure_evidence as closure
 import defense_private_store as private_defense
 
 ROOT = Path(__file__).parent
@@ -134,7 +135,7 @@ def net_stars(entry):
             best[defender] = max(previous, stars)
 
 
-def war_from_full(full):
+def war_from_full(full, previous_war=None):
     m = full["members"]
     current = m.get("currentWar")
     result = {"checkedAt": m["updatedAt"], "fullUpdatedAt": m["updatedAt"], "warStatus": m.get("warStatus", "unavailable"), "delta": {}}
@@ -147,6 +148,7 @@ def war_from_full(full):
         result["warStatus"] = "unavailable"
     if isinstance(m.get("cwlGroup"), dict):
         result["cwlGroup"] = copy.deepcopy(m["cwlGroup"])
+    result["closureSchedule"] = closure.schedule(result, sync.CLAN_TAG.strip().upper(), previous_war)
     return validate_war(result)
 
 
@@ -182,6 +184,7 @@ def update_war(old, fetch=sync.api_get, stamp=None):
                             "stars": a["stars"], "destruction": a["destructionPercentage"], "defender": a.get("defenderTag")}
             entry.update(state=state, summary=sync.merge_summary(entry.get("summary"), summary))
             net_stars(entry)
+            entry["closureOffenseFinal"] = state=="warEnded" and closure.offensive_complete(sync.war_summary(war),entry["attacks"],sync.CLAN_TAG.strip().upper())
             defense.retain(entry, defense.capture(war, sync.CLAN_TAG.strip().upper(), stamp))
             delta[key] = entry
             summary = entry["summary"]
@@ -211,6 +214,7 @@ def update_war(old, fetch=sync.api_get, stamp=None):
             if own_matches:closed_details[season]={"season":season,"matches":own_matches}
     if closed:out["cwlClosedArchive"]=closed
     if closed_details:out["cwlClosedDetails"]=closed_details
+    out["closureSchedule"] = closure.schedule(out,own,old)
     return validate_war(out)
 
 
@@ -409,7 +413,7 @@ def run(mode, store, directory):
     if parse_stamp(full["members"]["updatedAt"]) <= parse_stamp(baseline["members"]["updatedAt"]):
         raise RuntimeError("Le relevé complet n'est pas plus récent")
     validate_preserved(baseline, full)
-    store.publish({"full": full, "war": war_from_full(full)}, bootstrap=row is None)
+    store.publish({"full": full, "war": war_from_full(full, row.get("war") if row else None)}, bootstrap=row is None)
     return "available"
 
 

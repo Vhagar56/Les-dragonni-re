@@ -4,6 +4,7 @@ UTC observation timestamp; final results are immutable and reused.
 """
 import copy
 import defense_archive as defense
+import closure_evidence as closure
 import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
@@ -175,7 +176,10 @@ def collect(fetch, own, previous=None, clock=now_iso, force=True):
             cached=old.get(t)
             if cached and cached.get("state")=="warEnded" and cached.get("round")==i:
                 final = copy.deepcopy(cached)
-                if details_complete(final, own) or not detail_retry_due(final, checked):
+                defensive_due = (own in (final["clan"]["tag"],final["opponent"]["tag"])
+                    and timedelta(0)<=stamp(checked)-war_date(final["endTime"])<=timedelta(minutes=45)
+                    and not closure.defense_complete(final,final,own))
+                if (details_complete(final, own) and not defensive_due) or not detail_retry_due(final, checked):
                     return t, final, False
                 retry = final.get("detailRetry") or {}
                 final["detailRetry"] = {"attempts": retry.get("attempts", 0)+1, "lastAt": checked}
