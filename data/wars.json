@@ -3211,6 +3211,102 @@
         "destruction": 100,
         "defender": "#RP0CVGJQV",
         "netStars": 3
+      },
+      "11": {
+        "tag": "#GRL0U8GUJ",
+        "name": "Soldier 2",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G28PL8L2U",
+        "netStars": 3
+      },
+      "20": {
+        "tag": "#QPGUUVGL2",
+        "name": "DragoonTen",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8RQCGVLV",
+        "netStars": 3
+      },
+      "26": {
+        "tag": "#R2LRJVLUC",
+        "name": "kyfran89",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R0LVYRJ08",
+        "netStars": 3
+      },
+      "19": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8CQGC8YC",
+        "netStars": 3
+      },
+      "21": {
+        "tag": "#R9VYRQUY9",
+        "name": "ilhomaslam",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GRRJYLP99",
+        "netStars": 3
+      },
+      "12": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R0UPGYCY0",
+        "netStars": 3
+      },
+      "23": {
+        "tag": "#QGRGUQP8Q",
+        "name": "DragoonEleven",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R80YUU0QC",
+        "netStars": 3
+      },
+      "25": {
+        "tag": "#QGRGUQP8Q",
+        "name": "DragoonEleven",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2UURV8U2",
+        "netStars": 3
+      },
+      "15": {
+        "tag": "#QLRP2C0RG",
+        "name": "DragoonSeven",
+        "stars": 0,
+        "destruction": 44,
+        "defender": "#R9PVCQ0R9",
+        "netStars": 0
+      },
+      "16": {
+        "tag": "#QLQ90JURJ",
+        "name": "DragoonEight",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9PVCQ0R9",
+        "netStars": 3
+      },
+      "17": {
+        "tag": "#Q929VU0GV",
+        "name": "DragoonNine",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R8RULV9QL",
+        "netStars": 3
+      },
+      "18": {
+        "tag": "#Q929VU0GV",
+        "name": "DragoonNine",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R80Q8G2YP",
+        "netStars": 2
       }
     }
   }
