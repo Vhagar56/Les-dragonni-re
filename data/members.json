@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:00:12.960052+00:00",
+  "updatedAt": "2026-12-31T09:59:39.489003+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -19,7 +19,7 @@
       "trophies": 383,
       "builderBaseTrophies": 2873,
       "townHallLevel": 15,
-      "donations": 314,
+      "donations": 379,
       "donationsReceived": 0,
       "weeklyProgress": -12,
       "warStats": {
@@ -840,6 +840,47 @@
       }
     },
     {
+      "tag": "#R0PUPQVJP",
+      "name": "karasco",
+      "role": "admin",
+      "expLevel": 69,
+      "trophies": 301,
+      "builderBaseTrophies": 2052,
+      "townHallLevel": 10,
+      "donations": 99,
+      "donationsReceived": 130,
+      "weeklyProgress": 83,
+      "warStats": {
+        "attacks": 10,
+        "stars": 27,
+        "triples": 8,
+        "destruction": 930,
+        "netStars": 23,
+        "averageStars": 2.7,
+        "averageDestruction": 93.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 2,
+          "stars": 6,
+          "netStars": 6,
+          "triples": 2,
+          "destruction": 200,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 10,
+          "stars": 27,
+          "netStars": 23,
+          "triples": 8,
+          "destruction": 930,
+          "averageStars": 2.7,
+          "averageDestruction": 93.0
+        }
+      }
+    },
+    {
       "tag": "#R8RPCQQLJ",
       "name": "Prkince",
       "role": "admin",
@@ -877,47 +918,6 @@
           "destruction": 851,
           "averageStars": 2.09,
           "averageDestruction": 77.36
-        }
-      }
-    },
-    {
-      "tag": "#R0PUPQVJP",
-      "name": "karasco",
-      "role": "admin",
-      "expLevel": 69,
-      "trophies": 271,
-      "builderBaseTrophies": 2052,
-      "townHallLevel": 10,
-      "donations": 99,
-      "donationsReceived": 65,
-      "weeklyProgress": 53,
-      "warStats": {
-        "attacks": 10,
-        "stars": 27,
-        "triples": 8,
-        "destruction": 930,
-        "netStars": 23,
-        "averageStars": 2.7,
-        "averageDestruction": 93.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 10,
-          "stars": 27,
-          "netStars": 23,
-          "triples": 8,
-          "destruction": 930,
-          "averageStars": 2.7,
-          "averageDestruction": 93.0
         }
       }
     },
@@ -1125,7 +1125,7 @@
       "tag": "#R89QJQ8PJ",
       "name": "Luffy",
       "role": "admin",
-      "expLevel": 42,
+      "expLevel": 43,
       "trophies": 101,
       "builderBaseTrophies": 156,
       "townHallLevel": 8,
@@ -1166,9 +1166,9 @@
       "tag": "#R9VYRQUY9",
       "name": "ilhomaslam",
       "role": "member",
-      "expLevel": 42,
+      "expLevel": 43,
       "trophies": 8,
-      "builderBaseTrophies": 1697,
+      "builderBaseTrophies": 1710,
       "townHallLevel": 10,
       "donations": 0,
       "donationsReceived": 0,
