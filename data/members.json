@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-31T11:53:54.650071+00:00",
+  "updatedAt": "2026-12-31T13:00:27.621086+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 47,
+    "members": 48,
     "clanPoints": 36800,
     "warWins": 38,
     "warLosses": 6,
@@ -274,12 +274,12 @@
       "name": "soldier",
       "role": "coLeader",
       "expLevel": 104,
-      "trophies": 295,
+      "trophies": 305,
       "builderBaseTrophies": 1327,
       "townHallLevel": 14,
       "donations": 173,
       "donationsReceived": 224,
-      "weeklyProgress": 20,
+      "weeklyProgress": 30,
       "warStats": {
         "attacks": 20,
         "stars": 49,
@@ -726,13 +726,13 @@
       "tag": "#GLRRLJ2C0",
       "name": "timeo",
       "role": "admin",
-      "expLevel": 84,
-      "trophies": 90,
+      "expLevel": 85,
+      "trophies": 155,
       "builderBaseTrophies": 1147,
       "townHallLevel": 11,
       "donations": 2,
       "donationsReceived": 0,
-      "weeklyProgress": -74,
+      "weeklyProgress": -9,
       "warStats": {
         "attacks": 1,
         "stars": 2,
@@ -829,6 +829,47 @@
       }
     },
     {
+      "tag": "#R8RPCQQLJ",
+      "name": "Prkince",
+      "role": "admin",
+      "expLevel": 78,
+      "trophies": 321,
+      "builderBaseTrophies": 1947,
+      "townHallLevel": 10,
+      "donations": 46,
+      "donationsReceived": 0,
+      "weeklyProgress": 321,
+      "warStats": {
+        "attacks": 11,
+        "stars": 23,
+        "triples": 7,
+        "destruction": 851,
+        "netStars": 20,
+        "averageStars": 2.09,
+        "averageDestruction": 77.36
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 1,
+          "stars": 3,
+          "netStars": 3,
+          "triples": 1,
+          "destruction": 100,
+          "averageStars": 3.0,
+          "averageDestruction": 100.0
+        },
+        "month": {
+          "attacks": 11,
+          "stars": 23,
+          "netStars": 20,
+          "triples": 7,
+          "destruction": 851,
+          "averageStars": 2.09,
+          "averageDestruction": 77.36
+        }
+      }
+    },
+    {
       "tag": "#R0PUPQVJP",
       "name": "karasco",
       "role": "admin",
@@ -836,7 +877,7 @@
       "trophies": 301,
       "builderBaseTrophies": 2052,
       "townHallLevel": 10,
-      "donations": 99,
+      "donations": 130,
       "donationsReceived": 130,
       "weeklyProgress": 83,
       "warStats": {
@@ -870,47 +911,6 @@
       }
     },
     {
-      "tag": "#R8RPCQQLJ",
-      "name": "Prkince",
-      "role": "admin",
-      "expLevel": 78,
-      "trophies": 281,
-      "builderBaseTrophies": 1947,
-      "townHallLevel": 10,
-      "donations": 46,
-      "donationsReceived": 0,
-      "weeklyProgress": 281,
-      "warStats": {
-        "attacks": 11,
-        "stars": 23,
-        "triples": 7,
-        "destruction": 851,
-        "netStars": 20,
-        "averageStars": 2.09,
-        "averageDestruction": 77.36
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 1,
-          "stars": 3,
-          "netStars": 3,
-          "triples": 1,
-          "destruction": 100,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
-        },
-        "month": {
-          "attacks": 11,
-          "stars": 23,
-          "netStars": 20,
-          "triples": 7,
-          "destruction": 851,
-          "averageStars": 2.09,
-          "averageDestruction": 77.36
-        }
-      }
-    },
-    {
       "tag": "#GUV08QJP9",
       "name": "Chooki",
       "role": "admin",
@@ -918,7 +918,7 @@
       "trophies": 248,
       "builderBaseTrophies": 2092,
       "townHallLevel": 10,
-      "donations": 55,
+      "donations": 86,
       "donationsReceived": 0,
       "weeklyProgress": -21,
       "warStats": {
@@ -1216,6 +1216,47 @@
       "donationsReceived": 0
     },
     {
+      "tag": "#RP2RUCVR8",
+      "name": "Soldier 5",
+      "role": "admin",
+      "expLevel": 33,
+      "trophies": 319,
+      "builderBaseTrophies": 292,
+      "townHallLevel": 9,
+      "donations": 0,
+      "donationsReceived": 0,
+      "weeklyProgress": 319,
+      "warStats": {
+        "attacks": 15,
+        "stars": 38,
+        "triples": 10,
+        "destruction": 1374,
+        "netStars": 30,
+        "averageStars": 2.53,
+        "averageDestruction": 91.6
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 4,
+          "stars": 10,
+          "netStars": 10,
+          "triples": 3,
+          "destruction": 375,
+          "averageStars": 2.5,
+          "averageDestruction": 93.75
+        },
+        "month": {
+          "attacks": 15,
+          "stars": 38,
+          "netStars": 30,
+          "triples": 10,
+          "destruction": 1374,
+          "averageStars": 2.53,
+          "averageDestruction": 91.6
+        }
+      }
+    },
+    {
       "tag": "#GYCRLGLPR",
       "name": "Timothéw",
       "role": "admin",
@@ -1256,45 +1297,15 @@
       }
     },
     {
-      "tag": "#RP2RUCVR8",
-      "name": "Soldier 5",
-      "role": "admin",
-      "expLevel": 33,
-      "trophies": 279,
-      "builderBaseTrophies": 292,
+      "tag": "#LYURVPYGL",
+      "name": "Gandalf",
+      "role": "member",
+      "expLevel": 70,
+      "trophies": 258,
+      "builderBaseTrophies": 1543,
       "townHallLevel": 9,
       "donations": 0,
-      "donationsReceived": 0,
-      "weeklyProgress": 279,
-      "warStats": {
-        "attacks": 15,
-        "stars": 38,
-        "triples": 10,
-        "destruction": 1374,
-        "netStars": 30,
-        "averageStars": 2.53,
-        "averageDestruction": 91.6
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 4,
-          "stars": 10,
-          "netStars": 10,
-          "triples": 3,
-          "destruction": 375,
-          "averageStars": 2.5,
-          "averageDestruction": 93.75
-        },
-        "month": {
-          "attacks": 15,
-          "stars": 38,
-          "netStars": 30,
-          "triples": 10,
-          "destruction": 1374,
-          "averageStars": 2.53,
-          "averageDestruction": 91.6
-        }
-      }
+      "donationsReceived": 62
     },
     {
       "tag": "#G0YG02U8R",
