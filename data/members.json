@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-31T10:58:20.356194+00:00",
+  "updatedAt": "2026-12-31T11:53:54.650071+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 48,
-    "clanPoints": 37100,
+    "members": 47,
+    "clanPoints": 36800,
     "warWins": 38,
     "warLosses": 6,
     "warTies": 3
@@ -438,12 +438,12 @@
       "name": "kyfran89",
       "role": "admin",
       "expLevel": 101,
-      "trophies": 144,
-      "builderBaseTrophies": 2502,
+      "trophies": 160,
+      "builderBaseTrophies": 2497,
       "townHallLevel": 11,
       "donations": 51,
       "donationsReceived": 0,
-      "weeklyProgress": 144,
+      "weeklyProgress": 160,
       "warStats": {
         "attacks": 12,
         "stars": 36,
@@ -764,17 +764,6 @@
       }
     },
     {
-      "tag": "#G8PR2J2LP",
-      "name": "riskeupan",
-      "role": "member",
-      "expLevel": 105,
-      "trophies": 8,
-      "builderBaseTrophies": 1669,
-      "townHallLevel": 12,
-      "donations": 0,
-      "donationsReceived": 0
-    },
-    {
       "tag": "#R8CR2GPUC",
       "name": "ZiK180",
       "role": "admin",
@@ -927,7 +916,7 @@
       "role": "admin",
       "expLevel": 79,
       "trophies": 248,
-      "builderBaseTrophies": 2096,
+      "builderBaseTrophies": 2092,
       "townHallLevel": 10,
       "donations": 55,
       "donationsReceived": 0,
