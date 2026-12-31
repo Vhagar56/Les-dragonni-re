@@ -1,0 +1,53 @@
+/* Décoration temporaire seulement : aucune règle ne s'applique hors animation. */
+#accueil .dn-ny-sky {
+  position:absolute!important;inset:0 auto auto 0!important;z-index:2!important;
+  display:block!important;width:100%;height:auto;max-width:100%;
+  pointer-events:none;contain:strict;background:transparent;
+}
+#accueil .dn-ny-message {
+  position:absolute;z-index:2;pointer-events:none;top:50%;left:50%;
+  transform:translate(-50%,-50%);width:min(90vw,650px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  color:#f7e5b7;text-shadow:0 2px 6px #06111f,0 0 16px #f4c88444;text-align:center;
+}
+#accueil .dn-ny-original[aria-hidden="true"] {visibility:hidden;}
+#accueil .dn-ny-title {
+  color:#f4dfb2;font:700 clamp(17px,2.4vw,27px)/1.04 Cinzel,Georgia,serif;
+  letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;
+  animation:dn-ny-title-in 9s both;
+}
+#accueil .dn-ny-title::before,#accueil .dn-ny-title::after{
+  content:"✦";display:inline-block;font-size:.57em;vertical-align:middle;margin:0 .55em;color:#e3a15e;
+  text-shadow:0 0 8px #f6b77c66;
+}
+#accueil .dn-ny-title::after{color:#b4e6f9;text-shadow:0 0 8px #97dbff77}
+#accueil .dn-ny-wish{
+  color:#e4edf5;font:italic 400 clamp(10px,1.3vw,14px)/1.1 Georgia,serif;
+  letter-spacing:.005em;white-space:nowrap;animation:dn-ny-wish-in 9s both;
+}
+@keyframes dn-ny-title-in{0%{opacity:0;letter-spacing:.23em}13%{opacity:1;letter-spacing:.13em}88%{opacity:1}100%{opacity:0}}
+@keyframes dn-ny-wish-in{0%,12%{opacity:0}23%,88%{opacity:1}100%{opacity:0}}
+@media(max-width:350px){#accueil .dn-ny-title{font-size:16px;letter-spacing:.07em}#accueil .dn-ny-title::before,#accueil .dn-ny-title::after{margin:0 .35em}#accueil .dn-ny-wish{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#accueil .dn-ny-title,#accueil .dn-ny-wish{animation:none!important}#accueil .dn-ny-sky{display:none!important}}
+/* Célébration seulement : si la devise est hors champ, une inscription dans
+   le ciel, sous la navigation. Aucun déplacement de la page ou de son blason. */
+#accueil .dn-ny-message.dn-ny-raised {
+  position:fixed;top:var(--dn-ny-top,80px);left:var(--dn-ny-left,50%);
+  transform:translateX(-50%);width:min(90vw,540px);max-width:calc(100vw - 24px);
+  padding:7px 12px 9px;box-sizing:border-box;gap:4px;
+  background:radial-gradient(ellipse at center,#09192fe8 0%,#09192fa8 44%,transparent 77%);
+  text-shadow:0 2px 6px #030913,0 0 16px #f4c88444;
+}
+#accueil .dn-ny-raised .dn-ny-title {font-size:clamp(16px,2.4vw,27px);white-space:normal}
+#accueil .dn-ny-raised .dn-ny-wish {white-space:normal;font-size:clamp(11px,1.3vw,14px)}
+@media(max-height:500px){
+  #accueil .dn-ny-message.dn-ny-raised {gap:2px;padding:4px 8px 6px}
+  #accueil .dn-ny-raised .dn-ny-title{font-size:clamp(16px,2.9vw,22px)}
+}
+
+/* Desktop only: prestige and legibility without moving the original artwork. */
+@media(min-width:1000px) and (min-height:600px){
+  #accueil .dn-ny-message.dn-ny-raised {z-index:3;gap:6px;padding:8px 14px 10px}
+  #accueil .dn-ny-raised .dn-ny-title {font-size:clamp(28px,2.4vw,32px)}
+  #accueil .dn-ny-raised .dn-ny-wish {font-size:16px}
+}
