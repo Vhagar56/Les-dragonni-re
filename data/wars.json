@@ -3160,5 +3160,58 @@
         "netStars": 0
       }
     }
+  },
+  "20261231T163707.000Z": {
+    "state": "inWar",
+    "attacks": {
+      "1": {
+        "tag": "#R8RGQJVPP",
+        "name": "Soldier 4",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GCJLLQYCJ",
+        "netStars": 3
+      },
+      "9": {
+        "tag": "#R8UGY2LR2",
+        "name": "Soldier 3",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GLRYP8PCL",
+        "netStars": 3
+      },
+      "3": {
+        "tag": "#2U2CUC2L",
+        "name": "zoran",
+        "stars": 1,
+        "destruction": 80,
+        "defender": "#2VJVG9JR2",
+        "netStars": 1
+      },
+      "8": {
+        "tag": "#RP2RUCVR8",
+        "name": "Soldier 5",
+        "stars": 1,
+        "destruction": 91,
+        "defender": "#R80Q8G2YP",
+        "netStars": 1
+      },
+      "10": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RYC8002GV",
+        "netStars": 3
+      },
+      "6": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#RP0CVGJQV",
+        "netStars": 3
+      }
+    }
   }
 }
