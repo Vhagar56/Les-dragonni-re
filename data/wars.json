@@ -3363,6 +3363,14 @@
         "destruction": 100,
         "defender": "#GCR89G9YJ",
         "netStars": 3
+      },
+      "57": {
+        "tag": "#GYCRLGLPR",
+        "name": "Timothéw",
+        "stars": 2,
+        "destruction": 75,
+        "defender": "#GRYUYGPCL",
+        "netStars": 2
       }
     }
   }

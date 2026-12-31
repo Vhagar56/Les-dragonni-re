@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T22:50:24.698417+00:00",
+  "updatedAt": "2026-12-31T23:47:30.239607+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -192,12 +192,12 @@
       "name": "islark",
       "role": "admin",
       "expLevel": 148,
-      "trophies": 85,
+      "trophies": 99,
       "builderBaseTrophies": 1361,
       "townHallLevel": 14,
       "donations": 39,
       "donationsReceived": 0,
-      "weeklyProgress": -234,
+      "weeklyProgress": -220,
       "warStats": {
         "attacks": 4,
         "stars": 12,
@@ -1237,32 +1237,32 @@
       "donations": 1,
       "donationsReceived": 0,
       "warStats": {
-        "attacks": 2,
-        "stars": 3,
+        "attacks": 3,
+        "stars": 5,
         "triples": 0,
-        "destruction": 159,
-        "netStars": 3,
-        "averageStars": 1.5,
-        "averageDestruction": 79.5
+        "destruction": 234,
+        "netStars": 5,
+        "averageStars": 1.67,
+        "averageDestruction": 78.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 2,
-          "stars": 3,
-          "netStars": 3,
+          "attacks": 3,
+          "stars": 5,
+          "netStars": 5,
           "triples": 0,
-          "destruction": 159,
-          "averageStars": 1.5,
-          "averageDestruction": 79.5
+          "destruction": 234,
+          "averageStars": 1.67,
+          "averageDestruction": 78.0
         },
         "month": {
-          "attacks": 2,
-          "stars": 3,
-          "netStars": 3,
+          "attacks": 3,
+          "stars": 5,
+          "netStars": 5,
           "triples": 0,
-          "destruction": 159,
-          "averageStars": 1.5,
-          "averageDestruction": 79.5
+          "destruction": 234,
+          "averageStars": 1.67,
+          "averageDestruction": 78.0
         }
       }
     },
