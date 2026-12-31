@@ -3331,6 +3331,38 @@
         "destruction": 100,
         "defender": "#R9UGV920J",
         "netStars": 3
+      },
+      "52": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#9JQPURPJV",
+        "netStars": 3
+      },
+      "53": {
+        "tag": "#9RP0PQYRY",
+        "name": "ACE",
+        "stars": 2,
+        "destruction": 86,
+        "defender": "#2VJVG9JR2",
+        "netStars": 1
+      },
+      "54": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GPQ2L0YRP",
+        "netStars": 3
+      },
+      "55": {
+        "tag": "#GCU0LJ8VR",
+        "name": "LIEUTNANT IAP",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GCR89G9YJ",
+        "netStars": 3
       }
     }
   }
