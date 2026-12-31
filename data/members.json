@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T23:48:39.442508+00:00",
+  "updatedAt": "2026-12-31T01:00:35.550231+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -21,7 +21,7 @@
       "townHallLevel": 15,
       "donations": 314,
       "donationsReceived": 0,
-      "weeklyProgress": 16,
+      "weeklyProgress": -12,
       "warStats": {
         "attacks": 10,
         "stars": 30,
@@ -62,7 +62,7 @@
       "townHallLevel": 16,
       "donations": 107,
       "donationsReceived": 0,
-      "weeklyProgress": 0,
+      "weeklyProgress": -300,
       "warStats": {
         "attacks": 16,
         "stars": 42,
@@ -103,7 +103,7 @@
       "townHallLevel": 14,
       "donations": 30,
       "donationsReceived": 326,
-      "weeklyProgress": 254,
+      "weeklyProgress": 185,
       "warStats": {
         "attacks": 18,
         "stars": 49,
@@ -197,7 +197,7 @@
       "townHallLevel": 14,
       "donations": 39,
       "donationsReceived": 0,
-      "weeklyProgress": -231,
+      "weeklyProgress": -245,
       "warStats": {
         "attacks": 4,
         "stars": 12,
@@ -279,7 +279,7 @@
       "townHallLevel": 14,
       "donations": 108,
       "donationsReceived": 224,
-      "weeklyProgress": 60,
+      "weeklyProgress": 20,
       "warStats": {
         "attacks": 20,
         "stars": 49,
@@ -397,12 +397,12 @@
       "name": "Soldier 3",
       "role": "admin",
       "expLevel": 82,
-      "trophies": 258,
+      "trophies": 322,
       "builderBaseTrophies": 1338,
       "townHallLevel": 12,
       "donations": 2,
       "donationsReceived": 134,
-      "weeklyProgress": -12,
+      "weeklyProgress": 43,
       "warStats": {
         "attacks": 19,
         "stars": 50,
@@ -484,7 +484,7 @@
       "townHallLevel": 12,
       "donations": 0,
       "donationsReceived": 71,
-      "weeklyProgress": 54,
+      "weeklyProgress": -64,
       "warStats": {
         "attacks": 19,
         "stars": 49,
@@ -574,7 +574,7 @@
       "expLevel": 89,
       "trophies": 0,
       "builderBaseTrophies": 2315,
-      "townHallLevel": 11,
+      "townHallLevel": 12,
       "donations": 45,
       "donationsReceived": 161,
       "weeklyProgress": -118,
@@ -732,7 +732,7 @@
       "townHallLevel": 11,
       "donations": 2,
       "donationsReceived": 0,
-      "weeklyProgress": -55,
+      "weeklyProgress": -74,
       "warStats": {
         "attacks": 1,
         "stars": 2,
@@ -1131,7 +1131,7 @@
       "townHallLevel": 8,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -113,
+      "weeklyProgress": -141,
       "warStats": {
         "attacks": 13,
         "stars": 37,
@@ -1267,27 +1267,16 @@
       }
     },
     {
-      "tag": "#G0YG02U8R",
-      "name": "Aaron",
-      "role": "member",
-      "expLevel": 61,
-      "trophies": 104,
-      "builderBaseTrophies": 538,
-      "townHallLevel": 9,
-      "donations": 0,
-      "donationsReceived": 0
-    },
-    {
       "tag": "#RP2RUCVR8",
       "name": "Soldier 5",
       "role": "admin",
-      "expLevel": 32,
-      "trophies": 39,
+      "expLevel": 33,
+      "trophies": 279,
       "builderBaseTrophies": 292,
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 39,
+      "weeklyProgress": 279,
       "warStats": {
         "attacks": 15,
         "stars": 38,
@@ -1317,6 +1306,17 @@
           "averageDestruction": 91.6
         }
       }
+    },
+    {
+      "tag": "#G0YG02U8R",
+      "name": "Aaron",
+      "role": "member",
+      "expLevel": 61,
+      "trophies": 104,
+      "builderBaseTrophies": 538,
+      "townHallLevel": 9,
+      "donations": 0,
+      "donationsReceived": 0
     },
     {
       "tag": "#QLQ90JURJ",
@@ -1369,7 +1369,7 @@
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": 0
+      "weeklyProgress": -9
     },
     {
       "tag": "#QLRP2C0RG",
