@@ -3307,6 +3307,22 @@
         "destruction": 100,
         "defender": "#R80Q8G2YP",
         "netStars": 2
+      },
+      "46": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 2,
+        "destruction": 91,
+        "defender": "#QL0P29C88",
+        "netStars": 2
+      },
+      "30": {
+        "tag": "#8V9RGLQ0U",
+        "name": "SARRAZIN",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R9C9CYJQY",
+        "netStars": 3
       }
     }
   }

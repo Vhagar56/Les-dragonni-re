@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-31T17:55:27.206270+00:00",
+  "updatedAt": "2026-12-31T18:59:21.760305+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
     "clanLevel": 7,
-    "members": 48,
-    "clanPoints": 36800,
+    "members": 49,
+    "clanPoints": 37400,
     "warWins": 38,
     "warLosses": 6,
     "warTies": 3
@@ -105,32 +105,32 @@
       "donationsReceived": 326,
       "weeklyProgress": 204,
       "warStats": {
-        "attacks": 18,
-        "stars": 49,
+        "attacks": 19,
+        "stars": 51,
         "triples": 13,
-        "destruction": 1714,
-        "netStars": 25,
-        "averageStars": 2.72,
-        "averageDestruction": 95.22
+        "destruction": 1805,
+        "netStars": 27,
+        "averageStars": 2.68,
+        "averageDestruction": 95.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 6,
-          "stars": 18,
-          "netStars": 10,
+          "attacks": 7,
+          "stars": 20,
+          "netStars": 12,
           "triples": 6,
-          "destruction": 600,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "destruction": 691,
+          "averageStars": 2.86,
+          "averageDestruction": 98.71
         },
         "month": {
-          "attacks": 18,
-          "stars": 49,
-          "netStars": 25,
+          "attacks": 19,
+          "stars": 51,
+          "netStars": 27,
           "triples": 13,
-          "destruction": 1714,
-          "averageStars": 2.72,
-          "averageDestruction": 95.22
+          "destruction": 1805,
+          "averageStars": 2.68,
+          "averageDestruction": 95.0
         }
       }
     },
@@ -439,7 +439,7 @@
       "role": "admin",
       "expLevel": 102,
       "trophies": 200,
-      "builderBaseTrophies": 2497,
+      "builderBaseTrophies": 2519,
       "townHallLevel": 11,
       "donations": 52,
       "donationsReceived": 0,
@@ -516,6 +516,17 @@
       }
     },
     {
+      "tag": "#G88J2C22C",
+      "name": "Jiraya",
+      "role": "member",
+      "expLevel": 116,
+      "trophies": 68,
+      "builderBaseTrophies": 1423,
+      "townHallLevel": 13,
+      "donations": 0,
+      "donationsReceived": 0
+    },
+    {
       "tag": "#8V9RGLQ0U",
       "name": "SARRAZIN",
       "role": "admin",
@@ -526,30 +537,30 @@
       "donations": 0,
       "donationsReceived": 0,
       "warStats": {
-        "attacks": 2,
-        "stars": 6,
-        "triples": 2,
-        "destruction": 200,
-        "netStars": 6,
+        "attacks": 3,
+        "stars": 9,
+        "triples": 3,
+        "destruction": 300,
+        "netStars": 9,
         "averageStars": 3.0,
         "averageDestruction": 100.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
+          "attacks": 3,
+          "stars": 9,
+          "netStars": 9,
+          "triples": 3,
+          "destruction": 300,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 2,
-          "stars": 6,
-          "netStars": 6,
-          "triples": 2,
-          "destruction": 200,
+          "attacks": 3,
+          "stars": 9,
+          "netStars": 9,
+          "triples": 3,
+          "destruction": 300,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
@@ -572,12 +583,12 @@
       "name": "Drakkaris",
       "role": "admin",
       "expLevel": 89,
-      "trophies": 0,
+      "trophies": 10,
       "builderBaseTrophies": 2315,
       "townHallLevel": 12,
       "donations": 45,
       "donationsReceived": 161,
-      "weeklyProgress": -118,
+      "weeklyProgress": -108,
       "warStats": {
         "attacks": 6,
         "stars": 14,
@@ -916,7 +927,7 @@
       "role": "admin",
       "expLevel": 80,
       "trophies": 248,
-      "builderBaseTrophies": 2065,
+      "builderBaseTrophies": 2071,
       "townHallLevel": 10,
       "donations": 147,
       "donationsReceived": 0,
@@ -1262,7 +1273,7 @@
       "role": "admin",
       "expLevel": 72,
       "trophies": 308,
-      "builderBaseTrophies": 1370,
+      "builderBaseTrophies": 1365,
       "townHallLevel": 10,
       "donations": 1,
       "donationsReceived": 0,
