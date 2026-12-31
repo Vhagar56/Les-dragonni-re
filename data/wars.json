@@ -5885,6 +5885,7 @@
       "attacksPerMember": 2,
       "preparationStartTime": "20261230T173707.000Z"
     },
-    "attacks": {}
+    "attacks": {},
+    "closureOffenseFinal": false
   }
 }
