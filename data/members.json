@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T01:15:16.976785+00:00",
+  "updatedAt": "2026-12-31T02:30:29.756020+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -1413,6 +1413,46 @@
       }
     },
     {
+      "tag": "#RPY2UV8G0",
+      "name": "Darter",
+      "role": "admin",
+      "expLevel": 25,
+      "trophies": 62,
+      "builderBaseTrophies": 300,
+      "townHallLevel": 7,
+      "donations": 113,
+      "donationsReceived": 20,
+      "warStats": {
+        "attacks": 2,
+        "stars": 3,
+        "triples": 0,
+        "destruction": 149,
+        "netStars": 1,
+        "averageStars": 1.5,
+        "averageDestruction": 74.5
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 2,
+          "stars": 3,
+          "netStars": 1,
+          "triples": 0,
+          "destruction": 149,
+          "averageStars": 1.5,
+          "averageDestruction": 74.5
+        },
+        "month": {
+          "attacks": 2,
+          "stars": 3,
+          "netStars": 1,
+          "triples": 0,
+          "destruction": 149,
+          "averageStars": 1.5,
+          "averageDestruction": 74.5
+        }
+      }
+    },
+    {
       "tag": "#R8Q9GQLUL",
       "name": "Rama>TH7",
       "role": "admin",
@@ -1499,46 +1539,6 @@
       "donations": 0,
       "donationsReceived": 0,
       "weeklyProgress": 0
-    },
-    {
-      "tag": "#RPY2UV8G0",
-      "name": "Darter",
-      "role": "admin",
-      "expLevel": 25,
-      "trophies": 0,
-      "builderBaseTrophies": 300,
-      "townHallLevel": 7,
-      "donations": 113,
-      "donationsReceived": 20,
-      "warStats": {
-        "attacks": 2,
-        "stars": 3,
-        "triples": 0,
-        "destruction": 149,
-        "netStars": 1,
-        "averageStars": 1.5,
-        "averageDestruction": 74.5
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 2,
-          "stars": 3,
-          "netStars": 1,
-          "triples": 0,
-          "destruction": 149,
-          "averageStars": 1.5,
-          "averageDestruction": 74.5
-        },
-        "month": {
-          "attacks": 2,
-          "stars": 3,
-          "netStars": 1,
-          "triples": 0,
-          "destruction": 149,
-          "averageStars": 1.5,
-          "averageDestruction": 74.5
-        }
-      }
     }
   ],
   "warStatus": "available",
