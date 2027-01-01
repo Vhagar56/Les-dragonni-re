@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T01:00:26.789912+00:00",
+  "updatedAt": "2027-01-01T01:23:57.968229+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -232,9 +232,9 @@
       "tag": "#GLG8PUGYG",
       "name": "vhagar",
       "role": "coLeader",
-      "expLevel": 126,
+      "expLevel": 127,
       "trophies": 290,
-      "builderBaseTrophies": 2772,
+      "builderBaseTrophies": 2799,
       "townHallLevel": 13,
       "donations": 999,
       "donationsReceived": 89,
@@ -478,7 +478,7 @@
       "tag": "#QLYQ2J9YU",
       "name": "Princessedel56",
       "role": "coLeader",
-      "expLevel": 91,
+      "expLevel": 92,
       "trophies": 118,
       "builderBaseTrophies": 1507,
       "townHallLevel": 12,
@@ -520,7 +520,7 @@
       "name": "Jiraya",
       "role": "member",
       "expLevel": 116,
-      "trophies": 68,
+      "trophies": 80,
       "builderBaseTrophies": 1423,
       "townHallLevel": 13,
       "donations": 0,
@@ -974,32 +974,32 @@
       "donationsReceived": 31,
       "weeklyProgress": -67,
       "warStats": {
-        "attacks": 17,
-        "stars": 44,
+        "attacks": 18,
+        "stars": 46,
         "triples": 13,
-        "destruction": 1513,
-        "netStars": 38,
-        "averageStars": 2.59,
-        "averageDestruction": 89.0
+        "destruction": 1594,
+        "netStars": 40,
+        "averageStars": 2.56,
+        "averageDestruction": 88.56
       },
       "warPeriods": {
         "week": {
-          "attacks": 7,
-          "stars": 19,
-          "netStars": 18,
+          "attacks": 8,
+          "stars": 21,
+          "netStars": 20,
           "triples": 6,
-          "destruction": 645,
-          "averageStars": 2.71,
-          "averageDestruction": 92.14
+          "destruction": 726,
+          "averageStars": 2.62,
+          "averageDestruction": 90.75
         },
         "month": {
-          "attacks": 17,
-          "stars": 44,
-          "netStars": 38,
+          "attacks": 18,
+          "stars": 46,
+          "netStars": 40,
           "triples": 13,
-          "destruction": 1513,
-          "averageStars": 2.59,
-          "averageDestruction": 89.0
+          "destruction": 1594,
+          "averageStars": 2.56,
+          "averageDestruction": 88.56
         }
       }
     },
