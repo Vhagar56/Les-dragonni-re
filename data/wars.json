@@ -3162,7 +3162,7 @@
     }
   },
   "20261231T163707.000Z": {
-    "state": "inWar",
+    "state": "warEnded",
     "attacks": {
       "1": {
         "tag": "#R8RGQJVPP",
@@ -3467,6 +3467,14 @@
         "destruction": 85,
         "defender": "#GC8UPPUYC",
         "netStars": 1
+      },
+      "74": {
+        "tag": "#RPQYPQ220",
+        "name": "soldier",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GC8UPPUYC",
+        "netStars": 2
       }
     }
   }
