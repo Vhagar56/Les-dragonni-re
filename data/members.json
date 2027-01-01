@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T13:09:56.071515+00:00",
+  "updatedAt": "2027-01-01T14:06:45.166360+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -441,34 +441,34 @@
       "trophies": 200,
       "builderBaseTrophies": 2494,
       "townHallLevel": 11,
-      "donations": 119,
-      "donationsReceived": 0,
+      "donations": 150,
+      "donationsReceived": 36,
       "weeklyProgress": 68,
       "warStats": {
-        "attacks": 13,
-        "stars": 39,
-        "triples": 13,
-        "destruction": 1300,
-        "netStars": 29,
+        "attacks": 14,
+        "stars": 42,
+        "triples": 14,
+        "destruction": 1400,
+        "netStars": 30,
         "averageStars": 3.0,
         "averageDestruction": 100.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 7,
-          "stars": 21,
-          "netStars": 14,
-          "triples": 7,
-          "destruction": 700,
+          "attacks": 8,
+          "stars": 24,
+          "netStars": 15,
+          "triples": 8,
+          "destruction": 800,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 13,
-          "stars": 39,
-          "netStars": 29,
-          "triples": 13,
-          "destruction": 1300,
+          "attacks": 14,
+          "stars": 42,
+          "netStars": 30,
+          "triples": 14,
+          "destruction": 1400,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
@@ -652,6 +652,47 @@
       }
     },
     {
+      "tag": "#GLRRLJ2C0",
+      "name": "timeo",
+      "role": "admin",
+      "expLevel": 85,
+      "trophies": 275,
+      "builderBaseTrophies": 1147,
+      "townHallLevel": 11,
+      "donations": 33,
+      "donationsReceived": 0,
+      "weeklyProgress": 85,
+      "warStats": {
+        "attacks": 1,
+        "stars": 2,
+        "triples": 0,
+        "destruction": 80,
+        "netStars": 2,
+        "averageStars": 2.0,
+        "averageDestruction": 80.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 1,
+          "stars": 2,
+          "netStars": 2,
+          "triples": 0,
+          "destruction": 80,
+          "averageStars": 2.0,
+          "averageDestruction": 80.0
+        },
+        "month": {
+          "attacks": 1,
+          "stars": 2,
+          "netStars": 2,
+          "triples": 0,
+          "destruction": 80,
+          "averageStars": 2.0,
+          "averageDestruction": 80.0
+        }
+      }
+    },
+    {
       "tag": "#GLQRU0JPV",
       "name": "Caraxès",
       "role": "admin",
@@ -689,47 +730,6 @@
           "destruction": 1748,
           "averageStars": 2.63,
           "averageDestruction": 92.0
-        }
-      }
-    },
-    {
-      "tag": "#GLRRLJ2C0",
-      "name": "timeo",
-      "role": "admin",
-      "expLevel": 85,
-      "trophies": 245,
-      "builderBaseTrophies": 1147,
-      "townHallLevel": 11,
-      "donations": 33,
-      "donationsReceived": 0,
-      "weeklyProgress": 55,
-      "warStats": {
-        "attacks": 1,
-        "stars": 2,
-        "triples": 0,
-        "destruction": 80,
-        "netStars": 2,
-        "averageStars": 2.0,
-        "averageDestruction": 80.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 1,
-          "stars": 2,
-          "netStars": 2,
-          "triples": 0,
-          "destruction": 80,
-          "averageStars": 2.0,
-          "averageDestruction": 80.0
-        },
-        "month": {
-          "attacks": 1,
-          "stars": 2,
-          "netStars": 2,
-          "triples": 0,
-          "destruction": 80,
-          "averageStars": 2.0,
-          "averageDestruction": 80.0
         }
       }
     },
@@ -1312,12 +1312,12 @@
       "tag": "#LYURVPYGL",
       "name": "Gandalf",
       "role": "member",
-      "expLevel": 71,
+      "expLevel": 72,
       "trophies": 272,
       "builderBaseTrophies": 1543,
       "townHallLevel": 9,
-      "donations": 5,
-      "donationsReceived": 308
+      "donations": 41,
+      "donationsReceived": 339
     },
     {
       "tag": "#G0YG02U8R",
