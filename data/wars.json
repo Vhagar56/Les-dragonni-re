@@ -3435,6 +3435,14 @@
         "destruction": 100,
         "defender": "#GRQ0P9UL0",
         "netStars": 3
+      },
+      "70": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 2,
+        "destruction": 75,
+        "defender": "#2VJVG9JR2",
+        "netStars": 0
       }
     }
   }
