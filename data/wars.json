@@ -5863,11 +5863,11 @@
       "clan": {
         "tag": "#2U02QL99C",
         "name": "Dragonnière",
-        "stars": 78,
-        "attacks": 32,
+        "stars": 84,
+        "attacks": 35,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
         "clanLevel": 7,
-        "destructionPercentage": 88.4
+        "destructionPercentage": 95.066666
       },
       "state": "inWar",
       "endTime": "20270101T163707.000Z",
@@ -5875,7 +5875,7 @@
         "tag": "#2RJRQRYUR",
         "name": "WESTERN",
         "stars": 90,
-        "attacks": 33,
+        "attacks": 35,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/B0WmsRncXMuwnTb9T4JoWZ0sYF1XZ0-xp65cMAtdC8U.png",
         "clanLevel": 8,
         "destructionPercentage": 100.0
@@ -6141,6 +6141,30 @@
         "destruction": 100,
         "defender": "#R2YCCGLU8",
         "netStars": 1
+      },
+      "67": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G9LR2URJU",
+        "netStars": 3
+      },
+      "68": {
+        "tag": "#LP2VRVUYC",
+        "name": "Rama",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GRQ0P9UL0",
+        "netStars": 3
+      },
+      "70": {
+        "tag": "#Q2UQ9R8L0",
+        "name": "supreme23",
+        "stars": 2,
+        "destruction": 75,
+        "defender": "#2VJVG9JR2",
+        "netStars": 0
       }
     },
     "closureOffenseFinal": false
