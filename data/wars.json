@@ -3371,6 +3371,38 @@
         "destruction": 75,
         "defender": "#GRYUYGPCL",
         "netStars": 2
+      },
+      "58": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GJGQG9YVG",
+        "netStars": 3
+      },
+      "61": {
+        "tag": "#R8QUPYQUR",
+        "name": "Kiillyy",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R0PP90VU9",
+        "netStars": 3
+      },
+      "60": {
+        "tag": "#GUV08QJP9",
+        "name": "Chooki",
+        "stars": 2,
+        "destruction": 71,
+        "defender": "#GRYUYGPCL",
+        "netStars": 0
+      },
+      "59": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GVGR8LVJJ",
+        "netStars": 3
       }
     }
   }
