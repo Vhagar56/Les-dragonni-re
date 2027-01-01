@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T14:06:45.166360+00:00",
+  "updatedAt": "2027-01-01T14:59:33.321690+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -16,12 +16,12 @@
       "name": "ACE",
       "role": "admin",
       "expLevel": 179,
-      "trophies": 383,
+      "trophies": 413,
       "builderBaseTrophies": 2825,
       "townHallLevel": 15,
       "donations": 573,
       "donationsReceived": 0,
-      "weeklyProgress": -29,
+      "weeklyProgress": 1,
       "warStats": {
         "attacks": 12,
         "stars": 35,
@@ -236,36 +236,36 @@
       "trophies": 318,
       "builderBaseTrophies": 2799,
       "townHallLevel": 13,
-      "donations": 999,
+      "donations": 1029,
       "donationsReceived": 89,
       "weeklyProgress": 51,
       "warStats": {
-        "attacks": 14,
-        "stars": 38,
+        "attacks": 15,
+        "stars": 40,
         "triples": 10,
-        "destruction": 1300,
+        "destruction": 1360,
         "netStars": 34,
-        "averageStars": 2.71,
-        "averageDestruction": 92.86
+        "averageStars": 2.67,
+        "averageDestruction": 90.67
       },
       "warPeriods": {
         "week": {
-          "attacks": 3,
-          "stars": 9,
+          "attacks": 4,
+          "stars": 11,
           "netStars": 9,
           "triples": 3,
-          "destruction": 300,
-          "averageStars": 3.0,
-          "averageDestruction": 100.0
+          "destruction": 360,
+          "averageStars": 2.75,
+          "averageDestruction": 90.0
         },
         "month": {
-          "attacks": 14,
-          "stars": 38,
+          "attacks": 15,
+          "stars": 40,
           "netStars": 34,
           "triples": 10,
-          "destruction": 1300,
-          "averageStars": 2.71,
-          "averageDestruction": 92.86
+          "destruction": 1360,
+          "averageStars": 2.67,
+          "averageDestruction": 90.67
         }
       }
     },
@@ -442,7 +442,7 @@
       "builderBaseTrophies": 2494,
       "townHallLevel": 11,
       "donations": 150,
-      "donationsReceived": 36,
+      "donationsReceived": 66,
       "weeklyProgress": 68,
       "warStats": {
         "attacks": 14,
@@ -479,12 +479,12 @@
       "name": "Princessedel56",
       "role": "coLeader",
       "expLevel": 92,
-      "trophies": 118,
+      "trophies": 128,
       "builderBaseTrophies": 1507,
       "townHallLevel": 12,
       "donations": 0,
       "donationsReceived": 71,
-      "weeklyProgress": -64,
+      "weeklyProgress": -54,
       "warStats": {
         "attacks": 19,
         "stars": 49,
@@ -611,6 +611,47 @@
       }
     },
     {
+      "tag": "#GLRRLJ2C0",
+      "name": "timeo",
+      "role": "admin",
+      "expLevel": 85,
+      "trophies": 315,
+      "builderBaseTrophies": 1147,
+      "townHallLevel": 11,
+      "donations": 33,
+      "donationsReceived": 0,
+      "weeklyProgress": 125,
+      "warStats": {
+        "attacks": 1,
+        "stars": 2,
+        "triples": 0,
+        "destruction": 80,
+        "netStars": 2,
+        "averageStars": 2.0,
+        "averageDestruction": 80.0
+      },
+      "warPeriods": {
+        "week": {
+          "attacks": 1,
+          "stars": 2,
+          "netStars": 2,
+          "triples": 0,
+          "destruction": 80,
+          "averageStars": 2.0,
+          "averageDestruction": 80.0
+        },
+        "month": {
+          "attacks": 1,
+          "stars": 2,
+          "netStars": 2,
+          "triples": 0,
+          "destruction": 80,
+          "averageStars": 2.0,
+          "averageDestruction": 80.0
+        }
+      }
+    },
+    {
       "tag": "#R8RGQJVPP",
       "name": "Soldier 4",
       "role": "admin",
@@ -652,47 +693,6 @@
       }
     },
     {
-      "tag": "#GLRRLJ2C0",
-      "name": "timeo",
-      "role": "admin",
-      "expLevel": 85,
-      "trophies": 275,
-      "builderBaseTrophies": 1147,
-      "townHallLevel": 11,
-      "donations": 33,
-      "donationsReceived": 0,
-      "weeklyProgress": 85,
-      "warStats": {
-        "attacks": 1,
-        "stars": 2,
-        "triples": 0,
-        "destruction": 80,
-        "netStars": 2,
-        "averageStars": 2.0,
-        "averageDestruction": 80.0
-      },
-      "warPeriods": {
-        "week": {
-          "attacks": 1,
-          "stars": 2,
-          "netStars": 2,
-          "triples": 0,
-          "destruction": 80,
-          "averageStars": 2.0,
-          "averageDestruction": 80.0
-        },
-        "month": {
-          "attacks": 1,
-          "stars": 2,
-          "netStars": 2,
-          "triples": 0,
-          "destruction": 80,
-          "averageStars": 2.0,
-          "averageDestruction": 80.0
-        }
-      }
-    },
-    {
       "tag": "#GLQRU0JPV",
       "name": "Caraxès",
       "role": "admin",
@@ -704,32 +704,32 @@
       "donationsReceived": 264,
       "weeklyProgress": 130,
       "warStats": {
-        "attacks": 19,
-        "stars": 50,
+        "attacks": 20,
+        "stars": 51,
         "triples": 15,
-        "destruction": 1748,
-        "netStars": 47,
-        "averageStars": 2.63,
-        "averageDestruction": 92.0
+        "destruction": 1833,
+        "netStars": 48,
+        "averageStars": 2.55,
+        "averageDestruction": 91.65
       },
       "warPeriods": {
         "week": {
-          "attacks": 7,
-          "stars": 19,
-          "netStars": 17,
+          "attacks": 8,
+          "stars": 20,
+          "netStars": 18,
           "triples": 6,
-          "destruction": 652,
-          "averageStars": 2.71,
-          "averageDestruction": 93.14
+          "destruction": 737,
+          "averageStars": 2.5,
+          "averageDestruction": 92.12
         },
         "month": {
-          "attacks": 19,
-          "stars": 50,
-          "netStars": 47,
+          "attacks": 20,
+          "stars": 51,
+          "netStars": 48,
           "triples": 15,
-          "destruction": 1748,
-          "averageStars": 2.63,
-          "averageDestruction": 92.0
+          "destruction": 1833,
+          "averageStars": 2.55,
+          "averageDestruction": 91.65
         }
       }
     },

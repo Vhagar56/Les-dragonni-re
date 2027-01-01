@@ -3451,6 +3451,22 @@
         "destruction": 100,
         "defender": "#GRYUYGPCL",
         "netStars": 1
+      },
+      "73": {
+        "tag": "#GLG8PUGYG",
+        "name": "vhagar",
+        "stars": 2,
+        "destruction": 60,
+        "defender": "#QL0P29C88",
+        "netStars": 0
+      },
+      "72": {
+        "tag": "#GLQRU0JPV",
+        "name": "Caraxès",
+        "stars": 1,
+        "destruction": 85,
+        "defender": "#GC8UPPUYC",
+        "netStars": 1
       }
     }
   }
