@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T11:53:09.209220+00:00",
+  "updatedAt": "2027-01-01T13:00:27.488842+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -17,9 +17,9 @@
       "role": "admin",
       "expLevel": 179,
       "trophies": 383,
-      "builderBaseTrophies": 2900,
+      "builderBaseTrophies": 2825,
       "townHallLevel": 15,
-      "donations": 525,
+      "donations": 573,
       "donationsReceived": 0,
       "weeklyProgress": -29,
       "warStats": {
@@ -102,7 +102,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 30,
-      "donationsReceived": 326,
+      "donationsReceived": 374,
       "weeklyProgress": 158,
       "warStats": {
         "attacks": 20,
@@ -1313,7 +1313,7 @@
       "name": "Gandalf",
       "role": "member",
       "expLevel": 71,
-      "trophies": 258,
+      "trophies": 272,
       "builderBaseTrophies": 1543,
       "townHallLevel": 9,
       "donations": 5,
