@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T14:59:33.321690+00:00",
+  "updatedAt": "2027-01-01T15:57:54.853283+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -102,7 +102,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 30,
-      "donationsReceived": 374,
+      "donationsReceived": 419,
       "weeklyProgress": 158,
       "warStats": {
         "attacks": 20,
@@ -475,6 +475,17 @@
       }
     },
     {
+      "tag": "#G88J2C22C",
+      "name": "Jiraya",
+      "role": "member",
+      "expLevel": 117,
+      "trophies": 145,
+      "builderBaseTrophies": 1423,
+      "townHallLevel": 13,
+      "donations": 0,
+      "donationsReceived": 0
+    },
+    {
       "tag": "#QLYQ2J9YU",
       "name": "Princessedel56",
       "role": "coLeader",
@@ -514,17 +525,6 @@
           "averageDestruction": 89.05
         }
       }
-    },
-    {
-      "tag": "#G88J2C22C",
-      "name": "Jiraya",
-      "role": "member",
-      "expLevel": 116,
-      "trophies": 80,
-      "builderBaseTrophies": 1423,
-      "townHallLevel": 13,
-      "donations": 0,
-      "donationsReceived": 0
     },
     {
       "tag": "#8V9RGLQ0U",
@@ -888,7 +888,7 @@
       "trophies": 301,
       "builderBaseTrophies": 2084,
       "townHallLevel": 10,
-      "donations": 162,
+      "donations": 207,
       "donationsReceived": 195,
       "weeklyProgress": 83,
       "warStats": {
