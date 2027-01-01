@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T20:52:32.758640+00:00",
+  "updatedAt": "2027-01-01T21:48:23.732010+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -191,13 +191,13 @@
       "tag": "#G2YPLJRR0",
       "name": "islark",
       "role": "admin",
-      "expLevel": 148,
-      "trophies": 139,
+      "expLevel": 149,
+      "trophies": 351,
       "builderBaseTrophies": 1361,
       "townHallLevel": 14,
       "donations": 85,
       "donationsReceived": 0,
-      "weeklyProgress": -203,
+      "weeklyProgress": 9,
       "warStats": {
         "attacks": 4,
         "stars": 12,
