@@ -5863,22 +5863,22 @@
       "clan": {
         "tag": "#2U02QL99C",
         "name": "Dragonnière",
-        "stars": 77,
-        "attacks": 31,
+        "stars": 78,
+        "attacks": 32,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/umKKcqefu4znXRNYf-WsRcn01MbXVfU27UPBYdoSpNc.png",
         "clanLevel": 7,
-        "destructionPercentage": 87.76667
+        "destructionPercentage": 88.4
       },
       "state": "inWar",
       "endTime": "20270101T163707.000Z",
       "opponent": {
         "tag": "#2RJRQRYUR",
         "name": "WESTERN",
-        "stars": 85,
-        "attacks": 31,
+        "stars": 90,
+        "attacks": 33,
         "badgeUrl": "https://api-assets.clashofclans.com/badges/200/B0WmsRncXMuwnTb9T4JoWZ0sYF1XZ0-xp65cMAtdC8U.png",
         "clanLevel": 8,
-        "destructionPercentage": 94.96667
+        "destructionPercentage": 100.0
       },
       "teamSize": 30,
       "startTime": "20261231T163707.000Z",
@@ -6133,6 +6133,14 @@
         "destruction": 81,
         "defender": "#R2YCCGLU8",
         "netStars": 2
+      },
+      "65": {
+        "tag": "#R0PUPQVJP",
+        "name": "karasco",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#R2YCCGLU8",
+        "netStars": 1
       }
     },
     "closureOffenseFinal": false
