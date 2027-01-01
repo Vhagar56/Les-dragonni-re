@@ -3419,6 +3419,14 @@
         "destruction": 100,
         "defender": "#R2YCCGLU8",
         "netStars": 1
+      },
+      "67": {
+        "tag": "#G8QRQR20P",
+        "name": "sabo",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#G9LR2URJU",
+        "netStars": 3
       }
     }
   }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T09:00:41.298396+00:00",
+  "updatedAt": "2027-01-01T09:59:24.170404+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -19,7 +19,7 @@
       "trophies": 383,
       "builderBaseTrophies": 2873,
       "townHallLevel": 15,
-      "donations": 420,
+      "donations": 450,
       "donationsReceived": 0,
       "weeklyProgress": -29,
       "warStats": {
@@ -441,7 +441,7 @@
       "trophies": 200,
       "builderBaseTrophies": 2494,
       "townHallLevel": 11,
-      "donations": 83,
+      "donations": 119,
       "donationsReceived": 0,
       "weeklyProgress": 68,
       "warStats": {
@@ -742,35 +742,35 @@
       "builderBaseTrophies": 2012,
       "townHallLevel": 11,
       "donations": 0,
-      "donationsReceived": 0,
+      "donationsReceived": 66,
       "weeklyProgress": -64,
       "warStats": {
-        "attacks": 11,
-        "stars": 30,
-        "triples": 8,
-        "destruction": 1024,
-        "netStars": 27,
-        "averageStars": 2.73,
-        "averageDestruction": 93.09
+        "attacks": 12,
+        "stars": 33,
+        "triples": 9,
+        "destruction": 1124,
+        "netStars": 30,
+        "averageStars": 2.75,
+        "averageDestruction": 93.67
       },
       "warPeriods": {
         "week": {
-          "attacks": 5,
-          "stars": 14,
-          "netStars": 12,
-          "triples": 4,
-          "destruction": 477,
-          "averageStars": 2.8,
-          "averageDestruction": 95.4
+          "attacks": 6,
+          "stars": 17,
+          "netStars": 15,
+          "triples": 5,
+          "destruction": 577,
+          "averageStars": 2.83,
+          "averageDestruction": 96.17
         },
         "month": {
-          "attacks": 11,
-          "stars": 30,
-          "netStars": 27,
-          "triples": 8,
-          "destruction": 1024,
-          "averageStars": 2.73,
-          "averageDestruction": 93.09
+          "attacks": 12,
+          "stars": 33,
+          "netStars": 30,
+          "triples": 9,
+          "destruction": 1124,
+          "averageStars": 2.75,
+          "averageDestruction": 93.67
         }
       }
     },
@@ -1125,7 +1125,7 @@
       "tag": "#R89QJQ8PJ",
       "name": "Luffy",
       "role": "admin",
-      "expLevel": 43,
+      "expLevel": 44,
       "trophies": 101,
       "builderBaseTrophies": 156,
       "townHallLevel": 8,
