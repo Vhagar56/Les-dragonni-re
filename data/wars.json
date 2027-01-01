@@ -3427,6 +3427,14 @@
         "destruction": 100,
         "defender": "#G9LR2URJU",
         "netStars": 3
+      },
+      "68": {
+        "tag": "#LP2VRVUYC",
+        "name": "Rama",
+        "stars": 3,
+        "destruction": 100,
+        "defender": "#GRQ0P9UL0",
+        "netStars": 3
       }
     }
   }

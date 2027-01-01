@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T09:59:24.170404+00:00",
+  "updatedAt": "2027-01-01T10:57:29.553012+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -17,9 +17,9 @@
       "role": "admin",
       "expLevel": 179,
       "trophies": 383,
-      "builderBaseTrophies": 2873,
+      "builderBaseTrophies": 2900,
       "townHallLevel": 15,
-      "donations": 450,
+      "donations": 525,
       "donationsReceived": 0,
       "weeklyProgress": -29,
       "warStats": {
@@ -233,12 +233,12 @@
       "name": "vhagar",
       "role": "coLeader",
       "expLevel": 127,
-      "trophies": 290,
+      "trophies": 318,
       "builderBaseTrophies": 2799,
       "townHallLevel": 13,
       "donations": 999,
       "donationsReceived": 89,
-      "weeklyProgress": 23,
+      "weeklyProgress": 51,
       "warStats": {
         "attacks": 14,
         "stars": 38,
@@ -360,33 +360,33 @@
       "builderBaseTrophies": 1801,
       "townHallLevel": 14,
       "donations": 0,
-      "donationsReceived": 75,
+      "donationsReceived": 150,
       "weeklyProgress": 0,
       "warStats": {
-        "attacks": 5,
-        "stars": 15,
-        "triples": 5,
-        "destruction": 500,
-        "netStars": 9,
+        "attacks": 6,
+        "stars": 18,
+        "triples": 6,
+        "destruction": 600,
+        "netStars": 12,
         "averageStars": 3.0,
         "averageDestruction": 100.0
       },
       "warPeriods": {
         "week": {
-          "attacks": 1,
-          "stars": 3,
-          "netStars": 3,
-          "triples": 1,
-          "destruction": 100,
+          "attacks": 2,
+          "stars": 6,
+          "netStars": 6,
+          "triples": 2,
+          "destruction": 200,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         },
         "month": {
-          "attacks": 5,
-          "stars": 15,
-          "netStars": 9,
-          "triples": 5,
-          "destruction": 500,
+          "attacks": 6,
+          "stars": 18,
+          "netStars": 12,
+          "triples": 6,
+          "destruction": 600,
           "averageStars": 3.0,
           "averageDestruction": 100.0
         }
@@ -697,12 +697,12 @@
       "name": "timeo",
       "role": "admin",
       "expLevel": 85,
-      "trophies": 234,
+      "trophies": 245,
       "builderBaseTrophies": 1147,
       "townHallLevel": 11,
-      "donations": 2,
+      "donations": 33,
       "donationsReceived": 0,
-      "weeklyProgress": 44,
+      "weeklyProgress": 55,
       "warStats": {
         "attacks": 1,
         "stars": 2,
@@ -929,7 +929,7 @@
       "trophies": 248,
       "builderBaseTrophies": 2204,
       "townHallLevel": 10,
-      "donations": 177,
+      "donations": 207,
       "donationsReceived": 0,
       "weeklyProgress": -21,
       "warStats": {
@@ -1317,7 +1317,7 @@
       "builderBaseTrophies": 1543,
       "townHallLevel": 9,
       "donations": 5,
-      "donationsReceived": 247
+      "donationsReceived": 308
     },
     {
       "tag": "#G0YG02U8R",
