@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T01:15:17.136891+00:00",
+  "updatedAt": "2027-01-02T02:28:29.103129+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -275,7 +275,7 @@
       "role": "coLeader",
       "expLevel": 104,
       "trophies": 385,
-      "builderBaseTrophies": 1327,
+      "builderBaseTrophies": 1432,
       "townHallLevel": 14,
       "donations": 270,
       "donationsReceived": 440,
@@ -1277,7 +1277,7 @@
       "builderBaseTrophies": 292,
       "townHallLevel": 9,
       "donations": 0,
-      "donationsReceived": 51,
+      "donationsReceived": 52,
       "weeklyProgress": 319,
       "warStats": {
         "attacks": 16,
@@ -1317,7 +1317,7 @@
       "trophies": 272,
       "builderBaseTrophies": 1543,
       "townHallLevel": 9,
-      "donations": 48,
+      "donations": 49,
       "donationsReceived": 339
     },
     {
@@ -1430,7 +1430,7 @@
       "tag": "#RPY2UV8G0",
       "name": "Darter",
       "role": "admin",
-      "expLevel": 26,
+      "expLevel": 27,
       "trophies": 253,
       "builderBaseTrophies": 300,
       "townHallLevel": 7,
