@@ -519,6 +519,21 @@ html.widget-mode body #messages article[data-event-notice="new-year-2027"] .dn-n
 @media(max-width:320px){html.widget-mode body #messages article[data-event-notice="new-year-2027"]{padding:10px}.dn-ny-chat-emblem{width:32px;height:32px}}
 @media(forced-colors:active){html.widget-mode body #messages article[data-event-notice="new-year-2027"]{border:2px solid CanvasText}}
 </style>
+
+<style id="dn-honor-chat-style">
+html.widget-mode body #messages article[data-honor-notice]{align-self:center;box-sizing:border-box;width:100%;max-width:100%;padding:12px 12px 10px;margin:2px 0;border:1px solid #dcb987;border-radius:12px;background:radial-gradient(ellipse at 50% 0%,#d1a35326,transparent 58%),linear-gradient(145deg,#172839,#132435);box-shadow:inset 0 0 0 3px #142335,0 2px 9px #0a162a55;color:#e5eff8;text-align:center;overflow-wrap:anywhere;position:relative;overflow:hidden}
+html.widget-mode body #messages article[data-honor-notice]::before{content:"";position:absolute;inset:0 12px auto;height:2px;background:linear-gradient(90deg,transparent,#e6c287 50%,transparent)}
+.dn-honor-crown{display:block;width:40px;height:40px;margin:0 auto 2px;color:#edce90;filter:drop-shadow(0 1px 5px #d6aa5140)}
+.dn-honor-kicker{display:block;color:#dbb97e;font:700 10px/1.35 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.dn-honor-title{display:block;color:#f5dcad;font:700 clamp(17px,5vw,23px)/1.2 Georgia,serif;margin:4px 0}
+.dn-honor-name{display:block;color:#f5e1b5;font:700 clamp(20px,5vw,27px)/1.2 Georgia,serif;margin:8px 0 5px;overflow-wrap:anywhere}
+html.widget-mode body #messages article[data-honor-notice] p{font-size:.875rem;line-height:1.42;color:#e5eff8;margin:5px 0;white-space:normal}
+.dn-honor-link{display:block;width:fit-content;max-width:100%;margin:7px auto;color:#f4d79f!important;text-decoration:underline;text-underline-offset:3px;font-size:.8rem;font-weight:700;min-height:44px;align-content:center;overflow-wrap:anywhere}
+.dn-honor-link:focus-visible{outline:2px solid #e5c28a;outline-offset:3px}
+html.widget-mode body #messages article[data-honor-notice] .dn-honor-signature{color:#d8bc8f;font-size:.75rem;font-style:italic}
+.dn-honor-time{display:block;font:500 10px/1.4 system-ui,sans-serif;color:#b9cddd;margin:5px auto 0}
+@media(forced-colors:active){html.widget-mode body #messages article[data-honor-notice]{border:2px solid CanvasText}}
+</style>
 <style id="dn-release-notice-style">
 html.widget-mode body #messages article[data-release-notice="true"]{border:1px solid #dcb987a6;background:linear-gradient(145deg,#283b4c,#1a2e45 60%,#263d55);border-radius:11px;width:100%;max-width:92%;box-shadow:0 2px 9px #0a162a44;position:relative;overflow:hidden;padding:10px 12px;color:#f0f5fa}
 html.widget-mode body #messages article[data-release-notice="true"]:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#bd5361,#dcb987,#69b5e3)}
@@ -637,11 +652,59 @@ import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 import {createReleaseReader,mergeReleaseNodes,buildReleaseNotice} from './assets/release-notices.js';
 // Message événementiel officiel, indépendant des annonces de version et des messages des joueurs.
 const NEW_YEAR_NOTICE=Object.freeze({kind:'event-new-year-2027',publishedAt:'2026-12-31T23:00:00Z'});
-function chatOfficialEvents(releases,now=Date.now()){
+// December exception: Dan explicitly chose to maintain the election based on available evidence.
+// January and subsequent months require complete coverage.
+const ACCEPT_DECEMBER_RESERVE=true;
+function monthlyChatNotices(records,now=Date.now()){
+ if(!records||typeof records!=='object'||Array.isArray(records))return [];
+ const result=[];
+ for(const [month,a] of Object.entries(records)){
+  if(!/^202[6-9]-(0[1-9]|1[0-2])$/.test(month)&&!/^20[3-9]\d-(0[1-9]|1[0-2])$/.test(month))continue;
+  if(month<'2026-12'||a?.month!==month||a.status!=='awarded'||a.rule!=='classic-end-paris-v1'||!Array.isArray(a.rows)||a.rows.length>50)continue;
+  if(!Number.isInteger(a.wars)||a.wars<1||a.officialWars!==a.wars||!Number.isInteger(a.partialWars)||a.partialWars<0||a.partialWars>a.wars)continue;
+  if(a.partialWars!==0&&!(month==='2026-12'&&ACCEPT_DECEMBER_RESERVE))continue;
+  const at=Date.parse(a.finalizedAt);if(!Number.isFinite(at)||at>now)continue;
+  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date(at)).map(p=>[p.type,p.value]));
+  const [y,m]=month.split('-').map(Number),nextMonth=m===12?String(y+1)+'-01':String(y)+'-'+String(m+1).padStart(2,'0'),local=parts.year+'-'+parts.month;
+  if(local<nextMonth||(local===nextMonth&&parts.day==='01'&&Number(parts.hour)<20))continue;
+  const winners=a.rows.filter(p=>p?.rank===1);if(!winners.length||winners.some(p=>typeof p.name!=='string'||!p.name.trim()||p.name.length>100||typeof p.tag!=='string'||!p.tag))continue;
+  if(new Set(winners.map(p=>p.tag)).size!==winners.length)continue;
+  result.push({kind:'monthly-honor',month,publishedAt:new Date(at).toISOString(),names:winners.map(p=>p.name),partial:a.partialWars});
+ }
+ return result.sort((a,b)=>Date.parse(a.publishedAt)-Date.parse(b.publishedAt));
+}
+function readCachedChatHonors(){
+ // The ordinary homepage refresh already loaded this public register. No fetch.
+ try{return widgetMode&&window.parent.location.origin===location.origin?window.parent.DragonLive?.peekMonthlyHonors?.()||{}:{}}catch{return {}}
+}
+function chatOfficialEvents(releases,now=Date.now(),records=readCachedChatHonors()){
  const entries=now>=Date.parse(NEW_YEAR_NOTICE.publishedAt)?[...releases,NEW_YEAR_NOTICE]:[...releases];
- return entries.sort((a,b)=>Date.parse(a.publishedAt)-Date.parse(b.publishedAt));
+ return [...entries,...monthlyChatNotices(records,now)].sort((a,b)=>Date.parse(a.publishedAt)-Date.parse(b.publishedAt));
+}
+function buildMonthlyChatNotice(doc,notice){
+ const a=doc.createElement('article');a.dataset.honorNotice=notice.month;a.dataset.own='false';a.dataset.messageId='honor:'+notice.month;
+ function el(tag,cls,text){const node=doc.createElement(tag);node.className=cls;node.textContent=text;return node;}
+ const crown=doc.createElementNS('http://www.w3.org/2000/svg','svg');crown.setAttribute('class','dn-honor-crown');crown.setAttribute('viewBox','0 0 48 48');crown.setAttribute('aria-hidden','true');
+ const path=doc.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M7 14L18 23L24 9L30 23L41 14L36 33H12L7 14ZM12 37H36V40H12Z');path.setAttribute('fill','currentColor');crown.append(path);
+ const plural=notice.names.length>1,label=new Date(notice.month+'-15T12:00Z').toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'Europe/Paris'});
+ const time=el('time','dn-honor-time',new Date(notice.publishedAt).toLocaleString('fr-FR',{timeZone:'Europe/Paris',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}));time.dateTime=notice.publishedAt;
+ const link=el('a','dn-honor-link','Voir le classement du mois');link.href='./#dragonnier-du-mois';link.target='_top';
+ link.addEventListener('click',event=>{
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  try{
+   if(window.parent.location.origin!==location.origin)return;
+   const select=window.parent.document.getElementById('cc-month');
+   if(!select||![...select.options].some(o=>o.value===notice.month))return;
+   event.preventDefault();select.value=notice.month;select.dispatchEvent(new window.parent.Event('change',{bubbles:true}));
+   window.parent.location.hash='dragonnier-du-mois';window.parent.postMessage('dragon-chat-close',location.origin);
+  }catch{/* ordinary anchor is the fallback if parent integration is unavailable */}
+ });
+ a.append(crown,el('div','dn-honor-kicker','Distinction du Conseil'),el('strong','dn-honor-title',plural?'Dragonniers du mois':'Dragonnier du mois'),el('div','dn-honor-kicker',label));for(const name of notice.names)a.append(el('strong','dn-honor-name',name));
+ a.append(el('p','dn-honor-body',plural?'Félicitations pour vos performances et votre engagement !':'Félicitations pour tes performances et ton engagement !'));
+ a.append(link,el('p','dn-honor-signature','— Le Conseil des Dragonnières'),time);return a;
 }
 function buildChatOfficialNotice(doc,notice){
+ if(notice.kind==='monthly-honor')return buildMonthlyChatNotice(doc,notice);
  if(notice!==NEW_YEAR_NOTICE)return buildReleaseNotice(doc,notice);
  const a=doc.createElement('article');a.dataset.eventNotice='new-year-2027';a.dataset.own='false';a.dataset.messageId='event:new-year-2027';
  const logo=doc.createElement('img');logo.className='dn-ny-chat-emblem';logo.src='./assets/dragon-crest.svg';logo.width=40;logo.height=40;logo.alt='';

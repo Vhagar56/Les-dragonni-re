@@ -198,7 +198,12 @@
       const war=await loadWar(),full=await loadFull(war?.fullUpdatedAt);
       return full.live?compose(full,war):full;
     }
-    return {read,loadFull,compose};
+    // Read only the already verified live snapshot; no network or new refresh.
+    function peekMonthlyHonors(){
+      const records=previousFull?.members?.monthlyHonors;
+      return OBJECT(records)?JSON.parse(JSON.stringify(records)):{};
+    }
+    return {read,loadFull,compose,peekMonthlyHonors};
   }
   if(typeof module!=='undefined'&&module.exports){module.exports={createReader,enrichCwlArchive,cwlMetrics};return}
   root.DragonLive=createReader({fetcher:(...args)=>root.fetch(...args),edge:true});
