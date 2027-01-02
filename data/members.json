@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T06:54:09.082620+00:00",
+  "updatedAt": "2027-01-02T13:13:04.192872+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -22,9 +22,9 @@
       "role": "admin",
       "expLevel": 179,
       "trophies": 413,
-      "builderBaseTrophies": 2802,
+      "builderBaseTrophies": 2803,
       "townHallLevel": 15,
-      "donations": 575,
+      "donations": 577,
       "donationsReceived": 0,
       "weeklyProgress": 1,
       "warStats": {
@@ -56,7 +56,7 @@
           "averageDestruction": 98.83
         }
       },
-      "donationsTotal": 1071,
+      "donationsTotal": 1073,
       "donationsReceivedTotal": 414
     },
     {
@@ -116,7 +116,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 96,
-      "donationsReceived": 513,
+      "donationsReceived": 560,
       "weeklyProgress": 129,
       "warStats": {
         "attacks": 20,
@@ -148,7 +148,7 @@
         }
       },
       "donationsTotal": 770,
-      "donationsReceivedTotal": 2248
+      "donationsReceivedTotal": 2295
     },
     {
       "tag": "#GCU0LJ8VR",
@@ -490,12 +490,25 @@
       "donationsReceivedTotal": 1816
     },
     {
+      "tag": "#G88J2C22C",
+      "name": "Jiraya",
+      "role": "member",
+      "expLevel": 117,
+      "trophies": 368,
+      "builderBaseTrophies": 1423,
+      "townHallLevel": 13,
+      "donations": 45,
+      "donationsReceived": 0,
+      "donationsTotal": 45,
+      "donationsReceivedTotal": 0
+    },
+    {
       "tag": "#R2LRJVLUC",
       "name": "kyfran89",
       "role": "admin",
       "expLevel": 102,
       "trophies": 200,
-      "builderBaseTrophies": 2521,
+      "builderBaseTrophies": 2515,
       "townHallLevel": 11,
       "donations": 212,
       "donationsReceived": 66,
@@ -535,19 +548,6 @@
       },
       "donationsTotal": 1472,
       "donationsReceivedTotal": 1476
-    },
-    {
-      "tag": "#G88J2C22C",
-      "name": "Jiraya",
-      "role": "member",
-      "expLevel": 117,
-      "trophies": 145,
-      "builderBaseTrophies": 1423,
-      "townHallLevel": 13,
-      "donations": 0,
-      "donationsReceived": 0,
-      "donationsTotal": 0,
-      "donationsReceivedTotal": 0
     },
     {
       "tag": "#QLYQ2J9YU",
@@ -828,7 +828,7 @@
       "tag": "#G8QRQR20P",
       "name": "sabo",
       "role": "admin",
-      "expLevel": 78,
+      "expLevel": 79,
       "trophies": 204,
       "builderBaseTrophies": 2012,
       "townHallLevel": 11,
@@ -1038,7 +1038,7 @@
       "role": "admin",
       "expLevel": 80,
       "trophies": 248,
-      "builderBaseTrophies": 2204,
+      "builderBaseTrophies": 2169,
       "townHallLevel": 10,
       "donations": 207,
       "donationsReceived": 0,
@@ -1311,7 +1311,7 @@
       "tag": "#R9VYRQUY9",
       "name": "ilhomaslam",
       "role": "member",
-      "expLevel": 44,
+      "expLevel": 45,
       "trophies": 8,
       "builderBaseTrophies": 1831,
       "townHallLevel": 10,
@@ -1468,7 +1468,7 @@
       "tag": "#LYURVPYGL",
       "name": "Gandalf",
       "role": "member",
-      "expLevel": 72,
+      "expLevel": 73,
       "trophies": 272,
       "builderBaseTrophies": 1543,
       "townHallLevel": 9,
@@ -1803,7 +1803,7 @@
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/H39b_-WLZGtZVWQ0hqTkE-Tn2AaQnQWy_Iz4yBlvL0M.png"
     }
   },
-  "warUpdatedAt": "2027-01-02T06:54:09.082620+00:00",
+  "warUpdatedAt": "2027-01-02T13:13:04.192872+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2971,11 +2971,11 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2027-01-02T06:54:09.082620+00:00",
+  "warLogUpdatedAt": "2027-01-02T13:13:04.192872+00:00",
   "cwlGroup": {
     "status": "unavailable",
     "complete": false,
-    "checkedAt": "2027-01-02T06:54:12.629334+00:00",
+    "checkedAt": "2027-01-02T13:13:04.504636+00:00",
     "groupState": "notInWar",
     "absenceChecks": 0
   },
@@ -5072,7 +5072,7 @@
       "2026-12"
     ],
     "currentConfirmed": true,
-    "currentObservedAt": "2027-01-02T06:54:09.082620+00:00"
+    "currentObservedAt": "2027-01-02T13:13:04.192872+00:00"
   },
   "cwlCoverage": {
     "all": {
@@ -5721,7 +5721,7 @@
           "received": 0
         },
         "#9RP0PQYRY": {
-          "given": 575,
+          "given": 577,
           "received": 0
         },
         "#G0YG02U8R": {
@@ -5733,7 +5733,7 @@
           "received": 0
         },
         "#G88J2C22C": {
-          "given": 0,
+          "given": 45,
           "received": 0
         },
         "#G8PR2J2LP": {
@@ -5810,7 +5810,7 @@
         },
         "#Q2UQ9R8L0": {
           "given": 96,
-          "received": 513
+          "received": 560
         },
         "#Q929VU0GV": {
           "given": 0,
@@ -5918,12 +5918,12 @@
         }
       },
       "startedAt": "2026-12-28T07:26:18.775340+00:00",
-      "lastObservedAt": "2027-01-02T06:54:09.082620+00:00"
+      "lastObservedAt": "2027-01-02T13:13:04.192872+00:00"
     },
     "version": 1,
     "lastRoster": {
       "#9RP0PQYRY": {
-        "given": 575,
+        "given": 577,
         "received": 0
       },
       "#2U2CUC2L": {
@@ -5932,7 +5932,7 @@
       },
       "#Q2UQ9R8L0": {
         "given": 96,
-        "received": 513
+        "received": 560
       },
       "#GCU0LJ8VR": {
         "given": 0,
@@ -5966,13 +5966,13 @@
         "given": 62,
         "received": 302
       },
+      "#G88J2C22C": {
+        "given": 45,
+        "received": 0
+      },
       "#R2LRJVLUC": {
         "given": 212,
         "received": 66
-      },
-      "#G88J2C22C": {
-        "given": 0,
-        "received": 0
       },
       "#QLYQ2J9YU": {
         "given": 0,
