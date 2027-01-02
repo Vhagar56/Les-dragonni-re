@@ -135,6 +135,26 @@ def reuse_distant_preparation(match, own, checked):
         return timedelta(0)<=at-stamp(match["observedAt"])<timedelta(minutes=30) and war_date(match["startTime"])-at>timedelta(minutes=30)
     except ERRORS:return False
 
+def season_diagnostic(value):
+    """Classify a season without logging arbitrary input."""
+    if value is None:
+        return "null"
+    if not isinstance(value, str):
+        return "non_string"
+    if len(value) > 32:
+        return "oversized"
+    if re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", value):
+        return "canonical:" + value
+    if re.fullmatch(r"[0-9]{4}-[1-9]", value):
+        return "unpadded_month:" + value
+    if re.fullmatch(r"[0-9]{4}(0[1-9]|1[0-2])", value):
+        return "compact_month:" + value
+    if re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}", value):
+        return "date_shape"
+    if re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", value.strip(" \t\r\n")):
+        return "whitespace"
+    return "unknown"
+
 def collect(fetch, own, previous=None, clock=now_iso, force=True):
     """Reuse completed matches. Only refresh named wars, never #0 placeholders.
     Off-season quick cycles reuse a 30-minute check; full cycles always check.
@@ -166,8 +186,11 @@ def collect(fetch, own, previous=None, clock=now_iso, force=True):
                     tags_raw=entry.get("warTags") if isinstance(entry,dict) else None
                     widths.append(len(tags_raw) if isinstance(tags_raw,list) else -1)
             code=error.code if isinstance(error,HTTPError) else None
-            print("CWL_DIAG stage=%s error=%s http=%s state=%s clans=%s rounds=%s widths=%s" %
-                  (stage,type(error).__name__,code,safe_state,n,r,",".join(map(str,widths))),flush=True)
+            season_info = ""
+            if stage == "validate_season":
+                season_info = " season_format=" + (season_diagnostic(group.get("season")) if "season" in group else "missing")
+            print(("CWL_DIAG stage=%s error=%s http=%s state=%s clans=%s rounds=%s widths=%s" %
+                  (stage,type(error).__name__,code,safe_state,n,r,",".join(map(str,widths)))) + season_info,flush=True)
         except Exception:
             pass # A diagnostic must never change collection behavior.
     try:
