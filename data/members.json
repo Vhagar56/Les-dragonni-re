@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T19:28:54.355192+00:00",
+  "updatedAt": "2027-01-02T01:25:34.807346+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -22,7 +22,7 @@
       "role": "admin",
       "expLevel": 179,
       "trophies": 413,
-      "builderBaseTrophies": 2825,
+      "builderBaseTrophies": 2802,
       "townHallLevel": 15,
       "donations": 575,
       "donationsReceived": 0,
@@ -69,7 +69,7 @@
       "townHallLevel": 16,
       "donations": 147,
       "donationsReceived": 0,
-      "weeklyProgress": -328,
+      "weeklyProgress": -348,
       "cwlStars": 24,
       "cwlSeasons": {
         "2026-10": 10,
@@ -112,12 +112,12 @@
       "name": "supreme23",
       "role": "admin",
       "expLevel": 147,
-      "trophies": 428,
+      "trophies": 452,
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 96,
-      "donationsReceived": 467,
-      "weeklyProgress": 186,
+      "donationsReceived": 513,
+      "weeklyProgress": 129,
       "warStats": {
         "attacks": 20,
         "stars": 53,
@@ -148,7 +148,7 @@
         }
       },
       "donationsTotal": 770,
-      "donationsReceivedTotal": 2202
+      "donationsReceivedTotal": 2248
     },
     {
       "tag": "#GCU0LJ8VR",
@@ -211,13 +211,13 @@
       "tag": "#G2YPLJRR0",
       "name": "islark",
       "role": "admin",
-      "expLevel": 148,
-      "trophies": 99,
+      "expLevel": 149,
+      "trophies": 351,
       "builderBaseTrophies": 1361,
       "townHallLevel": 14,
-      "donations": 39,
+      "donations": 85,
       "donationsReceived": 0,
-      "weeklyProgress": -243,
+      "weeklyProgress": 9,
       "warStats": {
         "attacks": 4,
         "stars": 12,
@@ -247,7 +247,7 @@
           "averageDestruction": 100.0
         }
       },
-      "donationsTotal": 39,
+      "donationsTotal": 85,
       "donationsReceivedTotal": 0
     },
     {
@@ -256,7 +256,7 @@
       "role": "coLeader",
       "expLevel": 127,
       "trophies": 318,
-      "builderBaseTrophies": 2799,
+      "builderBaseTrophies": 2760,
       "townHallLevel": 13,
       "donations": 1141,
       "donationsReceived": 89,
@@ -559,7 +559,7 @@
       "townHallLevel": 12,
       "donations": 0,
       "donationsReceived": 71,
-      "weeklyProgress": -54,
+      "weeklyProgress": -103,
       "cwlStars": 14,
       "cwlSeasons": {
         "2026-10": 11,
@@ -661,7 +661,7 @@
       "tag": "#GJ8JG2PU2",
       "name": "Drakkaris",
       "role": "admin",
-      "expLevel": 89,
+      "expLevel": 90,
       "trophies": 10,
       "builderBaseTrophies": 2315,
       "townHallLevel": 12,
@@ -1079,7 +1079,7 @@
       "tag": "#R8QUPYQUR",
       "name": "Kiillyy",
       "role": "admin",
-      "expLevel": 49,
+      "expLevel": 50,
       "trophies": 124,
       "builderBaseTrophies": 307,
       "townHallLevel": 9,
@@ -1549,7 +1549,7 @@
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -9,
+      "weeklyProgress": -28,
       "donationsTotal": 0,
       "donationsReceivedTotal": 0
     },
@@ -1606,6 +1606,7 @@
       "townHallLevel": 7,
       "donations": 113,
       "donationsReceived": 40,
+      "weeklyProgress": 253,
       "warStats": {
         "attacks": 2,
         "stars": 3,
@@ -1777,6 +1778,10 @@
       "clanPoints": 37400
     },
     "2027-01-01": {
+      "members": 49,
+      "clanPoints": 37400
+    },
+    "2027-01-02": {
       "clanPoints": 37400,
       "members": 49
     }
@@ -1798,7 +1803,7 @@
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/H39b_-WLZGtZVWQ0hqTkE-Tn2AaQnQWy_Iz4yBlvL0M.png"
     }
   },
-  "warUpdatedAt": "2027-01-01T19:28:54.355192+00:00",
+  "warUpdatedAt": "2027-01-02T01:25:34.807346+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2966,11 +2971,11 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2027-01-01T19:28:54.355192+00:00",
+  "warLogUpdatedAt": "2027-01-02T01:25:34.807346+00:00",
   "cwlGroup": {
     "status": "unavailable",
     "complete": false,
-    "checkedAt": "2027-01-01T19:28:54.722166+00:00",
+    "checkedAt": "2027-01-02T01:25:35.290189+00:00",
     "groupState": "notInWar",
     "absenceChecks": 0
   },
@@ -5067,7 +5072,7 @@
       "2026-12"
     ],
     "currentConfirmed": true,
-    "currentObservedAt": "2027-01-01T19:28:54.355192+00:00"
+    "currentObservedAt": "2027-01-02T01:25:34.807346+00:00"
   },
   "cwlCoverage": {
     "all": {
@@ -5724,7 +5729,7 @@
           "received": 0
         },
         "#G2YPLJRR0": {
-          "given": 39,
+          "given": 85,
           "received": 0
         },
         "#G88J2C22C": {
@@ -5805,7 +5810,7 @@
         },
         "#Q2UQ9R8L0": {
           "given": 96,
-          "received": 467
+          "received": 513
         },
         "#Q929VU0GV": {
           "given": 0,
@@ -5913,7 +5918,7 @@
         }
       },
       "startedAt": "2026-12-28T07:26:18.775340+00:00",
-      "lastObservedAt": "2027-01-01T19:28:54.355192+00:00"
+      "lastObservedAt": "2027-01-02T01:25:34.807346+00:00"
     },
     "version": 1,
     "lastRoster": {
@@ -5927,7 +5932,7 @@
       },
       "#Q2UQ9R8L0": {
         "given": 96,
-        "received": 467
+        "received": 513
       },
       "#GCU0LJ8VR": {
         "given": 0,
@@ -5938,7 +5943,7 @@
         "received": 0
       },
       "#G2YPLJRR0": {
-        "given": 39,
+        "given": 85,
         "received": 0
       },
       "#GLG8PUGYG": {
