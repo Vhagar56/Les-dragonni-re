@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T11:51:37.211442+00:00",
+  "updatedAt": "2027-01-02T13:00:23.702224+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -102,7 +102,7 @@
       "builderBaseTrophies": 2715,
       "townHallLevel": 14,
       "donations": 96,
-      "donationsReceived": 515,
+      "donationsReceived": 560,
       "weeklyProgress": 129,
       "warStats": {
         "attacks": 20,
@@ -434,6 +434,17 @@
       }
     },
     {
+      "tag": "#G88J2C22C",
+      "name": "Jiraya",
+      "role": "member",
+      "expLevel": 117,
+      "trophies": 368,
+      "builderBaseTrophies": 1423,
+      "townHallLevel": 13,
+      "donations": 45,
+      "donationsReceived": 0
+    },
+    {
       "tag": "#R2LRJVLUC",
       "name": "kyfran89",
       "role": "admin",
@@ -473,17 +484,6 @@
           "averageDestruction": 100.0
         }
       }
-    },
-    {
-      "tag": "#G88J2C22C",
-      "name": "Jiraya",
-      "role": "member",
-      "expLevel": 117,
-      "trophies": 145,
-      "builderBaseTrophies": 1423,
-      "townHallLevel": 13,
-      "donations": 0,
-      "donationsReceived": 0
     },
     {
       "tag": "#QLYQ2J9YU",
@@ -927,7 +927,7 @@
       "role": "admin",
       "expLevel": 80,
       "trophies": 248,
-      "builderBaseTrophies": 2204,
+      "builderBaseTrophies": 2169,
       "townHallLevel": 10,
       "donations": 207,
       "donationsReceived": 0,
@@ -1166,7 +1166,7 @@
       "tag": "#R9VYRQUY9",
       "name": "ilhomaslam",
       "role": "member",
-      "expLevel": 44,
+      "expLevel": 45,
       "trophies": 8,
       "builderBaseTrophies": 1831,
       "townHallLevel": 10,
