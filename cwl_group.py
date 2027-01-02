@@ -150,10 +150,30 @@ def season_diagnostic(value):
     if re.fullmatch(r"[0-9]{4}(0[1-9]|1[0-2])", value):
         return "compact_month:" + value
     if re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}", value):
-        return "date_shape"
+        try:
+            datetime.strptime(value, "%Y-%m-%d")
+        except ValueError:
+            return "invalid_date_shape"
+        # This is a validated, bounded calendar date, not arbitrary input.
+        return "date_shape:" + value
     if re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", value.strip(" \t\r\n")):
         return "whitespace"
     return "unknown"
+
+def normalize_group_season(value):
+    """Only normalize an unambiguous ISO first-day season identifier.
+    Archived season keys and their strict validation remain unchanged.
+    """
+    if not isinstance(value, str):
+        raise ValueError("Invalid season")
+    if re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", value):
+        datetime.strptime(value, "%Y-%m")
+        return value
+    if re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])-01", value):
+        # Validate the actual calendar date (including a nonzero year).
+        datetime.strptime(value, "%Y-%m-%d")
+        return value[:7]
+    raise ValueError("Invalid season")
 
 def collect(fetch, own, previous=None, clock=now_iso, force=True):
     """Reuse completed matches. Only refresh named wars, never #0 placeholders.
@@ -203,8 +223,13 @@ def collect(fetch, own, previous=None, clock=now_iso, force=True):
         if state not in ACTIVE|{"ended","warEnded"}:
             raise ValueError("Unknown group state")
         stage="validate_season"
-        season=g["season"]
-        if not isinstance(season,str) or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])",season):raise ValueError("Invalid season")
+        raw_season=g["season"]
+        season=normalize_group_season(raw_season)
+        if raw_season!=season:
+            try:
+                print("CWL_SEASON_NORMALIZED format=iso_first_day season="+season,flush=True)
+            except Exception:
+                pass
         stage="validate_roster"
         clans=[dict(tag=c["tag"],name=c["name"],badgeUrl=badge((c.get("badgeUrls") or {}).get("medium"))) for c in g["clans"]]
         tags={c["tag"] for c in clans}
