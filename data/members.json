@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T23:46:07.886703+00:00",
+  "updatedAt": "2027-01-02T01:00:26.401273+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -62,7 +62,7 @@
       "townHallLevel": 16,
       "donations": 147,
       "donationsReceived": 0,
-      "weeklyProgress": -328,
+      "weeklyProgress": -348,
       "warStats": {
         "attacks": 17,
         "stars": 43,
@@ -103,7 +103,7 @@
       "townHallLevel": 14,
       "donations": 96,
       "donationsReceived": 513,
-      "weeklyProgress": 210,
+      "weeklyProgress": 129,
       "warStats": {
         "attacks": 20,
         "stars": 53,
@@ -495,7 +495,7 @@
       "townHallLevel": 12,
       "donations": 0,
       "donationsReceived": 71,
-      "weeklyProgress": -54,
+      "weeklyProgress": -103,
       "warStats": {
         "attacks": 19,
         "stars": 49,
@@ -588,7 +588,7 @@
       "townHallLevel": 12,
       "donations": 45,
       "donationsReceived": 161,
-      "weeklyProgress": -110,
+      "weeklyProgress": -122,
       "warStats": {
         "attacks": 6,
         "stars": 14,
@@ -966,7 +966,7 @@
       "tag": "#R8QUPYQUR",
       "name": "Kiillyy",
       "role": "admin",
-      "expLevel": 49,
+      "expLevel": 50,
       "trophies": 124,
       "builderBaseTrophies": 307,
       "townHallLevel": 9,
@@ -1224,7 +1224,8 @@
       "builderBaseTrophies": 1291,
       "townHallLevel": 10,
       "donations": 0,
-      "donationsReceived": 0
+      "donationsReceived": 0,
+      "weeklyProgress": 0
     },
     {
       "tag": "#GYCRLGLPR",
@@ -1382,7 +1383,7 @@
       "townHallLevel": 9,
       "donations": 0,
       "donationsReceived": 0,
-      "weeklyProgress": -9
+      "weeklyProgress": -28
     },
     {
       "tag": "#QLRP2C0RG",
@@ -1435,6 +1436,7 @@
       "townHallLevel": 7,
       "donations": 113,
       "donationsReceived": 40,
+      "weeklyProgress": 253,
       "warStats": {
         "attacks": 2,
         "stars": 3,
