@@ -147,25 +147,55 @@ def collect(fetch, own, previous=None, clock=now_iso, force=True):
     path="/clans/"+quote(own,safe="")+"/currentwar/leaguegroup"
     def unavailable():
         return {**copy.deepcopy(previous),"status":"unavailable","checkedAt":clock(),"complete":False,"absenceChecks":0}
+    stage="fetch_group"
+    observed=None
+    def diagnostic(error):
+        # Structured, bounded diagnostics only. Never log the body, URL,
+        # request headers, tokens, names, clan tags or exception messages.
+        try:
+            group=observed if isinstance(observed,dict) else {}
+            state=group.get("state")
+            safe_state=state if isinstance(state,str) and state in ACTIVE|{"ended","warEnded","notInWar"} else "unknown"
+            roster=group.get("clans")
+            rounds_raw=group.get("rounds")
+            n=len(roster) if isinstance(roster,list) else -1
+            r=len(rounds_raw) if isinstance(rounds_raw,list) else -1
+            widths=[]
+            if isinstance(rounds_raw,list):
+                for entry in rounds_raw[:12]:
+                    tags_raw=entry.get("warTags") if isinstance(entry,dict) else None
+                    widths.append(len(tags_raw) if isinstance(tags_raw,list) else -1)
+            code=error.code if isinstance(error,HTTPError) else None
+            print("CWL_DIAG stage=%s error=%s http=%s state=%s clans=%s rounds=%s widths=%s" %
+                  (stage,type(error).__name__,code,safe_state,n,r,",".join(map(str,widths))),flush=True)
+        except Exception:
+            pass # A diagnostic must never change collection behavior.
     try:
         g=fetch(path)
+        observed=g
+        stage="validate_group_state"
         state=g["state"]
         if state=="notInWar":
             return {**copy.deepcopy(previous),"status":"inactive","groupState":"notInWar","checkedAt":clock(),"complete":False,"absenceChecks":0}
         if state not in ACTIVE|{"ended","warEnded"}:
             raise ValueError("Unknown group state")
+        stage="validate_season"
         season=g["season"]
         if not isinstance(season,str) or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])",season):raise ValueError("Invalid season")
+        stage="validate_roster"
         clans=[dict(tag=c["tag"],name=c["name"],badgeUrl=badge((c.get("badgeUrls") or {}).get("medium"))) for c in g["clans"]]
         tags={c["tag"] for c in clans}
         if len(clans)!=len(tags) or own not in tags or len(tags)<2 or len(tags)>8 or len(tags)%2 or any(not isinstance(c["tag"],str) or not c["tag"].startswith("#") or not isinstance(c["name"],str) for c in clans):
             raise ValueError("Invalid group")
+        stage="validate_rounds"
         rounds=[list(r["warTags"]) for r in g["rounds"]]
         if len(rounds)!=len(tags)-1 or any(len(r)!=len(tags)//2 for r in rounds):raise ValueError("Invalid schedule")
+        stage="validate_schedule_tags"
         assigned=[(i,t) for i,r in enumerate(rounds,1) for t in r if t!="#0"]
         if any(not isinstance(t,str) or not t.startswith("#") for _,t in assigned) or len({t for _,t in assigned})!=len(assigned):
             raise ValueError("Invalid schedule tags")
         # Never erase earlier assigned matches because of a regressing API response.
+        stage="reconcile_previous"
         same_season=previous.get("season")==season
         old=previous.get("matches",{}) if same_season else {}
         if any(t not in dict((t,i) for i,t in assigned) for t in old):raise ValueError("Schedule regressed")
@@ -217,17 +247,20 @@ def collect(fetch, own, previous=None, clock=now_iso, force=True):
                 return t,fresh,False
             except ERRORS:
                 return t,copy.deepcopy(cached),True
+        stage="fetch_matches"
         with ThreadPoolExecutor(max_workers=4) as pool:
             for t,m,bad in pool.map(retrieve,assigned):
                 if m:matches[t]=m
                 if bad:errors.append(t)
         # Ensure a clan cannot appear twice in a round or replay the same rival.
+        stage="validate_pairings"
         seen=set();pairings=set()
         for m in matches.values():
             pair=tuple(sorted([m["clan"]["tag"],m["opponent"]["tag"]]))
             if pair in pairings or any((m["round"],tag) in seen for tag in pair):
                 raise ValueError("Duplicate pairing")
             pairings.add(pair);seen.update((m["round"],tag) for tag in pair)
+        stage="build_result"
         complete=bool(assigned) and not errors and len(matches)==len(assigned)
         started_rounds={m["round"] for m in matches.values() if m["state"] in ("inWar","warEnded")}
         if any("#0" in rounds[i-1] for i in started_rounds):complete=False
@@ -240,6 +273,7 @@ def collect(fetch, own, previous=None, clock=now_iso, force=True):
             result["division"] = copy.deepcopy(previous["division"])
         return result
     except HTTPError as e:
+        diagnostic(e)
         if e.code==404:
             # First missing-group response after an active CWL may be transient.
             # Require two distinct consecutive observations (at least a minute
@@ -254,7 +288,8 @@ def collect(fetch, own, previous=None, clock=now_iso, force=True):
                     return {**unavailable(),"absenceChecks":1,"absenceSince":since}
             return {**copy.deepcopy(previous),"status":"inactive","groupState":"notInWar","checkedAt":clock(),"complete":False,"absenceChecks":0}
         return unavailable()
-    except ERRORS:
+    except ERRORS as e:
+        diagnostic(e)
         return unavailable()
 
 def archive_own(group, wars, own):
