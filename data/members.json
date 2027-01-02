@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T01:25:34.807346+00:00",
+  "updatedAt": "2027-01-02T06:54:09.082620+00:00",
   "clan": {
     "name": "Dragonnière",
     "tag": "#2U02QL99C",
@@ -304,7 +304,7 @@
       "role": "coLeader",
       "expLevel": 104,
       "trophies": 385,
-      "builderBaseTrophies": 1327,
+      "builderBaseTrophies": 1391,
       "townHallLevel": 14,
       "donations": 270,
       "donationsReceived": 440,
@@ -351,12 +351,12 @@
       "name": "Soldier 2",
       "role": "admin",
       "expLevel": 90,
-      "trophies": 320,
+      "trophies": 335,
       "builderBaseTrophies": 1528,
       "townHallLevel": 13,
       "donations": 493,
       "donationsReceived": 250,
-      "weeklyProgress": 29,
+      "weeklyProgress": 44,
       "cwlStars": 20,
       "cwlSeasons": {
         "2026-10": 13,
@@ -495,7 +495,7 @@
       "role": "admin",
       "expLevel": 102,
       "trophies": 200,
-      "builderBaseTrophies": 2493,
+      "builderBaseTrophies": 2521,
       "townHallLevel": 11,
       "donations": 212,
       "donationsReceived": 66,
@@ -1430,7 +1430,7 @@
       "builderBaseTrophies": 292,
       "townHallLevel": 9,
       "donations": 0,
-      "donationsReceived": 51,
+      "donationsReceived": 52,
       "weeklyProgress": 319,
       "warStats": {
         "attacks": 16,
@@ -1462,7 +1462,7 @@
         }
       },
       "donationsTotal": 0,
-      "donationsReceivedTotal": 339
+      "donationsReceivedTotal": 340
     },
     {
       "tag": "#LYURVPYGL",
@@ -1472,9 +1472,9 @@
       "trophies": 272,
       "builderBaseTrophies": 1543,
       "townHallLevel": 9,
-      "donations": 48,
+      "donations": 49,
       "donationsReceived": 339,
-      "donationsTotal": 48,
+      "donationsTotal": 49,
       "donationsReceivedTotal": 339
     },
     {
@@ -1600,7 +1600,7 @@
       "tag": "#RPY2UV8G0",
       "name": "Darter",
       "role": "admin",
-      "expLevel": 26,
+      "expLevel": 27,
       "trophies": 253,
       "builderBaseTrophies": 300,
       "townHallLevel": 7,
@@ -1803,7 +1803,7 @@
       "badgeUrl": "https://api-assets.clashofclans.com/badges/200/H39b_-WLZGtZVWQ0hqTkE-Tn2AaQnQWy_Iz4yBlvL0M.png"
     }
   },
-  "warUpdatedAt": "2027-01-02T01:25:34.807346+00:00",
+  "warUpdatedAt": "2027-01-02T06:54:09.082620+00:00",
   "warStatus": "available",
   "warLog": [
     {
@@ -2971,11 +2971,11 @@
     }
   ],
   "warLogStatus": "available",
-  "warLogUpdatedAt": "2027-01-02T01:25:34.807346+00:00",
+  "warLogUpdatedAt": "2027-01-02T06:54:09.082620+00:00",
   "cwlGroup": {
     "status": "unavailable",
     "complete": false,
-    "checkedAt": "2027-01-02T01:25:35.290189+00:00",
+    "checkedAt": "2027-01-02T06:54:12.629334+00:00",
     "groupState": "notInWar",
     "absenceChecks": 0
   },
@@ -5072,7 +5072,7 @@
       "2026-12"
     ],
     "currentConfirmed": true,
-    "currentObservedAt": "2027-01-02T01:25:34.807346+00:00"
+    "currentObservedAt": "2027-01-02T06:54:09.082620+00:00"
   },
   "cwlCoverage": {
     "all": {
@@ -5805,7 +5805,7 @@
           "received": 150
         },
         "#LYURVPYGL": {
-          "given": 48,
+          "given": 49,
           "received": 339
         },
         "#Q2UQ9R8L0": {
@@ -5902,7 +5902,7 @@
         },
         "#RP2RUCVR8": {
           "given": 0,
-          "received": 51
+          "received": 52
         },
         "#RPQYPQ220": {
           "given": 270,
@@ -5918,7 +5918,7 @@
         }
       },
       "startedAt": "2026-12-28T07:26:18.775340+00:00",
-      "lastObservedAt": "2027-01-02T01:25:34.807346+00:00"
+      "lastObservedAt": "2027-01-02T06:54:09.082620+00:00"
     },
     "version": 1,
     "lastRoster": {
@@ -6076,10 +6076,10 @@
       },
       "#RP2RUCVR8": {
         "given": 0,
-        "received": 51
+        "received": 52
       },
       "#LYURVPYGL": {
-        "given": 48,
+        "given": 49,
         "received": 339
       },
       "#G0YG02U8R": {
